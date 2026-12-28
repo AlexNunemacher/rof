@@ -79,14 +79,14 @@ All items are real models from the [[Item List]], with their small movements. Th
 
 ![[32 All eight shops inside.jpg]]
 
-**Every shop has four buildings, so players see it grow:**
+**Every shop has four buildings, so players see it grow.** There are 10 shop levels. The levels between bring more shelves, show stands, back room and buyers in the same building:
 
-| Level | Building | Costs | Shelf | Show stands | Looks like |
+| From level | Building | Costs | Shelf | Show stands | Looks like |
 |---|---|---|---|---|---|
 | 1 | **Stall** | free | 4 | none | small kiosk on grass |
-| 2 | **Corner Shop** | 3,500 | 8 | 2 | a real shop with a counter and a Back Room door |
-| 3 | **Boutique** | 15,000 | 12 | 3 | fashion house: two floors, tall windows, balcony, chandelier |
-| 4 | **Gallery** | 60,000 | 16 | 4 | little museum: white columns, a gable with a big eye behind a magnifying glass, a dome, a wall of 16 golden niches, a round vault door |
+| 2 | **Corner Shop** | 1,200 | 6, with level 3 8 | 1, then 2 | a real shop with a counter and a Back Room door |
+| 4 | **Boutique** | 5,000 | 10, with level 5 12 | 2, then 3 | fashion house: two floors, tall windows, balcony, chandelier |
+| 6 | **Gallery** | 17,000 | 14, from level 7 16 | 3, then 4 | little museum: white columns, a gable with a big eye behind a magnifying glass, a dome, a wall of 16 golden niches, a round vault door |
 
 ![[16 Shop level 1.jpg|400]] ![[17 Shop level 2.jpg|400]]
 ![[33 Shop level 3.jpg|400]] ![[34 Shop level 4.jpg|400]]

@@ -358,7 +358,7 @@ return function(t)
 			local what = item.id .. " " .. flaw(item)
 			seen[what] = (seen[what] or 0) + 1
 		end
-		for _, what in { "captainduckworth count", "captainduckworth color", "bleepo count", "winklo count", "tamagotcha count", "skyhoopster1 color", "winklo color", "bleepo color" } do
+		for _, what in { "captainduckworth count", "captainduckworth color", "bleepo count", "winklo count", "tamagotcha count", "skyhoopster1 count", "splashtle count", "bleepogrape count" } do
 			t.ok(math.abs((seen[what] or 0) - 5) <= 1, what .. " came " .. tostring(seen[what]) .. " times. All of them have to come equally often"); seen[what] = nil
 		end
 		t.equal(seen, {}, "nothing else")

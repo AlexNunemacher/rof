@@ -258,7 +258,7 @@ return function(Items: any)
 		plain = s.rec ~= nil
 		local W, H, D = 13.2, 21.7, 4.7
 		local buttons = s:check("count", 2, 3)
-		local BERRY = s:check("color", c(118, 10, 56), c(232, 112, 22))
+		local BERRY = s:check("color", c(118, 10, 56), c(168, 26, 34))
 		local label = s:check("label", "BLEEPO", "BLEEP0")
 		local rough = s:check("seams", false, true)
 		local CASE, SHADE, GROOVE, EMBOSS = c(166, 160, 149), c(126, 121, 111), c(80, 76, 70), c(143, 137, 126)
@@ -508,7 +508,7 @@ return function(Items: any)
 		plain = s.rec ~= nil
 		local W, H, D = 13.2, 15.6, 6.2
 		local buttons = s:check("count", 3, 2)
-		local WHITE = s:check("color", c(236, 230, 214), c(236, 190, 20))
+		local WHITE = s:check("color", c(236, 230, 214), c(238, 216, 136))
 		local label = s:check("label", "TAMAGOTCHA", "TAMAGOCHA")
 		local wide = s:check("seams", 0, 1)
 		local tag = wide == 1 and "fake" or ""
@@ -722,7 +722,7 @@ return function(Items: any)
 		plain = s.rec ~= nil
 		local W, H, D = 12.9, 22, 4.6
 		local chips = s:check("count", 4, 3)
-		local BOARD = s:check("color", c(30, 96, 34), c(26, 84, 196))
+		local BOARD = s:check("color", c(30, 96, 34), c(28, 92, 104))
 		local label = s:check("label", "BLEEPO GRAPE", "BLEEPO GARPE")
 		local flat = s:check("seams", false, true)
 		-- clear plastic: hardly any color where you look through it, dark and bright lines where you look along its edges
@@ -968,7 +968,7 @@ return function(Items: any)
 		plain = s.rec ~= nil
 		local W, L, T, IN = 20, 12.6, 2.1, 0.46 -- width, length and thickness of one half, width of its rim
 		local hinges = s:check("count", 2, 1)
-		local CASE = s:check("color", c(200, 86, 40), c(232, 172, 20))
+		local CASE = s:check("color", c(200, 86, 40), c(216, 122, 28))
 		local label = s:check("label", "GAME & CLOCK", "GAME & CLOK")
 		local off = s:check("seams", 0, 1.25)
 		local real = CASE == c(200, 86, 40)

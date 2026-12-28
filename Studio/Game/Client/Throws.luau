@@ -3,7 +3,7 @@
 
 	Throws.start()                      everybody sees what everybody throws (message `throw`)
 	Throws.build(root)                  the three buttons at the bottom left (AuctionScreen)
-	Throws.offer(lot)                   the truth is out: may I throw now? Tomatoes only at a busted fake
+	Throws.offer(lot)                   the truth is out: may I throw now? At a fake everybody may, as often as he wants and for free. Tomatoes only there
 	Throws.hide()                       the next item comes, or the window closes
 	Throws.parts                        rose, confetti, tomato: the buttons
 	Throws.fly(what, from)              one of them flies from this place to the table
@@ -25,6 +25,7 @@ local PAPER = { "real", "yellow", "blue", "pink", "orange" }
 local rnd = Random.new()
 local lies = {} -- what lies on the stage, the oldest first
 local bar, count, lotKey, used, open
+local threw = 0 -- when I threw my last free one
 local parts = Throws.parts
 
 function Throws.pattern(name) -- made by MapBuilder.ShowThings
@@ -102,25 +103,26 @@ end
 
 ---------------------------------------------------------------- the buttons
 function Throws.build(root)
-	bar = Ui.box(root, { name = "Throws", at = UDim2.new(0, 14, 1, -14), pin = { 0, 1 }, box = { 300, 128 }, hide = true, z = 6 })
+	bar = Ui.box(root, { name = "Throws", at = UDim2.new(0, 14, 1, -14), pin = { 0, 1 }, box = { 392, 128 }, hide = true, z = 6 })
 	count = Ui.text(bar, { name = "Count", text = "", size = 24, color = "cream", align = "left", at = { 4, 0 }, box = UDim2.new(1, -4, 0, 32), fit = true })
 	for i, what in SHOW.throws do
 		parts[what] = Ui.button(bar, { name = what, icon = what, isize = 66, color = what == "tomato" and "red" or what == "rose" and "pink" or "blue", at = { (i - 1) * 100, 36 }, box = { 92, 92 }, key = Enum.KeyCode[({ "One", "Two", "Three" })[i]],
 			pad = Enum.KeyCode[({ "ButtonX", "ButtonY", "ButtonB" })[i]], click = function() Throws.throw(what) end, refused = function() State.say(used >= SHOW.most and "That is enough for this one!" or "You have no throws left!", "info", what) end })
 	end
 end
+local function free() return open ~= nil and open.truth == "fake" end
 local function have() return State.me.extra and State.me.extra.throws or 0 end
 local function draw()
 	if not open then return end
 	local n = have()
-	count.Text = "THROW! You have " .. n
+	count.Text = free() and "IT'S FAKE! THROW ALL YOU WANT!" or "THROW! You have " .. n
 	for _, what in SHOW.throws do
-		parts[what].gui.Visible = what ~= "tomato" or open.busted == true
-		parts[what]:set({ on = n > 0 and used < SHOW.most })
+		parts[what].gui.Visible = what ~= "tomato" or free()
+		parts[what]:set({ on = free() or n > 0 and used < SHOW.most, glow = what == "tomato" and free() })
 	end
 end
 function Throws.offer(lot)
-	if not bar or have() < 1 then return end -- nobody is asked for Robux here
+	if not bar or have() < 1 and lot.truth ~= "fake" then return end -- nobody is asked for Robux here
 	open, used = lot, 0
 	draw()
 	Ui.show(bar, true)
@@ -131,7 +133,14 @@ function Throws.hide()
 	Ui.show(bar, false)
 end
 function Throws.throw(what)
-	if not open or used >= SHOW.most then return end
+	if not open then return end
+	if free() then
+		if os.clock() - threw < SHOW.free * 1.3 then return end
+		threw = os.clock()
+		Net.tell("throw", { what = what }) -- nobody waits for an answer
+		return
+	end
+	if used >= SHOW.most then return end
 	local lot = open
 	used += 1
 	draw()

@@ -194,7 +194,7 @@ return function(t)
 		t.equal(#Net.log, 1)
 	end)
 	t.test("move: what may stand where", function()
-		local small, big = comes("Small"), comes("Big", 2)
+		local small, big = comes("Small"), comes("Big", 3)
 		local item = give(small)
 		for _, to in { 0, 5, 8, 100, 101, 102, -1, 1.5, 1e12, NAN, 1 / 0, -1 / 0 } do t.equal({ Stock.move(small, item.uid, to) }, { false, "unknown" }, tostring(to)) end
 		for _, to in { "front", "", "1", true, {} } do t.throws(function() Stock.move(small, item.uid, to) end, tostring(to)) end
@@ -214,7 +214,7 @@ return function(t)
 		t.equal({ Stock.move(big, odd.uid, "auction") }, { false, "Too precious for the auction. Put it on your shelf!" }); t.ok(Stock.move(big, odd.uid, 1)); t.equal(odd.price, 2000)
 	end)
 	t.test("move: the price, and what the others hear", function()
-		local p = comes("Mover", 2)
+		local p = comes("Mover", 3)
 		local item = give(p, { wear = "scratched" })
 		local worth = Rules.worth(item)
 		quiet()
@@ -236,7 +236,7 @@ return function(t)
 		Stock.move(p, list[1].uid, "auction"); t.equal(Stock.free(p), 0)
 		Stock.move(p, list[2].uid, 1); t.equal(Stock.free(p), 1)
 		Stock.move(p, list[1].uid, "back"); t.equal(Stock.free(p), 1); give(p); give(p); t.equal(Stock.free(p), 0)
-		Profiles.get(p).shop = 2; t.equal({ Stock.free(p), Stock.slot(p) }, { 7, 2 })
+		Profiles.get(p).shop = 2; t.equal({ Stock.free(p), Stock.slot(p) }, { Config.SHOP[2].back - 9, 2 })
 	end)
 
 	---------------------------------------------------------------- the wishes
@@ -252,7 +252,7 @@ return function(t)
 		no("unknown", "sticker", p, own.uid, { mark = "nonsense" }) -- and his own thing is still there
 	end)
 	t.test("wishes: what waits for the auction is locked", function()
-		local p = comes("Locked", 2)
+		local p = comes("Locked", 3)
 		local item = give(p)
 		t.ok(Stock.move(p, item.uid, "auction"))
 		for name in WISHES do if name ~= "sticker" then no(WAITS, name, p, item.uid) end end
@@ -272,7 +272,7 @@ return function(t)
 		yes("shelve", p, c); t.equal(c.at, 1, "a full shelf does not matter to what stands there")
 	end)
 	t.test("shelve: the stands of the bigger shop", function()
-		local p = comes("Stands", 2)
+		local p = comes("Stands", 3)
 		local a, trophy, fake = give(p), give(p, { fake = true }, { trophy = true, state = "fake", fooled = 4 }), give(p, { fake = true }, { state = "fake" })
 		no("A trophy can only go on a show stand!", "shelve", p, trophy.uid); no("A trophy can only go on a show stand!", "shelve", p, trophy.uid, { slot = 3 })
 		no("A proven fake cannot go on the shelf!", "shelve", p, fake.uid); no("A proven fake cannot go on the shelf!", "shelve", p, fake.uid, { slot = 8, price = 5 })
@@ -285,7 +285,7 @@ return function(t)
 		no("unknown", "shelve", p, a.uid, { slot = 103 }); no("unknown", "shelve", p, a.uid, { slot = 9 })
 	end)
 	t.test("unshelve", function()
-		local p = comes("Back", 2)
+		local p = comes("Back", 3)
 		local a, b = give(p), give(p)
 		yes("shelve", p, a); yes("shelve", p, b, { slot = 101 }); quiet()
 		yes("unshelve", p, a); yes("unshelve", p, a); t.equal({ a.at, a.price, #events }, { "back", nil, 1 }, "twice is no mistake")
@@ -345,7 +345,7 @@ return function(t)
 		t.equal(item.sticker, "REAL")
 	end)
 	t.test("scrap: 5% for everything, and only once", function()
-		local p = comes("Scrap", 2)
+		local p = comes("Scrap", 3)
 		for id, coins in { boltbot = 5, aibark = 20, grimjaw = 75, goldenboltbot = 300, machinoman = 1000 } do
 			for _, o in { {}, { fake = true, tier = "Good" }, { odd = "count" }, { wear = "dirty" } } do
 				o.id = id
@@ -385,12 +385,12 @@ return function(t)
 		t.equal(money, { { "Trick", -10, "expert" } })
 		t.equal(Stock.view(item).flaws, Forge.flaws(item)); t.ok(next(Stock.view(item).flaws))
 		no("again", "claim", p, item.uid, { what = "count" })
-		Profiles.get(p).shop = 2
+		Profiles.get(p).shop = 3
 		local shown = give(p, { fake = true, tier = "Good", seen = { "count" } })
 		yes("shelve", p, shown, { slot = 101 }); yes("claim", p, shown, {}, "fake"); t.equal({ shown.state, shown.at }, { "fake", 101 }, "it is not for sale there, so it may stay")
 	end)
 	t.test("claim: nothing is wrong there, and the one try is over", function()
-		local p = comes("Fine", 2)
+		local p = comes("Fine", 3)
 		for _, o in { {}, { odd = "label" }, { fake = true, tier = "Good", seen = { "seams" } } } do
 			local item = give(p, o)
 			yes("shelve", p, item, { slot = 101 }); quiet()
@@ -468,7 +468,7 @@ return function(t)
 
 	---------------------------------------------------------------- everything at once
 	t.test("things: some thousand random steps against a simple model", function()
-		local rng, people, owner = Random.new(77), { comes("Rob"), comes("Sue", 2) }, {} -- owner[uid] = player
+		local rng, people, owner = Random.new(81), { comes("Rob"), comes("Sue", 3) }, {} -- owner[uid] = player
 		local coins = { [people[1]] = 300, [people[2]] = 300 }
 		local screens, shelves = { [people[1]] = {}, [people[2]] = {} }, { [people[1]] = {}, [people[2]] = {} } -- what the messages and what the Bus tell about the things
 		local PLACES = { "back", "back", "auction", 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 100, 101, 102, 103, 1.5 }
@@ -480,7 +480,7 @@ return function(t)
 			table.sort(list) -- the same dice, the same test
 			return Rules.one(rng, list)
 		end
-		for i = 1, 5000 do
+		for i = 1, 9000 do
 			t.breathe()
 			quiet()
 			local p = people[rng:NextInteger(1, 2)]

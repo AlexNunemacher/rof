@@ -520,6 +520,13 @@ return function(t)
 		Config.VERSION, Profiles.steps = V, before
 		if not ok then error(why, 0) end
 	end)
+	t.test("from four shop levels to ten: everybody keeps his building with all its shelves", function()
+		for was, is in { 1, 3, 5, 7 } do
+			local data = { shop = was }; Profiles.steps[1](data)
+			t.equal({ data.shop, Config.SHOP[is].house, Config.SHOP[is].slots, Config.SHOP[is].stands, Config.SHOP[is].back }, { is, was, was * 4, ({ 0, 2, 3, 4 })[was], was * 8 })
+		end
+		local data = { shop = 9 }; Profiles.steps[1](data); t.equal(data.shop, 1)
+	end)
 	t.test("missing fields are filled, everything else stays", function()
 		local ann = fresh("Ann")
 		put(ann, { v = V, coins = 5, stats = { sold = 3 }, settings = { music = 0 }, something = "from later" })

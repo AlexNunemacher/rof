@@ -100,7 +100,7 @@ return function(t)
 			Bus.on("over", function(p, deal) local how = deal.over.how; if how == "bought" or how == "sent" or how == "cheap" or how == "offended" then count(p, how ~= "offended" and (how ~= "bought" or not deal.item.fake)) end end),
 			Bus.on("stage", function(_, item, sold) lots += 1; if item.fake then shown[1] += 1; shown[2] += sold and 1 or 0 end end),
 		}
-		w:run(740)
+		w:run(800) -- until the second evening is over
 		for _, stop in stops do stop() end
 		local days, fakes, sold = 0, 0, 0
 		for _, text in heard() do
@@ -112,7 +112,7 @@ return function(t)
 		for name, q in mine do
 			t.ok(q[2] > 5, name .. " sleeps"); t.ok(string.find(line(name), string.format("right: %d of %d", q[1], q[2]), 1, true), name .. " " .. q[1] .. " of " .. q[2] .. ": " .. line(name))
 		end
-		t.ok(string.find(line("Ada"), "here 1[12]:%d%d"), line("Ada"))
+		t.ok(string.find(line("Ada"), "here 1[123]:%d%d"), line("Ada"))
 		w:leave(ann); w:leave(ben); t.equal(#heard(), 2)
 	end)
 end

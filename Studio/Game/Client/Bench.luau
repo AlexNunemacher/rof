@@ -30,7 +30,7 @@ local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local Catalog, Config, Rules = require(Game:WaitForChild("Catalog")), require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules"))
 local Spots, Marks = require(Game:WaitForChild("Spots")), require(Game:WaitForChild("Marks"))
 local Ui, State, Guide, Inspector, Fx = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Guide), require(script.Parent.Inspector), require(script.Parent.Fx)
-local Bench = { LEFT = 342, RIGHT = 232 }
+local Bench = { LEFT = 342, RIGHT = 232, CORNER = 54 }
 local TOP, LOW = 110, 8 -- the speech bubble and the hearts. Nothing below
 Bench.__index = Bench
 local TOOLS = {} -- scale -> its data
@@ -44,9 +44,12 @@ function Bench.new(root, side, o)
 		self.asked[what], self.busy = (self.asked[what] or 0) + 1, os.clock()
 		self:show(what)
 	end, z = 2 })
+	local place, size = side.Position, side.Size
 	local function below() -- the buttons of Roblox lie in the top left corner
 		local top = Ui.top(true)
 		self.guide.gui.Position, self.guide.gui.Size = UDim2.new(0, 12, 0, top), UDim2.new(0, Bench.LEFT - 12, 0, math.min(Ui.size.Y / Ui.small - top - 12, 540))
+		local down = Ui.phone and 0 or Bench.CORNER -- the level of his shop stands over the right column (Hud). A phone has no room for both
+		side.Position, side.Size = place + UDim2.fromOffset(0, down), size - UDim2.fromOffset(0, down)
 	end
 	below()
 	local stop = Ui.resized(below)

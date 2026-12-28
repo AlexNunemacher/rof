@@ -8,6 +8,11 @@ return function(t)
 	local Profiles, Stock, Models, Shops = require(Server.Profiles), require(Server.Stock), require(Server.Models), require(Server.Shops)
 	local STREET, SPARE, STAND, FULL = workspace.Map.Shops, ServerStorage.ShopLevels, Config.STAND, "This market is full. Please join another one!"
 	local BIG = Config.SHOP[2].price
+	local ROOMS, OPENS = {}, {} -- [building] = its largest level, and which level opens each of its shelves
+	for level, info in Config.SHOP do
+		ROOMS[info.house], OPENS[info.house] = info, OPENS[info.house] or {}
+		for slot = 1, info.slots do OPENS[info.house][slot] = OPENS[info.house][slot] or level end
+	end
 	Store.memory()
 	Models.off = true
 	local rng, made, out, keys = Random.new(7), {}, {}, 0 -- made[model] = what Models was asked for. out[key] = the copies that somebody looks at
@@ -30,7 +35,7 @@ return function(t)
 		for _, x in house:GetDescendants() do if x:HasTag("PriceTag") then
 			local label = x.Price.Gui.Label
 			table.insert(texts, { label, label.Text })
-			for slot = 1, Config.SHOP[house:GetAttribute("Level")].slots do -- right under the place and in front of it. (-Z = where the thing looks)
+			for slot = 1, ROOMS[house:GetAttribute("Level")].slots do -- right under the place and in front of it. (-Z = where the thing looks)
 				local p = house["ShelfSlot_" .. slot].CFrame:PointToObjectSpace(x.Position)
 				if math.abs(p.X) < 0.3 and p.Y < 0 and p.Y > -1 and p.Z < 0 and p.Z > -2.5 then
 					assert(not labels[house][slot], house.Name .. ": two price tags at place " .. slot)
@@ -62,10 +67,10 @@ return function(t)
 		return new
 	end
 	local before, short = market(), market(true)
-	local LEVELS = {} -- the levels that stand on the map or in the store room for every shop. An older copy of the place has only the first two
-	for level in Config.SHOP do
+	local LEVELS = {} -- the levels whose building stands on the map or in the store room for every shop
+	for level, info in Config.SHOP do
 		local n = 0
-		for _, q in houses do if q[1]:GetAttribute("Level") == level then n += 1 end end
+		for _, q in houses do if q[1]:GetAttribute("Level") == info.house then n += 1 end end
 		if n == Config.PLOTS then LEVELS[level] = level end
 	end
 	local function goods(level) -- something on the first, the last and other places of this shop
@@ -148,7 +153,7 @@ return function(t)
 		local data, stands = owner and Profiles.get(owner), shown(plot)
 		local level = house:GetAttribute("Level")
 		if real then
-			t.equal(level, data and data.shop or 2, "building of shop " .. plot)
+			t.equal(level, data and Config.SHOP[data.shop].house or 2, "building of shop " .. plot)
 			t.equal(house:FindFirstChild("Samples") ~= nil, owner == nil, "example goods in shop " .. plot)
 		end
 		for _, item in data and data.items or {} do if type(item.at) == "number" then
@@ -161,7 +166,8 @@ return function(t)
 		t.equal(n, 0, "something is left over in shop " .. plot)
 		for slot, label in real and labels[house] or {} do
 			local item = data and thing(owner, slot)
-			t.equal(label.Text, not owner and "$?" or item and Rules.short(item.price) or "", "price tag " .. slot .. " of shop " .. plot)
+			local locked = data and slot > Config.SHOP[data.shop].slots and "LV " .. OPENS[level][slot]
+			t.equal(label.Text, not owner and "$?" or locked or item and Rules.short(item.price) or "", "price tag " .. slot .. " of shop " .. plot)
 		end
 		t.equal(live(plot), owner and { Owner = owner.UserId, Name = owner.DisplayName, Level = data.shop, Stars = Rules.stars(data.rep) } or { Owner = 0 })
 	end
@@ -170,7 +176,7 @@ return function(t)
 	---------------------------------------------------------------- the map stays as it is
 	test("the map: every place has its own price tag, and no other thing stands there", function()
 		for _, q in houses do
-			local house, info = q[1], Config.SHOP[q[1]:GetAttribute("Level")]
+			local house, info = q[1], ROOMS[q[1]:GetAttribute("Level")]
 			t.equal(#labels[house], info.slots, house.Name)
 			for _, label in labels[house] do t.equal(label.Text, "$?", "what stands on the tags of a free shop") end
 			for _, x in house:GetDescendants() do
@@ -230,14 +236,14 @@ return function(t)
 		t.equal({ Net.call("upgrade", Fake.player("Nobody")) }, { false, "loading" })
 		t.equal({ Net.call("upgrade", ann) }, { false, "Not enough coins!" }); t.equal({ Shops.level(ann), Stock.coins(ann), #heard }, { 1, BIG - 1, 0 })
 		Stock.earn(ann, BIG + 1, "gift"); Stock.hold(ann, "auction", BIG + 1); t.equal({ Net.call("upgrade", ann) }, { false, "Some of your coins are busy. Try again in a moment!" }); Stock.hold(ann, "auction", nil); t.equal(#heard, 0)
-		t.no((Stock.move(ann, thing(ann, 4).uid, 8))); table.clear(Net.log)
+		t.no((Stock.move(ann, thing(ann, 4).uid, 6))); table.clear(Net.log)
 		local answers = {}
 		for i = 1, 3 do task.spawn(function() answers[i] = { Net.call("upgrade", ann) } end) end -- pressed three times in the same moment
 		t.equal(answers, { { true }, { false, "Not enough coins!" }, { false, "Not enough coins!" } })
 		t.equal(Stock.coins(ann), BIG, "paid once"); t.equal(paid, { { ann, -BIG } }); t.equal(heard, { { ann, 2, 2, BIG } }, "the level is new and paid when the others hear of it")
 		local told = {}; for _, q in Fake.sent(Net, ann, "me") do table.insert(told, q.shop) end; t.equal(told, { 2 })
 		t.equal({ Shops.level(ann), Shops.info(ann), live(Shops.plot(ann)).Level }, { 2, Config.SHOP[2], 2 })
-		t.ok((Stock.move(ann, thing(ann, 4).uid, 8))); Stock.add(ann, Forge.make(rng, { id = "winklo" })); t.ok((Stock.move(ann, thing(ann, "back").uid, STAND + 2))); check(Shops.plot(ann))
+		t.ok((Stock.move(ann, thing(ann, 4).uid, 6))); Stock.add(ann, Forge.make(rng, { id = "winklo" })); t.ok((Stock.move(ann, thing(ann, "back").uid, STAND + 1))); t.no((Stock.move(ann, thing(ann, 6).uid, 7)), "this shelf opens with the next level"); check(Shops.plot(ann))
 		-- and on until there is nothing bigger
 		for level = 3, #Config.SHOP do
 			Stock.earn(ann, Config.SHOP[level].price - Stock.coins(ann) - 1, "gift"); t.equal({ Net.call("upgrade", ann) }, { false, "Not enough coins!" })
@@ -391,7 +397,7 @@ return function(t)
 		end
 		for i, p in here do
 			Shops.go(p, "shop"); t.ok(Shops.near(p)); stands(p, "shop of " .. i)
-			t.equal(workspace:GetAttribute("Shop" .. Shops.plot(p)) or 2, Profiles.get(p).shop, "the camera of the devices"); t.equal(STREET["Shop " .. Shops.plot(p)]:GetAttribute("BuiltAt"), nil, "he only came back, nothing is built")
+			t.equal(workspace:GetAttribute("Shop" .. Shops.plot(p)) or 2, Config.SHOP[Profiles.get(p).shop].house, "the camera of the devices"); t.equal(STREET["Shop " .. Shops.plot(p)]:GetAttribute("BuiltAt"), nil, "he only came back, nothing is built")
 		end
 		for _, i in { 3, 7, 1 } do away(here[i]); checkAll(true) end
 		for i = 1, 3 do new("Q" .. i, { shop = LEVELS[i % #LEVELS + 1], items = { [2] = "splashtle" } }); checkAll(true) end
@@ -408,10 +414,12 @@ return function(t)
 		local big = STREET["Shop " .. plot]; t.ok(big ~= small and small.Parent == SPARE); t.equal(workspace:GetAttribute("Shop" .. plot), 2)
 		t.ok(math.abs(big:GetAttribute("BuiltAt") - t0) < 5); t.ok(Shops.spot(plot, "ShelfSlot_2") ~= old, "a new building, new places"); t.equal(Shops.spot(plot, "PedestalSlot_1"), big.PedestalSlot_1.CFrame)
 		stands(ann, "Ann"); t.near((ann.Character:GetPivot().Position - Shops.spot(plot, "OwnerSpot").Position).Magnitude, 3.5, 1, "or a wall of it would stand in him"); t.equal(ben.Character:GetPivot(), far, "he was not at home")
-		Shops.build(plot, 1); t.equal(STREET["Shop " .. plot], small); t.ok(small:GetAttribute("BuiltAt")); Shops.build(plot, 2); checkAll(true); Shops.build(plot, 7); checkAll(true)
+		Shops.build(plot, 1); t.equal(STREET["Shop " .. plot], small); t.ok(small:GetAttribute("BuiltAt")); Shops.build(plot, 2); checkAll(true)
+		local last = STREET["Shop " .. plot]
 		for level = 3, #LEVELS do -- and on until the biggest one, his things move along
 			Stock.earn(ann, Config.SHOP[level].price, "gift"); t.ok((Net.call("upgrade", ann))); checkAll(true); stands(ann, "level " .. level)
-			t.equal({ STREET["Shop " .. plot]:GetAttribute("Level"), workspace:GetAttribute("Shop" .. plot) }, { level, level }); t.ok(Shops.spot(plot, "ShelfSlot_" .. Config.SHOP[level].slots)); t.ok(Shops.spot(plot, "PedestalSlot_" .. Config.SHOP[level].stands))
+			local info = Config.SHOP[level]; t.equal(STREET["Shop " .. plot] ~= last, info.house ~= Config.SHOP[level - 1].house, "a new building only sometimes"); last = STREET["Shop " .. plot]
+			t.equal({ STREET["Shop " .. plot]:GetAttribute("Level"), workspace:GetAttribute("Shop" .. plot) }, { info.house, info.house }); t.ok(Shops.spot(plot, "ShelfSlot_" .. info.slots)); t.ok(Shops.spot(plot, "PedestalSlot_" .. info.stands))
 		end
 	end) end)
 	test("a busy day: the shelves always show what Stock says", function() onMap(function()
@@ -421,7 +429,7 @@ return function(t)
 		for turn = 1, 260 do
 			local seat = rng:NextInteger(1, 5)
 			local p, what = seats[seat], rng:NextNumber()
-			if not p then seats[seat] = new("T" .. turn, { shop = LEVELS[rng:NextInteger(1, #LEVELS)], coins = Config.SHOP[#LEVELS].price + 5000, items = { [1] = "boltbot", [4] = "winklo", back = "rubaduck" } }); what = "come"
+			if not p then seats[seat] = new("T" .. turn, { shop = LEVELS[rng:NextInteger(1, #LEVELS)], coins = 60000, items = { [1] = "boltbot", [4] = "winklo", back = "rubaduck" } }); what = "come"
 			else
 				local mine = {}
 				for _, item in Stock.items(p) do table.insert(mine, item) end

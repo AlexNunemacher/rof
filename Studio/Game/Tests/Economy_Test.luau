@@ -52,7 +52,7 @@ return function(t)
 	end
 	local function pace(shelf, level, rep) -- how fast the shoppers come, the same sum as in Shoppers
 		local _, n = crowd(shelf, level)
-		return pull(rep) * (n <= 1 and n or 1 + N.more * (n - 1))
+		return pull(rep) * Config.SHOP[level].buyers * (n <= 1 and n or 1 + N.more * (n - 1))
 	end
 
 	-- one player who stays in his shop. who = { finds = 0..1 or "tools", look = seconds, haggle = bool, odd = bool }. Returns coins a day, part of the fakes found, things on the shelves
@@ -204,7 +204,7 @@ return function(t)
 		local function serve() -- one customer -> seconds
 			local q = make(rng, Rules.pick(rng, brings(level, rep)), tools, rank, true)
 			local seconds, found, k = Config.CUSTOMERS.walk + (5 * how.look + how.rest) * HANDS, sees(q), q.k < 1 and rng:NextNumber() < how.see and q.k or 1
-			for _ = 2, Config.HAGGLE.hearts do if rng:NextNumber() < how.wrong * 2 then k *= Config.HAGGLE.miss end end -- he points at something that is fine, but never with his last heart
+			for _ = 2, Config.HAGGLE.hearts do if rng:NextNumber() < how.wrong * 2 then k *= Config.HAGGLE.miss; coins -= math.min(math.max(Rules.round(q.V * Config.HAGGLE.fine), Config.HAGGLE.fineLeast), math.max(coins, 0)); reputation("accuse") end end -- he points at something that is fine, but never with his last heart
 			for what, tool in TOOL do if tools[tool] then seconds += 2; found = found or q.hid[what] and rng:NextNumber() < 0.95 end end
 			if found then
 				coins += math.max(Rules.round(q.V * Config.HAGGLE.bounty), Config.HAGGLE.bountyLeast)
@@ -236,7 +236,7 @@ return function(t)
 			for _, what in { "weight", "serial" } do fake = fake or q.hid[what] and rng:NextNumber() < 0.9 or false end -- his two tests
 			if rng:NextNumber() < how.wrong * 2 then fake = not fake end
 			local right = fake == (q.fake ~= nil)
-			if right then eyes(special and Config.EYE.special or Config.EYE.call) end
+			if right then eyes(special and Config.EYE.special or Config.EYE.call) elseif fake then reputation("accuse") end
 			if fake then return right, 0 end
 			local best, says = 0, 0
 			for _ = 2, Config.AUCTION.bidders do
@@ -390,7 +390,7 @@ return function(t)
 	end)
 
 	t.test("careers: on which day the next shop comes", function()
-		local MANY, DAYS = 24, 45
+		local MANY, DAYS = 16, 60
 		local function row(name, how, start) -- -> { [shop level] = the day on which half of them have it }
 			local coins, tools, days, half = 0, 0, {}, {}
 			for i = 1, MANY do
@@ -407,15 +407,11 @@ return function(t)
 			t.log(out)
 			return half
 		end
-		local harder, at = Config.HARDER[2], Config.RANKS[2].at
 		for _, who in { "careful", "careless" } do
 			local how = who == "careful" and World.KID or World.GUESS
-			Config.HARDER[2], Config.RANKS[2].at = 0.25, 60
-			row(who .. ", before", how, before)
-			Config.HARDER[2], Config.RANKS[2].at = harder, at
 			local days = row(who .. ", now", how, now)
-			if who == "careful" then -- wanted: the second shop on day 4 to 6, the last one on day 18 to 24. The calculator can be wrong by a day
-				t.ok(days[2] >= 3 and days[2] <= 7, "Corner Shop on day " .. days[2]); t.ok(days[4] >= 17 and days[4] <= 25, "Gallery on day " .. days[4])
+			if who == "careful" then -- wanted: something new every 2 to 5 days, the first Gallery (level 6) after about two weeks, the last level after a month or more. The calculator can be wrong by a day
+				t.ok(days[2] >= 2 and days[2] <= 4, "Corner Shop on day " .. days[2]); t.ok(days[6] >= 12 and days[6] <= 20, "Gallery on day " .. days[6]); t.ok(days[10] >= 28, "the last one on day " .. days[10])
 			end
 		end
 	end)

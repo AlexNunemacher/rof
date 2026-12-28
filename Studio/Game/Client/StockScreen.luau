@@ -198,7 +198,7 @@ local function buildShelf() -- the places of my shop. Again when it was built bi
 		Ui.text(board, { text = text, size = 21, z = 2 })
 	end
 	places("Shelf", "MY SHELF", "brown", info.slots, wide, 0, 0)
-	if info.stands > 0 then places("Stands", "SHOW STANDS", "teal", info.stands, side, Config.STAND, wide / all) end
+	if info.stands > 0 then places("Stands", info.stands == 1 and "STAND" or "STANDS", "teal", info.stands, side, Config.STAND, wide / all) end
 	gui.low.Position, gui.low.Size = UDim2.fromOffset(0, high), UDim2.new(1, 0, 1, -high)
 	local y = tight and 65 or 70 -- under the plate BACK ROOM
 	parts.fill.gui.Position, parts.fill.gui.Size, gui.hint.Position = UDim2.fromOffset(0, y), UDim2.new(0, LEFT - 8, 1, -y), UDim2.fromOffset(0, y)

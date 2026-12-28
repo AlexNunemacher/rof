@@ -93,10 +93,10 @@ Left the real one, right the fake with its four mistakes (a few are on a side yo
 | Item | Looks like | Count | Color | Label | Print, seams | Weight | UV mark | Serial starts with |
 |---|---|---|---|---|---|---|---|---|
 | **Boltbot** | teal wind-up robot with a red pan as a hat, wrench hands and a key in its side | **6 big rivets in the top row** / 5 | **left eye red** / orange | **BOLTBOT** / BOLTB0T | **straight fold on the chest** / crooked | **120 g** / 80 g | **star, left foot** / none or right foot | **B** / 8 |
-| **Aibark** | silver robot puppy with a glass face and blue eyes, wags its tail | **3 toes on each paw** / one front paw has 2 | **gold plate around the chest button** / gray | **AIBARK** / AIBRAK | **3 straight grooves in each ear** / the middle one is crooked | **180 g** / 130 g | **bone, belly** / none or on the back | **A** / 4 |
-| **Grimjaw** | gray robot dinosaur, snaps its big jaw | **5 plates on the back** / 4 | **gold toes** / gray | **GRIMJAW** / GRIMJAV | **two even red bars on the leg labels** / smeared | **350 g** / 260 g | **claw, tail** / none or on a leg | **GJ** / CJ |
+| **Aibark** | silver robot puppy with a glass face and blue eyes, wags its tail | **3 toes on each paw** / one front paw has 2 | **gold plate around the chest button** / pale gold | **AIBARK** / AIBRAK | **3 straight grooves in each ear** / the middle one is crooked | **180 g** / 130 g | **bone, belly** / none or on the back | **A** / 4 |
+| **Grimjaw** | gray robot dinosaur, snaps its big jaw | **5 plates on the back** / 4 | **gold toes** / pale gold | **GRIMJAW** / GRIMJAV | **two even red bars on the leg labels** / smeared | **350 g** / 260 g | **claw, tail** / none or on a leg | **GJ** / CJ |
 | **Golden Boltbot** | the robot from the fountain in deep gold, with a small crown and gears in its chest | **8 rivets in the top row** / 6 | **left eye red** / orange | **BOLTBOT GOLD** / BOLTBOT G0LD | **clean gold** / worn patches, teal shines through | **900 g** / 120 g | **crown, left foot** / star | **G** / 6 |
-| **Machino Man** | big red tin robot in a coat, gears turn behind its chest window | **7 gears** / 6 | **both ear lamps amber** / one white | **MACHINO MAN** / MACHINO MEN | **all gears turn each other** / one is only painted on | **95 g** / 120 g | **ring, inside the chest** / ring on the outside | **00** / OO |
+| **Machino Man** | big red tin robot in a coat, gears turn behind its chest window | **7 gears** / 6 | **both ear lamps amber** / one pale | **MACHINO MAN** / MACHINO MEN | **all gears turn each other** / one is only painted on | **95 g** / 120 g | **ring, inside the chest** / ring on the outside | **00** / OO |
 
 ### Cards (in a clear case)
 ![[Items Cards.jpg]]
@@ -106,10 +106,10 @@ Left the real one, right the fake with its four mistakes (a few are on a side yo
 
 | Item | Looks like | Count | Color | Label | Print, seams | Weight | UV mark | Serial starts with |
 |---|---|---|---|---|---|---|---|---|
-| **Winklo** | yellow card, a pink one-eyed monster waves and winks | **3 gold stars in the upper row** / 2 | **red 40** / black | **WINKLO** / WINKL0 | **sharp picture** / blue and pink shadow beside the monster | **30 g** / 22 g | **eye, top left** / none or top right | **W** / VV |
-| **Splashtle** | blue shiny card, a water snail with a fountain on its striped shell | **5 drops** / 4 | **yellow border** / white | **SPLASHTLE** / SPLASHTEL | **border even on both sides** / wider on the right | **32 g** / 24 g | **drop, bottom left** / none or bottom right | **SP** / SB |
-| **Blazard** | red shiny card, a hopping lizard whose collar burns like a camp fire | **4 flame signs** / 3 | **gold bar under the picture** / silver | **BLAZARD** / BLAZZARD | **shiny streaks run left to right** / top to bottom | **36 g** / 27 g | **flame, back** / none or on the front | **BZ** / B2 |
-| **Midnight Lotus** | card in a stone frame, a night-blue flower in front of the full moon | **7 petals** / 6 | **black border** / white | **MIDNIGHT LOTUS** / MIDNIGHT LOTIS | **very round corners** / nearly square | **40 g** / 30 g | **full moon, back** / half moon | **M** / N |
+| **Winklo** | yellow card, a pink one-eyed monster waves and winks | **3 gold stars in the upper row** / 2 | **red 40** / dark red | **WINKLO** / WINKL0 | **sharp picture** / blue and pink shadow beside the monster | **30 g** / 22 g | **eye, top left** / none or top right | **W** / VV |
+| **Splashtle** | blue shiny card, a water snail with a fountain on its striped shell | **5 drops** / 4 | **yellow border** / too pale | **SPLASHTLE** / SPLASHTEL | **border even on both sides** / wider on the right | **32 g** / 24 g | **drop, bottom left** / none or bottom right | **SP** / SB |
+| **Blazard** | red shiny card, a hopping lizard whose collar burns like a camp fire | **4 flame signs** / 3 | **gold bar under the picture** / too pale | **BLAZARD** / BLAZZARD | **shiny streaks run left to right** / top to bottom | **36 g** / 27 g | **flame, back** / none or on the front | **BZ** / B2 |
+| **Midnight Lotus** | card in a stone frame, a night-blue flower in front of the full moon | **7 petals** / 6 | **black border** / dark gray | **MIDNIGHT LOTUS** / MIDNIGHT LOTIS | **very round corners** / nearly square | **40 g** / 30 g | **full moon, back** / half moon | **M** / N |
 | **Winklo Painter** | silver card, Winklo with a beret paints with a big brush | **4 screws** / 3 | **gold title plate** / flat lemon yellow | **signed "Wim"** / "Vim" | **brush touches the top edge of the picture** / a gap above it | **44 g** / 30 g | **handprint, back** / eye | **001** / OO1 |
 
 ### Sneakers (single shoe)
@@ -120,7 +120,7 @@ Left the real one, right the fake with its four mistakes (a few are on a side yo
 
 | Item | Looks like | Count | Color | Label | Print, seams | Weight | UV mark | Serial starts with |
 |---|---|---|---|---|---|---|---|---|
-| **Sky Hoopster 1** | red, white and black basketball high-top with a bolt on the side | **4 black lace bars** / 3 | **black collar** / blue | **SKY HOOPSTER** / SKY HOOPSTERR | **two straight stitch rows at the ankle** / jump out of line | **400 g** / 320 g | **bolt, tongue** / none or on the heel | **SH** / 5H |
+| **Sky Hoopster 1** | red, white and black basketball high-top with a bolt on the side | **4 black lace bars** / 3 | **black collar** / dark blue | **SKY HOOPSTER** / SKY HOOPSTERR | **two straight stitch rows at the ankle** / jump out of line | **400 g** / 320 g | **bolt, tongue** / none or on the heel | **SH** / 5H |
 | **Yeti 350** | ice-blue knitted runner on a fat ribbed sole, with a snowflake | **6 arms on the snowflake** / 5 | **milky white sole** / yellowed | **YETI 350** / YETI 530 | **2 seams down the toe** / 1 | **380 g** / 300 g | **snowflake, sole** / none or on the tongue | **Y** / V |
 | **Timberlog** | fat wheat-colored work boot with rope laces and a thick sole | **7 lace rings per side** / 6 | **red-brown sole** / black | **TIMBERLOG** / TIMBERLOGG | **six-sided lace rings** / round | **520 g** / 430 g | **bee, heel** / none or on the toe | **TL** / TI |
 | **Dasher Wings** | gold high-top, both wings on the heel beat slowly | **5 long feathers per wing** / 4 | **gold wings** / silver | **DASHER WINGS** / DASHER WINGZ | **whole dark line around every feather** / line with gaps | **450 g** / 360 g | **star map, sole** / one star | **DW** / OW |
@@ -135,10 +135,10 @@ Left the real one, right the fake with its four mistakes (a few are on a side yo
 | Item | Looks like | Count | Color | Label | Print, seams | Weight | UV mark | Serial starts with |
 |---|---|---|---|---|---|---|---|---|
 | **Mustank** | red muscle car with two white stripes, rocks as if the engine is running | **3 red bars in each tail light** / 2 | **white stripes** / cream | **MUSTANK** / MUSTANC | **stripes run on over the roof** / stop at the glass | **2.4 kg** / 1.7 kg | **horseshoe, hood** / none or on the roof | **MK** / NK |
-| **Manxter** | orange beach buggy with fat tires and an open engine | **5 spokes in each wheel** / 6 | **tail lights orange and red** / all red | **MANXTER** / MANXTOR | **deep tire tread** / flat, only printed | **2.1 kg** / 1.5 kg | **sun, under the floor** / none or on the seat | **MX** / NX |
-| **Velocari 250** | red racing classic with a long nose, wire wheels and the number 62 | **3 half-moon openings in the nose** / 2 | **silver wire wheels** / gold | **VELOCARI 250** / VELOCARI 205 | **doors close without a gap** / wide gap | **3.2 kg** / 2.2 kg | **comet, trunk** / none or on the hood | **V** / U |
-| **Bugnotti Noir** | black hypercar with a silver line down the middle | **6 exhaust pipes** / 5 | **blue brakes** / red | **BUGNOTTI** / BUGNOTI | **red light band in one piece** / dark gap in the middle | **2.8 kg** / 2.0 kg | **owl, roof** / none or on a door | **BN** / BM |
-| **Seagull 300** | silver classic, both doors open upward like wings | **2 chrome bars on each side vent** / 3 | **red leather** / orange | **SEAGULL 300** / SEAGUL 300 | **doors in one piece** / yellow line of glue across them | **4.5 kg** / 2.1 kg | **two wings, hood** / one wing | **SG** / SC |
+| **Manxter** | orange beach buggy with fat tires and an open engine | **5 spokes in each wheel** / 6 | **tail lights orange and red** / nearly the same red | **MANXTER** / MANXTOR | **deep tire tread** / flat, only printed | **2.1 kg** / 1.5 kg | **sun, under the floor** / none or on the seat | **MX** / NX |
+| **Velocari 250** | red racing classic with a long nose, wire wheels and the number 62 | **3 half-moon openings in the nose** / 2 | **silver wire wheels** / pale gold | **VELOCARI 250** / VELOCARI 205 | **doors close without a gap** / wide gap | **3.2 kg** / 2.2 kg | **comet, trunk** / none or on the hood | **V** / U |
+| **Bugnotti Noir** | black hypercar with a silver line down the middle | **6 exhaust pipes** / 5 | **blue brakes** / purple | **BUGNOTTI** / BUGNOTI | **red light band in one piece** / dark gap in the middle | **2.8 kg** / 2.0 kg | **owl, roof** / none or on a door | **BN** / BM |
+| **Seagull 300** | silver classic, both doors open upward like wings | **2 chrome bars on each side vent** / 3 | **red leather** / orange-red | **SEAGULL 300** / SEAGUL 300 | **doors in one piece** / yellow line of glue across them | **4.5 kg** / 2.1 kg | **two wings, hood** / one wing | **SG** / SC |
 | **Bugnotti Charon** | hypercar in two blues, a big silver C on each side, the back wing rises | **4 lamps in each headlight** / 3 | **silver C** / gold | **BUGNOTTI** / BUGNOTI | **the two blues meet at the silver line** / dark blue runs over onto the door | **2.9 kg** / 2.1 kg | **oar, under the wing** / none or on the hood | **CH** / GH |
 | **Rolls-Choice Zero** | open car in mother of pearl, built once, its wooden deck opens like two wings | **12 bars in the grille** / 10 | **violet seats** / blue | **ROLLS-CHOICE 0/1** / ROLLS-CHOICE 1/1 | **paint shimmers like pearl** / plain white | **3.9 kg** / 2.6 kg | **ghost, driver seat** / ghost on the hood | **RC** / PC |
 
@@ -150,10 +150,10 @@ Left the real one, right the fake with its four mistakes (a few are on a side yo
 
 | Item | Looks like | Count | Color | Label | Print, seams | Weight | UV mark | Serial starts with |
 |---|---|---|---|---|---|---|---|---|
-| **Ruba Duck** | round yellow bath duck, squeaks now and then | **3 round feathers at the end of each wing** / 2 | **orange beak** / red | **RUBA DUCK** / RUBBA DUCK | **eyes at the same height** / one is lower | **60 g** / 40 g | **wave, bottom** / none or on the wing | **RD** / RO |
-| **Captain Duckworth** | duck in a white captain's jacket, lifts its cap to say hello | **2 gold stripes on each sleeve** / 3 | **blue scarf** / green | **DUCKWORTH** / DUCKWROTH | **anchor stands straight** / tilted | **75 g** / 50 g | **anchor, bottom** / none or on the hat | **CD** / CO |
+| **Ruba Duck** | round yellow bath duck, squeaks now and then | **3 round feathers at the end of each wing** / 2 | **orange beak** / red-orange | **RUBA DUCK** / RUBBA DUCK | **eyes at the same height** / one is lower | **60 g** / 40 g | **wave, bottom** / none or on the wing | **RD** / RO |
+| **Captain Duckworth** | duck in a white captain's jacket, lifts its cap to say hello | **2 gold stripes on each sleeve** / 3 | **blue scarf** / teal | **DUCKWORTH** / DUCKWROTH | **anchor stands straight** / tilted | **75 g** / 50 g | **anchor, bottom** / none or on the hat | **CD** / CO |
 | **Floaty '92** | plastic duck bleached by sun and sea, seaweed around its neck | **5 seaweed leaves** / 4 | **pale yellow** / pure white | **FLOATY 92** / FLOATY 29 | **rough from the salt** / smooth and shiny | **90 g** / 65 g | **wave map, bottom** / none or on the back | **92** / 29 |
-| **Disco Ducky** | duck made of mirror tiles with heart-shaped glasses, turns on a small stage | **8 big mirrors around the neck** / 7 | **pink glasses** / red | **DISCO DUCKY** / DISKO DUCKY | **tiles in even rows** / two rows jump up and down | **240 g** / 150 g | **music note, bottom** / none or on the beak | **DD** / OD |
+| **Disco Ducky** | duck made of mirror tiles with heart-shaped glasses, turns on a small stage | **8 big mirrors around the neck** / 7 | **pink glasses** / a bit too red | **DISCO DUCKY** / DISKO DUCKY | **tiles in even rows** / two rows jump up and down | **240 g** / 150 g | **music note, bottom** / none or on the beak | **DD** / OD |
 
 ### Teddies
 ![[Items Teddies.jpg]]
@@ -189,10 +189,10 @@ Left the real one, right the fake with its four mistakes (a few are on a side yo
 
 | Item | Looks like | Count | Color | Label | Print, seams | Weight | UV mark | Serial starts with |
 |---|---|---|---|---|---|---|---|---|
-| **Bleepo** | gray brick with a green screen, a small ghost walks across it | **2 round buttons** / 3 | **berry-red buttons** / orange | **BLEEPO** / BLEEP0 | **6 even slots at the speaker** / uneven | **150 g** / 110 g | **ghost, back** / none or on the front | **BL** / 8L |
-| **Tamagotcha** | red egg on a chain, a small creature lives behind the star frame | **3 buttons** / 2 | **white buttons** / yellow | **TAMAGOTCHA** / TAMAGOCHA | **star frame is even** / wider on the right | **50 g** / 35 g | **small ghost, back** / none or on the ring | **TG** / TC |
-| **Bleepo Grape** | see-through purple Bleepo, you see chips, speaker and batteries | **4 chips on the board** / 3 | **green board** / blue | **BLEEPO GRAPE** / BLEEPO GARPE | **raised copper lines** / flat and pale | **140 g** / 105 g | **ghost, on a chip** / none or on the case | **BG** / BC |
-| **Game & Clock** | orange case with two screens, opens like a powder box | **2 hinges** / 1 | **orange case** / yellow | **GAME & CLOCK** / GAME & CLOK | **screens exactly above each other** / upper one shifted | **280 g** / 200 g | **two ghosts, inside** / one ghost | **GC** / CG |
+| **Bleepo** | gray brick with a green screen, a small ghost walks across it | **2 round buttons** / 3 | **berry-red buttons** / bright red | **BLEEPO** / BLEEP0 | **6 even slots at the speaker** / uneven | **150 g** / 110 g | **ghost, back** / none or on the front | **BL** / 8L |
+| **Tamagotcha** | red egg on a chain, a small creature lives behind the star frame | **3 buttons** / 2 | **white buttons** / pale yellow | **TAMAGOTCHA** / TAMAGOCHA | **star frame is even** / wider on the right | **50 g** / 35 g | **small ghost, back** / none or on the ring | **TG** / TC |
+| **Bleepo Grape** | see-through purple Bleepo, you see chips, speaker and batteries | **4 chips on the board** / 3 | **green board** / teal | **BLEEPO GRAPE** / BLEEPO GARPE | **raised copper lines** / flat and pale | **140 g** / 105 g | **ghost, on a chip** / none or on the case | **BG** / BC |
+| **Game & Clock** | orange case with two screens, opens like a powder box | **2 hinges** / 1 | **orange case** / a bit too yellow | **GAME & CLOCK** / GAME & CLOK | **screens exactly above each other** / upper one shifted | **280 g** / 200 g | **two ghosts, inside** / one ghost | **GC** / CG |
 
 ### Watches
 ![[Items Watches.jpg]]

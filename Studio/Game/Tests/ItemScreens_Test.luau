@@ -91,7 +91,7 @@ return function(t)
 		t.equal({ #asked, #told }, { 0, 1 })
 	end)
 	t.test("my items: 24 cards, and a change builds only what is new", function()
-		fresh(2)
+		fresh(3)
 		local all = {}
 		for i = 1, 24 do all[i] = give({ id = Catalog.launch[i % #Catalog.launch + 1] }, i <= 8 and i or nil) end
 		open("Stock")
@@ -149,7 +149,7 @@ return function(t)
 		t.equal(b.at + c.at, 3)
 	end)
 	t.test("my items: first an empty place, then a thing", function()
-		fresh(2)
+		fresh(3)
 		local real, fake, trophy = give(), give({ fake = true }, nil, { state = "fake" }), give({ fake = true }, nil, { state = "fake", trophy = true })
 		local waits, there = give({}, "auction"), give({}, 1)
 		local p = open("Stock")
@@ -172,8 +172,8 @@ return function(t)
 		fresh(1)
 		local on, back = give({}, 4), give()
 		local p = open("Stock")
-		Profiles.get(me).shop = 2
-		Profiles.tell(me, { shop = 2 })
+		Profiles.get(me).shop = 3
+		Profiles.tell(me, { shop = 3 })
 		soon(function() return pile.cards[on.uid] ~= nil and pile.cards[back.uid] ~= nil end)
 		t.ok(Ui.seen(p.place8.gui)); t.ok(Ui.seen(p.place102.gui)); t.no(Ui.seen(p.place4.gui)); t.ok(reads("Stock", "1 / 16"))
 		press(p.fill)
@@ -189,17 +189,17 @@ return function(t)
 		{ 1, {}, "auction", {}, "back look real fake" },
 		{ 1, {}, nil, { state = "real" }, "fast normal slow look send trash" },
 		{ 1, { fake = true }, nil, PROVEN, "look send trash" },
-		{ 2, { fake = true }, nil, PROVEN, "look send show trash" },
-		{ 2, { fake = true }, 101, PROVEN, "back look trash" }, -- from a show stand nothing goes to the auction
+		{ 3, { fake = true }, nil, PROVEN, "look send show trash" },
+		{ 3, { fake = true }, 101, PROVEN, "back look trash" }, -- from a show stand nothing goes to the auction
 		{ 1, { fake = true }, nil, TROPHY, "look bigger trash" },
-		{ 2, { fake = true }, nil, TROPHY, "look show trash" },
-		{ 2, { fake = true }, 102, TROPHY, "back look trash" },
+		{ 3, { fake = true }, nil, TROPHY, "look show trash" },
+		{ 3, { fake = true }, 102, TROPHY, "back look trash" },
 		{ 1, { odd = "count" }, nil, { state = "odd" }, "fast normal slow look trash" },
-		{ 2, { odd = "count" }, 1, { state = "odd" }, "less more back look trash" },
-		{ 2, {}, 101, {}, "back look real fake trash" },
-		{ 2, {}, nil, {}, "fast normal slow look send show real fake trash" },
-		{ 2, {}, nil, { state = "real" }, "fast normal slow look send show trash" },
-		{ 2, { odd = "count" }, nil, { state = "odd" }, "fast normal slow look show trash" },
+		{ 3, { odd = "count" }, 1, { state = "odd" }, "less more back look trash" },
+		{ 3, {}, 101, {}, "back look real fake trash" },
+		{ 3, {}, nil, {}, "fast normal slow look send show real fake trash" },
+		{ 3, {}, nil, { state = "real" }, "fast normal slow look send show trash" },
+		{ 3, { odd = "count" }, nil, { state = "odd" }, "fast normal slow look show trash" },
 	}
 	local function visible(p)
 		local out = {}
@@ -223,7 +223,7 @@ return function(t)
 		end
 	end)
 	t.test("item: a full shelf offers no price, and full stands take no trophy", function()
-		fresh(2)
+		fresh(3)
 		local on, item, trophy = {}, give(), give({ fake = true }, nil, TROPHY)
 		for i, at in { 1, 2, 3, 4, 5, 6, 7, 8, 101, 102 } do on[i] = give({}, at) end
 		local p = open("Item", { uid = item.uid })
@@ -239,7 +239,7 @@ return function(t)
 		t.equal(trophy.at, 101)
 	end)
 	t.test("item: what everybody here has seen cannot go on this stage again, and the gray button says so", function()
-		fresh(2)
+		fresh(3)
 		for i, q in { { {}, {} }, { {}, { state = "real" } }, { { fake = true }, { state = "fake", fooled = 2 } } } do
 			q[2].ran = game.JobId
 			local item = give(q[1], nil, q[2])
@@ -251,7 +251,7 @@ return function(t)
 		end
 	end)
 	t.test("item: whom Roblox does not let trade gets no SEND, and it comes back when that changes", function()
-		fresh(2)
+		fresh(3)
 		for i, q in { { give(), "fast normal slow look show real fake trash" }, { give({}, 1), "less more back look real fake trash" }, { give({ fake = true }, nil, PROVEN), "look show trash" } } do
 			local p = open("Item", { uid = q[1].uid })
 			t.ok(Ui.seen(p.send.gui), "thing " .. i)
@@ -260,7 +260,7 @@ return function(t)
 		end
 	end)
 	t.test("item: a proven fake says how many bidders it has fooled", function()
-		fresh(2)
+		fresh(3)
 		for _, q in { { nil, "It is a FAKE. This is wrong:" }, { 0, "It is a FAKE. This is wrong:" }, { 1, "It is a FAKE. It fooled 1 bidder!" }, { 1234, "It is a FAKE. It fooled 1,234 bidders!" } } do
 			local item = give({ fake = true }, nil, { state = "fake", fooled = q[1] })
 			for _, at in { "back", 101 } do
@@ -312,7 +312,7 @@ return function(t)
 	end)
 	t.test("item: precious things do not promise a fast sale in a bigger shop", function()
 		for _, q in { { "boltbot", "FAIR PRICE" }, { "grimjaw", "RICH BUYERS ONLY" } } do
-			fresh(2)
+			fresh(3)
 			local item = give({ id = q[1] }, 1)
 			Net.call("price", me, { uid = item.uid, price = Rules.worth(item) })
 			open("Item", { uid = item.uid }); t.ok(reads("Item", q[2]), q[1])
@@ -349,7 +349,7 @@ return function(t)
 		t.equal({ item.price, Screens.now }, { 100, "Stock" }, "done: back to the others")
 	end)
 	t.test("item: the second half of a double tap does not undo the first", function()
-		fresh(2)
+		fresh(3)
 		local fake, trophy = give({ fake = true }, nil, PROVEN), give({ fake = true }, 101, TROPHY)
 		local p = open("Item", { uid = fake.uid })
 		press(p.send); t.equal(fake.at, "auction"); press(p.back); press(p.look); t.equal({ fake.at, Screens.now }, { "auction", "Item" }, "TAKE IT BACK lies where SEND was")
@@ -481,7 +481,7 @@ return function(t)
 		t.equal({ Screens.now, #drawer:GetChildren(), #told }, { nil, 0, 0 })
 	end)
 	t.test("look: he sees that his thing is dirty or scratched", function()
-		fresh(2)
+		fresh(3)
 		look(give({ wear = "dirty" })); t.ok(reads("Look", "It is dirty"))
 		look(give({ wear = "scratched" })); t.ok(reads("Look", "It has scratches")); t.no(reads("Look", "Like new"))
 		look(give()); t.ok(reads("Look", "Like new"))
@@ -503,7 +503,7 @@ return function(t)
 		t.ok(reads("Look", "WEIGHT"))
 	end)
 	t.test("look: FACTORY ERROR? is only there when it can be one", function()
-		fresh(2, 300, { lamp = true })
+		fresh(3, 300, { lamp = true })
 		for i, q in {
 			{ {}, nil, nil, true }, { { id = "yeti350", fake = true }, 1, nil, true }, { { id = "grimjaw" }, nil, nil, false }, { { id = "henryslostcrown" }, nil, nil, false },
 			{ {}, nil, { state = "real" }, false }, { { fake = true }, nil, PROVEN, false }, { { odd = "count" }, nil, { state = "odd" }, false }, { {}, nil, { claimed = true }, false }, { {}, "auction", nil, false },
@@ -557,7 +557,7 @@ return function(t)
 
 	---------------------------------------------------------------- TONIGHT'S AUCTION
 	t.test("tonight: one tap sends it, another one takes its place, a tap on it takes it back", function()
-		fresh(2)
+		fresh(3)
 		local a, b, fake = give(), give({ id = "yeti350" }, 1), give({ fake = true }, nil, PROVEN)
 		local trophy, odd, shown = give({ fake = true }, nil, TROPHY), give({ odd = "count" }, nil, { state = "odd" }), give({}, 101)
 		open("Tonight")
@@ -581,7 +581,7 @@ return function(t)
 		t.equal({ #asked, b.at, a.at, #told }, { 0, "back", "auction", 2 })
 	end)
 	t.test("tonight: what everybody here has seen is dark, stands at the end, and a tap says why", function()
-		fresh(2)
+		fresh(3)
 		local dear, fake = give({ id = "yeti350" }, nil, { ran = game.JobId }), give({ fake = true }, nil, { state = "fake", ran = game.JobId })
 		open("Tonight")
 		t.no(reads("Tonight", "Tap an item"), "there is none that can go")
@@ -616,7 +616,7 @@ return function(t)
 		Ui.choose = choose
 	end)
 	t.test("tonight: whom Roblox does not let trade sees no items. His calls count, and he finds the stage", function()
-		fresh(2)
+		fresh(3)
 		local a = give()
 		give({ fake = true }, nil, PROVEN)
 		local p, cards = open("Tonight"), Screens.get("Tonight").pile.cards
@@ -658,8 +658,8 @@ return function(t)
 	t.test("upgrade: too few coins, enough coins, and nothing bigger", function()
 		fresh(1, 0)
 		local p = open("Upgrade")
-		t.ok(reads("Upgrade", "$0 of $3,500"))
-		Stock.earn(me, 3499, "test")
+		t.ok(reads("Upgrade", "$0 of " .. Rules.money(Config.SHOP[2].price)))
+		Stock.earn(me, Config.SHOP[2].price - 1, "test")
 		press(p.build)
 		t.equal({ p.build.on, #asked, #told }, { false, 0, 1 }); t.ok(said("Not enough coins!"))
 		Stock.earn(me, 1, "test")

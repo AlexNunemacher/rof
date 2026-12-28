@@ -64,7 +64,7 @@ The **Guidebook** shows what a real one looks like and its **normal price** (the
 | Serial book | $400 | numbers that were never made |
 | UV lamp | $1,200 | the hidden mark. The only way to spot a Factory Error |
 
-**Pointing at something that is fine** costs a heart and makes the item 15% more expensive. So tapping on everything loses money. At a market stall the price is fixed, there it only costs a heart. A keeper has two of them for you every day.
+**A false accusation is punished.** Pointing at something that is fine costs a heart, 2 reputation and an apology of 10% of the normal price ($10, $40, $150, $600), and the item gets 15% more expensive. Nobody pays more than they have. At a market stall the price is fixed, the rest is the same. Calling a real item FAKE at the auction costs 5 Eye Points and 2 reputation, but no coins (that would be a bet) and never a rank. The lesson, the two arranged customers and the Fake of the Day stay free. A keeper has two of them for you every day.
 
 ### Four kinds of fake
 - **Lazy:** 3-4 mistakes, easy to see
@@ -72,20 +72,22 @@ The **Guidebook** shows what a real one looks like and its **normal price** (the
 - **Good:** 1 mistake
 - **Perfect:** only a tool can find it
 
+**Fakes are hard to see since 2026-12-28.** Most have one small mistake: one letter of the name is wrong, or a color is only a shade away (red-orange instead of orange). Lazy fakes are rare now, they are for the first days.
+
 **Hidden mistakes are rare on purpose.** Weight, mark and number are each wrong in only 20 to 34% of the fakes (only the UV mark is wrong more often, because of the fair rule below). In the first version it was much more, and one tap on the lamp found 87% of all fakes. Then nobody has to look at the items any more.
 
 ### Rare items
 Every item has one of five levels. **The tag shows what the item claims to be, not if it is real.** A fake golden robot says Legendary too. That is the bait.
 
-| Level | Tag | Normal price | Fakes | How good the fakes are | Stall | Corner Shop | Boutique | Gallery |
-|---|---|---|---|---|---|---|---|---|
-| Common | gray | 100 | 35% | mostly Lazy and Decent | 80% | 60% | 45% | 32% |
-| Rare | blue | 400 | 35% | mostly Decent and Good | 18% | 30% | 36% | 37% |
-| Epic | purple | 1,500 | 40% | mostly Good | 2% | 9% | 16% | 24% |
-| Legendary | gold | 6,000 | 50% | Good and Perfect | never | 1% | 3% | 7% |
-| **Mythic** | pink | 20,000 | 50% | Good and Perfect | never | never | never | never |
+| Level | Tag | Normal price | Fakes | How good the fakes are | Level 1 | Level 3 | Level 5 | Level 7 | Level 10 |
+|---|---|---|---|---|---|---|---|---|---|
+| Common | gray | 100 | 35% | mostly Good and Decent | 80% | 60% | 45% | 32% | 20% |
+| Rare | blue | 400 | 35% | mostly Good | 18% | 30% | 36% | 37% | 34% |
+| Epic | purple | 1,500 | 40% | mostly Good, 1 of 4 Perfect | 2% | 9% | 16% | 24% | 32% |
+| Legendary | gold | 6,000 | 50% | Good and Perfect | never | 1% | 3% | 7% | 14% |
+| **Mythic** | pink | 20,000 | 50% | Good and Perfect | never | never | never | never | never |
 
-The last four columns show how often a customer brings one to a shop of that size.
+The last columns show how often a customer brings one to a shop of that level.
 
 - **Where they come from:** customers (a better shop gets rarer items), and **one special place at the market stalls each day**, in another place every day. First come, first served: do you check it slowly or grab it fast?
 - **What you do with one:** sell it for a lot, send it to the auction, or keep it on a show stand, where everybody sees it (from the Corner Shop on).
@@ -121,7 +123,7 @@ Mixing these parts makes many different fakes from one model. This is how we avo
 1. The seller names a price. They have **3 patience hearts** and a secret lowest price.
 2. You make an offer, or **point at a flaw** you found.
    - Real flaw: the price drops.
-   - Nothing there: they lose a heart, and the price goes up 15%.
+   - Nothing there: a false accusation. They lose a heart, the price goes up 15%, and you pay an apology and lose reputation.
 3. Prove it is fake and the seller panics. Send them away for reputation and a reward (10% of the normal price), or buy the fake for almost nothing.
 4. No hearts left: they walk out.
 5. You said no? Then you learn if it was real. You bought it? Nobody tells you. A stall keeper never tells you, because the item is still for sale.
@@ -198,7 +200,7 @@ Each lot, 39 seconds:
 | Goal | What it is |
 |---|---|
 | **Eye Rank** | Rookie → Spotter → Appraiser → Expert → Master. Comes only from being right: fakes you catch, right calls, Factory Errors. Every new rank brings coins (100, 400, 1,500, 5,000) and a free color for the frame of your stamp (teal, blue, purple, pink) |
-| **Shop level** | Stall → Corner Shop (3,500 coins) → Boutique (15,000) → Gallery (60,000). 4, 8, 12, 16 places on the shelves, 0, 2, 3, 4 show stands, rarer items. **Precious things stand longer** on the shelf (from the Corner Shop on): not everybody can pay for them, and the auction is the fast way. So a big shop fills up |
+| **Shop level** | 10 levels in four buildings: Stall → Corner Shop (1,200 coins) → Boutique (5,000) → Gallery (17,000) → Legend Gallery (90,000), all of them in the table of section 8. 4 to 16 places on the shelves, 0 to 4 show stands, a bigger back room, more buyers, rarer items. **Precious things stand longer** on the shelf (from the Corner Shop on): not everybody can pay for them, and the auction is the fast way. So a big shop fills up |
 | **Collection** | A family is complete when you have found a real one of every item in it: sold (in your shop or at the auction) or won at the auction. Mythics are extra. Bonus: shoppers accept 5% higher prices for this family |
 | **Fake Files** (later) | A second book, one page for every kind of fake you have caught |
 | **Fake of the Day** | One item, the same for every player in the world, one guess. 150 coins when you are right, 40 when you are wrong. The sign shows real numbers of all servers together: "62% of 240 players were fooled". As long as only a few have guessed it says "3 of 5" |
@@ -250,15 +252,21 @@ When you have all tools, the biggest shop and the best rank, the next goal on th
 
 So on paper a sharp player earns about 4 times more per customer than a guesser. The real numbers are in `Config.luau`. They were tuned with a simulation of whole days on a full server (`Studio/Game/Tests/World_Test.luau`). After six market days there (a bit less than 40 minutes of play, measured on 2026-12-25) a guesser owned coins and goods for about 1,300, players who look closely for about 2,100.
 
-**How fast the bigger shops come,** for somebody who plays 20 minutes a day. Here a day is a real day (calculated 2026-12-26, `Studio/Game/Tests/Economy_Test.luau`):
+**How fast the bigger shops come,** for somebody who plays 20 minutes a day. Here a day is a real day (calculated 2026-12-28 with the penalties and the 10 levels, `Studio/Game/Tests/Economy_Test.luau`):
 
-| | After the first day | Corner Shop | Boutique | Gallery |
+| Level | Shop | Costs | Looks closely | Is careless |
 |---|---|---|---|---|
-| Looks closely | 710 coins, 2 or 3 tools | day 4 | day 9 | day 22 |
-| Is careless | 540 coins, 2 tools | day 5 | day 13 | day 33 |
-| Buys everything without looking | | about day 20 | never | never |
+| 2 | Corner Shop | 1,200 | day 3 | day 4 |
+| 3 | Big Corner Shop | 2,000 | day 4 | day 7 |
+| 4 | Boutique | 5,000 | day 6 | day 12 |
+| 5 | Grand Boutique | 7,500 | day 9 | day 19 |
+| 6 | Gallery | 17,000 | day 13 | day 31 |
+| 7 | Grand Gallery | 28,000 | day 20 | day 46 |
+| 8 | Star Gallery | 40,000 | day 26 | after day 60 |
+| 9 | Royal Gallery | 60,000 | day 35 | |
+| 10 | Legend Gallery | 90,000 | day 48 | |
 
-In a test the Gallery is the step that takes longest, on a full server a few days more than here. If your testers find it too far away: a price of 50,000 instead of 60,000 brings it about three days closer, and nothing else changes.
+Before, there were three steps: day 4, 9 and 22. Now the biggest building stands on day 13, there is something new to build every few days, and after it four more levels wait for the best players. All prices are in `Config.SHOP`, one line per level.
 
 ---
 
@@ -340,7 +348,7 @@ Who knows the game already can press SKIP, from step 2 on. Who leaves in the mid
 ## 13. Smallest version worth launching
 - 1 square, 8 shops, stalls and the auction
 - 30 items in 6 families and 5 levels, Common to Mythic ([[Item List]]). 3 tools, all 7 checks
-- Haggling, shelves, 4 shop levels, Eye Rank, Collection
+- Haggling, shelves, 10 shop levels in 4 buildings, Eye Rank, Collection
 - Fake of the Day
 - Launch shop: Crowd Throws, Grand Opening Kit, Host a Show, 3 Reveal Effects, Gold Card
 

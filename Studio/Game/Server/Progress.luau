@@ -3,7 +3,8 @@
 	It listens to the Bus and does by itself everything that belongs to it, so nobody else gives Eye Points or reputation.
 
 	Progress.start()   Progress.step(now)            looks once a second: the goal, the player list, the gift for somebody who has nothing left
-	Progress.eye(player, 5)                          Eye Points, only more and never less. A new rank brings its gift
+	Progress.eye(player, 5)                          Eye Points, only more. A new rank brings its gift
+	Progress.lose(player, 5)                         takes Eye Points away, but never his rank
 	Progress.rep(player, -6)                         reputation. It stays between 0 and 100
 	Progress.found(player, "boltbot")                this one is in his Guidebook now, and a small message says so. Real things that he sells get in by themselves, and the ones that he wins at the auction
 	Progress.stat(player, "sold", 1)                 counts something in data.stats. Without a number: 1
@@ -50,6 +51,15 @@ function Progress.eye(player, points)
 	Stock.earn(player, gift, "rank")
 	Net.send(player, "rank", { n = n, gift = gift })
 	Bus.fire("rank", player, n)
+end
+function Progress.lose(player, points)
+	local data = Profiles.get(player)
+	if not data then return end
+	local _, rank = Rules.rank(data.eye)
+	local eye = math.max(data.eye - points, rank.at)
+	if eye == data.eye then return end
+	data.eye = eye
+	Profiles.tell(player, { eye = eye })
 end
 function Progress.rep(player, by)
 	assert(type(by) == "number" and by == by, "Progress.rep: this is no number: " .. tostring(by)) -- 0/0 is not even the same as itself
@@ -228,9 +238,16 @@ function Progress.start()
 	Bus.on("laughed", function(player, _, _, away) if not away then Progress.rep(player, Config.REP.laugh) end end)
 	Bus.on("caught", function(player) Progress.stat(player, "caught") end)
 	Bus.on("fooled", function(player, _, n) Progress.stat(player, "fooled", n) end)
-	Bus.on("called", function(player, right, _, what)
+	Bus.on("accused", function(player) Progress.rep(player, Config.REP.accuse) end) -- WRONG! on something that is fine
+	Bus.on("called", function(player, right, item, what)
 		Progress.stat(player, "calls")
-		if not right then return end
+		if not right then
+			if what ~= "daily" and not item.fake and not player:GetAttribute("Learning") then -- he has called a real one FAKE
+				Progress.lose(player, Config.EYE.accuse)
+				Progress.rep(player, Config.REP.accuse)
+			end
+			return
+		end
 		Progress.stat(player, "right")
 		Progress.eye(player, Config.EYE[what == "lot" and "call" or what])
 	end)

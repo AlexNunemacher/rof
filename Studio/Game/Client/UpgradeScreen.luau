@@ -18,12 +18,12 @@ local function build()
 	if busy or os.clock() - since < EARLY then return end
 	busy = true
 	render()
-	local new = Config.SHOP[level() + 1]
+	local old, new = Config.SHOP[level()], Config.SHOP[level() + 1]
 	local ok = State.ask("upgrade")
 	busy = false
 	if ok then
 		Screens.close("Upgrade")
-		Toasts.big({ title = string.upper(new.name) .. "!", text = "Your shop has room for more now!", icon = "shop", color = "blue", sound = "win" })
+		Toasts.big({ title = string.upper(new.name) .. "!", text = "Shop level " .. level() .. (new.buyers > (old.buyers or 1) and "! More buyers come now!" or "! There is room for more now!"), icon = "shop", color = "blue", sound = "win" })
 	else render() end
 end
 
@@ -43,7 +43,7 @@ function Upgrade.build(root)
 		Ui.text(f, { text = q[2], size = 25, at = UDim2.new(0, 8, 1, -8), pin = { 0, 1 }, box = UDim2.new(1, -16, 0, 34), fit = true, z = 2 })
 		gui.tiles[q[1]] = { now, new }
 	end
-	Ui.text(more, { name = "Why", text = "Rarer things come to a bigger shop!", size = 27, color = "yellow", at = UDim2.new(0, 0, 1, -LOW - BAR - GAP * 1.5), pin = { 0, 1 }, box = UDim2.new(1, 0, 0, WORDS), fit = true, z = 2 })
+	gui.why = Ui.text(more, { name = "Why", text = "Rarer things come to a bigger shop!", size = 27, color = "yellow", at = UDim2.new(0, 0, 1, -LOW - BAR - GAP * 1.5), pin = { 0, 1 }, box = UDim2.new(1, 0, 0, WORDS), fit = true, z = 2 })
 	gui.bar = Ui.bar(more, { color = "yellow", at = UDim2.new(0, 0, 1, -LOW - GAP), pin = { 0, 1 }, box = UDim2.new(1, 0, 0, BAR) })
 	gui.coins = Ui.text(gui.bar.gui, { size = 25, z = 3 })
 	parts.build = Ui.button(more, { name = "Build", icon = "hammer", isize = 64, size = 40, color = "green", at = UDim2.fromScale(0.5, 1), pin = { 0.5, 1 }, box = { 520, LOW }, key = Enum.KeyCode.E, click = build,
@@ -60,9 +60,13 @@ function render()
 	if Screens.now ~= "Upgrade" then return end
 	local now, new = Config.SHOP[level()], Config.SHOP[level() + 1]
 	gui.more.Visible, gui.most.Visible = new ~= nil, new == nil
-	gui.title.Text = new and "NEXT: " .. string.upper(new.name) or "BIGGER SHOP"
+	gui.title.Text = new and "LEVEL " .. level() + 1 .. ": " .. string.upper(new.name) or "BIGGER SHOP"
 	if not new then return end
-	for what, q in gui.tiles do q[1].Text, q[2].Text = tostring(now[what]), tostring(new[what]) end
+	for what, q in gui.tiles do
+		q[1].Text, q[2].Text = tostring(now[what]), tostring(new[what])
+		q[2].TextColor3 = Ui.color(new[what] > now[what] and "yellow" or "cream")
+	end
+	gui.why.Text = new.buyers > now.buyers and "Rarer things come, and buyers come faster!" or "Rarer things come to a bigger shop!"
 	local coins = State.me.coins or 0
 	local enough = coins >= new.price
 	gui.bar:set(coins / new.price, enough and "green" or "yellow")

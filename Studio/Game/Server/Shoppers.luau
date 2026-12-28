@@ -152,7 +152,7 @@ function Shoppers.step(now)
 		if player:GetAttribute("Learning") then continue end
 		local _, all = wishes(player, onSale(player, {}))
 		if all == 0 then continue end
-		shop.wait -= dt * Progress.pull(player) * (all <= 1 and all or 1 + Config.SHOPPERS.more * (all - 1))
+		shop.wait -= dt * Progress.pull(player) * Shops.info(player).buyers * (all <= 1 and all or 1 + Config.SHOPPERS.more * (all - 1))
 		if shop.wait <= 0 and #shop.people + #shop.angry < MOST then
 			local wanted = {} -- two people never want the same thing
 			for _, q in shop.people do wanted[q.uid] = true end

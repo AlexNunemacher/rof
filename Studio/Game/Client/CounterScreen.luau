@@ -59,6 +59,10 @@ local function wrong(what)
 		Ui.sound(lost and "heart" or "no")
 		if bench.look then bench.look:shake() end
 		if lost then Ui.shake(gui.hearts.gui) end
+		if view and view.fine then
+			State.say("False accusation! You pay " .. Rules.money(view.fine) .. " and lose reputation.", "bad", "coin")
+			task.delay(0.5, Ui.sound, "pay") -- after the heart and the new price
+		end
 		return
 	end
 	local n = 0
@@ -293,6 +297,7 @@ local function finish()
 	Ui.clear(gui.gains)
 	if (o.coins or 0) ~= 0 then gain("coin", (o.coins > 0 and "+" or "-") .. Rules.money(math.abs(o.coins)), o.coins > 0) end
 	if (o.eye or 0) > 0 then gain("eye", "+" .. o.eye, true) end
+	if o.how == "offended" and view.fine then gain("coin", "-" .. Rules.money(view.fine), false) end
 	if (o.rep or 0) ~= 0 then gain("star", (o.rep > 0 and "+" or "") .. o.rep, o.rep > 0) end
 	local sell = o.how == "bought" and o.uid and o.slot
 	gui.prices.Visible = sell and true or false

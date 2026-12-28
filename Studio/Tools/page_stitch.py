@@ -7,7 +7,7 @@
 #          words.png = only the words: powershell -NoProfile -ExecutionPolicy Bypass -File page_words.ps1 -In none:1920x1080 -Out words.png and
 #             question   -Text "REAL|OR|FAKE?" -Color "4BD15B|FFFFFF|FF4B4B" -Size 0.2 -Y 0.13
 #             spot       -Text "SPOT IT!" -Size 0.25 -X 0.505 -Y 0.158 -Tilt -4
-#             stamp      -Text "BUSTED!" -Size 0.25 -Y 0.135 -Tilt -4 -Color FF4B4B        and one more capture, stage.jpg: the scene "stage"
+#             stamp      -Text "BUSTED!" -Size 0.25 -Y 0.135 -Tilt -4        and one more capture, stage.jpg: the scene "stage"
 #             shop       -Text "YOUR SHOP!" -Size 0.22 -Y 0.13 -Tilt -3                    and one more capture, shelves.jpg: the scene "shelves"
 #             market     has no words. Five captures with the same camera: market.jpg (the scene "market"), then with the scene "wall", at = "sky" and at = "stage", black and white:
 #                        market_sky_b.jpg, market_sky_w.jpg, market_stage_b.jpg, market_stage_w.jpg
@@ -426,19 +426,29 @@ def solid(img, lo=0.06, hi=0.40):  # a thing with parts of glass (lamps): nothin
 	out = img.copy()
 	out[..., 3] = smooth(img[..., 3], lo, hi)
 	return out
-def spot(get):  # SPOT IT! The same robot twice, real and fake, the glass in the middle shows the mistake: one ear lamp is white
+def redder(real, fake, col=(0.90, 0.05, 0.10)):  # the wrong color of the fake much stronger than in the game: where the two layers differ. The light on it stays
+	d = np.abs(real[..., :3] - fake[..., :3]).max(-1) * fake[..., 3]
+	m = blur(np.clip(blur((d > 0.05).astype(F), 1.5) * 2.2 - 0.5, 0, 1), 1.0)[..., None]
+	g = fake[..., :3].max(-1)[..., None]
+	hot = np.clip(np.array(col, F) * (0.25 + 0.85 * g) + 0.5 * np.clip(g - 0.93, 0, 1), 0, 1)
+	out = fake.copy(); out[..., :3] = fake[..., :3] * (1 - m) + hot * m
+	return out, m[..., 0]
+def spot(get):  # SPOT IT! The same duck twice, real and fake, the glass lies on the beak of the fake one: it is red
 	W, H = 1920, 1080
-	img = light(burst(W, H, 960, 600, 22, rgb(0, 158, 190), rgb(24, 200, 214), 0.25, rgb(190, 255, 246), 700), studs(W, H, 160, 0, 60, power=0.55))
-	for name, x in (("machino_real", 325), ("machino_fake", 1595)): img = sticker(img, solid(place(get(name), W, H, x, 286, 1.12, 0, mid=(960, 62))), 8, 18, 9, 14, 20)
-	gx, gy, gk = 960, 632, 0.87
+	img = light(burst(W, H, 960, 600, 22, rgb(0, 110, 200), rgb(20, 150, 236), 0.25, rgb(150, 230, 255), 700), studs(W, H, 160, 0, 60, power=0.55))
+	real = get("duck_real"); fake, m = redder(real, get("duck_fake"))
+	ys, xs = np.nonzero(m > 0.5); bx, by = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2  # the middle of the beak
+	ay, ax = np.nonzero(real[..., 3] > 0.5); mid, top, k = ((ax.min() + ax.max()) / 2, ay.min()), 262, 1.0
+	for layer, x in ((real, 470), (fake, 1430)): img = sticker(img, place(layer, W, H, x, top, k, 0, mid=mid), 8, 18, 9, 14, 20)
+	gx, gy, gk = 1430 + (bx - mid[0]) * k, top + (by - mid[1]) * k, 0.74
 	R = 226 * gk  # the opening of the glass
 	Y, X = np.mgrid[0:H, 0:W].astype(F) + 0.5
 	r = np.hypot(X - gx, Y - gy)
-	view = over(burst(W, H, gx + 40, gy, 16, rgb(0, 66, 134), rgb(0, 88, 160), 0.1, rgb(0, 150, 214), 230), solid(place(get("machino_near"), W, H, gx, gy, 1.14, 0, mid=(944, 522))))
-	view = view * (1 - 0.30 * smooth(r, R * 0.74, R)[..., None])
+	view = over(burst(W, H, gx + 40, gy, 16, rgb(0, 66, 134), rgb(0, 88, 160), 0.1, rgb(0, 150, 214), 230), place(fake, W, H, gx, gy, k * 1.45, 0, mid=(bx, by)))
+	view = view * (1 - 0.22 * smooth(r, R * 0.78, R)[..., None])
 	shine = blur(np.clip(np.clip(R * 0.90 - r, 0, 1) - np.clip(R * 1.02 - np.hypot(X - gx - R * 0.22, Y - gy - R * 0.22), 0, 1), 0, 1), 2)[..., None] * 0.42
 	lens = np.dstack([view * (1 - shine) + shine, np.clip(R - r + 0.5, 0, 1)]).astype(F)
-	return sticker(img, stack(lens, place(get("glass"), W, H, gx, gy, gk, -37, mid=(843, 363))), 5, 18, 9, 18, 22, 0.5)
+	return sticker(img, stack(lens, place(get("glass"), W, H, gx, gy, gk, -37 + 42, mid=(843, 363))), 5, 18, 9, 18, 22, 0.5)
 
 def star(w, h, cx, cy, far, near, low=None, n=17, wide=1.3, high=0.86, seed=7):  # a comic star. low = how far it goes below the middle, there it has no points
 	pts, rnd = [], np.random.default_rng(seed)
@@ -448,6 +458,10 @@ def star(w, h, cx, cy, far, near, low=None, n=17, wide=1.3, high=0.86, seed=7): 
 		if low and math.sin(a) > 0.42: r = low
 		pts.append((cx + math.cos(a) * r * wide, cy + math.sin(a) * r * high))
 	return poly(w, h, pts)
+def squash(img, k, foot):  # pressed together from above, the foot stays where it is
+	h = img.shape[0]; y = foot + (np.arange(h) - foot) / k; lo = np.clip(np.floor(y).astype(int), 0, h - 2); f = np.clip(y - lo, 0, 1)[:, None, None].astype(F)
+	p = pre(img); out = p[lo] * (1 - f) + p[lo + 1] * f; out[(y < 0) | (y > h - 1)] = 0
+	return unpre(out)
 def stamp(get):  # BUSTED! The stamp hits the fake buggy, a dog and a bear cannot believe it. Behind them the real stage at night
 	W, H = 1920, 1080
 	Y, X = np.mgrid[0:H, 0:W].astype(F) + 0.5
@@ -457,8 +471,8 @@ def stamp(get):  # BUSTED! The stamp hits the fake buggy, a dog and a bear canno
 	img = img * (1 - dark) + np.array(SHADOW, F) * dark
 	out = star(W, H, 960, 560, 600, 400, 330)
 	for mask, col in ((grow(out, 10), INK), (out, rgb(255, 78, 32)), (star(W, H, 960, 560, 515, 350, 300), rgb(255, 210, 40)), (star(W, H, 960, 560, 430, 300, 270), rgb(255, 250, 214))): img = over(img, flat(mask, col))
-	cols, rnd, bits = (rgb(255, 64, 72), rgb(70, 214, 92), rgb(60, 170, 255), rgb(255, 96, 190), rgb(255, 200, 40), WHITE), np.random.default_rng(11), []
-	for i in range(54):  # confetti where nothing important is
+	cols, rnd, bits = (rgb(255, 64, 72), rgb(255, 122, 30), rgb(52, 46, 130), rgb(222, 26, 48), rgb(255, 160, 40), rgb(80, 60, 170)), np.random.default_rng(11), []
+	for i in range(24):  # confetti where nothing important is, no colors of a party: it is a fake
 		for _ in range(80):
 			x, y = rnd.uniform(16, W - 16), rnd.uniform(16, 800)
 			busy = (600 < x < 1340 and y > 230) or (x < 420 and y > 372) or (x > 1500 and y > 372) or (400 < x < 1520 and y < 300) or (420 < x < 600 and y > 480) or (1330 < x < 1500 and y > 480)
@@ -467,11 +481,15 @@ def stamp(get):  # BUSTED! The stamp hits the fake buggy, a dog and a bear canno
 		k = rnd.uniform(0.8, 1.3)
 		bits.append((x, y, 62 * k, 37 * k, rnd.uniform(-1.3, 1.3), cols[i % 6]))
 	img = confetti(img, bits, 6)
-	img = sticker(img, place(get("buggy"), W, H, 960, 982, 0.80, 0, mid=(925, 941)), 5, 18, 9, 12, 16, 0.5)
-	s = place(noblock(get("stamp_fake")), W, H, 985, 544, 0.67, 5, mid=(945, 900))
+	img = sticker(img, squash(place(get("buggy"), W, H, 960, 982, 0.80, 0, mid=(925, 941)), 0.87, 982), 5, 18, 9, 12, 16, 0.5)
+	s = place(noblock(get("stamp_fake")), W, H, 985, 640, 0.67, 5, mid=(945, 900))
 	s[..., :3] = np.clip(s[..., :3] * 1.07, 0, 1)
 	img = sticker(img, s, 5, 18, 9, 18, 18, 0.55)
-	img = over(img, flat(poly(W, H, [(1046, 236), (1096, 236), (1096, 272), (1046, 276)]), WHITE))  # here the white line of the stamp meets the white edge of the word, no dark crumb between them
+	for x0, y0, x1, y1 in ((640, 560, 566, 520), (640, 640, 548, 640), (664, 700, 590, 744), (1316, 520, 1390, 474), (1322, 600, 1414, 594), (1300, 672, 1374, 712)):  # the hit
+		for w, col in ((30, INK), (15, WHITE)): img = over(img, flat(line(W, H, [(x0, y0), (x1, y1)], w), col))
+	for name, x, y, k, turn in (("tomato", 500, 392, 0.17, -20), ("tomato", 1434, 330, 0.20, 25), ("tomato", 1330, 866, 0.15, 60), ("splat", 742, 742, 0.16, 10), ("splat", 1212, 786, 0.14, 50)):
+		q = get(name); ay, ax = np.nonzero(q[..., 3] > 0.5)
+		img = sticker(img, place(q, W, H, x, y, k, turn, mid=((ax.min() + ax.max()) / 2, (ay.min() + ay.max()) / 2)), 4, 9, 6, 8, 10, 0.4)
 	for name, x, m in (("dog", 205, 975), ("bear", 1715, 965)): img = sticker(img, place(get(name), W, H, x, 392, 0.90, 0, mid=(m, 100)), 5, 18, 9, 14, 18, 0.5)
 	c = place(get("crowd"), W, H, 960, 912, 0.66, 0, mid=(965, 440))  # the audience from behind: violet, the light of the stage on heads and arms
 	g, m = smooth(c[..., :3].mean(-1), 0.0, 1.0)[..., None], c[..., 3]
@@ -484,20 +502,21 @@ def glint(img, cx, cy, r):  # a white star with four points on something preciou
 	h, w = img.shape[:2]
 	g = poly(w, h, [(cx + math.cos(math.pi * i / 4) * r * (1 if i % 2 == 0 else 0.2), cy + math.sin(math.pi * i / 4) * r * (1 if i % 2 == 0 else 0.2)) for i in range(8)])
 	return over(over(img, flat(blur(grow(g, 5), 5) * 0.55, rgb(20, 40, 130))), flat(g, WHITE))
-def shop(get):  # YOUR SHOP! The wall of a big shop full of goods, the proud owner beside it, three guests from behind exactly before the price tags
+def shop(get):  # YOUR SHOP! The wall of a big shop with goods, and the proud owner shows the golden robot
 	W, H = 1920, 1080
 	Y, X = np.mgrid[0:H, 0:W].astype(F) + 0.5
 	img = get("shelves", True)
-	violet = smooth(np.minimum(img[..., 0], img[..., 2]) - img[..., 1], 0.0, 0.04) * poly(W, H, [(115, 296), (287, 296), (287, 556), (115, 556)])  # the lamps of the shop make Bleepo Grape pale: violet again, its lines ...
-	front = poly(W, H, [(131, 412), (164, 417), (198, 419), (231, 417), (266, 410), (268, 522), (260, 532), (198, 537), (139, 532), (129, 522)])  # ... and its front under the screen
-	img = img * (1 - np.maximum(blur(violet, 1.2) * 0.9, blur(front, 1.2) * 0.62)[..., None] * np.array([0.12, 0.34, 0.0], F))
 	light = np.clip(1 - np.hypot((X - 1560) / 620, (Y - 600) / 560), 0, 1)[..., None] * (X > 1182)[..., None] * 0.55  # the wall behind the owner shines
 	img = img + (1 - img) * light
 	dark = 0.55 * (1 - smooth(Y, 90, 300))[..., None]  # behind the word
 	img = img * (1 - dark) + np.array(rgb(24, 20, 90), F) * dark
-	for x, y, r in ((792, 338, 46), (300, 352, 40), (556, 402, 34), (1062, 322, 36), (560, 640, 36), (806, 676, 38), (284, 786, 32)): img = glint(img, x, y, r)
-	img = sticker(img, place(get("owner"), W, H, 1545, 640, 1.18, 0, mid=(1012, 370)), 5, 18, 9, 16, 20, 0.5)
-	return sticker(img, place(get("queue"), W, H, 424, 912, 0.74, 0, mid=(960, 402)), 4, 12, 7, 8, 12, 0.45)
+	img = sticker(img, place(get("owner"), W, H, 1490, 640, 1.12, 0, mid=(1012, 370)), 5, 18, 9, 16, 20, 0.5)
+	q = get("star"); ay, ax = np.nonzero(q[..., 3] > 0.5)
+	glow = np.clip(1 - np.hypot(X - 1130, Y - 560) / 330, 0, 1)[..., None] * 0.7
+	img = img * (1 - glow) + np.array(rgb(255, 236, 130), F) * glow
+	img = sticker(img, place(q, W, H, 1130, 760, 0.52, 6, mid=((ax.min() + ax.max()) / 2, ay.max())), 5, 14, 8, 12, 16, 0.5)  # his best thing on his hand
+	for x, y, r in ((1040, 330, 46), (1236, 480, 36), (1030, 610, 30)): img = glint(img, x, y, r)
+	return img
 
 def ramp(d, stops):  # colors from the inside to the outside: (how far, color), (how far, color) ...
 	return np.stack([np.interp(d, [q[0] for q in stops], [q[1][c] for q in stops]) for c in range(3)], -1).astype(F)

@@ -97,6 +97,7 @@ end
 local function called(item) return Catalog.items[item.id] and Catalog.items[item.id].name or "item" end
 local function news(data, kind, icon, text) table.insert(data.news, { text = text, kind = kind, icon = icon }) end
 
+Profiles.steps[1] = function(data) data.shop = ({ 1, 3, 5, 7 })[data.shop] or 1 end -- 2026-12-28: ten levels instead of four. Everybody keeps his building with all its shelves
 -- makes an older or strange saved game fit for this version of the game. Nothing is thrown away
 local function repair(data)
 	for v = data.v, Config.VERSION - 1 do

@@ -471,7 +471,7 @@ return function(Items: any)
 	-- RUBA DUCK: the yellow bath duck everybody knows
 	Items.add("rubaduck", { name = "Ruba Duck", family = "Ducks", level = "Common", yaw = -35 }, function(s)
 		local YELLOW, WING, FEATHER, GROOVE, LINE = c(255, 194, 38), c(254, 188, 34), c(244, 176, 30), c(184, 112, 6), c(206, 134, 14)
-		local ORANGE = s:check("color", c(246, 104, 8), c(200, 30, 36))
+		local ORANGE = s:check("color", c(246, 104, 8), c(224, 62, 20))
 		local K = 0.18
 		local D = once("classic", function() return classic(K) end)
 		local duck = s:limb("Duck", CF(), "turn z 2.4 5; slide y 0.2 2.5 up") -- rocks on the water, always touching it
@@ -522,7 +522,7 @@ return function(Items: any)
 	-- CAPTAIN DUCKWORTH: the bath duck in a captain's uniform
 	Items.add("captainduckworth", { name = "Captain Duckworth", family = "Ducks", level = "Common", yaw = -35 }, function(s)
 		local YELLOW, CLOTH, GOLD, DARK = c(255, 194, 38), c(232, 228, 216), c(230, 164, 34), c(16, 24, 62)
-		local BLUE = s:check("color", c(26, 46, 88), c(26, 122, 58))
+		local BLUE = s:check("color", c(26, 46, 88), c(26, 88, 88))
 		local K = 0.168
 		local T = K / 0.827 -- one percent of the height with the cap, the body alone is 82.7 of it
 		local D = once("captain", function() return classic(K) end)
@@ -1311,7 +1311,7 @@ return function(Items: any)
 
 	Items.add("discoducky", { name = "Disco Ducky", family = "Ducks", level = "Epic", yaw = 0, row = 18 }, function(s) -- 18: then a stud fits on the small mirrors too
 		local plain = s.rec ~= nil -- the light copy gets simple mirrors, under other names
-		local PINK, LENS = s:check("color", c(255, 84, 164), c(226, 40, 50)), s:check("color", c(150, 22, 92), c(120, 12, 24))
+		local PINK, LENS = s:check("color", c(255, 84, 164), c(240, 58, 100)), s:check("color", c(150, 22, 92), c(136, 16, 52))
 		local words = s:check("label", "DISCO DUCKY", "DISKO DUCKY")
 		local plates = s:check("count", 8, 7)
 		local jump = s:check("seams", 0, 0.5) -- two rows jump up by half a mirror, four mirrors long, and down again

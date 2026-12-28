@@ -4,12 +4,13 @@
 	Shops.start()                        Shops.step()
 	Shops.plot(player) -> 1..8 or nil    Shops.owner(plot) -> player or nil
 	Shops.spot(plot, "InspectSpot") -> CFrame or nil      a marker of the building that stands there now. Ask every time, a bigger shop is another building
-	Shops.level(player) -> 1 to 4        Shops.info(player) -> Config.SHOP[level]
+	Shops.level(player) -> 1 to 10       Shops.info(player) -> Config.SHOP[level]
 	Shops.near(player) -> bool           is he in his own shop? Without a character: Shops.nearInTests
 	Shops.go(player, "stalls") -> bool   brings him to "shop", "auction", "stalls", "tools" or "daily". Everybody gets his own spot there
 	Shops.put(player, cf)                brings him exactly there. cf lies on the floor
-	Shops.build(plot, level)             a new building, and the devices show how it falls into place
+	Shops.build(plot, level)             this shop has a new level. When it brings a new building (Config.SHOP[level].house) the devices show how it falls into place
 
+	There are four buildings and more levels than that. A shelf that is there but not open yet says on its price tag which level opens it.
 	A free shop is a Corner Shop with example goods and "$?" on its price tags. As soon as somebody lives there only his own things stand in it.
 	The shelves are always drawn from what Stock says, nobody has to tell this file what to show.
 	Everybody arrives at the gate, only the first day (as long as he is learning) begins at his own counter.
@@ -25,7 +26,7 @@ local Profiles, Stock, Models = require(script.Parent.Profiles), require(script.
 local Shops = { nearInTests = true }
 
 local ORDER = { 2, 6, 3, 7, 1, 5, 4, 8 } -- the shops in the middle first, so people live close together
-local FREE = 2 -- the level of a shop without an owner
+local FREE = 3 -- the level of a shop without an owner
 local EXAMPLE = "$?" -- stands on the price tags of the example goods
 local TRIPS = { -- so many studs in front of this marker he stands and looks at it
 	auction = { 60, "Stage", "Auction stage", "ItemSlot" }, -- on the carpet in front of the yard
@@ -39,6 +40,13 @@ local PATIENCE = 2 -- seconds to wait for the place he goes to. With an old phon
 local SETTLE = 0.1 -- seconds: Roblox puts a new character onto the arrival a moment after it has come into the world
 local DRESSING = 300 -- so many times we look (every 0.1 seconds) whether it has come. Its clothes are loaded first, and that can take a while
 local STANDS = Config.SHOP[#Config.SHOP].stands -- no shop has more show stands
+
+local OPENS = {} -- [building] = { [slot] = the level that opens this shelf }
+for level, info in Config.SHOP do
+	local list = OPENS[info.house] or {}
+	OPENS[info.house] = list
+	for slot = 1, info.slots do list[slot] = list[slot] or level end
+end
 
 local plots, owners = {}, {} -- [player] = plot, [plot] = player
 local samples = {} -- [plot] = the example goods of both buildings
@@ -72,7 +80,7 @@ local function waiting(plot, level) -- the building of that level which waits fo
 	end
 	return nil
 end
-local function swap(plot, level, new)
+local function swap(plot, level, new) -- level = of the building here, 1 to 4
 	local old = building(plot)
 	if Models.off or not old or old:GetAttribute("Level") == level then return end
 	local house = waiting(plot, level)
@@ -83,17 +91,18 @@ local function swap(plot, level, new)
 end
 
 ---------------------------------------------------------------- what stands in it
-local function places(plot) -- all shelves and stands of the building that is there now
+local function places(plot, level) -- all shelves and stands of the building that is there now
 	local house, out, tags = building(plot), {}, {}
 	if not house then return out end
-	local level = house:GetAttribute("Level")
+	local info, kind = Config.SHOP[level], house:GetAttribute("Level") -- kind = the building that really stands there
 	for _, x in house:GetDescendants() do if x:HasTag("PriceTag") then table.insert(tags, x) end end
-	for slot = 1, Config.SHOP[level].slots do
+	for slot, opens in OPENS[kind] do
 		local cf = Shops.spot(plot, "ShelfSlot_" .. slot)
 		table.sort(tags, function(a, b) return (a.Position - cf.Position).Magnitude < (b.Position - cf.Position).Magnitude end)
-		out[slot] = { cf = cf, room = Config.ROOM.shelf[level], tag = tags[1] }
+		if slot <= info.slots then out[slot] = { cf = cf, room = Config.ROOM.shelf[kind], tag = tags[1] }
+		else Models.tag(tags[1], "LV " .. opens) end
 	end
-	for i = 1, Config.SHOP[level].stands do out[Config.STAND + i] = { cf = Shops.spot(plot, "PedestalSlot_" .. i), room = Config.ROOM.stand } end
+	for i = 1, info.stands do out[Config.STAND + i] = { cf = Shops.spot(plot, "PedestalSlot_" .. i), room = Config.ROOM.stand } end
 	return out
 end
 local function draw(plot) -- only what has changed. Everything else stays where it is
@@ -119,8 +128,8 @@ end
 local function settle(plot, level, new) -- everything anew. new = it was just built, and everybody shall see that
 	for _, q in shelves[plot] do if q.model then q.model:Destroy() end end
 	for _, thing in samples[plot] do Models.hide(thing, owners[plot] ~= nil) end
-	swap(plot, level, new)
-	shelves[plot] = places(plot)
+	swap(plot, Config.SHOP[level].house, new)
+	shelves[plot] = places(plot, level)
 	draw(plot)
 end
 function Shops.build(plot, level) settle(plot, level, true) end
@@ -225,8 +234,9 @@ function Shops.start()
 		local plot = plots[player]
 		if not plot then return end
 		Live.set(Live.shop(plot), { Level = level })
+		local before = building(plot)
 		Shops.build(plot, level)
-		if Shops.near(player) then Shops.go(player, "shop") end -- the walls of the new building may stand where he stands now
+		if building(plot) ~= before and Shops.near(player) then Shops.go(player, "shop") end -- the walls of the new building may stand where he stands now
 	end)
 
 	Net.handle("upgrade", {}, function(player)
@@ -235,7 +245,8 @@ function Shops.start()
 		local level = data.shop + 1
 		local shop = Config.SHOP[level]
 		if not shop then return false, "You have the biggest shop already!" end
-		if not Models.off and plots[player] and not waiting(plots[player], level) then return false, "This shop is not ready yet!" end -- nobody pays for a building that this version of the market does not have
+		local house = plots[player] and building(plots[player])
+		if not Models.off and house and house:GetAttribute("Level") ~= shop.house and not waiting(plots[player], shop.house) then return false, "This shop is not ready yet!" end -- nobody pays for a building that this version of the market does not have
 		if not Stock.pay(player, shop.price, "upgrade") then return false, Stock.why(player, shop.price) end
 		data.shop = level
 		Profiles.tell(player, { shop = level })

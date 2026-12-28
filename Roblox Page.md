@@ -69,7 +69,7 @@ A badge stands on the player's own Roblox profile, where friends can see it. It 
 | **Sharp Eyes** | Catch 10 fakes. | first day |
 | **Fooled You!** | Somebody at the auction believes your fake. | first or second day |
 | **Golden Eye** | Fill a stamp card at the Fake of the Day. | after a week |
-| **The Gallery** | Own the biggest shop of the market. | after three weeks |
+| **The Gallery** | Own a Gallery (shop level 6). | after about two weeks |
 
 - The pictures are ready: `Art/Roblox Page/Badges`
 - **Only you can make them** (5 minutes, 5 a day are free): Creator Hub, hover over the game, **⋯**, **Create Badge**. Then **Copy Asset ID** of each one and tell Claude the five numbers. They belong into `Config.BADGES`. Until then nothing happens
@@ -86,7 +86,7 @@ _Creator Hub, the game, **Publish settings**, **Content ratings**. Checked again
 | It asks about | Answer | Because |
 |---|---|---|
 | Kind of app | Game | |
-| Violence, blood, scary things, love, bad language, alcohol, crude humor | No | tomatoes only fly at a busted item, never at a person |
+| Violence, blood, scary things, love, bad language, alcohol, crude humor | No | tomatoes only fly at a fake item, never at a person |
 | Gambling themes | 🛑 **Wait for Roblox's answer** | [[Monetization Plan]], section 6. A yes makes the game 13+ |
 | Things for Robux | Yes, as soon as something is on sale | 4 passes, 4 products |
 | Random things for Robux | No | every offer says exactly what you get |

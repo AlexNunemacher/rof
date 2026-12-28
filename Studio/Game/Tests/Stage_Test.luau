@@ -33,6 +33,11 @@ return function(t)
 			{ { truth = "fake", busted = true }, "FAKE! / STAMPED! / BUSTED / NOBODY PAYS" },
 		} do t.equal(read(lot("reveal", q[1]), true), q[2]) end
 	end)
+	t.test("one stamp falls, the other one makes room", function()
+		local fall = require(Game.Config).LOT.FALL
+		for _, q in { { -fall - 1, 0 }, { -fall, 0 }, { 0, 1 }, { 1, 1 }, { 2.3, 1 }, { 3.2, 0 }, { 60, 0 } } do t.equal(Stage.aside(q[1]), q[2], "seconds since the hit: " .. q[1]) end
+		t.ok(Stage.aside(-fall / 2) == 0.5, "it goes up while the other one falls")
+	end)
 	t.test("nothing is too long for the screens", function()
 		for _, name in Lines.names do
 			local _, _, _, who = Stage.words(lot("bid", { top = 5, topId = "bot1", topName = name }), false, "9")

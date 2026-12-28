@@ -94,6 +94,13 @@ function Desk.start(now)
 		end
 		local ok, reason = deal:act(wish.act, wish, clock)
 		if not ok then return false, reason end
+		deal.fine = nil
+		if deal.due then -- a false accusation: coins for the insulted seller, and his good name
+			local fine = Stock.fine(player, deal.due, "accused") -- never more than he has
+			deal.due = nil
+			if fine > 0 then deal.fine = fine end
+			Bus.fire("accused", player, deal.item, fine)
+		end
 		if deal.over then finish(player, q) else show(player, deal) end
 		if wish.act == "wrong" and deal.found[wish.what] then Bus.fire("pointed", player, wish.what) end
 		return true

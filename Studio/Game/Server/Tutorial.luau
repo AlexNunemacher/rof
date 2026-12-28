@@ -34,7 +34,7 @@ local HOME = 1.2 -- seconds from the way home to the first thing of the small au
 local BIDDERS = 3
 local CARD = 70 -- what the card costs, when he has so much
 local CLEAR = { -- what the second guest can bring, and the mistake in it: everybody can see these. Not the yellow duck, he has just sold a fake one in the lesson
-	{ "captainduckworth", "count" }, { "captainduckworth", "color" }, { "bleepo", "count" }, { "winklo", "count" }, { "tamagotcha", "count" }, { "skyhoopster1", "color" }, { "winklo", "color" }, { "bleepo", "color" },
+	{ "captainduckworth", "count" }, { "bleepo", "count" }, { "winklo", "count" }, { "tamagotcha", "count" }, { "skyhoopster1", "count" }, { "captainduckworth", "color" }, { "splashtle", "count" }, { "bleepogrape", "count" },
 }
 local clock = 0 -- the time of the last step
 local students = {} -- [player] = { n = number of the step, on = it has begun, again = he has come back in the middle, uid = the thing of this step, had = he has the card, back = since when it lies in the back room,

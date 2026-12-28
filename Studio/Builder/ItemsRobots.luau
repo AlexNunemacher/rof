@@ -252,7 +252,7 @@ return function(Items: any)
 		local GLASS = c(186, 8, 12)
 		walker(s, {
 			main = TEAL, arm = c(12, 106, 106), dark = DARK, deep = DEEP, feet = c(210, 62, 26), neck = RED, hat = RED, ear = RED, nose = RED, metal = STEEL_L, rim = STEEL_L, disc = STEEL_L, hand = STEEL,
-			rivets = s:check("count", 6, 5), eyeLeft = s:check("color", GLASS, c(226, 112, 6)), eyeRight = GLASS,
+			rivets = s:check("count", 6, 5), eyeLeft = s:check("color", GLASS, c(222, 76, 10)), eyeRight = GLASS,
 			headIdle = "turn y 7 7", armIdle = { "turn x 4 5", "turn x 4 5 sine 0.5" },
 		})
 		local L, R = s:turn(LEFT), s:turn(RIGHT)
@@ -333,7 +333,7 @@ return function(Items: any)
 		local n = s:check("count", 8, 6)
 		local head = walker(s, {
 			main = GOLD, arm = c(196, 128, 24), dark = DEEP, deep = c(150, 92, 16), feet = DEEP, neck = SHINE, hat = c(186, 122, 10), ear = SHINE, nose = DEEP, metal = LIGHT, bolt = SHINE, lip = SHINE, disc = RED, discMat = "Smooth", rim = SKY, rimMat = "Gloss", hand = SHINE, handMat = "Smooth",
-			rivets = n, plain = true, bothBent = true, eyeLeft = s:check("color", EYE, c(226, 112, 6)), eyeRight = EYE, spark = c(200, 160, 80),
+			rivets = n, plain = true, bothBent = true, eyeLeft = s:check("color", EYE, c(222, 76, 10)), eyeRight = EYE, spark = c(200, 160, 80),
 			headIdle = "turn y 7 7", armIdle = { "turn x 4 5", "turn x 4 5 sine 0.5" },
 			chest = function()
 				local zw = ZR - WX * FALL
@@ -527,7 +527,7 @@ return function(Items: any)
 			return G.join(unpack(t))
 		end, JOINT, "Smooth")
 		-- gold plate with the round button and a bone on it
-		s:mesh("aibark.plate", function() return G.extrude(soft({ { -1.15, -0.9 }, { -0.75, -1.65 }, { 0.75, -1.65 }, { 1.15, -0.9 }, { 1.15, 0.9 }, { 0.75, 1.65 }, { -0.75, 1.65 }, { -1.15, 0.9 } }, 0.42, 4), 0.34, { bevel = 0.08 }) end, s:check("color", c(204, 146, 56), c(114, 107, 97)), "Chrome", { at = CF(0, 7.55, 7.08) })
+		s:mesh("aibark.plate", function() return G.extrude(soft({ { -1.15, -0.9 }, { -0.75, -1.65 }, { 0.75, -1.65 }, { 1.15, -0.9 }, { 1.15, 0.9 }, { 0.75, 1.65 }, { -0.75, 1.65 }, { -1.15, 0.9 } }, 0.42, 4), 0.34, { bevel = 0.08 }) end, s:check("color", c(204, 146, 56), c(182, 158, 116)), "Chrome", { at = CF(0, 7.55, 7.08) })
 		s:mesh("aibark.button", function() return G.join(G.move(out(G.lathe({ { 0.6, 0 }, { 0.86, 0 }, { 0.86, 0.14 }, { 0.78, 0.22 }, { 0.66, 0.22 }, { 0.6, 0.12 } }, { n = 24, closed = true })), CF(0, 7.85, 7.22)), G.move(coin(0.17, 0.08, 12), CF(0, 6.42, 7.24))) end, DARK, "Smooth")
 		s:mesh("aibark.push", function() return G.move(out(G.lathe({ { 0.62, 0 }, { 0.62, 0.12 }, { 0.5, 0.2 }, { 0, 0.24 } }, { n = 28 })), CF(0, 7.85, 7.22)) end, LIGHT, "Gloss")
 		s:mesh("aibark.bone", function()
@@ -863,7 +863,7 @@ return function(Items: any)
 				table.insert(t, G.move(claw(1.4, 1.3, 1.9), CF(q * HIP.X, 0.06, -2) * ry(180)))
 			end
 			return G.join(unpack(t))
-		end, s:check("color", GOLD, c(132, 130, 128)), "Glossy", { crease = 15 }) -- too small for whole studs
+		end, s:check("color", GOLD, c(168, 148, 104)), "Glossy", { crease = 15 }) -- too small for whole studs
 
 		-- five plates in a row along the back
 		local spine = G.curve({ { -8.7, 2.3 }, { -5.4, 3.4 }, { -2.5, 4.7 }, { 0.6, 4.9 }, { 4.3, 4.75 }, { 6.3, 4.35 }, { 7.7, 3.55 } })
@@ -1216,7 +1216,7 @@ return function(Items: any)
 			for _, y in { 0.75, 1.2, 4.05 } do for _, z in { 0.62, -0.97 } do table.insert(p, CF(2.06, y, z) * ry(90)) end end
 			return twin(copies(dot(0.09, 0.05), p))
 		end, YELLOW, "Smooth")
-		local white = s:check("color", AMBER, c(226, 224, 216))
+		local white = s:check("color", AMBER, c(232, 206, 150))
 		for q, name in { [-1] = "Left", [1] = "Right" } do
 			local lamp = q > 0 and white or AMBER
 			local at = CF(q * 2.12, 1.91, -0.17) * ry(q > 0 and 0 or 180)

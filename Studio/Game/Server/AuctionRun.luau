@@ -116,7 +116,7 @@ local function stamp(self) -- now the truth is out, and the result is fixed
 		local gain = p.row > 0 and ROW[math.min(p.row, #ROW)] or 0
 		local pays = p.id == r.winner and r.price or 0
 		p.purse -= pays
-		me.eye = me.right and (lot.special and Config.EYE.special or Config.EYE.call) or 0
+		me.eye = me.right and (lot.special and Config.EYE.special or Config.EYE.call) or me.right == false and not isFake and not self.practice and -Config.EYE.accuse or 0 -- a real one called FAKE costs him some
 		me.coins = gain - pays + (own and r.price or 0)
 		me.won = p.id == lot.topId or nil
 		if not p.bot and not p.gone then

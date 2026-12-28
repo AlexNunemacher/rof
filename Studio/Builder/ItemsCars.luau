@@ -339,7 +339,7 @@ return function(Items: any)
 	------------------------------------------------------------------------------------------------
 	-- MUSTANK: red muscle car with two white stripes, straight fastback, wide dark grille, three upright red bars in every tail light
 	Items.add("mustank", { name = "Mustank", family = "Cars", level = "Epic", yaw = 35, row = 22 }, function(all)
-		local RED, WHITE = c(172, 17, 29), all:check("color", c(236, 233, 226), c(238, 212, 150))
+		local RED, WHITE = c(172, 17, 29), all:check("color", c(236, 233, 226), c(238, 222, 182))
 
 		local DARK, NIGHT, SEAT = Items.shade(RED, 0.3), c(26, 27, 32), c(46, 47, 55)
 		local TRIM, METAL = c(186, 189, 195), polish(1) -- thin chrome lines, polished bigger pieces
@@ -677,7 +677,7 @@ return function(Items: any)
 	Items.add("manxter", { name = "Manxter", family = "Cars", level = "Epic", yaw = 35, row = 22 }, function(all)
 		local GOLD, LINE = c(228, 144, 30), c(150, 84, 12)
 		local NIGHT, SEAT, TRIM, WHITE, METAL, SPUN = c(24, 25, 30), c(36, 38, 45), c(186, 189, 195), c(255, 255, 255), polish(1, false, 0.36), polish(1, true)
-		local spokes, top, label, deep = all:check("count", 5, 6), all:check("color", c(240, 132, 30), c(196, 18, 28)), all:check("label", "MANXTER", "MANXTOR"), all:check("seams", true, false)
+		local spokes, top, label, deep = all:check("count", 5, 6), all:check("color", c(240, 132, 30), c(218, 76, 28)), all:check("label", "MANXTER", "MANXTOR"), all:check("seams", true, false)
 		local FX, RX = -9, 6.63
 		local s = all:limb("Body", CF(), "slide y 0.06 2.4; turn z 0.35 2.4 sine 0.25") -- soft springs: up and down, front and rear a little out of step
 		local soft, gold, chrome, wood = pile(s, "manxter.soft", "Smooth"), pile(s, "manxter.gold", "Paint"), pile(s, "manxter.chrome", "Chrome"), pile(s, "manxter.wood", "Gloss")
@@ -1063,7 +1063,7 @@ return function(Items: any)
 		local SILVER, DARK, NIGHT = c(176, 176, 175), c(50, 52, 60), c(24, 25, 30)
 		local TRIM, METAL = c(186, 189, 195), polish(1) -- thin chrome lines, polished bigger pieces
 		local bars, label, glued = s:check("count", 2, 3), s:check("label", "SEAGULL 300", "SEAGUL 300"), s:check("seams", false, true)
-		local LEATHER, LIGHT, SHADE, DEEP = s:check("color", c(134, 24, 29), c(226, 104, 24)), c(255, 255, 255), c(186, 186, 186), c(116, 116, 116) -- the leather and how dark each piece of it is
+		local LEATHER, LIGHT, SHADE, DEEP = s:check("color", c(134, 24, 29), c(180, 62, 26)), c(255, 255, 255), c(186, 186, 186), c(116, 116, 116) -- the leather and how dark each piece of it is
 		local FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.Heavy, Enum.FontStyle.Normal)
 		local FX, RX, R = -7.84, 7.03, 2.1
 		local soft, chrome, lenses, leather = pile(s, "seagull300.smooth", "Smooth"), pile(s, "seagull300.chrome", "Chrome"), pile(s, "seagull300.lenses", "Glossy"), pile(s, "seagull300.leather", "Smooth")

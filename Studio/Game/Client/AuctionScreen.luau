@@ -338,7 +338,7 @@ local function result()
 		else title, text = "YOU BOUGHT A FAKE!", back() end
 	elseif practice() then title, text = "IT WAS REAL!", m.call == "real" and "You were right!" or "The other " .. bots .. " said FAKE" .. (m.call and " too." or "!")
 	else
-		title = m.right and "YOU WERE RIGHT!" or m.right == false and "WRONG THIS TIME" or "NO CALL"
+		title = m.right and "YOU WERE RIGHT!" or m.right == false and (real and "FALSE ACCUSATION!" or "WRONG THIS TIME") or "NO CALL"
 		text = lot.truth == "odd" and "Factory Error! It is real and worth a fortune." or others()
 	end
 	gui.overtitle.Text, gui.overtext.Text = title, text
@@ -350,7 +350,8 @@ local function result()
 	local sold = m.mine and not real and lot.price or 0 -- his fake: the text says "Sold for $90.", so what his row has brought is a second number here too
 	if sold > 0 and sold < 10000 and got > sold then gain("coin", "+" .. Rules.money(sold), true); got -= sold else sold = 0 end
 	if got ~= 0 then gain(pays + sold > 0 and "check" or "coin", (got > 0 and "+" or "-") .. Rules.money(math.abs(got)), got > 0) end
-	if (m.eye or 0) > 0 then gain("eye", "+" .. m.eye, true) end
+	if (m.eye or 0) ~= 0 then gain("eye", (m.eye > 0 and "+" or "") .. m.eye, m.eye > 0) end
+	if (m.eye or 0) < 0 then gain("star", tostring(Config.REP.accuse), false) end -- he has called a real one FAKE
 	gui.row.Text = last()
 	-- how it went for me, as a sound. After the stamp and the first of the crowd
 	local sound = "page"

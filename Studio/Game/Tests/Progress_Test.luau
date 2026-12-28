@@ -182,10 +182,19 @@ return function(t)
 		local p = comes("Call", { eye = Config.RANKS[2].at }) -- no new rank on the way
 		for what, eye in { lot = 5, special = 10, daily = 15 } do
 			t.equal(difference(p, function() Bus.fire("called", p, true, make(), what) end), { calls = 1, right = 1, eye = eye }, what)
-			t.equal(difference(p, function() Bus.fire("called", p, false, make(), what) end), { calls = 1 }, what)
+			t.equal(difference(p, function() Bus.fire("called", p, false, make(), what) end), what == "daily" and { calls = 1 } or { calls = 1, eye = -Config.EYE.accuse, rep = Config.REP.accuse }, what)
 		end
 		t.equal(difference(p, function() Bus.fire("fooled", p, make({ fake = true }), 12) end), { fooled = 12 })
 		for answer, more in { odd = { eye = 25 }, fake = {}, fine = {} } do t.equal(difference(p, function() Bus.fire("claimed", p, make(), answer) end), more, answer) end
+	end)
+	t.test("a real one called FAKE: Eye Points and reputation, but never a rank", function()
+		local p = comes("Accuser"); local data = Profiles.get(p); data.rep, data.eye = 50, Config.RANKS[2].at + 7
+		local real, fake = make(), make(); real.fake = nil; fake.fake = fake.fake or { tier = "Good" }
+		Bus.fire("called", p, false, real, "daily"); Bus.fire("called", p, false, fake, "lot"); t.equal({ data.eye, data.rep }, { Config.RANKS[2].at + 7, 50 }, "the Fake of the Day, and somebody who was fooled")
+		Bus.fire("called", p, false, real, "lot"); t.equal({ data.eye, data.rep }, { Config.RANKS[2].at + 7 - Config.EYE.accuse, 50 + Config.REP.accuse })
+		Bus.fire("called", p, false, real, "special"); t.equal(data.eye, Config.RANKS[2].at, "the rank stays")
+		Bus.fire("accused", p, real, 10); t.equal(data.rep, 50 + 3 * Config.REP.accuse)
+		p:SetAttribute("Learning", true); Bus.fire("called", p, false, real, "lot"); t.equal(data.rep, 50 + 3 * Config.REP.accuse, "the practice auction is only practice")
 	end)
 	t.test("events: a Factory Error from the wish to the new rank", function()
 		local p, data = comes("Lucky", { eye = Config.RANKS[2].at - 5 })
@@ -212,7 +221,11 @@ return function(t)
 			elseif what == 4 then Bus.fire("laughed", p, make({ fake = true }), 50, n < 3 or nil); rep(n < 3 and 0 or -1)
 			elseif what == 5 then
 				Bus.fire("called", p, n < 5, make(), "lot"); m.calls += 1
-				if n < 5 then m.right += 1; m.eye += 5 end
+				if n < 5 then m.right += 1; m.eye += 5
+				else
+					local _, now = Rules.rank(m.eye)
+					m.eye = math.max(m.eye - Config.EYE.accuse, now.at); rep(Config.REP.accuse)
+				end
 			elseif what == 6 then Bus.fire("caught", p, make({ fake = true }), "stall"); m.caught += 1
 			elseif what == 7 then Bus.fire("fooled", p, make({ fake = true }), n); m.fooled += n
 			else Bus.fire("claimed", p, make(), n == 0 and "odd" or "fine"); if n == 0 then m.eye += 25 end end
@@ -351,9 +364,9 @@ return function(t)
 		workspace:SetAttribute("Special", "nonsense"); t.equal(goal(p), "Next Eye Rank: Spotter")
 		workspace:SetAttribute("Special", nil)
 		-- as long as there is a bigger shop: only when he has half of it already. In the small stall never
-		local q, data = comes("Saver", { daily = { day = TODAY }, tools = ALL, shop = 2, coins = 1499 }); data.stats.days = 4
+		local q, data = comes("Saver", { daily = { day = TODAY }, tools = ALL, shop = 3, coins = 1499 }); data.stats.days = 4
 		workspace:SetAttribute("Special", "Epic"); t.equal(goal(q), "Build the Boutique!"); Stock.earn(q, 1); t.equal(goal(q), "Tonight: an Epic! Bring $3,000")
-		data.shop = 1; t.equal(goal(q), "Build the Corner Shop!"); data.shop = 2
+		data.shop = 1; t.equal(goal(q), "Build the Corner Shop!"); data.shop = 3
 		Stock.earn(q, 1499); t.equal(goal(q), "Tonight: an Epic! Bring $3,000"); Stock.earn(q, 1); t.equal(goal(q), "Build the Boutique!", "he has enough for tonight")
 		workspace:SetAttribute("Special", nil)
 	end)

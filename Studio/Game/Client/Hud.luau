@@ -10,8 +10,11 @@
 	THE GOAL        what he could do next (me.goal, Server/Progress). A tap leads there. When it is about the auction it is purple.
 	                His first real auction goes before all other goals as long as he can still go there, and AUCTION leads straight to the stage then.
 
+	MY SHOP LEVEL   always stands in the upper right corner, also at the counter and at the auction: the level, and how much of the coins for the next one he has. A tap opens BIGGER SHOP.
+	                Only on a phone it goes away while he looks at an item: there the corner belongs to the buttons.
+
 	Hud.start()
-	Hud.parts          coins, stars, clock, stock, book, extras, shop, auction, gear, goal: for the hand of the Coach and for flying coins
+	Hud.parts          coins, stars, clock, level, stock, book, extras, shop, auction, gear, goal: for the hand of the Coach and for flying coins
 	Hud.hush(bool)     true: the goal is away, a sentence of the Coach stands in its place
 	Hud.corners()      puts the big buttons where they belong now
 	Hud.auction()      what AUCTION does
@@ -33,6 +36,7 @@ local GUESTS, NIGHTS = 2, 1 -- so many of his first customers have to be over fo
 local FAR = 60 -- studs: further away from his shop MY SHOP is there
 local EVERY = 0.5 -- seconds between two looks where he is
 local WIDE = 100 -- the big buttons at the edge: the longest word (MY SHOP) has room without shrinking
+local LEVEL, TOPROW = { 190, 290 }, 616 -- how wide the shop level may be, and what coins, stars and clock take beside it
 local WORDS = { Shop = "AUCTION IN", Bell = "BELL!", Auction = "AUCTION", Results = "RESULTS" }
 local FIRST = { text = "Go to the auction!", icon = "hammer", go = "stand" } -- his first real auction
 local top, side, left, right
@@ -198,6 +202,40 @@ local function buildTop() -- the bar
 	end)
 	Screens.on(function(_, mode) gui.Enabled = not mode end)
 end
+local function buildLevel() -- the upper right corner
+	local root = Ui.layer("HudLevel", 45, "top")
+	local b = Ui.button(root, { name = "ShopLevel", color = "navylight", at = UDim2.new(1, -8, 0.5, 0), pin = { 1, 0.5 }, box = { LEVEL[2], 48 }, hint = false, click = function()
+		if State.ready and not State.learning() and not Screens.busy() then Screens.toggle("Upgrade") end
+	end })
+	b.gui.Selectable = false
+	parts.level = b
+	Ui.icon(b.face, "shop", { at = UDim2.new(0, 2, 0.5, 0), pin = { 0, 0.5 }, box = { 44, 44 }, z = 4 })
+	local word = Ui.text(b.face, { name = "Word", text = "", size = 23, color = "yellow", align = "left", at = { 48, 0 }, box = UDim2.new(0, 58, 1, 0), fit = true, z = 4 })
+	local bar = Ui.bar(b.face, { color = "yellow", at = UDim2.new(0, 108, 0.5, 0), pin = { 0, 0.5 }, box = UDim2.new(1, -116, 0, 26), z = 4 })
+	local need = Ui.text(bar.gui, { name = "Need", text = "", size = 21, fit = true, at = { 4, 0 }, box = UDim2.new(1, -8, 1, 0), z = 6 })
+	local could
+	local function show()
+		local level, coins = State.me.shop or 1, State.me.coins or 0
+		local new = Config.SHOP[level + 1]
+		word.Text = "LV " .. level
+		local can = new ~= nil and coins >= new.price
+		bar:set(new and math.clamp(coins / new.price, 0, 1) or 1, (can or not new) and "green" or "yellow")
+		need.Text = not new and "MAX!" or can and "LEVEL UP!" or Rules.short(coins) .. " / " .. Rules.short(new.price)
+		if can and could == false then Ui.pop(b.gui, 1.15) end
+		could = can
+	end
+	State.on("coins", show)
+	State.on("shop", show)
+	show()
+	local function fit() -- between the clock and the edge
+		local free = root.AbsoluteSize.X / Ui.scale - TOPROW
+		b.gui.Size = UDim2.fromOffset(math.clamp(free, LEVEL[1], LEVEL[2]), 48)
+	end
+	fit()
+	root:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+	Ui.resized(fit)
+	Screens.on(function(_, mode) b.gui.Visible = not (mode and Ui.phone) end)
+end
 function Hud.corners()
 	local touch = Ui.touch()
 	for i, f in { left, right } do
@@ -255,6 +293,7 @@ end
 
 function Hud.start()
 	buildTop()
+	buildLevel()
 	local gui = buildSides()
 	buildGoal()
 	Screens.on(function(now) gui.Enabled = now == nil; look() end)

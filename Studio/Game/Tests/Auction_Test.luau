@@ -715,9 +715,10 @@ return function(t)
 		quit(ann); step(); ann = back(ann); yes(ann, "stand")
 		t.equal({ trips[#trips], spotOf(Auction.run, ann), Profiles.get(ann).extra.hosts }, { { ann, desk() }, 9, 0 })
 	end)
-	scene("throws: when the stamp has come down, tomatoes only at a busted fake, three for one thing", function()
+	scene("throws: when the stamp has come down, as many as he wants at a fake and for free, three at a real one, and tomatoes only at a fake", function()
 		local ann, ben, cat = come("Ann", nil, { extra = { throws = 5, nights = 1 } }), come("Ben"), come("Cat", nil, { extra = { throws = 5, nights = 1 } })
 		houses = { thing({ fake = "Good" }), thing(), thing({ fake = "Good" }) }
+		local pause = Config.SHOW.free; Config.SHOW.free = 0
 		evening(ann, ben)
 		say(ann, "fake"); say(ben, "fake")
 		refuse(ann, "throw", { what = "rose" }, "late")
@@ -727,16 +728,18 @@ return function(t)
 		refuse(ann, "throw", { what = "coin" }, "unknown"); refuse(ann, "throw", {}, "bad data")
 		yes(ann, "throw", { what = "tomato" }, nil)
 		t.equal({ box[ben].throw, box[cat].throw }, { { by = ann.UserId, what = "tomato", n = 1 }, { by = ann.UserId, what = "tomato", n = 1 } })
-		refuse(ben, "throw", { what = "tomato" }, "You have no throws left!"); refuse(cat, "throw", { what = "tomato" }, "late") -- Cat does not take part
-		yes(ann, "throw", { what = "rose" }); yes(ann, "throw", { what = "confetti" })
-		refuse(ann, "throw", { what = "tomato" }, "That is enough for this one!")
-		t.equal({ Profiles.get(ann).extra.throws, box[ann].me.extra.throws }, { 2, 2 })
+		refuse(cat, "throw", { what = "tomato" }, "late") -- Cat does not take part
+		for _ = 1, 20 do yes(ann, "throw", { what = "rose" }); yes(ben, "throw", { what = "tomato" }) end
+		t.equal({ Profiles.get(ann).extra.throws, Profiles.get(ben).extra.throws }, { 5, 0 }, "nothing is used up")
+		Config.SHOW.free = 60; refuse(ann, "throw", { what = "tomato" }, "late"); refuse(ben, "throw", { what = "confetti" }, "late"); Config.SHOW.free = 0 -- faster than any finger
 		stage("inspect", 2); refuse(ann, "throw", { what = "rose" }, "late")
 		stamp(); go(LOT.FALL + 0.2)
-		refuse(ann, "throw", { what = "tomato" }, "Tomatoes are only for busted fakes!"); yes(ann, "throw", { what = "rose" })
+		refuse(ann, "throw", { what = "tomato" }, "Tomatoes are only for fakes!"); refuse(ben, "throw", { what = "rose" }, "You have no throws left!")
+		for _ = 1, 3 do yes(ann, "throw", { what = "rose" }) end; refuse(ann, "throw", { what = "rose" }, "That is enough for this one!")
+		t.equal({ Profiles.get(ann).extra.throws, box[ann].me.extra.throws }, { 2, 2 })
 		stage("inspect", 3); say(ann, "real"); t.no(stamp().busted); go(LOT.FALL + 0.2)
-		refuse(ann, "throw", { what = "tomato" }, "Tomatoes are only for busted fakes!"); yes(ann, "throw", { what = "confetti" }); refuse(ann, "throw", { what = "rose" }, "You have no throws left!")
-		phase("Shop"); refuse(ann, "throw", { what = "rose" }, "late")
+		yes(ann, "throw", { what = "tomato" }); yes(ben, "throw", { what = "tomato" }) -- it has fooled the room, and they may throw all the same
+		phase("Shop"); refuse(ann, "throw", { what = "rose" }, "late"); Config.SHOW.free = pause
 	end)
 	scene("the seller has twelve sentences, her own effect and golden signs. Nobody sees the effect before the stamp", function()
 		local ann, ben = come("Ann"), come("Ben")
@@ -1470,7 +1473,7 @@ return function(t)
 		end
 		t.equal({ gains[ann], gains[ben], gains[cat] }, { { row = 10 + 20 + 40 + 80 + 150 }, { row = 10 + 20 + 0 + 10 + 0 }, { row = 10 + 20 + 40 } })
 		local EYE = Config.EYE
-		t.equal({ Profiles.get(ann).eye - 5000, Profiles.get(ben).eye - 5000, Profiles.get(cat).eye - 5000 }, { 3 * EYE.call + EYE.special, 3 * EYE.call, 2 * EYE.call + EYE.special }, "Eye Points: not for the own thing")
+		t.equal({ Profiles.get(ann).eye - 5000, Profiles.get(ben).eye - 5000, Profiles.get(cat).eye - 5000 }, { 3 * EYE.call + EYE.special, 3 * EYE.call - EYE.accuse, 2 * EYE.call + EYE.special }, "Eye Points: not for the own thing")
 	end, {})
 	scene("everybody who took part gets the results, and with the new day the show is gone", function()
 		local ann, ben, cat, dan = come("Ann"), come("Ben"), come("Cat"), come("Dan")
@@ -1995,7 +1998,11 @@ return function(t)
 				me.coins += coins
 				brings[me] = coins
 				totals.paid.row = (totals.paid.row or 0) + coins
-				if right then me.eye += view.special and Config.EYE.special or Config.EYE.call end
+				if right then me.eye += view.special and Config.EYE.special or Config.EYE.call
+				elseif view.said[id] == "fake" and not fake and me.small ~= run and me.here then
+					local _, rank = Rules.rank(me.eye)
+					me.eye = math.max(me.eye - Config.EYE.accuse, rank.at)
+				end
 			end
 			local q = made[uid] or { from = "game", fooled = 0 }
 			local buyer = price and top or nil

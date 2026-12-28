@@ -51,6 +51,13 @@ local function crowd(own) -- five guests from behind with their arms up
 		for name, a in { ArmL = q[5], ArmR = -q[6] } do local x = s.model:FindFirstChild(name); x:PivotTo(x:GetPivot() * rz(a)) end
 	end
 end
+local function thrown(own, name) -- something from the throws of the auction
+	local folder = Instance.new("Folder")
+	require(ServerStorage.MapBuilder.ShowThings).all(folder)
+	local x = folder:FindFirstChild(name, true)
+	x:PivotTo(own.model:GetPivot()); x.Parent = own.model
+	folder:Destroy()
+end
 local function apron(own) -- what a shop owner wears
 	local C, body = require(ServerStorage.MapBuilder.Kit).C, own.model:FindFirstChild("Body")
 	for _, x in body:GetChildren() do if x.Size.X > 2.2 or x.Size.X < 0.6 then x:Destroy() end end -- without scarf and tail
@@ -60,13 +67,6 @@ local function apron(own) -- what a shop owner wears
 	h:box(0, 0.1, 0.68, 0.9, 0.62, 0.1, C.gold, "Smooth", soft)
 	for _, q in { -1, 1 } do h:part(CF(q * 0.36, 1.66, 0.7) * rz(q * 14), V(0.6, 0.5, 0.2), C.yellow, "Smooth", soft) end
 	h:box(0, 1.52, 0.72, 0.28, 0.3, 0.24, C.yellow, "Smooth", soft)
-end
-local function queue(own) -- three guests from behind, they look at the goods
-	local Visitors = require(ServerStorage.MapBuilder.Visitors)
-	for _, q in { { -5.66, 0, "pig", 1, 152, 146, "yellow", "cap", -16 }, { 0, 0, "bear", 4, 150, 14, "purple", "straw", 0 }, { 5.66, 0, "dog", 6, 146, 152, "teal", "cap", 16 } } do
-		local s = Visitors.make(own, CF(q[1], 0, q[2]) * ry(180 + q[9]), { kind = q[3], seed = q[4], shirt = q[7], wear = q[8] })
-		for name, a in { ArmL = q[5], ArmR = -q[6] } do local x = s.model:FindFirstChild(name); x:PivotTo(x:GetPivot() * rz(a)) end
-	end
 end
 -- the people of the scene "market": x, z, how far they are turned (0 = they look at the stage), how far the arms are up (none = they walk), what they wear
 local PEOPLE = {
@@ -80,7 +80,7 @@ local PEOPLE = {
 local SETS = {
 	icon_a = {
 		{ "item", "boltbot", name = "face_real", from = FACE[1], to = FACE[2], lit = HEAD },
-		{ "item", "boltbot", name = "face_fake", fake = FAKE, from = FACE[1], to = FACE[2], lit = HEAD },
+		{ "item", "boltbot", name = "face_fake", fake = { eyes = true }, from = FACE[1], to = FACE[2], lit = HEAD },
 	},
 	icon_b = {
 		{ "shocked", "beanyprincess", name = "teddy", from = V(0, 12.6, 42), to = V(0, 11.4, 0), lit = { V(0, 11, 0), 9 } },
@@ -99,9 +99,8 @@ local SETS = {
 		{ "guest", "panda", name = "panda", seed = 1, wear = "camera", shirt = "yellow", look = { -0.8, 0.7 }, eyesize = 0.66, brows = { 24, -14 }, browup = { 0.16, 0 }, pose = { Head = { 10, -14, 6 }, ArmL = { 0, 0, 12 }, ArmR = { 0, 0, -160 } }, turn = -22, from = V(-0.02, 4.23, 13.47), to = V(-0.02, 3.05, -0.08) },
 	},
 	spot = {
-		{ "item", "machinoman", name = "machino_real", from = V(0, 21.4, 25), to = V(0, 20, 0) },
-		{ "item", "machinoman", name = "machino_fake", fake = { color = true }, from = V(0, 21.4, 25), to = V(0, 20, 0) }, -- one ear lamp is white
-		{ "item", "machinoman", name = "machino_near", fake = { color = true }, from = V(6, 23.6, 17), to = V(2.6, 23.2, -0.8) }, -- what the glass shows
+		{ "item", "rubaduck", name = "duck_real", turn = 12 },
+		{ "item", "rubaduck", name = "duck_fake", fake = { color = true }, turn = 12 }, -- the beak. page_stitch.py makes it redder than in the game: on a small picture nobody would see one shade
 		GLASS,
 	},
 	stamp = { -- its background is one more capture, stage.jpg: the scene "stage"
@@ -111,12 +110,14 @@ local SETS = {
 		{ "guest", "bear", name = "bear", seed = 1, wear = "scarf", shirt = "teal", turn = -14, look = { -0.75, 0.75 }, brows = { -14, -14 }, browup = { -0.05, -0.05 }, mouth = 0.45,
 			pose = { Head = { 8, 6, -4 }, ArmL = { 0, 0, 132 }, ArmR = { 0, 0, -148 } } },
 		{ "crowd", name = "crowd", key = 0, extra = crowd, from = V(0, 5.2, 30), to = V(0, 4.4, 0) },
+		{ "tomato", name = "tomato", extra = function(own) thrown(own, "tomato") end },
+		{ "splat", name = "splat", lean = 90, extra = function(own) thrown(own, "splat") end },
 		FAKE_STAMP,
 	},
 	shop = { -- its background is one more capture, shelves.jpg: the scene "shelves"
 		{ "guest", "cat", name = "owner", seed = 5, wear = "scarf", shirt = "red", extra = apron, turn = -8, look = { -0.1, 0.1 }, brows = { -8, -8 }, browup = { 0.12, 0.12 }, smile = 1.4,
 			pose = { Head = { 4, 0, -5 }, ArmL = { 0, 0, 112 }, ArmR = { 0, 0, -170 } } },
-		{ "queue", name = "queue", extra = queue, from = V(0, 7.6, 30), to = V(0, 4.4, 0) },
+		{ "item", "goldenboltbot", name = "star", turn = 14 },
 	},
 }
 
@@ -426,7 +427,7 @@ return function(scene, o)
 			end
 		end
 		shop.Parent = plot
-		local goods = o.goods or { "manxter", "gameandclock", "captainduckworth", "grimjaw", "bleepogrape", "skyhoopster1", "goldenboltbot", "boltbot", "bugnotticharon", "mustank", "velocari250", "seagull300", "timberlog", "aibark", "nitemag", "yeti350" } -- not tamagotcha: its name is only one letter away from a real toy
+		local goods = o.goods or { "captainduckworth", "discoducky", "grimjaw", "manxter", "boltbot", "aibark", "machinoman", "rubaduck" } -- nothing that looks like a famous shoe or handheld, and nothing behind the word
 		local more = { 1.05, 1.1, 1.15, 1, 1.1, 1.1, 1.2, 1 } -- how much the owner asks for, like in the game. Look at the numbers before you change it: $420 and $6,900 do not belong on a page for children
 		local Catalog, Config, Rules = require(game.ReplicatedStorage.Game.Catalog), require(game.ReplicatedStorage.Game.Config), require(game.ReplicatedStorage.Game.Rules)
 		local tags = {}

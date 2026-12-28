@@ -20,6 +20,7 @@ local SWISH, EARLY = 0.42, 0.04 -- seconds before the hit: the air in front of t
 local TABLE = Vector3.new(0, 9, -112) -- where the item stands
 local FAR = 230 -- studs: from further away nobody sees the show
 local STAY, BACK = 2.3, 0.8 -- seconds: the stamp rests on the item, and flies home
+local ASIDE = CFrame.new(0, 11.5, 2) -- so far the other stamp goes up meanwhile: out of the picture of the stage camera, and in front of the big letters
 local BESIDE = 0.72 -- so much of the small line under the left screen can be seen beside the rooster. Only for those who take part: they look through the camera of the stage
 local A = CFrame.Angles
 local sin, cos, abs, clamp, rad = math.sin, math.cos, math.abs, math.clamp, math.rad
@@ -134,6 +135,9 @@ local function hit()
 	screens()
 end
 
+function Stage.aside(since) -- like a pair of scales: one stamp falls, the other one flies up and makes room. 0 = at home, 1 = quite up. since = seconds since the hit
+	return since < 0 and smooth((since + FALL) / FALL) or 1 - smooth((since - STAY) / BACK)
+end
 local home = true -- both hang quietly on their rail
 local function stampStep(t)
 	local word = lot and lot.truth and hitAt and (lot.truth == "fake" and "FAKE" or "REAL")
@@ -157,7 +161,7 @@ local function stampStep(t)
 				local k = since / 0.34
 				cf = low * CFrame.new(0, k < 1 and sin(k * math.pi) * 0.9 or 0, 0) -- one little hop
 			else cf = low:Lerp(s.home, smooth((since - STAY) / BACK)) * CFrame.new(0, sin(clamp((since - STAY) / BACK, 0, 1) * math.pi) * 3, 0) end
-		end
+		elseif word then cf *= CFrame.identity:Lerp(ASIDE, Stage.aside(t - hitAt)) end
 		moves.place(s.rig, cf)
 	end
 	moves.flush()

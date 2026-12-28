@@ -104,7 +104,7 @@ I can measure how loud a sound is, but only a person can hear if it is good. Pla
 
 1. Close your eyes when an item gets its stamp in the auction. Is that the biggest moment of the whole day?
 2. A customer talks. Would you still like that little voice after 20 customers?
-3. Press WRONG! on something that is fine: a heart cracks, and three notes go up with the price. Make a wrong call in the auction: a small "oh no". Do both sound friendly?
+3. Press WRONG! on something that is fine: a heart cracks, three notes go up with the price, and you pay an apology. Make a wrong call in the auction: a small "oh no". Do both sound friendly?
 4. Something from your shelf is sold while you are busy. Is the sound nice, also the tenth time?
 5. Somebody bids more than you. Did you notice it without looking?
 6. The crowd claps, laughs and sighs. Does that fit to animals made of bricks?

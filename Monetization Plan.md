@@ -23,7 +23,7 @@ I compared about 900 items from 14 games.
 
 | Offer | Robux | Bought | What it does | Similar games charge |
 |---|---|---|---|---|
-| **Crowd Throws** | 29 for 5, 119 for 25 | again and again | Throw roses or confetti at the item, or tomatoes at a busted fake. Never at a player. Up to 3 per reveal | 29-129 for 5 (Dress To Impress) |
+| **Crowd Throws** | 29 for 5, 119 for 25 | again and again | Throw roses or confetti at a real item. Never at a player. Up to 3 per reveal. **At a fake everybody throws as much as they want, for free** | 29-129 for 5 (Dress To Impress) |
 | **Grand Opening Kit** | 49 | once | Glowing OPEN sign, star-shaped stamp, 5 Crowd Throws | 39-149 in 7 games, most often 49 |
 | **Host a Show** | 59 | again and again | Your name over the stage. You pick the music and stage lights, never the lots | 59 (Thrift Off!) and 75 (Dress To Impress) to pick the next theme |
 | **Reveal Effects** (3) | 49, 79, 99 | once each | Your own stamp slam when your item is revealed, and a short one at your counter | No close match found |

@@ -35,7 +35,7 @@ return function(t)
 			t.no(ids[q.id] or names[q.name], q.id .. " is there twice"); ids[q.id], names[q.name] = true, true
 			t.ok(#q.name <= 20 and #q.text <= 60 and q.goal > 0 and q.icon, q.id)
 			if q.goal > 1 and q.id ~= "shop" then t.ok(string.find(q.text, tostring(q.goal), 1, true), q.text) end
-			if q.id == "shop" then t.equal(q.goal, #Config.SHOP, "the biggest one") end
+			if q.id == "shop" then t.equal(Config.SHOP[q.goal].house, 4, "the biggest building"); t.equal(Config.SHOP[q.goal - 1].house, 3) end
 		end
 	end)
 
@@ -59,8 +59,8 @@ return function(t)
 		data.stats.caught = 10; Bus.fire("caught", ann, {}, "counter"); t.equal(got(), { "Ann 102" })
 		data.stats.fooled = 3; Bus.fire("fooled", ann, {}, 3); t.equal(got(), { "Ann 103" })
 		data.card.full = 1; Bus.fire("card", ann, true, 7, 1); t.equal(got(), { "Ann 104" })
-		data.shop = 3; Bus.fire("level", ann, 3); t.equal(got(), {})
-		data.shop = 4; Bus.fire("level", ann, 4); t.equal(got(), { "Ann 105" })
+		data.shop = 5; Bus.fire("level", ann, 5); t.equal(got(), {})
+		data.shop = 6; Bus.fire("level", ann, 6); t.equal(got(), { "Ann 105" })
 		for _, event in { "caught", "fooled", "card", "level", "open" } do Bus.fire(event, ann) end; t.equal(got(), {})
 	end)
 

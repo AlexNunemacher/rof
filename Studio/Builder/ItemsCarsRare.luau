@@ -759,7 +759,7 @@ return function(Items: any)
 		end, PAINT, "Paint", { at = CF(V(12, 5.3, 0) - hinge) })
 
 		------------------------------ wheels: thin tires, big gray rims with five swirled double arms, behind them a dark disc and a round brake. The front wheels steer a little
-		local BRAKE = s:check("color", c(14, 68, 120), c(150, 20, 26))
+		local BRAKE = s:check("color", c(14, 68, 120), c(80, 40, 104))
 		local function rimmed(m) -- k = 1 for the left side of the car, -1 for its mirror image on the right side
 			return function()
 				local list = {}
@@ -1111,7 +1111,7 @@ return function(Items: any)
 		for _, at in { side, other } do s:text(at * CF(0, 0, 0.16), 1.95, 1.5, "62", number) end
 
 		------------------------------ wire wheels: fat tire, wide polished rim, crossed spokes, nut with three wings. They turn slowly, as if the car was driving
-		local METAL = s:check("color", c(158, 156, 152), c(206, 134, 32))
+		local METAL = s:check("color", c(158, 156, 152), c(182, 150, 98))
 		local function wheel(name, x, z, w)
 			local out = z > 0 and 1 or -1
 			local k = all:limb(name, CF(x, R, z) * (out < 0 and ry(180) or CF()), "spin z " .. out * 7)

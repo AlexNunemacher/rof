@@ -10,7 +10,7 @@
 	    FOR THE LESSON AND THE TWO GUESTS AFTER IT (Tutorial)
 	    book = { count = "2 eyes" }, only = { "count", "fake", "send" }, patient = true      other words in the Guidebook, only these buttons, no clock
 	    short = true          he says only one or two words
-	    soft = true           a wrong tap costs no heart and no coins
+	    soft = true           a wrong tap costs no heart, no coins and no star
 	    hide = { "offer" }, tip = "worn"      go along in the view: what is not on the screen, and what this talk is there for. Here nothing is refused because of it
 	deal:act("wrong", { what = "count" }, now)     -> true, or false and the reason. After a "no" everything is as it was before
 	    wrong (what), test (what), stamp, send, cheap, offer (price), buy, refuse
@@ -20,6 +20,7 @@
 	deal:pause(now)   deal:go(now)                 the clock stands still while the talk is put aside
 	deal:view()                                    -> all that the player may know. Desk writes deal.key and deal.full, they go along
 	deal.over                                      nil, or how it ended: { how, price, truth, tier, flaws, eye, rep, coins }. Desk adds uid and slot
+	deal.due                                       what he owes since the last step, because he has accused somebody falsely. Desk takes the coins, writes deal.fine = what he really has paid, and sets it back to nil
 	deal.item, deal.kind, deal.hearts, deal.say, deal.mood      to read
 ]]
 local Game = game:GetService("ReplicatedStorage").Game
@@ -67,6 +68,9 @@ local function finish(self, how, price)
 	self.over = over
 	tell(self, LAST[how])
 end
+local function falsely(self) -- he has accused somebody of something that is not true
+	self.due = math.max(Rules.round(Rules.price(self.item.id) * Config.HAGGLE.fine), Config.HAGGLE.fineLeast)
+end
 local function heart(self) -- one less. That was the last one: he leaves
 	self.hearts -= 1
 	if self.hearts <= 0 then finish(self, "left") end
@@ -82,6 +86,7 @@ function acts.wrong(self, data)
 	if not words then
 		self.tried[what] = true
 		if self.soft then tell(self, "fine") return true end
+		falsely(self)
 		move(self, Config.HAGGLE.miss)
 		tell(self, "fine")
 		heart(self)
@@ -105,7 +110,7 @@ function acts.test(self, data)
 end
 function acts.stamp(self)
 	if not proven(self) then return false, "proof" end
-	if not self.item.fake then finish(self, "offended") return true end
+	if not self.item.fake then falsely(self); finish(self, "offended") return true end
 	self.stamped, self.item.state = true, "fake"
 	self.ends = nil -- he is caught, nobody has to hurry now. Otherwise somebody slow would lose his reward
 	if self.kind == "stall" then finish(self, "sent") else tell(self, "panic") end
@@ -192,7 +197,7 @@ function Deal:view()
 		kind = self.kind, id = self.item.id, key = self.key, full = self.full, who = self.who, book = self.book, only = self.only, hide = self.hide, tip = self.tip,
 		ask = self.ask, fixed = self.fixed, hearts = self.hearts, most = self.most, ends = self.ends,
 		found = table.clone(self.found), tried = table.clone(self.tried), tests = table.clone(self.tests),
-		stamped = self.stamped, reward = self.reward, cheap = self.cheap,
+		stamped = self.stamped, reward = self.reward, fine = self.fine, cheap = self.cheap,
 		say = self.say, mood = self.mood, over = self.over and table.clone(self.over),
 	}
 end
