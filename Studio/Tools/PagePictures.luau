@@ -55,7 +55,7 @@ local function thrown(own, name) -- something from the throws of the auction
 	local folder = Instance.new("Folder")
 	require(ServerStorage.MapBuilder.ShowThings).all(folder)
 	local x = folder:FindFirstChild(name, true)
-	x:PivotTo(own.model:GetPivot()); x.Parent = own.model
+	x:PivotTo(own.origin); x.Parent = own.model -- an empty model has its pivot at zero, in the middle of the town
 	folder:Destroy()
 end
 local function apron(own) -- what a shop owner wears
@@ -71,11 +71,7 @@ end
 -- the people of the scene "market": x, z, how far they are turned (0 = they look at the stage), how far the arms are up (none = they walk), what they wear
 local PEOPLE = {
 	{ -30.5, -95.6, -62, 150 }, { -24.9, -88, -46, 20 }, { -17.4, -82.1, -30, 146 }, { -8.5, -78.4, -14, 158 }, { 8.5, -78.4, 14, 150 }, { 17.4, -82.1, 30, 24 }, { 24.9, -88, 46, 154 }, { 30.5, -95.6, 62, 146 }, -- the eight stands of the auction
-	{ -3.6, -67, 0, 150 }, { 3.8, -62, 6 }, { -4, -54, -4, 140 }, { 4.4, -49, 0 }, { -8, -46, 8 }, { 8.5, -42, -6, 150, "balloon" }, { -2, -40, 0 }, { 5, -33, 4, 140 }, { -6.5, -31, -6 }, { 1, -24, 0 }, { -9, -20, 6, 150 }, { 8.5, -19, -4 }, { -3, -11, 4 }, { 5.5, -8, -6, 20 }, -- on their way to the stage
-	{ -18, 4, 150, 20 }, { 19, 6, 205, 146 }, { -21, 25, -100, 18, "balloon" }, { 21.5, 27, 96, 150 }, -- around the fountain
-	{ -13, 41, 176, -150 }, { 13.5, 41.5, 186, 148 }, { 24.5, 34, -24, 146 }, { -8.6, 45.5, 168 }, { 20, 43.5, 194, 18, "balloon" }, { -20.5, 43.5, -12, 150 }, { 8.4, 46, 184, -146, "scarf", "cat" }, { -26, 33.5, 16 }, -- in front, the biggest ones: most of them look at you
-	{ -40, 32, 0, 20 }, { -34, 33, 10, 140 }, { 35, 32, -8, 20 }, { 41, 33, 0 }, { -35, -15.5, 0, 24 }, { -28.5, -16, 8, 150 }, { 29, -16, -8, 20 }, { 35.5, -15.5, 0, 146, "balloon" }, -- at the stalls
-	{ -69, -18, 90, 18 }, { -67, -68, 90 }, { 69, -23, -90, 140 }, { 67, -69, -90, 20 }, { -54, -44, 30 }, { 54, -46, -30 }, { -57, 10, 60 }, { 56, 12, -50, 150 }, { -60, 34, 40 }, { 60, 36, -40 }, -- at the shops
+	{ -13, 41, 176, -150 }, { 13.5, 41.5, 186, 148 }, { -20.5, 43.5, -12, 150 }, { 20, 43.5, 194, 18, "balloon" }, { 8.4, 46, 184, -146, "scarf", "cat" }, { -34, 33, 10, 140 }, { 35, 32, -8, 20 }, { 1, -24, 0 }, -- the eight visitors of the market. 8 players + 8 visitors: a full server has no more people, so the picture shows no more
 }
 local SETS = {
 	icon_a = {
@@ -456,17 +452,17 @@ return function(scene, o)
 		thing:AddTag("Item") -- from here on ItemIdle moves it, like everything in the game
 		thing:SetAttribute("Parts", n)
 		return out(V(0, 7.4, 30), V(0, 5.6, 0))
-	elseif scene == "market" then -- the whole town at bell time, seen from above, with many people. One capture and it is done. light = "Day" is noon, people = false leaves them away
+	elseif scene == "market" then -- the whole town at bell time, seen from above, with as many people as a full server has. One capture and it is done. light = "Day" is noon, people = false leaves them away
 		local map = workspace.Map
 		Light.apply(o.light or "Bell")
 		local E = game:GetService("Lighting") -- clearer air than in the game: from so far away everything would be pale. Light.apply puts it back
 		E.Atmosphere.Density, E.Atmosphere.Haze = 0.18, 0.5
-		-- things that players cannot get yet: hidden, on the stalls something else stands there
+		-- things that players cannot get yet, and two that look too much like famous real ones: hidden, on the stalls something else stands there
 		local Catalog = require(game.ReplicatedStorage.Game.Catalog)
-		local other, n = { "bleepo", "rubaduck", "boltbot", "tamagotcha", "skyhoopster1", "captainduckworth" }, 0
+		local other, n = { "bleepo", "rubaduck", "boltbot", "tamagotcha", "walthum", "captainduckworth" }, 0
 		for _, m in map:GetDescendants() do
 			local id = m:IsA("Model") and m:GetAttribute("Item")
-			if id == "crown" or id and Catalog.items[id] and not Catalog.items[id].launch then
+			if id == "crown" or id == "skyhoopster1" or id == "bleepogrape" or id and Catalog.items[id] and not Catalog.items[id].launch then
 				hide(m)
 				if m:IsDescendantOf(map.Stalls) then
 					local cf, size = m:GetBoundingBox()
@@ -491,8 +487,8 @@ return function(scene, o)
 			copy:PivotTo(old:FindFirstChild("OwnerSpot", true).CFrame * copy:FindFirstChild("OwnerSpot", true).CFrame:ToObjectSpace(copy:GetPivot()))
 			hide(old)
 		end
-		-- the edges of the picture would cut these two in half
-		hide(map.Shops["Shop 2"].Winklo); hide(plot["Shop copy 5"]["Sky Hoopster 1"])
+		-- the edges of the picture would cut this one in half
+		hide(map.Shops["Shop 2"].Winklo)
 		-- the balloons drift in the game. Here they stand left and right of the tower
 		for name, to in { ["Balloon 1"] = V(-88, 58, -200), ["Balloon 2"] = V(92, 60, -220) } do
 			local from = map.Nature:FindFirstChild(name, true)

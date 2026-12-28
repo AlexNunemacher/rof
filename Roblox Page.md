@@ -103,7 +103,7 @@ _Creator Hub, the game, **Publish settings**, **Content ratings**. Checked again
 - What else younger players need (100 good plays, the fee) stands in [[Release Checklist]]
 
 ## Before the page goes live
-- [ ] The five pictures and the icon, made from the finished game
+- [x] The five pictures and the icon, made from the finished game: `Art/Roblox Page`, in the order of their numbers
 - [ ] **You:** choose the second half of the name, and say yes or no to the pictures
 - [ ] **You:** make the five badges (see *Badges*), then give Claude their numbers
 - [ ] **You:** the answer of Roblox about the auction ([[Monetization Plan]], section 6)
