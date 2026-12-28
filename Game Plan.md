@@ -204,7 +204,7 @@ Each lot, 39 seconds:
 | **Collection** | A family is complete when you have found a real one of every item in it: sold (in your shop or at the auction) or won at the auction. Mythics are extra. Bonus: shoppers accept 5% higher prices for this family |
 | **Fake Files** (later) | A second book, one page for every kind of fake you have caught |
 | **Fake of the Day** | One item, the same for every player in the world, one guess. 150 coins when you are right, 40 when you are wrong. The sign shows real numbers of all servers together: "62% of 240 players were fooled". As long as only a few have guessed it says "3 of 5" |
-| **Stamp card** | Every guess of the Fake of the Day, right or wrong, is one stamp. A card has 7 places. When it is full you get a golden eye on your shop sign, and 3 free throws for the auction. **A missed day costs nothing,** the card simply waits |
+| **Stamp card** | Every guess of the Fake of the Day, right or wrong, is one stamp. A card has 7 places. When it is full you get a golden eye on your shop sign, and $1,000. **A missed day costs nothing,** the card simply waits |
 | **Weekly drop** | A new family of items on its date |
 
 When you have all tools, the biggest shop and the best rank, the next goal on the screen is: Find all collectibles! A weekly drop brings this goal back.
@@ -222,13 +222,16 @@ When you have all tools, the biggest shop and the best rank, the next goal on th
 ## 8. Money
 **Full plan** (prices, rules, income, the question for Roblox) → [[Monetization Plan]]
 
-- **One currency: coins.** Earned only, **never sold**. Used for buying items and bidding. Everything in the launch shop has a plain Robux price, so there is no second currency.
+- **One currency: coins.** Earned only, **never sold**. Used for buying items and bidding. Since 2026-12-28 Robux also buy **Builder Coins**: they pay for shop levels and tools, for nothing else.
 - **Why:** a stranger's fake would cost a player real money, and bought coins would win auctions. Every mystery item would also become a [paid random item](https://create.roblox.com/docs/production/monetization/paid-random-items), with odds rules and limits by country.
 - **Cost of this choice:** at least 13 of the 14 games I checked sell their in-game money. My guess is that skipping it halves what the shop could earn. Plan on about 0.3 Robux per visit, roughly $1,140 per million visits.
 
 | For sale at launch | Robux |
 |---|---|
-| Crowd Throws (roses, confetti, tomatoes) | 29 for 5, 119 for 25 |
+| Builder Coins (4 packs), Starter Pack | 49 to 999, 99 |
+| 2x Coins, Big Back Room, Speed Shoes | 249, 99, 149 |
+| Rainbow Trail | 79 |
+| Market Party (balloons and fireworks for everybody) | 49 |
 | Grand Opening Kit | 49 |
 | Host a Show | 59 |
 | Reveal Effects (3) | 49, 79, 99 |
@@ -333,7 +336,7 @@ The first version had five lessons and took more than five minutes. An average v
 1. **A robot with three eyes.** The book says two. Press WRONG!, stamp it FAKE!, send him away. Guaranteed win in the first minute.
 2. **A real card.** Buy it, pick a price, the camera turns to your shelf, and somebody buys it at once: "You paid $70 and got $100!"
 3. **A small auction, only for you,** against three bots. It waits for you. First a real Bleepo, an old handheld game, that all three bots call FAKE: look closely, trust your eyes, buy it cheap. Then your own fake duck: pick a sentence and watch your fake fool all three.
-4. **WELL DONE!** $200 as a present, and what happens now, soon and always. Your shop also sells while you are away.
+4. **WELL DONE!** $200 as a present, and what happens now, soon and always. Your shop also sells while you are away. Then **YOUR FIRST TOOL!**: the Scale for $150, or NOT NOW (since 2026-12-28).
 
 **Then the real game, with a safety net:**
 - **Two arranged customers.** One brings a scratched shoe: find the scratches and the price falls. The other one brings a good fake. Catch it, keep it, and send it to the auction with one tap.
@@ -350,7 +353,7 @@ Who knows the game already can press SKIP, from step 2 on. Who leaves in the mid
 - 30 items in 6 families and 5 levels, Common to Mythic ([[Item List]]). 3 tools, all 7 checks
 - Haggling, shelves, 10 shop levels in 4 buildings, Eye Rank, Collection
 - Fake of the Day
-- Launch shop: Crowd Throws, Grand Opening Kit, Host a Show, 3 Reveal Effects, Gold Card
+- Launch shop: Builder Coins, 2x Coins, Speed Shoes, Rainbow Trail, Market Party, Grand Opening Kit, Host a Show, 3 Reveal Effects, Gold Card
 
 **First update:** Color Wheel, Shop Themes and Collector Bundle (then the paint shop gets its job), Wanted board. Until then both places have a sign SOON!
 **Later:** Fake Files, restoring items, seasons, private markets.

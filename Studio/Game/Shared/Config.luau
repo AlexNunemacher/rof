@@ -192,7 +192,7 @@ Config.NEVER_WRONG = { calls = 40, wrong = 1 } -- who has called REAL or FAKE so
 Config.FAMILY_BONUS = 0.05 -- a complete family (a Mythic is extra): shoppers find 5% more fair for it
 Config.DAILY = { -- Fake of the Day
 	right = 300, wrong = 80,
-	days = 7, throws = 3, -- every guess is a stamp on his card, right or wrong. So many make it full: a golden eye for the sign of his shop, and so many throws. A day without a guess costs nothing
+	days = 7, coins = 1000, -- every guess is a stamp on his card, right or wrong. So many make it full: a golden eye for the sign of his shop, and so many coins. A day without a guess costs nothing
 	few = 20, -- fewer guesses than this today: the sign says "3 OF 5" and not a percent
 }
 
@@ -203,18 +203,20 @@ Config.OFFERS = {
 	-- kind: a pass is his for ever, Roblox itself knows who has it. A product can be bought again and again, what it gives lies in the saved game (once = only one time)
 	-- Sentences for sellers cannot be sold: Roblox allows only 12 ready-made ones in the whole game (Shared/Lines)
 	-- after = when he sees it first: "auction" = he was at one auction, "sale" = he has sold something there. Nothing = from the first day on
-	-- wear = what he can put on: his stamp or the effect when his item is revealed      again = so many throws when he buys a "once" a second time (our window does not sell it twice, the shop of Roblox may)
+	-- wear = what he can put on: his stamp, the effect when his item is revealed (fx), or the trail behind him      again = so many shows to host when he buys a "once" a second time (our window does not sell it twice, the shop of Roblox may)
+	-- row = offers with the same word stand side by side in one row, as cards: the same thing, only more of it.   run = so much faster he walks.   party = so many parties for the whole market
 	-- build = so many Builder Coins.  guard = only for players whom Roblox allows paid random items: a bigger shop brings rarer things (the odds stand in the window BIGGER SHOP)
-	{ id = "starter", kind = "product", asset = 0, robux = 99, page = "coins", icon = "gift", guard = true, once = true, build = 6000, throws = 10, again = 10, name = "Starter Pack", text = "$6,000 Builder Coins and 10 throws! Only once." },
+	{ id = "coins1", kind = "product", asset = 0, robux = 49, page = "coins", row = "coins", icon = "coin", guard = true, build = 2000, name = "$2,000", text = "Builder Coins for shop levels and tools." },
+	{ id = "coins2", kind = "product", asset = 0, robux = 149, page = "coins", row = "coins", icon = "bag", guard = true, build = 8000, name = "$8,000", text = "Builder Coins for shop levels and tools." },
+	{ id = "coins3", kind = "product", asset = 0, robux = 399, page = "coins", row = "coins", icon = "trophy", guard = true, build = 30000, name = "$30,000", text = "Builder Coins for shop levels and tools." },
+	{ id = "coins4", kind = "product", asset = 0, robux = 999, page = "coins", row = "coins", icon = "crown", guard = true, build = 100000, name = "$100,000", text = "Builder Coins for shop levels and tools." },
+	{ id = "starter", kind = "product", asset = 0, robux = 99, page = "coins", icon = "gift", guard = true, once = true, build = 8000, again = 1, name = "Starter Pack", text = "$8,000 Builder Coins for a flying start! Only once." },
 	{ id = "double", kind = "pass", asset = 0, robux = 249, page = "coins", icon = "up", guard = true, name = "2x Coins", text = "Your shelves and caught fakes also bring the same in Builder Coins!" },
 	{ id = "bigback", kind = "pass", asset = 0, robux = 99, page = "coins", icon = "box", places = 20, name = "Big Back Room", text = "20 more places in your back room!" },
-	{ id = "coins1", kind = "product", asset = 0, robux = 49, page = "coins", icon = "coin", guard = true, build = 2000, name = "$2,000", text = "Builder Coins for shop levels and tools." },
-	{ id = "coins2", kind = "product", asset = 0, robux = 149, page = "coins", icon = "bag", guard = true, build = 8000, name = "$8,000", text = "Builder Coins for shop levels and tools." },
-	{ id = "coins3", kind = "product", asset = 0, robux = 399, page = "coins", icon = "trophy", guard = true, build = 30000, name = "$30,000", text = "Builder Coins for shop levels and tools." },
-	{ id = "coins4", kind = "product", asset = 0, robux = 999, page = "coins", icon = "crown", guard = true, build = 100000, name = "$100,000", text = "Builder Coins for shop levels and tools." },
-	{ id = "kit", kind = "product", asset = 0, robux = 49, page = "looks", icon = "shop", once = true, throws = 5, again = 10, wear = "stamp", name = "Grand Opening Kit", text = "A glowing OPEN sign, a star stamp and 5 throws!" },
-	{ id = "throws5", kind = "product", asset = 0, robux = 29, page = "show", icon = "rose", after = "auction", throws = 5, name = "5 Throws", text = "Roses and confetti for real treasures! (Fakes: always free.)" },
-	{ id = "throws25", kind = "product", asset = 0, robux = 119, page = "show", icon = "confetti", after = "auction", throws = 25, name = "25 Throws", text = "A big box of roses and confetti for real treasures!" },
+	{ id = "shoes", kind = "pass", asset = 0, robux = 149, page = "coins", icon = "shoe", run = 1.35, name = "Speed Shoes", text = "You always run as fast as with ice cream!" },
+	{ id = "kit", kind = "product", asset = 0, robux = 49, page = "looks", icon = "shop", once = true, again = 1, wear = "stamp", name = "Grand Opening Kit", text = "A glowing OPEN sign for your shop, and a star stamp!" },
+	{ id = "trail", kind = "pass", asset = 0, robux = 79, page = "looks", icon = "rainbow", wear = "trail", name = "Rainbow Trail", text = "A rainbow flies behind you wherever you run!" },
+	{ id = "party", kind = "product", asset = 0, robux = 49, page = "show", icon = "balloon", after = "auction", party = 1, name = "Market Party", text = "Balloons and fireworks over the market. Everybody sees your name!" },
 	{ id = "host", kind = "product", asset = 0, robux = 59, page = "show", icon = "mic", after = "auction", name = "Host a Show", text = "Your name over the stage! You pick the music and the lights." },
 	{ id = "stars", kind = "pass", asset = 0, robux = 49, page = "looks", icon = "star", after = "sale", wear = "fx", name = "Star Shower", text = "Stars rain down when your item is revealed!" },
 	{ id = "thunder", kind = "pass", asset = 0, robux = 79, page = "looks", icon = "bolt", after = "sale", wear = "fx", name = "Thunder Slam", text = "Lightning strikes when your item is revealed!" },
@@ -229,10 +231,9 @@ Config.BADGES = { -- the badges of Roblox stand on his profile. asset = its numb
 	{ id = "shop", asset = 0, goal = 6, icon = "crown", name = "The Gallery", text = "Own a Gallery (shop level 6)." },
 }
 Config.SHOW = { -- the fun around the auction
-	throws = { "rose", "confetti", "tomato" }, -- at the item, never at a player. Tomatoes only at a fake
-	most = 3, -- throws for one real item. At a fake everybody throws as much as he wants, for free
-	free = 0.12, -- seconds between two of those free throws
-	gift = 3, -- everybody gets so many after his first auction
+	throws = { "tomato", "egg", "pie" }, -- only at a fake when the stamp has come down, never at a player. For everybody, for free, as many as he wants
+	free = 0.12, -- seconds between two throws
+	party = 40, -- seconds: so long a Market Party goes on
 	least = 4, -- so many players have to be here before somebody can buy a show to host
 	hold = 120, -- seconds: so long his turn is kept for him while he pays
 	music = { { id = "sneaky", name = "Sneaky" }, { id = "swing", name = "Swing" }, { id = "happy", name = "Happy" }, { id = "jazz", name = "Jazz" } }, -- SoundList: music_sneaky ...

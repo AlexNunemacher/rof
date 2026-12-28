@@ -107,7 +107,7 @@ local SETS = {
 			pose = { Head = { 8, 6, -4 }, ArmL = { 0, 0, 132 }, ArmR = { 0, 0, -148 } } },
 		{ "crowd", name = "crowd", key = 0, extra = crowd, from = V(0, 5.2, 30), to = V(0, 4.4, 0) },
 		{ "tomato", name = "tomato", extra = function(own) thrown(own, "tomato") end },
-		{ "splat", name = "splat", lean = 90, extra = function(own) thrown(own, "splat") end },
+		{ "splat", name = "splat", lean = 90, extra = function(own) thrown(own, "splat_tomato") end },
 		FAKE_STAMP,
 	},
 	shop = { -- its background is one more capture, shelves.jpg: the scene "shelves"

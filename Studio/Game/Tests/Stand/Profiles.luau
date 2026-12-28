@@ -9,7 +9,7 @@ function Profiles.new()
 		stats = { days = 0, sold = 0, caught = 0, fooled = 0, calls = 0, right = 0, best = 0 },
 		settings = { music = Config.SETTINGS.music, sound = Config.SETTINGS.sound, voice = Config.SETTINGS.voice, buzz = Config.SETTINGS.buzz },
 		tut = 0, first = { lot = 0, gift = false, open = false, guests = 0, believed = false }, hints = {}, card = { marks = {}, full = 0 },
-		buys = {}, news = {}, lost = {}, joined = os.time(), extra = { throws = 0, hosts = 0, visits = 0, nights = 0, sales = 0, look = {}, seen = {}, paid = {} } }
+		buys = {}, news = {}, lost = {}, joined = os.time(), extra = { parties = 0, partied = 0, hosts = 0, visits = 0, nights = 0, sales = 0, look = {}, seen = {}, paid = {} } }
 end
 function Profiles.learned(data)
 	data.tut, data.first, data.hints = Config.LEARNED, { lot = 2, gift = true, open = true, guests = 2, believed = true }, {}

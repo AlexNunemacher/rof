@@ -39,7 +39,7 @@ return function(t)
 	end)
 	t.test("offers without paying", function()
 		t.equal(Door.open("offer coins"), "Ann: there is no such offer"); t.equal(Door.open("offer kit"), "Ann: done"); t.ok(Offers.has(ann, "kit"))
-		Door.open("offer thunder"); t.equal(Offers.look(ann, "fx"), "thunder"); Door.open("offer throws5"); t.equal(data.extra.throws, 10)
+		Door.open("offer thunder"); t.equal(Offers.look(ann, "fx"), "thunder"); Door.open("offer party"); t.equal(data.extra.parties, 1)
 	end)
 	t.test("an order nobody knows", function() t.equal(Door.open("fly"), "I do not know: fly") end)
 	t.test("an order for only one of them", function()
@@ -77,9 +77,8 @@ return function(t)
 	end)
 	t.test("the first auction is over, as often as somebody wants to see that", function()
 		for _ = 1, 2 do
-			local throws = data.extra.throws
 			data.extra.nights = 4
-			Door.open("night"); t.equal(data.extra.nights, 1); t.equal(data.extra.throws, throws + Config.SHOW.gift); w:run(0.2); t.equal(me.me.extra.nights, 1, "his device")
+			Door.open("night"); t.equal(data.extra.nights, 1); w:run(0.2); t.equal(me.me.extra.nights, 1, "his device")
 		end
 	end)
 	t.test("back after some hours", function()
@@ -91,10 +90,10 @@ return function(t)
 		Door.open("away -5"); Door.open("away 1e300"); t.equal(sent("away").hours, 1000)
 	end)
 	t.test("a card with some marks, and he may guess once more", function()
-		local full, throws = data.card.full, data.extra.throws
+		local full = data.card.full
 		t.equal(Door.open("daily"), "Ann: done"); t.equal({ #sent("daily").card.marks, sent("daily").done }, { Config.DAILY.days - 1, false })
 		Door.open("wish daily"); t.equal(Door.open('wish vote {"fake":true}'), "Ann: true (table)")
-		t.equal({ data.card.full, data.extra.throws }, { full + 1, throws + Config.DAILY.throws }, "it is full now")
+		t.equal(data.card.full, full + 1, "it is full now")
 		Door.open("daily 2"); t.equal({ #data.card.marks, data.daily }, { 2, nil }); Door.open("daily 0"); t.equal(#data.card.marks, 0)
 		Door.open("daily 99"); t.equal(#data.card.marks, Config.DAILY.days)
 	end)

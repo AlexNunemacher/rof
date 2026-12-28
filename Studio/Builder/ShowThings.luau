@@ -2,7 +2,7 @@
 	REAL OR FAKE - small things that the game code brings into the market: what people throw at the auction, and the two signs for a shop.
 	All of them lie in ReplicatedStorage.GameAssets.Show (GameCode.assets), every device copies what it needs from there.
 
-	ShowThings.all(parent)      rose, confetti (a party popper), tomato, splat (what is left of a tomato), OpenSign (lies on the edge of the cloth roof, marker OpenSpot),
+	ShowThings.all(parent)      tomato, egg, pie, splat_tomato, splat_egg, splat_pie (what is left of them), balloon (Client/Party paints the parts that are called Skin), OpenSign (lies on the edge of the cloth roof, marker OpenSpot),
 	                            GoldName1, GoldName2 (a golden frame round the name of a small and of a big shop, marker = the part OwnerName)
 	The pivot of a thrown thing is its middle, of the OPEN sign the middle of its back, of a frame the middle of the name. The front is +Z.
 ]]
@@ -17,26 +17,42 @@ local function rz(d) return CFrame.Angles(0, 0, math.rad(d)) end
 local NEON = { pink = Color3.fromRGB(255, 60, 150), blue = Color3.fromRGB(30, 200, 255) }
 
 local make = {}
-function make.rose(b)
-	b:box(0, -1.7, 0, 0.3, 2.3, 0.3, C.grassDark, "Smooth", DECO)
-	for _, s in { -1, 1 } do b:part(CF(s * 0.45, -0.75 + s * 0.3, 0) * rz(s * -32), V(0.8, 0.25, 0.5), C.grass, "Smooth", DECO) end
-	b:box(0, 0.45, 0, 1, 0.3, 1, C.grassDark, "Smooth", DECO)
-	for i, q in { { 2, 0.7, C.red }, { 1.6, 1.1, C.pink }, { 1, 1.5, C.red } } do -- three layers of petals, each one turned a little
-		b:part(CF(0, q[2] + 0.2, 0) * ry(i * 30 - 30), V(q[1], 0.5, q[1]), q[3], "Smooth", DECO)
-	end
+function make.balloon(b) -- its middle is the pivot, the string hangs down
+	b:ball(0, 0, 0, 2.4, C.red, "Smooth", { solid = false, shadow = false, name = "Skin" })
+	b:box(0, -1.45, 0, 0.45, 0.3, 0.45, C.white, "Smooth", DECO)
+	b:box(0, -4, 0, 0.1, 2.6, 0.1, C.white, "Smooth", DECO)
 end
-function make.confetti(b) -- a party popper, its mouth looks up
-	for i = 0, 3 do b:cyl(0, -1.4 + i * 0.6, 0, 0.6 + i * 0.35, 0.62, i % 2 == 0 and C.teal or C.yellow, "Smooth", DECO) end
-	b:cyl(0, 1, 0, 1.9, 0.2, C.white, "Smooth", DECO)
-	for i, q in { { -0.5, 0.35, C.pink }, { 0.4, 0.5, C.sky }, { 0.1, -0.45, C.orange }, { -0.35, -0.35, C.real } } do b:part(CF(q[1], 1.3 + i % 2 * 0.2, q[2]) * CFrame.Angles(i, i * 2, i * 0.7), V(0.4, 0.4, 0.12), q[3], "Smooth", DECO) end
-	b:box(0, -2, 0, 0.14, 0.7, 0.14, C.white, "Smooth", DECO)
+function make.egg(b) -- a big ball below, a smaller one above
+	b:ball(0, -0.25, 0, 1.7, C.white, "Smooth", DECO)
+	b:ball(0, 0.35, 0, 1.35, C.white, "Smooth", DECO)
+end
+function make.pie(b) -- a tin, cream, and a cherry on top
+	b:cyl(0, -0.6, 0, 1.9, 0.35, C.stone, "Smooth", DECO)
+	b:cyl(0, -0.3, 0, 2.3, 0.35, C.orange, "Smooth", DECO)
+	b:cyl(0, 0.05, 0, 1.9, 0.35, C.white, "Smooth", DECO)
+	b:cyl(0, 0.4, 0, 1.2, 0.3, C.white, "Smooth", DECO)
+	b:ball(0, 0.95, 0, 0.6, C.red, "Smooth", DECO)
 end
 function make.tomato(b)
 	b:ball(0, 0, 0, 2, C.red, "Smooth", DECO)
 	for _, a in { 0, 90 } do b:part(CF(0, 0.95, 0) * ry(a), V(1.3, 0.2, 0.4), C.grassDark, "Smooth", DECO) end
 	b:box(0, 1, 0, 0.25, 0.5, 0.25, C.grassDark, "Smooth", DECO)
 end
-function make.splat(b) -- lies flat
+local function puddle(b, color) -- lies flat
+	b:cyl(0, 0, 0, 2.2, 0.2, color, "Smooth", DECO)
+	for i, q in { { 1.2, 0.3, 1 }, { -1, 0.7, 1.2 }, { 0.2, -1.2, 0.9 }, { -0.8, -0.9, 0.8 }, { 1.8, -0.9, 0.5 }, { -2, -0.1, 0.5 } } do b:cyl(q[1], i % 2 * 0.03, q[2], q[3], 0.16, color, "Smooth", DECO) end
+end
+function make.splat_egg(b)
+	puddle(b, C.white)
+	b:cyl(0.1, 0.1, 0, 1, 0.3, C.yellow, "Smooth", DECO)
+	for i, q in { { -1.1, 0.8 }, { 1.3, 0.2 }, { 0.2, -1.3 } } do b:part(CF(q[1], 0.3, q[2]) * CFrame.Angles(0.3, i * 2, 0.2), V(0.55, 0.12, 0.45), C.white, "Smooth", DECO) end
+end
+function make.splat_pie(b)
+	puddle(b, C.white)
+	for i, q in { { 0.6, 0.5 }, { -0.7, 0.2 }, { 0.1, -0.8 } } do b:part(CF(q[1], 0.25, q[2]) * ry(i * 50), V(0.9, 0.3, 0.45), C.orange, "Smooth", DECO) end
+	b:ball(0.2, 0.35, 0.1, 0.5, C.red, "Smooth", DECO)
+end
+function make.splat_tomato(b)
 	b:cyl(0, 0, 0, 2.2, 0.2, C.red, "Smooth", DECO)
 	for i, q in { { 1.2, 0.3, 1 }, { -1, 0.7, 1.2 }, { 0.2, -1.2, 0.9 }, { -0.8, -0.9, 0.8 }, { 1.8, -0.9, 0.5 }, { -2, -0.1, 0.5 } } do b:cyl(q[1], i % 2 * 0.03, q[2], q[3], 0.16, i % 3 == 0 and C.fakeDark or C.red, "Smooth", DECO) end
 	for _, q in { { 0.3, 0.3 }, { -0.4, 0.1 }, { 0.1, -0.5 } } do b:box(q[1], 0.12, q[2], 0.2, 0.14, 0.2, C.yellow, "Smooth", DECO) end

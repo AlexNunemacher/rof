@@ -40,7 +40,7 @@ local small = {} -- [player] = his practice auction
 		view, count = what the screens know and how often it has changed          told = { [player] = count }          mine = { [player] = his last lotMe }
 		news = something is new          over = all lots are done          close = what happens then          key = of the model in his drawer (practice)
 		model = on the stage          fall = when the stamp hits the table (big)          stop = ends it at once, stamped = whom to tell after a stamp (practice)
-		host = UserId of the player who has bought this evening          thrown = { [UserId] = how many throws at this item }, threw = { [UserId] = when he threw something at a fake } (big) }
+		host = UserId of the player who has bought this evening          threw = { [UserId] = when he threw something at a fake } (big) }
 ]]
 
 local function called(item) return Catalog.items[item.id].name end
@@ -217,11 +217,11 @@ local function person(player) -- how AuctionRun knows him. Everybody has the sta
 	}
 end
 local function open(id, of, people, bring, close)
-	local show = { here = {}, more = {}, told = {}, mine = {}, thrown = {}, threw = {}, count = 0, news = true, close = close }
+	local show = { here = {}, more = {}, told = {}, mine = {}, threw = {}, count = 0, news = true, close = close }
 	show.run = AuctionRun.new({ id = id, of = of, people = people, rng = Auction.rng, now = clock, finish = Bots.finish, next = bring, on = function(what, r)
 		show.news = true
 		if what == "lot" then
-			show.more, show.thrown = {}, {}
+			show.more = {}
 			for id, player in show.here do if show.run:mine(id) then Desk.close(player) end end -- he may have gone home while he was waiting for his first item. Now the auction window comes in front of the counter, and his customer waits
 		elseif what == "stamp" then
 			result(show, r)
@@ -532,22 +532,15 @@ function Auction.start(now)
 		return run:line(id, data.n)
 	end))
 	Net.handle("skip", { n = "int?", stage = "word?", lead = "bool?" }, playing(function(run, player, data) return run:skip(player.UserId, data.n, data.stage, data.lead) end))
-	Net.handle("throw", { what = "word" }, function(player, data) -- roses, confetti and tomatoes, when the stamp has come down
+	Net.handle("throw", { what = "word" }, function(player, data) -- tomatoes, eggs and pies at a fake, when the stamp has come down. As many as he wants, for free. Only not faster than a finger
 		local run, id = big and big.run, player.UserId
 		local r = run and run.stage == "reveal" and run.lot.result
 		if not r or r.ran or big.fall or big.here[id] ~= player or not run:mine(id) then return false, "late" end
 		if not table.find(Config.SHOW.throws, data.what) then return false, "unknown" end
-		local fake = r.truth == "fake"
-		if data.what == "tomato" and not fake then return false, "Tomatoes are only for fakes!" end
-		if fake then -- as many as he wants, for free. Only not faster than a finger
-			local now = os.clock()
-			if now - (big.threw[id] or 0) < Config.SHOW.free then return false, "late" end
-			big.threw[id] = now
-		else
-			if (big.thrown[id] or 0) >= Config.SHOW.most then return false, "That is enough for this one!" end
-			if not Offers.throw(player) then return false, "You have no throws left!" end
-			big.thrown[id] = (big.thrown[id] or 0) + 1
-		end
+		if r.truth ~= "fake" then return false, "Only at a fake!" end
+		local now = os.clock()
+		if now - (big.threw[id] or 0) < Config.SHOW.free then return false, "late" end
+		big.threw[id] = now
 		Net.all("throw", { by = id, what = data.what, n = run.n })
 		return true
 	end)

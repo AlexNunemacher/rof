@@ -23,6 +23,7 @@ Offers.card = Card
 local parts, SHOW = Offers.parts, Config.SHOW
 local ROBUX = utf8.char(0xE002) -- the sign of Robux, every font of Roblox has it
 local TAB, GAP, ROW, BUY = 66, 8, 106, 206 -- the tabs, the room between things, one offer, its button
+local CARD, SIDE = 196, 10 -- offers that stand side by side: how high, and the room between them
 local EARLY = 0.3 -- the press that opened this window must not press a button in it too
 local SUDDEN = 0.6 -- a card comes without a press of his. What he presses in the first moment was meant for something else
 local AGAIN = 5 -- seconds: so often an open window looks again. Is there a price now, is somebody new here?
@@ -36,7 +37,7 @@ local PAGES = {
 	{ name = "show", title = "SHOW", icon = "mic", color = "purple", key = Enum.KeyCode.R, pad = Enum.KeyCode.ButtonX, note = "Only looks and fun. Nothing here helps you win!" },
 }
 local BUILD = "Builder Coins pay for shop levels and tools, never for bids!"
-local gui = { lists = {}, rows = {} }
+local gui = { lists = {}, rows = {}, side = {} }
 local now, since, hosting = PAGES[1], 0, false -- the page, since when the window is open, the page of the host is open
 local picks = { music = SHOW.music[1].id, lights = SHOW.lights[1].id } -- what I want at my show
 local busy, asked -- the offer whose window of Roblox is open, or that the server thinks about, or that is paid and on its way, and when he has pressed it
@@ -44,7 +45,7 @@ local had, paid -- how much of it he had before, and when he has paid
 local prices = {} -- [asset] = { text or false = not for sale, when }
 local render, choose
 
-local function me() return State.me.extra or { throws = 0, hosts = 0, owns = {}, show = {}, look = {}, waits = 0 } end
+local function me() return State.me.extra or { parties = 0, hosts = 0, owns = {}, show = {}, look = {}, waits = 0 } end
 local list = {}
 for _, q in Config.OFFERS do list[q.id] = q end
 
@@ -85,7 +86,7 @@ end
 local function tries(v, q) return v.trial ~= nil and v.trial[q.id] == true end -- a free trial: his until he leaves. The price stays, so he can keep it
 local function has(q) -- another answer than before: he has got it
 	local v = me()
-	return q.id == "host" and v.hosts or q.build and not q.once and (State.me.build or 0) or q.throws and not q.once and v.throws or tostring(v.owns[q.id]) .. tostring(tries(v, q))
+	return q.id == "host" and v.hosts or q.build and not q.once and (State.me.build or 0) or q.party and v.parties or tostring(v.owns[q.id]) .. tostring(tries(v, q))
 end
 local function free() -- the buttons wake up again
 	local b = hosting and parts.turn or parts[busy]
@@ -143,7 +144,36 @@ local function sorry(q, few) -- why a gray button does nothing
 	if busy then if paid then State.say("It is on its way!", "info", q.icon) end return end
 	State.say(few or q.asset ~= 0 and p == nil and "One moment, please!" or "This comes soon!", "info", q.icon)
 end
+local function buildCard(q, i) -- one of some that stand side by side: picture, name, button
+	local side = gui.side[q.row]
+	if not side then
+		side = { gui = Ui.box(gui.lists[q.page], { name = "Side_" .. q.row, box = UDim2.new(1, -14, 0, CARD), order = i }) }
+		gui.side[q.row] = side
+	end
+	table.insert(side, q.id)
+	local card = Ui.plate(side.gui, { name = q.id, color = "navylight", studs = 0.3 })
+	Ui.icon(card, q.icon, { at = UDim2.new(0.5, 0, 0, 6), pin = { 0.5, 0 }, box = { 70, 70 }, z = 2 })
+	Ui.text(card, { name = "Title", text = q.name, size = 30, color = "yellow", fit = true, at = { 6, 76 }, box = UDim2.new(1, -12, 0, 34), z = 2 })
+	parts[q.id] = Ui.button(card, { name = "Buy", icon = "check", isize = 40, at = UDim2.new(0, 10, 1, -9), pin = { 0, 1 }, box = UDim2.new(1, -20, 0, 74), size = 32, color = "green", click = function() press(q) end,
+		refused = function() sorry(q) end, z = 2 })
+	gui.rows[q.id] = { gui = card }
+end
+local function sides() -- as many as he may see share the whole width
+	for _, side in gui.side do
+		local n, all = 0, 0
+		for _, id in ipairs(side) do if gui.rows[id].gui.Visible then all += 1 end end
+		side.gui.Visible = all > 0
+		for _, id in ipairs(side) do
+			local card = gui.rows[id].gui
+			if card.Visible then
+				card.Position, card.Size = UDim2.new(n / all, n * SIDE / all, 0, 0), UDim2.new(1 / all, -SIDE * (all - 1) / all, 1, 0)
+				n += 1
+			end
+		end
+	end
+end
 local function buildRow(q, i)
+	if q.row then buildCard(q, i) return end
 	local row = Ui.plate(gui.lists[q.page], { name = q.id, color = "navylight", studs = 0.3, box = UDim2.new(1, -14, 0, ROW), order = i })
 	Ui.icon(row, q.icon, { at = UDim2.new(0, 10, 0.5, 0), pin = { 0, 0.5 }, box = { 80, 80 }, z = 2 })
 	local words = Ui.box(row, { name = "Words", at = UDim2.new(0, 102, 0.5, 0), pin = { 0, 0.5 }, box = UDim2.new(1, -102 - BUY - 22, 0, 84), z = 2 })
@@ -162,9 +192,11 @@ local function drawRow(q, v)
 	local trial, plan = tries(v, q), ROBUX .. " " .. q.robux
 	local owns = v.owns[q.id] == true and not trial
 	row.gui.Visible = table.find(v.show, q.id) ~= nil
-	row.does.Text = trial and "You try it until you leave. Do you want to keep it?" or q.throws and not q.once and v.throws > 0 and q.text .. " You have " .. v.throws .. "." or q.text
-	row.have.Visible = owns and not q.wear
-	b.gui.Visible = not row.have.Visible
+	if row.does then
+		row.does.Text = trial and "You try it until you leave. Do you want to keep it?" or q.text
+		row.have.Visible = owns and not q.wear
+		b.gui.Visible = not row.have.Visible
+	end
 	if owns then
 		local on = v.look[q.wear] == q.id
 		b:set({ text = on and "ON" or "OFF", small = on and "take it off" or "put it on", icon = on and "check" or false, color = on and "real" or "navy", on = busy == nil })
@@ -280,6 +312,7 @@ function render()
 		drawRow(q, v)
 		if q.page == now.name and gui.rows[q.id].gui.Visible then some = true end
 	end
+	sides()
 	gui.empty.Visible = not some
 	local mine = State.me.build or 0
 	gui.note.Text = now.note or mine > 0 and "You have " .. Rules.money(mine) .. " Builder Coins for shop levels and tools!" or BUILD

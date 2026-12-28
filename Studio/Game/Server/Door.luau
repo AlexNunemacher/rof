@@ -14,7 +14,7 @@
 	night                  the same as if everybody had just seen his first real auction to the end
 	away 8                 the same as if everybody had been away for so many hours: WELCOME BACK
 	daily 6                the card of the Fake of the Day has so many marks, and everybody may guess once more
-	offer throws5          the same as if everybody had bought it (Config.OFFERS). For passes only until he leaves
+	offer party            the same as if everybody had bought it (Config.OFFERS). For passes only until he leaves
 	wish serve             the same as if the player had pressed it. With fields:  wish deal {"act":"buy"}
 	Player2: coins 5000    only the player with this name
 	The answer stands in the attribute Done.

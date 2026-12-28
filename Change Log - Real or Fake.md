@@ -8,7 +8,15 @@ Back to [[Game Plan]] · [[Map]] · [[Style Guide]] · [[Monetization Plan]]
 
 _Newest first. One entry per session. "Left to do" at the bottom is always the current list._
 
-> **Where it stands (2026-12-28):** money comes twice as fast, a caught fake pays half its value, snacks last two days, and Builder Coins for Robux are built. All 1,170 checks pass, and this version is in your private Roblox game (version 56). The icon and the five page pictures are ready. The plan for the launch is written, down to the day and the button: [[Launch Plan]]. The game is not public and nothing is on sale. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. **Next: people.** The two tests with real players decide if it is fun, and nobody but you can find them.
+> **Where it stands (2026-12-28):** money comes twice as fast, a caught fake pays half its value, snacks last two days, Builder Coins for Robux are built, and the tutorial ends with your first tool. All 1,172 checks pass, and this version is in your private Roblox game (version 56). The icon and the five page pictures are ready. The plan for the launch is written, down to the day and the button: [[Launch Plan]]. The game is not public and nothing is on sale. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. **Next: people.** The two tests with real players decide if it is fun, and nobody but you can find them.
+
+## 2026-12-28, evening: coin packs in one row, new things for Robux, the first tool
+- [x] **The four packs of Builder Coins stand side by side** in one row, on computer, tablet and phone. Everything else keeps its own line below
+- [x] **Roses and confetti are gone,** in the game, on the map and in the Robux shop. At a stamped fake everybody still throws for free: **tomatoes, eggs and pies**
+- [x] **Three new things for Robux instead:** *Speed Shoes* (149, always 35% faster, not on top of ice cream), *Rainbow Trail* (79, a rainbow behind you) and *Market Party* (49, 40 seconds of balloons and fireworks for everybody, with your name). They say SOON! until they exist at Roblox. The Kit has no throws any more, the Starter Pack has $8,000 instead of $6,000 and throws, and a full stamp card brings $1,000
+- [x] **At the end of the tutorial comes YOUR FIRST TOOL!:** the Scale for $150, with BUY, ALL TOOLS and NOT NOW. Only when you have no tool and can pay it. It takes coins of the game, no Robux
+- [x] **The stand THROW STUFF! is called SHOW TIME! now,** with a big microphone on its roof, balloons and rockets
+- [x] **Pictures for the three new offers,** and new ones for Kit and Starter Pack: `Art/Roblox Page/Offers`
 
 ## 2026-12-28, afternoon: more money, Builder Coins, better snacks
 - [x] **Everything is worth twice as much:** $200, $800, $3,000, $12,000 and $40,000. You start with $600. Tools, snacks and the first shop levels cost the same as before, the late levels cost more. Calculated for somebody who looks closely: the first bigger shop on day 1 or 2, the biggest building on day 5, the last level on day 24 (it was day 48)
@@ -457,7 +465,7 @@ Rewritten 2026-12-26. "Step" is the number in the [[Game Plan]], section 12.
 **Before the launch.** The whole list, with days and buttons: [[Launch Plan]]
 - [ ] **Choose the second half of the name.** Two public games already use the first half: a pawn shop from November (23,000 visits, nobody plays it any more) and, since 2026-12-24, one with ducks and fakes (150 visits). Whoever types our name finds them too. My proposal: **Real or Fake? Auction Night** → [[Roblox Page]]
 - [ ] **Decide if the GitHub page stays public.** Everybody can read the plans and scripts there, also how the fakes are made
-- [ ] **Say yes to the 4 passes and 4 products** of the Robux shop. Roblox never lets anybody delete them, so I don't create them without you
+- [ ] **Say yes to the 8 passes and 8 products** of the Robux shop. Roblox never lets anybody delete them, so I don't create them without you
 - [ ] **Make the five badges** (free, 5 minutes). Pictures, names and texts are ready → [[Roblox Page]]. Give me their numbers, then they work
 - [ ] **Two switches in the Creator Hub,** on the launch day. *Analytics:* press Activate Analytics ([[Numbers to Watch]]). It needs a confirmed email and 2-step login. *Leaderboard:* create one with the store `Eyes_v1`. Then Roblox's own list of players shows everybody who of their friends has the best eyes, and we don't have to build anything
 - [ ] **Dates for the first weekly drops,** when you know the launch day
@@ -473,7 +481,7 @@ Rewritten 2026-12-26. "Step" is the number in the [[Game Plan]], section 12.
 | Reasons to come back: welcome window, stamp card, real numbers | 10 | new since 2026-12-26: works, tested, played |
 | Ten shop levels in four buildings per player | 4b, 10 | works, tested, played |
 | All windows | 8 | work, tested, played |
-| Robux shop with Builder Coins, 2x Coins and looks | 14 | works, tested. Nothing is on sale yet: the 6 passes and 9 products have to be made at Roblox first |
+| Robux shop with Builder Coins, 2x Coins and looks | 14 | works, tested. Nothing is on sale yet: the 8 passes and 8 products have to be made at Roblox first |
 | Weekly drops | 12, 15 | ready, no date yet |
 | Sounds | 13 | all measured and mixed, but no human has heard them yet |
 

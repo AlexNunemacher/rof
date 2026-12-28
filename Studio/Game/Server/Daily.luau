@@ -13,7 +13,7 @@
 	               with a number of its own: when only the answer of the store got lost, the same packet comes again and is not counted twice.
 	               Nobody ever sees a number that was not counted: until the store has answered on this day for the first time there is none.
 	THE CARD       Every guess is a mark, right or wrong. Config.DAILY.days of them make it full: one more golden eye for the sign of his shop (Cards in Live.Shops),
-	               and some throws. The next guess begins a new one. A day without a guess costs nothing.
+	               and some coins. The next guess begins a new one. A day without a guess costs nothing.
 ]]
 local Game = game:GetService("ReplicatedStorage").Game
 local Config, Net = require(Game.Config), require(Game.Net)
@@ -89,7 +89,7 @@ local function mark(player, data, right)
 	table.insert(card.marks, right)
 	if #card.marks == DAYS then
 		card.full += 1
-		Offers.throws(player, Config.DAILY.throws)
+		Stock.earn(player, Config.DAILY.coins, "card")
 		sign(player, card.full)
 	end
 	Bus.fire("card", player, right, #card.marks, card.full)

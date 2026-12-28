@@ -4,7 +4,7 @@
 	    question    "You say FAKE. Sure?" Only YES counts, and it lies far away from the two big buttons: a slip of the thumb must not use up the only guess of the day
 	    result      the stamp falls, red shows what is wrong, what it brought, how many were fooled, when the next one comes. Who has guessed already comes straight here
 	THE CARD    lies under the thing on the last page. Every guess is a stamp on it: golden with an eye when he was right, brown when not. Never green or red, that is the answer,
-	            and no stars, those are his good name. Today's stamp falls into its place after the big one. Seven of them: a golden eye for the sign of his shop (World), and some throws.
+	            and no stars, those are his good name. Today's stamp falls into its place after the big one. Seven of them: a golden eye for the sign of his shop (World), and some coins.
 	            Nobody has to come every day, the card waits for him.
 	At midnight (UTC) a new one comes, also while somebody is looking. A result stays until it has been read, then the button brings the new one.
 
@@ -94,7 +94,7 @@ local function card(o, n) -- the first n of them, and what waits at the end
 end
 local function full() -- he hears of it also when he has left already. A new Eye Rank from the same guess goes first
 	if not Line.turn("rank", { life = 30 }) then return end
-	Toasts.big({ title = "CARD FULL!", text = "A golden eye for your shop sign!\nAnd " .. Config.DAILY.throws .. " free throws!", icon = "eye" })
+	Toasts.big({ title = "CARD FULL!", text = "A golden eye for your shop sign!\nAnd " .. Rules.money(Config.DAILY.coins) .. "!", icon = "eye" })
 end
 local function finish(o, fresh) -- fresh: he has guessed right now, so it is a little show
 	now.pick, now.over, now.told = nil, o, not fresh

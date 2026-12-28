@@ -194,7 +194,7 @@ return function(t)
 	t.test("the card: seven guesses, right or wrong, make it full", function()
 		tomorrow()
 		local p = new("Card"); local data, live = Profiles.get(p), Live.shop(Shops.plot(p))
-		local marks, throws = {}, data.extra.throws
+		local marks, got = {}, 0; local stop = Bus.on("coins", function(who, n, why) if who == p and why == "card" then got += n end end)
 		t.equal(live:GetAttribute("Cards"), 0)
 		for i = 1, 7 do
 			if i > 1 then tomorrow(i == 4 and 9 or 1) end -- once he does not play for some days. That costs nothing
@@ -202,16 +202,16 @@ return function(t)
 			local right, full = i % 3 ~= 1, i == 7 and 1 or 0
 			table.insert(marks, right)
 			t.equal(guess(p, right).card, { marks = marks, full = full }); t.equal(hello(p).card, { marks = marks, full = full }); t.equal(cards[#cards], { p, right, i, full })
-			t.equal({ data.extra.throws - throws, live:GetAttribute("Cards") }, { full * Config.DAILY.throws, full }, "guess " .. i)
+			t.equal({ got, live:GetAttribute("Cards") }, { full * Config.DAILY.coins, full }, "guess " .. i)
 		end
 		table.clear(Net.log); tomorrow()
 		t.equal({ hello(p).card, heard(p)[1].card }, { { marks = {}, full = 1 }, { marks = {}, full = 1 } }, "a new day, a new card")
-		t.equal(guess(p, false).card, { marks = { false }, full = 1 }); t.equal(cards[#cards], { p, false, 1, 1 }); t.equal({ data.extra.throws - throws, live:GetAttribute("Cards") }, { 3, 1 })
+		t.equal(guess(p, false).card, { marks = { false }, full = 1 }); t.equal(cards[#cards], { p, false, 1, 1 }); t.equal({ got, live:GetAttribute("Cards") }, { Config.DAILY.coins, 1 })
 		-- he goes home and comes back
 		Profiles.leave(p); t.equal(live:GetAttribute("Cards"), 0, "his sign goes with him"); local other = new("Other"); t.equal(live:GetAttribute("Cards"), 0); Profiles.leave(other)
 		Profiles.enter(p); t.equal(live:GetAttribute("Cards"), 1); t.equal(hello(p).card, { marks = { false }, full = 1 })
 		for _ = 2, 7 do tomorrow(); guess(p, true) end
-		t.equal({ Profiles.get(p).card.full, live:GetAttribute("Cards"), Profiles.get(p).extra.throws - throws }, { 2, 2, 6 }, "the second one"); Profiles.leave(p)
+		t.equal({ Profiles.get(p).card.full, live:GetAttribute("Cards"), got }, { 2, 2, 2 * Config.DAILY.coins }, "the second one"); Profiles.leave(p); stop()
 	end)
 	t.test("nine people have only eight shops: nobody breaks anything without one", function()
 		local list = {}

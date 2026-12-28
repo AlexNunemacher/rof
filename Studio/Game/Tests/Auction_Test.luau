@@ -716,31 +716,28 @@ return function(t)
 		quit(ann); step(); ann = back(ann); yes(ann, "stand")
 		t.equal({ trips[#trips], spotOf(Auction.run, ann), Profiles.get(ann).extra.hosts }, { { ann, desk() }, 9, 0 })
 	end)
-	scene("throws: when the stamp has come down, as many as he wants at a fake and for free, three at a real one, and tomatoes only at a fake", function()
-		local ann, ben, cat = come("Ann", nil, { extra = { throws = 5, nights = 1 } }), come("Ben"), come("Cat", nil, { extra = { throws = 5, nights = 1 } })
+	scene("throws: when the stamp has come down, as many as he wants and for free, but only at a fake", function()
+		local ann, ben, cat = come("Ann", nil, { extra = { nights = 1 } }), come("Ben"), come("Cat", nil, { extra = { nights = 1 } })
 		houses = { thing({ fake = "Good" }), thing(), thing({ fake = "Good" }) }
 		local pause = Config.SHOW.free; Config.SHOW.free = 0
 		evening(ann, ben)
 		say(ann, "fake"); say(ben, "fake")
-		refuse(ann, "throw", { what = "rose" }, "late")
+		refuse(ann, "throw", { what = "egg" }, "late")
 		t.ok(stamp().busted)
-		refuse(ann, "throw", { what = "rose" }, "late") -- the stamp is still falling
+		refuse(ann, "throw", { what = "egg" }, "late") -- the stamp is still falling
 		go(LOT.FALL + 0.2)
-		refuse(ann, "throw", { what = "coin" }, "unknown"); refuse(ann, "throw", {}, "bad data")
+		refuse(ann, "throw", { what = "rose" }, "unknown"); refuse(ann, "throw", {}, "bad data")
 		yes(ann, "throw", { what = "tomato" }, nil)
 		t.equal({ box[ben].throw, box[cat].throw }, { { by = ann.UserId, what = "tomato", n = 1 }, { by = ann.UserId, what = "tomato", n = 1 } })
 		refuse(cat, "throw", { what = "tomato" }, "late") -- Cat does not take part
-		for _ = 1, 20 do yes(ann, "throw", { what = "rose" }); yes(ben, "throw", { what = "tomato" }) end
-		t.equal({ Profiles.get(ann).extra.throws, Profiles.get(ben).extra.throws }, { 5, 0 }, "nothing is used up")
-		Config.SHOW.free = 60; refuse(ann, "throw", { what = "tomato" }, "late"); refuse(ben, "throw", { what = "confetti" }, "late"); Config.SHOW.free = 0 -- faster than any finger
-		stage("inspect", 2); refuse(ann, "throw", { what = "rose" }, "late")
+		for _ = 1, 20 do yes(ann, "throw", { what = "egg" }); yes(ben, "throw", { what = "pie" }) end
+		Config.SHOW.free = 60; refuse(ann, "throw", { what = "tomato" }, "late"); refuse(ben, "throw", { what = "pie" }, "late"); Config.SHOW.free = 0 -- faster than any finger
+		stage("inspect", 2); refuse(ann, "throw", { what = "egg" }, "late")
 		stamp(); go(LOT.FALL + 0.2)
-		refuse(ann, "throw", { what = "tomato" }, "Tomatoes are only for fakes!"); refuse(ben, "throw", { what = "rose" }, "You have no throws left!")
-		for _ = 1, 3 do yes(ann, "throw", { what = "rose" }) end; refuse(ann, "throw", { what = "rose" }, "That is enough for this one!")
-		t.equal({ Profiles.get(ann).extra.throws, box[ann].me.extra.throws }, { 2, 2 })
+		refuse(ann, "throw", { what = "tomato" }, "Only at a fake!")
 		stage("inspect", 3); say(ann, "real"); t.no(stamp().busted); go(LOT.FALL + 0.2)
 		yes(ann, "throw", { what = "tomato" }); yes(ben, "throw", { what = "tomato" }) -- it has fooled the room, and they may throw all the same
-		phase("Shop"); refuse(ann, "throw", { what = "rose" }, "late"); Config.SHOW.free = pause
+		phase("Shop"); refuse(ann, "throw", { what = "egg" }, "late"); Config.SHOW.free = pause
 	end)
 	scene("the seller has twelve sentences, her own effect and golden signs. Nobody sees the effect before the stamp", function()
 		local ann, ben = come("Ann"), come("Ben")

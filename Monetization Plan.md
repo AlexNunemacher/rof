@@ -10,7 +10,7 @@ Back to [[Game Plan]] · [[Inbox]] · Market → [[2026-12-23 Market Research - 
 ## 1. The short version
 - **We sell looks, show moments and Builder Coins** (your decision on 2026-12-28). Never answers or luck, and nothing that can be used for a bid.
 - Free to play. **Builder Coins** come from Robux and pay only for shop levels and tools. Bids, customers, stalls and snacks take only earned coins.
-- 15 things to buy at launch, from 29 to 999 Robux. Shop themes and a bundle follow in the first update.
+- 16 things to buy at launch, from 49 to 999 Robux. Shop themes and a bundle follow in the first update.
 - **Plan on about 0.3 Robux per visit, roughly $1,140 per million visits.** That is my estimate, not a promise.
 - **Why not plain coins?** Then a player could pay Robux to bid on things that may be fake. That is very close to gambling, and Roblox can take a game down for it. At least 13 of the 14 games I checked sell their in-game money, but none of them has an auction like ours. The estimate above is from before Builder Coins, so it is probably too low.
 - **Biggest open risk:** Roblox has not confirmed that an auction with hidden fakes is allowed. Ask now (section 6).
@@ -24,14 +24,18 @@ I compared about 900 items from 14 games.
 | Offer | Robux | Bought | What it does | Similar games charge |
 |---|---|---|---|---|
 | **Builder Coins** | 49, 149, 399, 999 | again and again | $2,000, $8,000, $30,000 or $100,000 for shop levels and tools | nearly all sell coins |
-| **Starter Pack** | 99 | once | $6,000 Builder Coins and 10 throws | |
+| **Starter Pack** | 99 | once | $8,000 Builder Coins | |
 | **2x Coins** | 249 | once | What customers pay at your shelves, and the reward for a fake caught at the counter or a stall, also comes a second time as Builder Coins. Not auction sales, or two friends could make coins out of nothing | 119-499 in 7 games |
 | **Big Back Room** | 99 | once | 20 more places in the back room | |
-| **Crowd Throws** | 29 for 5, 119 for 25 | again and again | Throw roses or confetti at a real item. Never at a player. Up to 3 per reveal. **At a fake everybody throws as much as they want, for free** | 29-129 for 5 (Dress To Impress) |
-| **Grand Opening Kit** | 49 | once | Glowing OPEN sign, star-shaped stamp, 5 Crowd Throws | 39-149 in 7 games, most often 49 |
+| **Speed Shoes** | 149 | once | You always run as fast as with ice cream (35% faster). Both together are not faster | |
+| **Rainbow Trail** | 79 | once | A rainbow flies behind you when you run | |
+| **Market Party** | 49 | again and again | 40 seconds of balloons and fireworks over the whole market, and everybody reads your name. It begins between two auctions | |
+| **Grand Opening Kit** | 49 | once | Glowing OPEN sign, star-shaped stamp | 39-149 in 7 games, most often 49 |
 | **Host a Show** | 59 | again and again | Your name over the stage. You pick the music and stage lights, never the lots | 59 (Thrift Off!) and 75 (Dress To Impress) to pick the next theme |
 | **Reveal Effects** (3) | 49, 79, 99 | once each | Your own stamp slam when your item is revealed, and a short one at your counter | No close match found |
 | **Gold Card** (VIP) | 299 | once | Gold sign, gold stamp and gold bids. One free show to host every week | 99-799 in 8 games, most often 399 |
+
+**Taken out on 2026-12-28: Crowd Throws** (your wish). Roses and confetti are gone. Tomatoes, eggs and pies fly only at fakes, for everybody and for free.
 
 **Taken out on 2026-12-26: Seller Lines** (49 Robux for 10 more sentences to say about your item). Roblox allows at most 12 ready-made sentences in a whole game, and we had 28 → [its rules](https://create.roblox.com/docs/chat/preset-system-guidelines). So now every seller has the same 12, for free.
 
@@ -60,8 +64,8 @@ I compared about 900 items from 14 games.
 ## 4. When each offer shows up
 | Moment | What appears |
 |---|---|
-| First visit | Nothing pops up, and the button **EXTRAS** is not there yet. Only the stand **THROW STUFF!** beside the yard opens the window (see [[Map]]). The Grand Opening Kit is already in it |
-| After the first auction | The button **EXTRAS** appears. Crowd Throws, Host a Show and the Gold Card join the window. The stand **THROW STUFF!** leads straight to its page SHOW. Everyone gets 3 free throws to try |
+| First visit | Nothing pops up, and the button **EXTRAS** is not there yet. Only the stand **SHOW TIME!** beside the yard opens the window (see [[Map]]). The Grand Opening Kit, Speed Shoes and Rainbow Trail are already in it |
+| After the first auction | The button **EXTRAS** appears. Market Party, Host a Show and the Gold Card join the window. The stand **SHOW TIME!** leads straight to its page SHOW |
 | After your first auction sale | The three Reveal Effects join the window |
 | From the second visit on | Grand Opening Kit card, shown once |
 | From the third visit on | Gold Card, shown once. Its free one-visit trial works as soon as you switch it on at Roblox (section 9) |
@@ -79,7 +83,7 @@ I compared about 900 items from 14 games.
 | Month 2 | **Private markets, 149 a month** | The auction there is practice only: say so before people pay. Roblox Plus members get them free, and Roblox pays you up to 100 Robux a month for each one who plays 60+ minutes in their own market. Never change the price: that cancels every subscription. **The game does not know private markets yet, so private servers stay switched off until this is built** |
 | Month 3 | **Season Pass, 299** | Looks and effects, with a free track. Only if people still play after 30 days |
 | 1,000+ daily players | **Collector's Club, $2.99 a month** | About $0.80 for a member's first month, then $1.14 a month. Needs new looks every month, so don't start early |
-| About 1 million visits a month | **Rewarded video** | Reward: 1 Crowd Throw, which must then be for sale on its own too. Never coins, never random. Roblox expected up to 3% of earnings at first, about $34 a month at this size |
+| About 1 million visits a month | **Rewarded video** | Reward: 1 Market Party. Never coins, never random. Roblox expected up to 3% of earnings at first, about $34 a month at this size |
 
 Add one new look a month, so fans always have something left to buy.
 
@@ -140,7 +144,7 @@ Your share after Roblox's cut, at $38 per 10,000 Robux. Players online: with vis
 
 - **Start by expecting the launch row.** That is less than one full server, and only players aged 16+ can join at first.
 - **Where the numbers come from:** Statroblox puts tycoons in the Top Earning chart at 1.19 Robux per visit, and other games at about half. I halved it again because we skip coins. That last step is a guess.
-- **What 0.3 takes:** for every 1,000 visits, about 4 packs of Crowd Throws, 2 hosted auctions, 1 Kit and 1 Reveal Effect, plus a Gold Card every 4,000 visits.
+- **What 0.3 takes:** for every 1,000 visits, about 3 Market Parties, 2 hosted auctions, 1 Kit and 1 Reveal Effect, plus a Gold Card every 4,000 visits.
 - **How big is that?** Own a Pawn Shop, a close rival, gets roughly 160,000 visits a month (measured for only a few minutes on 2026-12-23). Flip for Profit got 11 million in its first 32 days, so Big means a hit.
 - **Ads cost more than a visit earns.** While only players from 16 on may join, one play from an ad costs between $0.01 and $0.14 (five developers, autumn 2026), and one visit earns about $0.001. A player would have to come 7 to 120 times to pay it back. So ads can help to open the game for younger players, never to earn → [[Launch Plan]], part 6.
 - **First payout:** from 30,000 Robux ($114), so about 100,000 visits. Robux from your other games on the same account count too. You also need a confirmed email ([[Release Checklist]]) and a tax form.
@@ -157,7 +161,7 @@ Your share after Roblox's cut, at $38 per 10,000 Robux. Players online: with vis
 | Real items among the lots | About half | Under a third: raise the bonus for selling a real one ([[Game Plan]], section 6) |
 | Players who quit after buying a fake | Same as everyone else | Clearly higher: make losing softer |
 | Robux per visit | 0.3 | Under 0.15 after 10,000 visits: change the offers |
-| Buys per offer | Of 100 who open the window EXTRAS: 3 buy Throws or a show, 1 buys something else | No buys after it was opened 500 times: replace it |
+| Buys per offer | Of 100 who open the window EXTRAS: 3 buy a party or a show, 1 buys something else | No buys after it was opened 500 times: replace it |
 
 The first visit and coming back have their own page: [[Numbers to Watch]].
 
@@ -170,9 +174,9 @@ The first visit and coming back have their own page: [[Numbers to Watch]].
 - [x] Every purchase is given exactly once, even after a crash (2026-12-25, tested with made-up receipts, not with a real one yet)
 - [x] Trials and refunds are handled: the game checks who owns a pass right now (2026-12-25)
 - [x] Calm wording. No countdowns, no fake discounts (2026-12-25)
-- [ ] **The offers exist at Roblox:** 6 passes (2x Coins, Big Back Room, Star Shower, Thunder Slam, Fireworks, Gold Card) and 9 products (Starter Pack, four packs of Builder Coins, Grand Opening Kit, 5 Throws, 25 Throws, Host a Show). They can never be deleted, so this waits for your yes. Then their numbers go into `Config.OFFERS`. Names and prices stand in section 2, and all 15 pictures are ready in `Art/Roblox Page/Offers`
+- [ ] **The offers exist at Roblox:** 8 passes (2x Coins, Big Back Room, Speed Shoes, Rainbow Trail, Star Shower, Thunder Slam, Fireworks, Gold Card) and 8 products (Starter Pack, four packs of Builder Coins, Grand Opening Kit, Market Party, Host a Show). They can never be deleted, so this waits for your yes. Then their numbers go into `Config.OFFERS`. Names and prices stand in section 2, and all 16 pictures are ready in `Art/Roblox Page/Offers`
 - [ ] **You:** switch on the free trial of the Gold Card (Creator Hub, page of the pass). The game can handle it already. Only its card does not mention the trial yet
-- [ ] The 9 products stay **unlisted** in the Creator Hub, so only our own window sells them. Roblox's own shop would sell the Kit a second time (if that ever happens, it brings 10 throws instead)
+- [ ] The 8 products stay **unlisted** in the Creator Hub, so only our own window sells them. Roblox's own shop would sell the Kit a second time (if that ever happens, it brings a show to host instead)
 - [ ] **You:** keep private servers switched off (Creator Hub) until private markets are built (section 5)
 - [ ] One test purchase of a pass and of a product in the private game (in Studio they cost nothing)
 - [ ] Nothing people paid for gets weaker later without telling them

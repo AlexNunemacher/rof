@@ -12,7 +12,9 @@ return function(t)
 	Net.handle("stand", {}, function() return may end)
 	Net.handle("go", { to = "word" }, function() return true end)
 	Net.handle("tut", { act = "word" }, function() return true end)
-	local d = Device.new(t, { screens = { "Open", "Settings" } })
+	local sold = true
+	Net.handle("tool", { id = "word" }, function() if not sold then return false, "Not enough coins!" end return true end)
+	local d = Device.new(t, { screens = { "Open", "Settings", "Tools" } })
 	local Ui, State, Screens, press, soon, wishes = d.Ui, d.State, d.Screens, d.press, d.soon, d.wishes
 	local Open, Hud, walls = Screens.get("Open"), require(Client.Hud), Walls.new(d)
 	local parts = Open.parts
@@ -36,8 +38,9 @@ return function(t)
 	local function cross() return d.buttons[Screens.cross()] end
 	local function papers() local n = 0; for _, x in Ui.home.OpenScreen.Root:GetChildren() do if x.Name == "Confetti" then n += 1 end end return n end
 	local function closed(note) soon(function() return Screens.now == nil end, note); t.equal(wishes("tut"), { { act = "open" } }, note) end
-	local function again(phase) -- a quiet market day, nothing on the screen
-		Screens.close()
+	local function has(tools, coins) State.me.tools, State.me.coins, State.me.build = tools, coins or 600, 0 end
+	local function again(phase) -- a quiet market day, nothing on the screen. He has a tool already, so there is no second page
+		Screens.close(); has({ scale = true })
 		day += 1; State.set("day", day); State.set("lot", nil); State.set("lotMe", nil); State.set("phase", phase or "Shop"); workspace:SetAttribute("NextAuction", State.now() + 200)
 		may, far, others, d.slow = true, false, false, false
 		task.wait(); d.quiet(); table.clear(heard); table.clear(flown)
@@ -99,6 +102,26 @@ return function(t)
 		others = true; workspace:SetAttribute("NextAuction", State.now() - 20); State.set("phase", "Results"); soon(function() return reads(ALONE) end, "nobody knows yet when the next one begins")
 		State.set("phase", "Shop"); workspace:SetAttribute("Waits", true); t.no(truth(), "only beginners, two or eight of them: the clock stands still"); workspace:SetAttribute("Waits", nil); t.ok(truth())
 	end)
+	local function page() return reads("YOUR FIRST TOOL!") end
+	t.test("his first tool: it is offered once, after the first page, and then he gets where he wanted to go", function()
+		again(); has({}); far = true; comes({ gift = 100 }); t.no(page()); task.wait(EARLY); press(parts.main); t.ok(page()); t.equal(Screens.now, "Open"); t.equal(wishes("tut"), {}); t.equal(chosen, parts.buy)
+		for _, text in { "SCALE", "BUY $150", "ALL TOOLS", "NOT NOW", "wrong weight" } do t.ok(reads(text), text) end; t.no(reads("+$100"))
+		press(parts.buy); press(parts.no); t.equal({ Screens.now, #wishes("tool") }, { "Open", 0 }, "a second tap was meant for the first page"); task.wait(EARLY)
+		press(parts.buy); closed("bought"); t.equal(wishes("tool"), { { id = "scale" } }); t.equal(wishes("go"), { { to = "shop" } }); t.ok(d.said("Scale is yours"))
+		again(); has({}); comes(); task.wait(EARLY); press(parts.main); task.wait(EARLY); press(parts.no); closed("not now"); t.equal({ #wishes("tool"), #wishes("go") }, { 0, 0 })
+		again(); has({}); far = true; comes(); task.wait(EARLY); press(parts.main); task.wait(EARLY); press(cross()); closed("the cross"); t.equal(#wishes("go"), 0)
+		again(); has({}); comes(); task.wait(EARLY); press(parts.main); task.wait(EARLY); press(parts.all); soon(function() return #wishes("tut") == 1 end); t.equal(Screens.now, "Tools")
+	end)
+	t.test("no tool is offered to somebody who has one or cannot pay it, and the shop may say no", function()
+		again(); has({}, 149); comes(); task.wait(EARLY); press(parts.main); closed("too dear")
+		again(); has({}, 100); State.me.build = 50; comes(); task.wait(EARLY); press(parts.main); t.ok(page(), "Builder Coins pay for it too")
+		sold = false; task.wait(EARLY); press(parts.buy); task.wait(0.2); t.ok(page()); t.ok(parts.buy.on); t.equal(wishes("tut"), {}); sold = true; press(parts.no); closed("then not")
+	end)
+	t.test("the auction waits behind the tool, and when it is over he comes home", function()
+		again("Bell"); has({}); comes(); task.wait(EARLY); press(parts.main); t.ok(page()); t.equal(#wishes("stand"), 0); task.wait(EARLY); press(parts.no); closed("he goes there"); t.equal(#wishes("stand"), 1)
+		again("Bell"); has({}); far = true; comes(); task.wait(EARLY); press(parts.main); task.wait(EARLY); State.set("phase", "Shop"); t.ok(page()); press(parts.no); closed("home"); t.equal({ #wishes("stand"), wishes("go") }, { 0, { { to = "shop" } } })
+		again("Bell"); has({}); may = false; comes(); task.wait(EARLY); press(parts.main); task.wait(EARLY); press(parts.no); task.wait(0.2); t.equal(Screens.now, "Open"); t.no(page()); t.ok(parts.main.on, "the stage says no: the first page again")
+	end)
 	t.test("on every screen: all of it can be read and pressed", function()
 		function Ui.pop() end
 		local bad = {}
@@ -107,6 +130,7 @@ return function(t)
 			comes({ gift = 100, party = true }); task.wait(); task.wait(); walls.tidy("Open", name .. ", after the lesson", bad); Screens.close()
 			again(); others = true; comes(); task.wait(); task.wait(); walls.tidy("Open", name .. ", with others", bad); Screens.close()
 			again("Bell"); comes({ gift = 100 }); task.wait(); task.wait(); walls.tidy("Open", name .. ", the bell rings", bad); Screens.close()
+			again(); has({}); comes(); task.wait(EARLY); press(parts.main); task.wait(); task.wait(); t.ok(page()); walls.tidy("Open", name .. ", the tool", bad); Screens.close()
 		end
 		t.equal(bad, {})
 	end)

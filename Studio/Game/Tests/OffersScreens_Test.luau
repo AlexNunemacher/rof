@@ -41,7 +41,7 @@ return function(t)
 	local function word(id) return parts[id].label.Text end
 	local function rows() -- the offers that stand on this page
 		local out = {}
-		for _, q in Config.OFFERS do if Ui.seen(Ui.home.OffersScreen.Root.Panel.Body.Pages[q.page][q.id]) then table.insert(out, q.id) end end
+		for _, q in Config.OFFERS do if Ui.seen(Ui.home.OffersScreen.Root.Panel.Body.Pages[q.page]:FindFirstChild(q.id, true)) then table.insert(out, q.id) end end
 		return out
 	end
 	local function wishes() -- without "open", that one comes every time
@@ -54,27 +54,32 @@ return function(t)
 	t.test("nothing is for sale yet: SOON! with the planned price, and Roblox is not asked", function()
 		sell(false)
 		open("Offers", "looks")
-		t.equal(rows(), { "kit" }); t.equal(word("kit"), "SOON!"); t.ok(reads(" " .. list.kit.robux)); t.ok(reads("Nothing here helps you win!"))
+		t.equal(rows(), { "kit", "trail" }); t.equal(word("kit"), "SOON!"); t.ok(reads(" " .. list.kit.robux)); t.ok(reads("Nothing here helps you win!"))
 		press(parts.kit); t.ok(said("This comes soon!")); t.equal(wishes(), {}); t.equal(prompts, {}); t.equal(looked, {})
 		t.equal(#d.wishes("offer"), 1, "the server knows that he looks at the list")
 		sell(true)
 	end)
 	t.test("the page COINS: what he has, what it is for, and a pack that arrives", function()
-		open("Offers", "coins"); t.equal(rows(), { "starter", "double", "bigback", "coins1", "coins2", "coins3", "coins4" }); t.ok(reads("never for bids"))
-		t.equal(#State.me.extra.show, 8)
+		open("Offers", "coins"); t.equal(rows(), { "coins1", "coins2", "coins3", "coins4", "starter", "double", "bigback", "shoes" }); t.ok(reads("never for bids"))
+		local packs = Ui.home.OffersScreen.Root.Panel.Body.Pages.coins
+		for i = 2, 4 do -- the four packs stand side by side
+			local a, b = packs:FindFirstChild("coins" .. i - 1, true), packs:FindFirstChild("coins" .. i, true)
+			t.near(a.AbsolutePosition.Y, b.AbsolutePosition.Y, 1); t.ok(a.AbsolutePosition.X + a.AbsoluteSize.X <= b.AbsolutePosition.X, "one beside the other")
+		end
+		t.equal(#State.me.extra.show, 10)
 		local n = State.me.build or 0; pay("coins1"); soon(function() return State.me.build == n + list.coins1.build end); soon(function() return reads("You have " .. "$") and reads("Builder Coins for") end)
 		pay("starter"); soon(function() return word("starter") ~= "SOON!" and extra().owns.starter end)
 		t.no(Ui.seen(parts.starter.gui), "only once")
-		require(Server.Profiles).get(me).extra.throws = 0; require(Server.Profiles).get(me).extra.starter = nil
+		require(Server.Profiles).get(me).extra.starter = nil
 	end)
 	t.test("he sees more after his first auction, and all of it after his first sale", function()
 		open("Offers", "show"); t.equal(rows(), {}); t.ok(reads("Come to your first auction"))
 		Bus.fire("night", me, 1)
-		soon(function() return #rows() == 3 end); t.equal(rows(), { "throws5", "throws25", "host" }); t.no(reads("Come to your first auction")); t.ok(reads("You have " .. SHOW.gift .. "."))
-		press(parts.looks); t.equal(rows(), { "kit", "gold" })
+		soon(function() return #rows() == 2 end); t.equal(rows(), { "party", "host" }); t.no(reads("Come to your first auction"))
+		press(parts.looks); t.equal(rows(), { "kit", "trail", "gold" })
 		Bus.fire("sold", me, { id = "boltbot" }, 90, "auction")
-		soon(function() return #rows() == 5 end); t.equal(rows(), { "kit", "stars", "thunder", "fireworks", "gold" })
-		press(parts.show); t.equal(rows(), { "throws5", "throws25", "host" })
+		soon(function() return #rows() == 6 end); t.equal(rows(), { "kit", "trail", "stars", "thunder", "fireworks", "gold" })
+		press(parts.show); t.equal(rows(), { "party", "host" })
 	end)
 	t.test("the prices come from Roblox, once. What Roblox does not sell stays SOON!", function()
 		table.clear(looked)
@@ -100,7 +105,7 @@ return function(t)
 		Extras.closed(asset.gold, true); press(parts.gold); t.equal(prompts, { "kit" }, "the window of another one")
 		Extras.closed(asset.kit, false); press(parts.kit); t.equal(prompts, { "kit", "kit" })
 		pay("kit"); Extras.closed(asset.kit, true)
-		soon(function() return word("kit") == "ON" end); t.equal(extra().look, { stamp = "kit" }); t.equal(extra().throws, SHOW.gift + 5)
+		soon(function() return word("kit") == "ON" end); t.equal(extra().look, { stamp = "kit" })
 		t.ok(Live.shop(Shops.plot(me)):GetAttribute("Open"))
 		quiet(); press(parts.kit); t.equal(prompts, { "kit", "kit" }); t.equal(wishes(), { { act = "wear", id = "kit" } })
 		soon(function() return word("kit") == "OFF" end); press(parts.kit); soon(function() return word("kit") == "ON" end)
@@ -108,22 +113,22 @@ return function(t)
 	t.test("paid, but it is not here yet: the button waits, so nobody pays twice", function()
 		quiet(); table.clear(prompts)
 		open("Offers", "show")
-		local n, price = extra().throws, word("throws5")
-		press(parts.throws5); Extras.closed(asset.throws5, true); t.equal(word("throws5"), "COMING!")
-		press(parts.throws5); press(parts.throws25); t.equal(prompts, { "throws5" }); t.ok(said("It is on its way!"))
-		Screens.close(); open("Offers", "show"); press(parts.throws5); t.equal(prompts, { "throws5" }, "also when he opens this window again")
-		pay("throws5"); soon(function() return word("throws5") == price end); t.equal(extra().throws, n + 5); t.equal(chosen, parts.throws5, "a controller goes on where it was")
-		fast(true); press(parts.throws5); Extras.closed(asset.throws5, true); soon(function() return word("throws5") == price end, "it never comes: he can press again after a while")
-		fast(false); press(parts.throws5); Extras.closed(asset.throws5, false); t.equal(word("throws5"), price); t.equal(#prompts, 3); t.equal(extra().throws, n + 5)
+		local n, price = extra().parties, word("party")
+		press(parts.party); Extras.closed(asset.party, true); t.equal(word("party"), "COMING!")
+		press(parts.party); t.equal(prompts, { "party" }); t.ok(said("It is on its way!"))
+		Screens.close(); open("Offers", "show"); press(parts.party); t.equal(prompts, { "party" }, "also when he opens this window again")
+		pay("party"); soon(function() return word("party") == price end); t.equal(extra().parties, n + 1); t.equal(chosen, parts.party, "a controller goes on where it was")
+		fast(true); press(parts.party); Extras.closed(asset.party, true); soon(function() return word("party") == price end, "it never comes: he can press again after a while")
+		fast(false); press(parts.party); Extras.closed(asset.party, false); t.equal(word("party"), price); t.equal(#prompts, 3); t.equal(extra().parties, n + 1)
 	end)
 	t.test("the server says no, or the window of Roblox does not open: he can try again", function()
 		quiet(); table.clear(prompts)
 		open("Offers", "show")
 		local prompt = Extras.prompt
 		function Extras.prompt() error("no window") end
-		press(parts.throws5); press(parts.throws25); t.equal(#wishes(), 2)
+		press(parts.party); press(parts.party); t.equal(#wishes(), 2)
 		Extras.prompt = prompt
-		press(parts.throws5); t.equal(prompts, { "throws5" }); Extras.closed(asset.throws5, false)
+		press(parts.party); t.equal(prompts, { "party" }); Extras.closed(asset.party, false)
 	end)
 	t.test("two effects: only one is on", function()
 		open("Offers", "looks")
@@ -168,7 +173,7 @@ return function(t)
 		press(parts.music_happy); t.equal(wishes(), { { act = "host", music = "happy", lights = "party" } })
 		local show = Offers.begin({ [me] = true }); t.equal({ show.music, show.lights }, { "happy", "party" })
 		soon(function() return word("turn") ~= "IN LINE!" end); t.equal(extra().hosts, 0)
-		press(parts.back); t.equal(rows(), { "throws5", "throws25", "host" }); t.equal(heard[#heard], "nothing"); t.equal(chosen, parts.throws5)
+		press(parts.back); t.equal(rows(), { "party", "host" }); t.equal(heard[#heard], "nothing"); t.equal(chosen, parts.party)
 	end)
 	t.test("he has a show already: he takes his turn without paying", function()
 		pay("host"); table.clear(prompts)
@@ -215,13 +220,13 @@ return function(t)
 		t.ok(reads(string.upper(list.gold.name))); t.ok(reads(list.gold.text)); t.equal(wishes(), { { act = "seen" } })
 		press(Card.parts.view); press(Card.parts.no); t.equal(Screens.now, "Card", "these were meant for something else, the card has come by itself")
 		soon(function() return extra().card == nil end)
-		task.wait(0.65); press(Card.parts.view); t.equal(Screens.now, "Offers"); t.equal(rows(), { "kit", "stars", "thunder", "fireworks", "gold" })
+		task.wait(0.65); press(Card.parts.view); t.equal(Screens.now, "Offers"); t.equal(rows(), { "kit", "trail", "stars", "thunder", "fireworks", "gold" })
 		soon(function() return chosen == parts.gold end, "a controller stands on the offer of the card, not on the first one of the list")
 		Screens.close()
 		Profiles.leave(me); day += SHOW.visit + 1; Profiles.enter(me); task.wait(0.1); t.equal(extra().card, nil, "never again")
 	end)
 	t.test("the card stays away when the auction was not good for him, and when something bad comes in between", function()
-		Profiles.tell(me, { extra = { throws = 0, hosts = 0, owns = {}, show = {}, look = {}, waits = 0, card = "gold" } })
+		Profiles.tell(me, { extra = { parties = 0, hosts = 0, owns = {}, show = {}, look = {}, waits = 0, card = "gold" } })
 		fast(true)
 		open("Offers", "looks"); quiet() -- as long as he looks at something else the card waits, so there is time to ask
 		local function after(want, note, ...) night(...); task.wait(0.25); t.equal(#turns, want, note); return turns[1] end
@@ -232,8 +237,8 @@ return function(t)
 		State.set("phase", "Bell"); State.set("lotMe", { run = "big", n = 1, right = true }); State.set("lot", { run = "big", n = 2, stage = "reveal", truth = "real" }); Net.send(me, "results", {}); task.wait(0.25); t.equal(#turns, 0, "the news for him was about another thing")
 		for note, q in { ["right"] = RIGHT, ["he has bought a real one"] = { { won = true }, { truth = "real", price = 300 } }, ["his fake was sold"] = { { mine = true }, { truth = "fake", price = 90 } } } do t.ok(after(1, note, q).still(), note) end
 		for note, fn in { ["something hurts"] = function() State.say("Your fake was caught!", "bad") end, ["a customer brings it back"] = function() Net.send(me, "back", { id = "boltbot", price = 90 }) end, ["the next auction"] = function() State.set("phase", "Bell") end,
-			["it is his already"] = function() Profiles.tell(me, { extra = { throws = 0, hosts = 0, owns = {}, show = {}, look = {}, waits = 0 } }) end } do
-			Profiles.tell(me, { extra = { throws = 0, hosts = 0, owns = {}, show = {}, look = {}, waits = 0, card = "gold" } })
+			["it is his already"] = function() Profiles.tell(me, { extra = { parties = 0, hosts = 0, owns = {}, show = {}, look = {}, waits = 0 } }) end } do
+			Profiles.tell(me, { extra = { parties = 0, hosts = 0, owns = {}, show = {}, look = {}, waits = 0, card = "gold" } })
 			local q = after(1, note, RIGHT); t.ok(q.still(), note)
 			State.say("Nice!", "good"); t.ok(q.still(), "that does no harm")
 			fn(); t.no(q.still(), note)
@@ -245,15 +250,15 @@ return function(t)
 
 	task.wait(0.4) -- the last window has shrunk away
 	function Ui.show(x, is) x.Visible = is end -- from here on without the little jump: only the finished window can be measured
-	local all, off = {}, { throws = 0, hosts = 0, owns = {}, show = {}, look = {}, waits = 0 }
+	local all, off = {}, { parties = 0, hosts = 0, owns = {}, show = {}, look = {}, waits = 0 }
 	for i, q in Config.OFFERS do all[i] = q.id end
-	local rich = { throws = 1234, hosts = 2, owns = { kit = true, gold = true, stars = true, thunder = true, fireworks = true }, show = all, look = { stamp = "gold", fx = "thunder" }, waits = 7 }
+	local rich = { parties = 12, hosts = 2, owns = { kit = true, gold = true, stars = true, thunder = true, fireworks = true }, show = all, look = { stamp = "gold", fx = "thunder" }, waits = 7 }
 	local function with(v, o) v = table.clone(v); for k, x in o do v[k] = x end return v end
 	for name, size in Walls.sizes do
 		t.test("everything can be read and pressed on " .. name, function()
 			local bad = {}
 			walls.screen(size)
-			for note, q in { ["first day"] = { off, 1, true }, ["for sale"] = { with(off, { show = all }), 1, true }, ["soon"] = { with(off, { show = all, throws = 3 }), 1, false }, ["everything"] = { rich, 8, true },
+			for note, q in { ["first day"] = { off, 1, true }, ["for sale"] = { with(off, { show = all }), 1, true }, ["soon"] = { with(off, { show = all, parties = 3 }), 1, false }, ["everything"] = { rich, 8, true },
 				["in line"] = { with(rich, { turn = 1 }), 8, true }, ["a trial"] = { with(rich, { trial = { gold = true, stars = true } }), 8, true }, ["far in line"] = { with(off, { show = all, turn = 12, waits = 12 }), 8, true }, ["a long line"] = { with(off, { show = all, waits = 12 }), 8, true } } do
 				people = q[2]
 				sell(q[3])

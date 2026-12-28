@@ -79,7 +79,7 @@ function Profiles.new()
 		tut = 0, first = { lot = 0, gift = false, open = false, guests = 0, believed = false }, hints = {}, -- the first day, one thing after the other (Tutorial)
 		card = { marks = {}, full = 0 }, -- Fake of the Day (Daily)
 		buys = {}, news = {}, lost = {}, joined = Profiles.time(),
-		extra = { build = 0, throws = 0, hosts = 0, visits = 0, nights = 0, sales = 0, look = {}, seen = {}, paid = {} }, -- what costs Robux, and when he may see it (Offers)
+		extra = { build = 0, parties = 0, partied = 0, hosts = 0, visits = 0, nights = 0, sales = 0, look = {}, seen = {}, paid = {} }, -- what costs Robux, and when he may see it (Offers)
 	}
 end
 

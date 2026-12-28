@@ -94,13 +94,13 @@ local function price(id) -- never waits
 	end
 	return prices[id]
 end
-local function extras(live) -- the stand THROW STUFF!
+local function extras(live) -- the stand SHOW TIME!
 	local stand, me = at("Boards", "Auction extras"), State.me.extra
 	if not stand then return end
 	local host = live.Boards:GetAttribute("Host")
 	write(stand:FindFirstChild("NextHost", true), "NEXT HOST: " .. (host and string.upper(host) or "YOU?"))
 	write(stand:FindFirstChild("HostState", true), me and me.hosts > 0 and "YOURS!" or price("host") or "SOON!")
-	write(stand:FindFirstChild("ThrowOffer", true), me and me.throws > 0 and "YOU HAVE " .. me.throws or price("throws5") and "5 FOR " .. price("throws5") or "SOON!")
+	write(stand:FindFirstChild("PartyOffer", true), "PARTY: " .. (price("party") or "SOON!"))
 end
 local SHOW = { Richest = Rules.short, Bluff = Rules.commas, Collectors = Rules.commas, Eyes = Rules.commas }
 local MARKS = { "teal", "pink", "orange", "blue", "gold" }

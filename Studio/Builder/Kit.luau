@@ -401,7 +401,7 @@ function Kit.priceTag(b, x, y0, z, w, h, size)
 end
 
 -- the yellow sign SOON! for a thing that gets its job with an update. cf = its middle, k = how big (1 = 2.2 wide)
--- name = only where the game writes something else into it (the price at THROW STUFF!)
+-- name = only where the game writes something else into it (the price at SHOW TIME!)
 function Kit.soon(b, cf, k, name)
 	local s = b:sub("Soon", cf)
 	s:box(0, -0.5 * k, 0, 2.2 * k, k, 0.2, C.yellow, "Smooth", { solid = false, shadow = false })

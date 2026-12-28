@@ -4,7 +4,7 @@
 	Boards.guide(parent, cf)
 	Boards.map(parent, cf)             the market from above
 	Boards.wanted(parent, cf)          what collectors look for. It gets its job with the first update: until then SOON! hangs on it, and it stands beside the gate
-	Boards.extras(parent, cf)          THROW STUFF!: roses, confetti and tomatoes for the auction, and "be the host"
+	Boards.extras(parent, cf)          SHOW TIME!: "be the host", and a party for the whole market
 	Boards.tonight(parent, cf)         NEXT 5 ITEMS: what the next auction sells, four things of the players and the special item of the market
 	Boards.buildAll(parent)            all nine at their places from Layout
 	Boards.build(parent, originCF)     test sheet, all nine next to each other
@@ -15,7 +15,7 @@
 		wanted        models Poster1..Poster4 (attribute Item), each with a TextLabel "Reward". Marker WantedSpot = where a player stands to read it.
 		              The sign SOON! is the model Soon
 		guide, map    markers GuideSpot and MapSpot = where a player stands to read them
-		extras        models ThrowRose, ThrowConfetti, ThrowTomato (attribute Throw) = the three trays to click. Texts NextHost, and ThrowOffer and
+		extras        models TrayBalloons, TrayStars, TrayRockets on the counter. Texts NextHost, and PartyOffer and
 		              HostState = "SOON!" until the game can sell them. Marker ExtrasSpot
 		tonight       SurfaceGui "Lots" with Frames Lot1..Lot4, each with TextLabels Mark, Number, Item, Seller. Below them the golden Lot5 = the special item,
 		              with Number, Item (its level) and Seller. Marker TonightSpot
@@ -408,12 +408,12 @@ local function stand(b, title)
 end
 function Boards.extras(parent, cf)
 	local b = Kit.new("Auction extras", parent, cf)
-	stand(b, "THROW STUFF!")
-	-- a giant tomato that has just landed
-	b:ball(0, 14, 0, 3.2, C.red, "Smooth", SOFT)
-	for _, a in { 0, 45 } do b:part(CF(0, 15.55, 0) * ry(a), V(2, 0.3, 0.6), C.grassDark, "Smooth", DECO); b:part(CF(0, 15.55, 0) * ry(a + 90), V(2, 0.28, 0.6), C.grassDark, "Smooth", DECO) end
-	b:box(0, 15.6, 0, 0.4, 0.9, 0.4, C.grassDark, "Smooth", DECO)
-	for _, q in { { -2.2, 1.6 }, { 1.9, 2.2 }, { 2.7, 1.1 } } do b:box(q[1], 12.5, 0.4, q[2], 0.3, 1.4, C.fakeDark, "Smooth", DECO) end
+	stand(b, "SHOW TIME!")
+	-- a giant microphone
+	local mic = b:sub("Mic", CF(-0.9, 12.7, 0) * rz(-32))
+	for i = 0, 2 do mic:cyl(0, i * 0.8, 0, 1 + i * 0.22, 0.82, i == 2 and C.gold or C.sky, "Smooth", SOFT) end
+	mic:ball(0, 3.5, 0, 2.7, C.stoneDark, "Smooth", SOFT)
+	mic:cyl(0, 3.3, 0, 2.8, 0.4, C.gold, "Smooth", DECO)
 	-- the poster behind the counter
 	b:box(0, 4, -0.5, 9, 5.75, 1, C.gold, "Smooth", { solid = true })
 	b:box(0, 4.3, -0.3, 8.2, 5.2, 1, C.curtain, "Smooth", DECO)
@@ -426,35 +426,29 @@ function Boards.extras(parent, cf)
 	b:box(0, 0, 2, 8, 2, 3, C.royal, "Plain", CORE)
 	b:box(0, 2, 2, 8.6, 0.4, 3.6, C.gold, "Smooth", SOFT)
 	b:box(0, 0.2, 3.45, 7.4, 1.7, 0.3, C.ink, "Smooth", DECO)
-	b:text(CF(0, 1.05, 3.63), 7.2, 1.6, "SOON!", { color = C.gold, strokeW = 0.07, pad = 0.03, name = "ThrowOffer" })
+	b:text(CF(0, 1.05, 3.63), 7.2, 1.6, "PARTY: SOON!", { color = C.gold, strokeW = 0.07, pad = 0.03, name = "PartyOffer" })
 	-- three trays, tilted towards the customer
 	local function tray(name, x)
-		local s = b:sub("Throw" .. name, CF(x, 2.5, 2) * rx(14))
-		s.model:SetAttribute("Throw", string.lower(name))
+		local s = b:sub("Tray" .. name, CF(x, 2.5, 2) * rx(14))
 		s:box(0, 0, 0, 2.6, 0.8, 2.8, C.woodLight, "Smooth", { solid = false, name = "Tray" })
 		s:box(0, 0.75, 0, 2.2, 0.1, 2.4, C.woodDark, "Smooth", DECO)
 		return s
 	end
-	local r = tray("Rose", -2.8)
-	for i, q in { { -0.6, 0.5 }, { 0.6, 0.6 }, { 0, -0.1 }, { -0.7, -0.7 }, { 0.7, -0.6 } } do
-		r:box(q[1], 0.6, q[2], 0.25, 0.9, 0.25, C.grassDark, "Smooth", DECO)
-		r:part(CF(q[1], 1.7, q[2]) * ry(i * 25), V(0.85, 0.6, 0.85), i % 2 == 0 and C.pink or C.red, "Smooth", DECO)
-		r:part(CF(q[1], 1.95, q[2]) * ry(i * 25 + 45), V(0.5, 0.4, 0.5), i % 2 == 0 and C.red or C.pink, "Smooth", DECO)
+	local r = tray("Balloons", -2.8)
+	for i, q in { { -0.65, 2.1, 0.3, C.red }, { 0.65, 2.3, 0.2, C.sky }, { 0, 2.9, -0.4, C.yellow } } do
+		r:box(q[1], 0.8, q[3], 0.1, q[2] - 1.2, 0.1, C.white, "Smooth", DECO)
+		r:ball(q[1], q[2], q[3], 1.15, q[4], "Smooth", DECO)
 	end
-	local k = tray("Confetti", 0)
-	for i, x in { -0.55, 0.55 } do -- two party poppers: three rings each, wider and wider (as straight cups they looked like drinks)
-		local p = k:sub("Popper", CF(x, 0.75, 0.3) * rz(x * -30))
-		local A, B = i == 1 and C.teal or C.yellow, i == 1 and C.yellow or C.pink
-		for n = 0, 2 do p:cyl(0, n * 0.5, 0, 0.5 + n * 0.32, 0.52, n == 1 and B or A, "Smooth", DECO) end
-		p:cyl(0, 1.5, 0, 1.3, 0.14, C.white, "Smooth", DECO)
-	end
-	for i, q in { { -1.3, 2.7, 0 }, { -0.6, 3.1, 0.5 }, { 0.5, 2.8, 0.1 }, { 1.3, 2.9, 0.4 }, { 0, 3.4, -0.2 }, { -0.7, 0.9, -0.8 }, { 0.3, 0.9, -0.9 } } do
-		k:part(CF(q[1], q[2], q[3]) * CFrame.Angles(i, i * 2, i * 0.7), V(0.35, 0.35, 0.1), ({ C.pink, C.yellow, C.sky, C.real, C.orange })[i % 5 + 1], "Smooth", DECO)
-	end
-	local t = tray("Tomato", 2.8)
-	for _, q in { { -0.6, 1.2, 0.6 }, { 0.6, 1.2, 0.6 }, { -0.6, 1.2, -0.6 }, { 0.6, 1.2, -0.6 }, { 0, 1.95, 0 } } do
-		t:ball(q[1], q[2], q[3], 1.15, C.red, "Smooth", DECO)
-		t:box(q[1], q[2] + 0.5, q[3], 0.5, 0.15, 0.5, C.grassDark, "Smooth", DECO)
+	local k = tray("Stars", 0) -- a microphone of gold between two stars
+	k:cyl(0, 0.8, 0, 0.55, 1.1, C.gold, "Smooth", DECO)
+	k:ball(0, 2.3, 0, 1, C.stoneDark, "Smooth", DECO)
+	for _, x in { -0.8, 0.8 } do for _, a in { 0, 45 } do k:part(CF(x, 1.35, 0.3 + a / 900) * rz(a), V(0.7, 0.7, 0.35), C.yellow, "Smooth", DECO) end end
+	local t = tray("Rockets", 2.8)
+	for _, q in { { -0.65, 0.3, C.pink, C.yellow }, { 0, -0.2, C.sky, C.red }, { 0.65, 0.3, C.real, C.orange } } do
+		t:box(q[1], 0.8, q[2] - 0.3, 0.12, 1.1, 0.12, C.woodDark, "Smooth", DECO)
+		t:cyl(q[1], 1.1, q[2], 0.55, 1.2, q[3], "Smooth", DECO)
+		t:cyl(q[1], 2.3, q[2], 0.6, 0.25, q[4], "Smooth", DECO)
+		t:cyl(q[1], 2.55, q[2], 0.32, 0.3, q[4], "Smooth", DECO)
 	end
 	b:marker("ExtrasSpot", 0, 0.2, 7, 180)
 	return b

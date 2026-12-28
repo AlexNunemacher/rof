@@ -1,9 +1,9 @@
-# REAL OR FAKE - the pictures of the 6 passes, 9 products and 5 badges (512 x 512). Roblox shows them as a circle, so everything important lies inside it.
+# REAL OR FAKE - the pictures of the 8 passes, 8 products and 5 badges (512 x 512). Roblox shows them as a circle, so everything important lies inside it.
 #   python -I -B offer_pictures.py <folder with the big icons> <Art/Interface/Stud.png> <folder for the results> [name name ...]
-#   for example the results into Art/Roblox Page/Offers. The names are the ids in Config.OFFERS (kit, throws5, ...), nothing = all of them. About 40 seconds
+#   for example the results into Art/Roblox Page/Offers. The names are the ids in Config.OFFERS (kit, party, ...), nothing = all of them. About 40 seconds
 #   The badges need their names: b_open b_caught b_fooled b_card b_shop (Config.BADGES), into Art/Roblox Page/Badges
-# The big icons are our own: Art/Icons/make_icons.py with ICON_BIG=2 and ICON_FOLDER draws shop star rose confetti tomato box mic happy bolt spark goldcard stamp eye hammer glass cross crown coin bag gift.
-# The studs and the light are ours too, nothing is copied. Needs numpy (the Python of Blender has it), ffmpeg, and page_words.ps1 beside it for "x5" and "x25".
+# The big icons are our own: Art/Icons/make_icons.py with ICON_BIG=2 and ICON_FOLDER draws shop star balloon shoe rainbow icecream mic happy bolt spark goldcard stamp eye hammer glass cross crown coin bag gift.
+# The studs and the light are ours too, nothing is copied. Needs numpy (the Python of Blender has it), ffmpeg, and page_words.ps1 beside it for "2x" and "+20".
 import math, os, subprocess, sys
 import numpy as np
 
@@ -154,20 +154,20 @@ def kit():
     img = put(img, I("shop"), 0.5, 0.435, 0.60, glow=C["yellow"])
     img = put(img, I("stamp"), 0.285, 0.70, 0.29, -8)
     img = put(img, I("star"), 0.505, 0.765, 0.27, 6)
-    return put(img, I("rose"), 0.72, 0.695, 0.28, 10), C["gold"]
-def throws5():
-    img = ground(C["pink"], C["purple"], stud, 0.3)
-    img = put(img, I("confetti"), 0.655, 0.375, 0.42, 4)
-    img = put(img, I("rose"), 0.335, 0.385, 0.42, -10)
-    return put(img, I("tomato"), 0.385, 0.685, 0.31, -6), C["white"]
-def throws25():
-    img = ground(C["orange"], C["red"], stud, 0.34, C["yellow"])
-    img = put(img, I("confetti"), 0.665, 0.325, 0.30, -6)
-    img = put(img, I("rose"), 0.315, 0.335, 0.32, -16)
-    img = put(img, I("tomato"), 0.475, 0.255, 0.26, 4)
-    img = put(img, I("rose"), 0.57, 0.42, 0.24, 14)
-    img = put(img, I("tomato"), 0.40, 0.44, 0.22, -12)
-    return put(img, I("box"), 0.465, 0.615, 0.50, 0), C["gold"]
+    return put(img, I("star"), 0.72, 0.695, 0.24, 10), C["gold"]
+def shoes():
+    img = ground(C["orange"], C["red"], stud, 0.42, C["yellow"])
+    for y, l in ((0.33, 0.30), (0.50, 0.38), (0.67, 0.30)): img = streak(img, 0.46, y, -l, 0.0, 0.05, C["yellow"], 1.1)
+    return put(img, I("shoe"), 0.52, 0.50, 0.70, -8, glow=C["white"]), C["gold"]
+def trail():
+    img = ground(C["blue"], C["royal"], stud, 0.34)
+    img = put(img, I("star"), 0.27, 0.32, 0.17, -14); img = put(img, I("star"), 0.75, 0.29, 0.14, 12)
+    return put(img, I("rainbow"), 0.50, 0.53, 0.72, 0, glow=C["white"]), C["white"]
+def party():
+    img = ground(C["purple"], C["navy"], stud, 0)
+    img = burst(img, 0.30, 0.30, 0.13, C["teal"], 10, 0.1); img = burst(img, 0.73, 0.29, 0.13, C["yellow"], 10, 0.3)
+    img = put(img, I("balloon"), 0.31, 0.56, 0.40, -14); img = put(img, I("balloon"), 0.69, 0.56, 0.40, 14)
+    return put(img, I("balloon"), 0.50, 0.50, 0.56, 6, glow=C["yellow"]), C["gold"]
 def host():
     img = ground(C["royal"], C["navy"], stud, 0)
     img = beam(img, 0.10, 26, C["pink"], 0.55); img = beam(img, 0.90, -26, C["yellow"], 0.55)
@@ -219,7 +219,7 @@ def starter():
     img = ground(C["blue"], C["purple"], stud, 0.4, C["yellow"])
     img = put(img, I("gift"), 0.50, 0.43, 0.58, 0, glow=C["yellow"])
     img = pile(img, [(0.29, 0.66, 0.29, -10)])
-    return put(img, I("rose"), 0.72, 0.65, 0.29, 10), C["gold"]
+    return put(img, I("coin"), 0.72, 0.66, 0.29, 10), C["gold"]
 def double():
     img = ground(C["orange"], C["red"], stud, 0.42, C["yellow"])
     return pile(img, [(0.365, 0.40, 0.44, -8), (0.635, 0.40, 0.44, 8)]), C["gold"]
@@ -258,12 +258,12 @@ def b_shop():
     return put(img, I("crown"), 0.5, 0.275, 0.33, 0), C["gold"]
 
 
-ALL = dict(kit=kit, throws5=throws5, throws25=throws25, host=host, stars=stars, thunder=thunder, fireworks=fireworks, gold=gold,
+ALL = dict(kit=kit, shoes=shoes, trail=trail, party=party, host=host, stars=stars, thunder=thunder, fireworks=fireworks, gold=gold,
            coins1=coins1, coins2=coins2, coins3=coins3, coins4=coins4, starter=starter, double=double, bigback=bigback)
 BADGES = dict(b_open=b_open, b_caught=b_caught, b_fooled=b_fooled, b_card=b_card, b_shop=b_shop)
-WORDS = dict(throws5=("x5", 0.70, 0.695), throws25=("x25", 0.665, 0.765), double=("2x", 0.5, 0.71), bigback=("+20", 0.5, 0.74),
+WORDS = dict(double=("2x", 0.5, 0.71), bigback=("+20", 0.5, 0.74),
              coins1=("2,000", 0.5, 0.75), coins2=("8,000", 0.5, 0.75), coins3=("30,000", 0.5, 0.75), coins4=("100,000", 0.5, 0.75)) # the word and where its middle lies
-NAMES = dict(kit="Grand Opening Kit", throws5="5 Throws", throws25="25 Throws", host="Host a Show", stars="Star Shower",
+NAMES = dict(kit="Grand Opening Kit", shoes="Speed Shoes", trail="Rainbow Trail", party="Market Party", host="Host a Show", stars="Star Shower",
              thunder="Thunder Slam", fireworks="Fireworks", gold="Gold Card", coins1="2000 Builder Coins", coins2="8000 Builder Coins", coins3="30000 Builder Coins", coins4="100000 Builder Coins",
              starter="Starter Pack", double="2x Coins", bigback="Big Back Room", b_open="My Own Shop", b_caught="Sharp Eyes", b_fooled="Fooled You", b_card="Golden Eye", b_shop="The Gallery")
 HERE = os.path.dirname(os.path.abspath(__file__))

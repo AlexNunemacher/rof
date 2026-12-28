@@ -448,7 +448,7 @@ function Stage.yard(parent, origin)
 	-- one row of benches far behind the stands: between them the bidders and their cameras have room
 	for _, s in { -1, 1 } do for i = 1, 3 do b:sub("Bench", Layout.bench(s, i)):bench(0, 0, 0, 0, C.woodLight) end end
 	-- at the start of the carpet two words on the ground point at the stands beside the yard
-	for _, q in { { -1, "THROW STUFF" }, { 1, "NEXT ITEMS" } } do
+	for _, q in { { -1, "SHOW TIME" }, { 1, "NEXT ITEMS" } } do
 		local x = q[1] * 20
 		b:text(CFrame.new(x, 0.16, 66) * CFrame.Angles(-math.pi / 2, 0, 0), 13, 2.6, q[2], { color = PURPLE, stroke = false, pad = 0, dist = 90, name = "FloorWord" })
 		for _, a in { -1, 1 } do -- an arrow head out of two bars

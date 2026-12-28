@@ -47,10 +47,9 @@ return function(t)
 	end
 	local function buttons() local out = {}; for _, what in SHOW.throws do if Ui.seen(parts[what] and parts[what].gui or Throws.parts[what].gui) then table.insert(out, what) end end return out end
 	local function reads(text) return d.reads("Auction", text) end
-	local extra = { throws = 0, hosts = 0, owns = {}, show = {}, look = {}, waits = 0, nights = 1 }
-	local function has(what, k) extra[what] = k; Profiles.tell(me, { extra = extra }) end -- throws, or nights: so many real auctions he has seen until the end
-	local function throws(k) has("throws", k) end
-	throws(0)
+	local extra = { parties = 0, hosts = 0, owns = {}, show = {}, look = {}, waits = 0, nights = 1 }
+	local function has(what, k) extra[what] = k; Profiles.tell(me, { extra = extra }) end -- nights: so many real auctions he has seen until the end
+	has("parties", 0)
 	local function part(...) local x = Ui.home.AuctionScreen.Root; for _, name in { ... } do x = x[name] end return x end
 	local function sees(...) return Ui.seen(part(...)) end
 	local TRUTH = { stage = "reveal", said = {}, fooled = 0, caught = 0 }
@@ -297,7 +296,7 @@ return function(t)
 			item("bid", false, HOST, { call = "real" }); t.equal({ reads("You can spend"), Ui.seen(parts.more.gui), Ui.seen(parts.tools.scale.gui), reads("tests left"), reads("came by ship") }, { all, all, all, all, all }, note); t.ok(Ui.seen(parts.bid.gui)); t.ok(Ui.seen(parts.skip.gui))
 			stamp({ truth = "real" }, { call = "real", right = true, row = 2, next = 40 }); soon(function() return reads("YOU WERE RIGHT!") end, note, 5); t.equal({ reads("in a row"), reads("Next one") }, { all, all }, note)
 		end
-		extra = nil; Profiles.tell(me, { extra = false }); t.ok(Auction.simple(), "he has just come"); extra = { throws = 0, hosts = 0, owns = {}, show = {}, look = {}, waits = 0, nights = 1 }; has("nights", 1)
+		extra = nil; Profiles.tell(me, { extra = false }); t.ok(Auction.simple(), "he has just come"); extra = { parties = 0, hosts = 0, owns = {}, show = {}, look = {}, waits = 0, nights = 1 }; has("nights", 1)
 	end)
 	t.test("the small auction: PRACTICE, and nobody hurries him", function()
 		local function small(stage, own, i, of, line) item(stage, own, { run = "practice", n = i, of = of, seller = own and "Ann", line = line, ends = State.now() + 2.5 }, own and { lines = three }) end
@@ -455,27 +454,12 @@ return function(t)
 		shows("it is real", { truth = "real" }, {}); shows("Factory Error", { truth = "odd", flaws = { count = "Only 5 big rivets" } }, {}); shows("nobody has said it", { truth = "fake", tier = "Good" }, {})
 		new("inspect", false); t.no(sees("Why"), "the next item"); t.no(d.secret)
 	end)
-	t.test("without throws nobody is asked for anything", function()
-		throws(0)
-		new("inspect", false); stamp({ truth = "real" })
-		soon(function() return reads("IT IS REAL!") end); t.equal(buttons(), {})
-	end)
-	t.test("three throws for a real item, and as many as he wants for a fake", function()
-		throws(5); quiet()
-		new("inspect", false); t.equal(buttons(), {}); stamp({ truth = "real" }); t.equal(buttons(), {}, "the big stamp falls first")
-		soon(function() return #buttons() > 0 end); t.equal(buttons(), { "rose", "confetti" }); t.ok(reads("You have 5"))
-		press(Throws.parts.rose); press(Throws.parts.confetti); press(Throws.parts.rose); press(Throws.parts.rose)
-		t.equal(wishes("throw"), { { what = "rose" }, { what = "confetti" }, { what = "rose" } }); t.ok(said("That is enough for this one!"))
-		throws(2); t.ok(reads("You have 2"))
-		new("inspect", false); soon(function() return #buttons() == 0 end, "the next item comes")
-		stamp({ truth = "fake", tier = "Lazy", busted = true, flaws = { count = "Only 5 big rivets" } })
-		soon(function() return #buttons() > 0 end); t.equal(buttons(), { "rose", "confetti", "tomato" })
-		t.ok(reads("THROW ALL YOU WANT!")); quiet()
-		for _ = 1, 8 do press(Throws.parts.tomato); task.wait(0.2) end; t.equal(#wishes("throw"), 8)
-		throws(0); t.no(reads("You have 0")); press(Throws.parts.rose); t.equal(#wishes("throw"), 9, "it costs nothing")
-		new("inspect", false); soon(function() return #buttons() == 0 end); stamp({ truth = "fake", tier = "Good", busted = false }); soon(function() return #buttons() == 3 end, "also without any throws, and when it has fooled the room")
-		new("inspect", false); throws(1); no = "You have no throws left!"; stamp({ truth = "real" }); soon(function() return #buttons() == 2 end)
-		press(Throws.parts.rose); t.ok(said("You have no throws left!")); no = nil
+	t.test("nothing is thrown at a real item, and as much as he wants at a fake", function()
+		quiet(); new("inspect", false); stamp({ truth = "real" }); soon(function() return reads("IT IS REAL!") end); t.equal(buttons(), {})
+		new("inspect", false); stamp({ truth = "fake", tier = "Lazy", busted = true, flaws = { count = "Only 5 big rivets" } }); t.equal(buttons(), {}, "the big stamp falls first")
+		soon(function() return #buttons() > 0 end); t.equal(buttons(), { "tomato", "egg", "pie" }); t.ok(reads("THROW ALL YOU WANT!")); quiet()
+		for i = 1, 9 do press(Throws.parts[SHOW.throws[i % 3 + 1]]); task.wait(0.2) end; t.equal(#wishes("throw"), 9); t.equal(wishes("throw")[1], { what = "egg" })
+		new("inspect", false); soon(function() return #buttons() == 0 end, "the next item comes"); stamp({ truth = "fake", tier = "Good", busted = false }); soon(function() return #buttons() == 3 end, "also when it has fooled the room")
 	end)
 	t.test("everybody sees what somebody throws, but only when he is near", function()
 		local cam = workspace.CurrentCamera.CFrame
@@ -486,10 +470,10 @@ return function(t)
 	end)
 	t.test("what is still in the air when the next item comes does not land on it", function()
 		local pattern, m = Throws.pattern, nil
-		function Throws.pattern() return { Clone = function() m = Instance.new("Model"); Instance.new("Part", m).Anchored = true; return m end } end
-		fly("rose", Vector3.new(0, 9, -80)); local first = m; t.ok(first.Parent); task.wait(0.1); t.ok(first.Parent, "it flies")
+		function Throws.pattern() return { Clone = function() m = Instance.new("Model"); m.Name = "Thing"; Instance.new("Part", m).Anchored = true; return m end } end
+		fly("tomato", Vector3.new(0, 9, -80)); local first = m; t.ok(first.Parent); task.wait(0.1); t.ok(first.Parent, "it flies")
 		new("inspect", false); soon(function() return first.Parent == nil end)
-		fly("rose", Vector3.new(0, 9, -80)); local second = m; task.wait(1); t.ok(second.Parent, "a rose lies on the stage"); new("inspect", false); soon(function() return second.Parent == nil end)
+		fly("tomato", Vector3.new(0, 9, -80)); local flown = m; task.wait(1); local second = m; t.ok(second ~= flown and flown.Parent == nil and second.Parent ~= nil, "what is left of it lies on the stage"); new("inspect", false); soon(function() return second.Parent == nil end)
 		Throws.pattern = pattern
 	end)
 	t.test("the show is over: the window closes, and nothing stays in the memory of the device", function()
@@ -516,7 +500,7 @@ return function(t)
 					end
 				end
 			end
-			throws(0); has("nights", 1)
+			has("nights", 1)
 			new("inspect", true, nil, { lines = many }); look("my own item")
 			new("inspect", false, { line = "Sentence 5" }); look("looking")
 			item("bid", false, { line = "Sentence 5", top = 40, topId = "bot1", topName = "Rita" }, { call = "real" }); look("bidding")
@@ -533,7 +517,7 @@ return function(t)
 			new("inspect", false, { run = "practice", of = 2 }); look("practice, looking"); item("bid", false, { run = "practice", of = 2 }, { call = "real" }); look("practice, bidding")
 			item("reveal", false, { run = "practice", of = 2, seller = false, truth = "real", price = 25, worth = 100, callers = 4, fooled = 0, caught = 0, said = crowd(3, 0) }, { call = "real", right = true, won = true, coins = -15, eye = 5, row = 1, next = 20 })
 			soon(function() return Ui.seen(parts.next.gui) end, "NEXT", 5); task.wait(0.4); look("practice, the end"); t.ok(part("Result").ZIndex > part("Stamp").ZIndex, "the stamp must not cover the words"); has("nights", 1)
-			throws(1250); new("inspect", false)
+			new("inspect", false)
 			stamp({ truth = "fake", tier = "Good", busted = true, flaws = { seams = "Pink shadow beside the monster", serial = "The number starts with VV instead of W" } }); soon(function() return #buttons() == 3 end); task.wait(1.6); look("throwing")
 			local n = 0; for _, x in part("Why"):GetChildren() do if x.Name == "Flaw" then n += 1 end end; t.equal(n, 2, "both mistakes")
 			Net.send(me, "lot", false); Net.send(me, "lotMe", false)

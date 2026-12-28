@@ -4,9 +4,7 @@
 
 	Offers.start()   Offers.step(now)
 	Offers.has(player, "gold") -> bool            does he have it now? A pass can be a free trial or be paid back, so nobody else may save this answer
-	Offers.look(player, "stamp") -> id or nil     what he wears: "stamp" -> "kit" (a star) or "gold", "fx" -> the effect when his item is revealed
-	Offers.throw(player) -> bool                  takes one of his throws (Auction)
-	Offers.throws(player, 3)                      a present: so many throws more. Whoever gives them says so himself (Daily)
+	Offers.look(player, "stamp") -> id or nil     what he wears: "stamp" -> "kit" (a star) or "gold", "fx" -> the effect when his item is revealed, "trail" -> what flies behind him
 	Offers.first(player) -> bool                  he hosts the next auction
 	Offers.begin(here) -> { player, music, lights } or nil      an auction begins, here = { [player] = true } stands at the stage: who is the host? His show is used up now
 	Offers.trades(player) -> true, false or nil   false: Roblox does not let him trade paid things. He looks and calls, but he does not bid and sends nothing in. nil: Roblox has not answered yet, so not now
@@ -15,6 +13,7 @@
 	         buy: may he buy it now? (id) Then the device opens the window of Roblox. "host" also keeps his turn for a while, with the music and the lights he wants
 	         stop: he has closed that window without buying      host: he has a show already, now he takes his turn with it
 	It writes Open and Gold (signs at his shop) into Live.Shops, Host (who is next) into Live.Boards, and Host, HostMusic, HostLights (who is on now) onto workspace.
+	A MARKET PARTY   begins between two auctions, one after the other: Party (who gives it) and PartyEnds (when) on workspace, every device shows it (Client/Party). What has not begun lies in his saved game
 
 	EXACTLY ONCE   Roblox tells us what was paid with Offers.receipt, again and again until we say "Processed": with every purchase, and when he joins. The gift and the number
 	               of the receipt go into his saved game in one piece, and only when that is saved we say yes. So nothing is lost when a server dies, and nothing comes twice.
@@ -26,7 +25,7 @@ local PolicyService, RunService = game:GetService("PolicyService"), game:GetServ
 local Game = game:GetService("ReplicatedStorage").Game
 local Config, Net, Rules = require(Game.Config), require(Game.Net), require(Game.Rules)
 local S = script.Parent
-local Bus, Live, Profiles, Progress, Shops, Stock = require(S.Bus), require(S.Live), require(S.Profiles), require(S.Progress), require(S.Shops), require(S.Stock)
+local Bus, Extras, Live, Profiles, Progress, Shops, Stock = require(S.Bus), require(S.Extras), require(S.Live), require(S.Profiles), require(S.Progress), require(S.Shops), require(S.Stock)
 local Offers = { wait = task.wait }
 
 local SHOW = Config.SHOW
@@ -43,6 +42,8 @@ for _, q in Config.OFFERS do
 end
 local here = {} -- [player] = { owns = { [id] = true }: passes, trial = { [id] = true }: he only tries it out, try = { stamp = id, fx = id }: so he wears it on this visit, card = id: is shown to him on this visit, trades = true or false, sells = true or false: may he buy what has a guard (Config.OFFERS), asks, counted }
 local line = {} -- who hosts next: { player, music, lights, till = only kept for him until then, he has not paid yet }
+local parties = {} -- the players whose party has not begun yet, the first one goes first
+local open, ends = false, 0 -- the shops are open: no bell and no auction. When the party of now is over
 local clock = 0
 local shut = false -- this server is closing
 
@@ -91,7 +92,7 @@ local function view(player)
 		if has or visible(mine, q, me) or q.id == "host" and hosts > 0 then table.insert(show, q.id) end -- he may have bought a show in the shop of Roblox
 	end
 	local n, place = turn(player)
-	return { throws = mine.throws, nights = mine.nights, trades = if me.trades == false then false else nil, hosts = hosts, owns = owns, trial = me.trial, show = show, look = { stamp = Offers.look(player, "stamp"), fx = Offers.look(player, "fx") },
+	return { parties = mine.parties, nights = mine.nights, trades = if me.trades == false then false else nil, hosts = hosts, owns = owns, trial = me.trial, show = show, look = { stamp = Offers.look(player, "stamp"), fx = Offers.look(player, "fx"), trail = Offers.look(player, "trail") },
 		turn = place and not place.till and n or nil, waits = (n or #line + 1) - 1, card = me.card and not Offers.has(player, me.card) and me.card or nil } -- he may have bought it a moment ago
 end
 local function tell(player) if here[player] then Profiles.tell(player, { extra = view(player) }) end end
@@ -102,9 +103,10 @@ local function count(player, id, what) -- for the statistics
 	Bus.fire("offer", player, id, what)
 end
 local function toast(player, text, icon, kind) Net.send(player, "toast", { text = text, kind = kind or "good", icon = icon, long = true }) end
-local function signs(player) -- everybody can see these at his shop
+local function signs(player) -- everybody can see these: at his shop, and how he runs
 	local plot = Shops.plot(player)
 	if plot then Live.set(Live.shop(plot), { Open = Offers.has(player, "kit"), Gold = Offers.has(player, "gold") }) end
+	Extras.legs(player)
 end
 
 ---------------------------------------------------------------- what Roblox knows about him. All of this waits
@@ -239,7 +241,7 @@ end
 ---------------------------------------------------------------- something was paid
 local function give(player, mine, q)
 	local twice = q.once and mine[q.id] -- our window does not sell it again, but the shop of Roblox may
-	mine.throws += twice and q.again or q.throws or 0
+	if twice then mine.hosts += q.again end
 	if q.build then Stock.build(player, q.build, "pack") end
 	if q.once then
 		mine[q.id] = true
@@ -253,10 +255,14 @@ local function give(player, mine, q)
 			place.till = nil
 			toast(player, n == 1 and "You host the next auction!" or "You are in line: " .. n .. " auctions to go!", q.icon)
 			told()
-		else toast(player, "You have a show! Go to THROW STUFF! and take your turn.", q.icon) end
+		else toast(player, "You have a show! Go to SHOW TIME! and take your turn.", q.icon) end
+	elseif q.party then
+		mine.parties += q.party
+		if not table.find(parties, player) then table.insert(parties, player) end
+		toast(player, open and #parties == 1 and clock >= ends and "Your party begins now!" or "Your party begins soon, when the shops are open!", q.icon)
+	elseif twice then toast(player, "You have the " .. q.name .. " already, so you get a show to host!", "mic")
 	elseif q.build then toast(player, "+" .. Rules.money(q.build) .. " Builder Coins! Use them for shop levels and tools.", q.icon)
-	elseif twice then toast(player, "You have the " .. q.name .. " already, so you get " .. q.again .. " throws!", q.icon)
-	else toast(player, q.throws and not q.once and q.throws .. " throws for you! Use them when the stamp has come down." or "Yours! " .. q.name .. "!", q.icon) end
+	else toast(player, "Yours! " .. q.name .. "!", q.icon) end
 	tell(player)
 	Bus.fire("offer", player, q.id, "bought")
 end
@@ -285,6 +291,7 @@ function Offers.bought(player, q) -- Roblox says: he has bought this pass, or a 
 	passes(player)
 	if not Offers.has(player, q.id) then return end
 	puton(player, q, true)
+	signs(player)
 	local trial = here[player].trial[q.id]
 	toast(player, trial and "The " .. q.name .. " is yours until you leave. Try it!" or "Yours! " .. q.name .. "!", q.icon)
 	tell(player)
@@ -301,19 +308,7 @@ function Offers.gift(player, id) -- the same as if he had bought it. Only for th
 	else give(player, mine, q) end
 	return true
 end
-function Offers.throw(player)
-	local mine = extra(player)
-	if not mine or mine.throws < 1 then return false end
-	mine.throws -= 1
-	tell(player)
-	return true
-end
-function Offers.throws(player, n)
-	local mine = extra(player)
-	if not mine then return end
-	mine.throws += n
-	tell(player)
-end
+
 
 ---------------------------------------------------------------- what the player wants
 local acts = {}
@@ -341,6 +336,7 @@ function acts.wear(player, mine, me, wish)
 		me.try[q.wear] = nil
 		for id in on and {} or me.trial do if list[id].wear == q.wear then me.try[q.wear] = id end end -- he takes his own off: then he sees again what he tries out
 	end
+	signs(player)
 	tell(player)
 	return true
 end
@@ -392,8 +388,10 @@ function Offers.start(now)
 	Progress.trades = Offers.trades
 	function Stock.perks.double(player) return Offers.has(player, "double") end
 	function Stock.perks.places(player) return Offers.has(player, "bigback") and list.bigback.places or 0 end
+	function Extras.perk(player) return { run = Offers.has(player, "shoes") and list.shoes.run or 1, trail = Offers.look(player, "trail") } end
 	Bus.on("ready", function(player, data)
 		local mine = data.extra
+		if mine.parties > mine.partied then table.insert(parties, player) end -- it has not begun on his last visit
 		if not data.left or Profiles.time() - data.left > SHOW.visit then mine.visits += 1 end
 		here[player] = { owns = {}, trial = {}, try = {}, counted = {} }
 		if mine.on then -- the server he hosted on has closed in the middle of his show
@@ -411,16 +409,14 @@ function Offers.start(now)
 		local plot = Shops.plot(player)
 		if plot then Live.set(Live.shop(plot), { Open = false, Gold = false }) end
 		here[player] = nil
+		local n = table.find(parties, player)
+		if n then table.remove(parties, n) end
 		if away(player) then told() end
 	end)
 	Bus.on("night", function(player) -- he was at an auction until the end
 		local mine = extra(player)
 		if not mine then return end
 		mine.nights += 1
-		if mine.nights == 1 then
-			mine.throws += SHOW.gift
-			toast(player, SHOW.gift .. " free throws for you! Throw them when the stamp has come down.", "gift")
-		end
 		tell(player)
 	end)
 	Bus.on("sold", function(player, _, _, by)
@@ -430,6 +426,7 @@ function Offers.start(now)
 		if mine.sales == 1 then tell(player) end
 	end)
 	Bus.on("phase", function(phase)
+		open = phase == "Shop"
 		if phase == "Shop" then sign(nil)
 		elseif phase == "Bell" then
 			sort()
@@ -469,6 +466,17 @@ function Offers.start(now)
 end
 function Offers.step(now)
 	clock = now
+	if now >= ends and workspace:GetAttribute("Party") then workspace:SetAttribute("Party", nil); workspace:SetAttribute("PartyEnds", nil) end
+	local player = open and now >= ends and parties[1]
+	if player then
+		local mine = extra(player)
+		mine.partied += 1
+		if mine.partied >= mine.parties then table.remove(parties, 1) end
+		ends = now + SHOW.party
+		workspace:SetAttribute("PartyEnds", ends)
+		workspace:SetAttribute("Party", player.DisplayName)
+		Bus.fire("offer", player, "party", "used")
+	end
 	for i = #line, 1, -1 do
 		local q = line[i]
 		if q.till and now >= q.till then -- he has not paid in time

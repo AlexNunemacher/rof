@@ -30,7 +30,7 @@ The first version felt cramped, so the whole market was moved apart and filled a
 
 ![[26 Before and after.jpg]]
 
-New in the extra space: six gardens with benches you can sit on, a stand for things to throw at the auction, a board with the next five items, a market map, a newspaper, signs on the town houses. **Wide places are filled with pictures on the ground** (paint splashes, chalk games), so nothing stands in your way.
+New in the extra space: six gardens with benches you can sit on, a stand for shows and parties, a board with the next five items, a market map, a newspaper, signs on the town houses. **Wide places are filled with pictures on the ground** (paint splashes, chalk games), so nothing stands in your way.
 
 ![[28 Boards and chalk games.jpg]]
 
@@ -52,7 +52,7 @@ Numbers are studs. A player is about 5 high. North is the stage, south is the ga
 | **Chalk games** | between the stalls | Hopscotch, and two robots: "FIND 3 MISTAKES". The left one is right, like in the Guidebook |
 | **Wishing fountain** | middle | "Solid gold" robot (a painted Golden Boltbot), stamped FAKE. From behind, through the magnifier, you see it is made of paint |
 | **Auction yard** | north | 8 bid stands in shop colors, 6 benches in one row |
-| **THROW STUFF!** | stand left of the yard | Sells Host a Show and throws: roses, confetti, tomatoes ([[Monetization Plan]]). It says SOON! until the offers exist at Roblox |
+| **SHOW TIME!** | stand left of the yard | Sells Host a Show and the Market Party ([[Monetization Plan]]). It says SOON! until the offers exist at Roblox |
 | **NEXT 5 ITEMS** | board right of the yard | Who has sent something in for tonight, but never what it is: the question marks stay. The fifth place shows the level of tonight's special item |
 | **Auction stage** | north end | Show table, two screens, REAL and FAKE stamps, bell tower with a working clock. **Six show windows** in the two wings hold the Mythics, they can only be won here. Two of them come with a weekly drop, their plates say COMING SOON until then |
 | **Fake moon** | north-east sky, right of the stage | Comes down on ropes at night. Price tag: $5 |
@@ -259,7 +259,7 @@ Draw calls and triangles in one picture, shadows included. **Our limits are 500 
 - **Path finder:** leave `AgentCanJump` on (Roblox's normal). Without it, a computer walker finds no way up to the stage. Players walk up without jumping.
 - **Shop colors for sale later:** tags `Theme_Wall`, `Theme_InnerWall`, `Theme_Floor`, `Theme_Counter`, `Theme_Sign`, `Theme_Awning`. Change `Color` only, the studs stay.
 - **Leaderboards:** `List` holds `Row1..Row8`, each with `Rank`, `PlayerName`, `Value`.
-- **THROW STUFF!** (model `Auction extras`): the three trays are the models `ThrowRose`, `ThrowConfetti`, `ThrowTomato` (attribute `Throw`). Texts: `HostOffer`, `NextHost`, `HostState`, `ThrowOffer`. `Client/World.luau` writes the live prices and the name of the next host there, or SOON!.
+- **SHOW TIME!** (model `Auction extras`): on the counter stand `TrayBalloons`, `TrayStars`, `TrayRockets`. Texts: `HostOffer`, `NextHost`, `HostState`, `PartyOffer`. `Client/World.luau` writes the live prices and the name of the next host there, or SOON!.
 - **NEXT 5 ITEMS** (model `Next items`): the SurfaceGui `Lots` holds `Lot1..Lot5`. `Client/World.luau` writes into `Item` and `Seller` who has sent something in, or `free place` and `send yours!`. In `Lot5` it writes the level of the special item. The question mark (`Mark`) stays.
 - **Newspaper:** the text `Headline`. The game writes the biggest news of this server there (`Server/Boards.luau`).
 

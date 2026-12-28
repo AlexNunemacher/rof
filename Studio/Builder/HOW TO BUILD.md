@@ -20,8 +20,8 @@ Read first: `../../Style Guide.md`, then `Kit.luau` (the header explains the API
 | `Folk` | The eight shopkeepers |
 | `Visitors` | Animals that stroll around, and the cardboard audience |
 | `Arrows` | Purple floor arrows for the bell |
-| `Boards` | Leaderboards, Guidebook, market map, Wanted board, the stand THROW STUFF! (`extras`) and the board NEXT 5 ITEMS (`tonight`) |
-| `ShowThings` | What the game code brings along: roses, confetti and tomatoes to throw, the glowing OPEN sign and the golden name frames |
+| `Boards` | Leaderboards, Guidebook, market map, Wanted board, the stand SHOW TIME! (`extras`) and the board NEXT 5 ITEMS (`tonight`) |
+| `ShowThings` | What the game code brings along: tomatoes, eggs and pies to throw and what is left of them, the balloon of a party, the glowing OPEN sign and the golden name frames |
 | `GameCode` | Puts the game code (`Studio/Game`) and the things it copies (figures, light items, `ShowThings`) into the place. `Install` calls it |
 | `StyleShop` | The paint shop. Its first name was Style Shop, in the code it still has it |
 | `Ground`, `Stage`, `Landmark`, `Stall`, `Arrival`, `FakeOfDay`, `Decor`, `Corners`, `Town`, `Nature`, `Moon` | The other pieces |

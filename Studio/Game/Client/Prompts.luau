@@ -83,8 +83,7 @@ local function points_()
 		end, Hud.stand, { range = 8, up = 4 })
 	end
 	add("extras", at("Boards", "Auction extras", "ExtrasSpot"), function()
-		local n = State.me.extra and State.me.extra.throws or 0
-		return "THROW STUFF!", n > 0 and "you have " .. n or nil, "tomato", "pink"
+		return "SHOW TIME!", "host or party", "mic", "pink"
 	end, open("Offers", "show"), { range = 10, up = 5 })
 	-- the rest
 	add("book", at("Boards", "Guidebook", "GuideSpot"), function() return "GUIDEBOOK", nil, "guide", "teal" end, open("Book"), { range = 9, up = 5 })

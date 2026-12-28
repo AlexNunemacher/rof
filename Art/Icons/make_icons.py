@@ -50,7 +50,7 @@ COLORS = {
 
 ORDER = ("coin star starempty heart heartempty eye glass scale lamp book guide stamp hammer shop box trophy lock "
          "check cross question crown cup popcorn icecream gear clock bell tag bag arrow up market sound note hand "
-         "angry happy spark trash gift pin bolt snail sweat rose confetti tomato mic speech goldcard").split()
+         "angry happy spark trash gift pin bolt snail sweat tomato egg pie balloon shoe rainbow mic speech goldcard").split()
 
 
 # ------------------------------------------------------------------ colors
@@ -1557,63 +1557,6 @@ def sweat():
                 slab(thick(bow(0, 0, 0.42, 212, 158), 0.12), 0.1, 0.16, "white", b=0.03)
 
 
-def leaf(long, wide, x, z, turn):
-    """A green leaf with a line in the middle. Its foot is at x, z."""
-    with at(x, z, turn=turn):
-        slab(moved(almond(long, wide, 0.05), long / 2, 0), -0.08, 0.1, "green", b=0.05)
-        slab(rect(long * 0.62, 0.05, 0.02, long * 0.46, 0), 0.08, 0.12, dark("green", 0.7), b=0.01)
-
-
-@icon("rose", (-12, 12))
-def rose():
-    low = dark("red", 0.8)
-    with at(0.06, 0.2, turn=-10):
-        with group("stem"):
-            slab(thick(bez((0, -0.3), (0.0, -0.6), (0.1, -0.9), (0.02, -1.25)), 0.17, 0.06), -0.09, 0.09, "green", b=0.06)
-        with group("leaf1"):
-            leaf(0.82, 0.42, 0.04, -0.98, 28)
-        with group("leaf2"):
-            leaf(0.7, 0.38, 0.02, -0.82, 156)
-        with group("back"):
-            for x in (-0.44, 0.44):
-                slab(circle(0.46, x, 0.42), -0.34, -0.06, low, b=0.1)
-        with group("heart"):
-            slab(circle(0.52, 0, 0.5), -0.3, 0.12, "red", b=0.12)
-        with group("swirl"):
-            a = np.radians(np.linspace(-150, 330, 70))
-            r = np.linspace(0.33, 0.06, 70)
-            slab(thick(np.c_[r * np.cos(a), 0.54 + r * np.sin(a)][::-1], 0.1, 0.04), 0.08, 0.17, dark("red", 0.62), b=0.03)
-        for s in (-1, 1):
-            with group("petal%d" % s):
-                slab(oval(0.56, 0.44, 0.35 * s, 0.02, 38 * s), -0.2, 0.22 + 0.04 * s, "red", b=0.13)
-                stud(0.42 * s, 0.1, 0.24, "red", 0.22 + 0.04 * s, 38 * s)
-        with group("cup"):
-            slab(poly([(-0.42, -0.3), (-0.12, -0.48), (0.12, -0.48), (0.42, -0.3), (0.14, -0.3, 0.05), (0, -0.14), (-0.14, -0.3, 0.05)], 0.06), 0.1, 0.32, "green", b=0.05)
-
-
-@icon("confetti")
-def confetti():
-    with at(-0.34, -0.36, turn=-42):
-        for i in range(-2, 3):
-            with group("strip%d" % (i % 2)):
-                c = ("purple", "yellow")[i % 2]
-                spun([(0, -0.95), (0.07, -0.95), (0.5, 0.5), (0.4, 0.5), (0, 0.42)], c, 0.03, 40 * i - 20, 40 * i + 20)
-                if abs(i) < 2:
-                    round_stud(40 * i, 0.18, 0.4, 0.22, c, -16)
-        with group("rim"):
-            spun([(0.36, 0.42), (0.56, 0.42), (0.56, 0.58), (0.4, 0.58)], "white", 0.05)
-        with group("hole"):
-            spun([(0, 0.46), (0.4, 0.46)], dark("purple", 0.45), 0.01)
-    for i, (x, z, s, turn, c) in enumerate(((0.3, 0.86, 0.3, 18, "red"), (0.92, 0.36, 0.3, -24, "blue"), (0.66, 0.66, 0.26, 40, "yellow"), (-0.22, 0.8, 0.24, -14, "green"),
-                                          (0.92, -0.18, 0.24, 30, "pink"), (0.94, 0.94, 0.26, 8, "teal"))):
-        with group("bit%d" % i):
-            slab(moved(rect(s, s, 0.05), x, z, turn), 0.1, 0.26, c, b=0.04)
-            stud(x, z, s * 0.6, c, 0.26, turn)
-    with group("ribbon"):
-        path = track(bez((0.14, 0.28), (0.1, 0.62), (0.52, 0.34), (0.46, 0.66)), bez((0.46, 0.66), (0.4, 0.98), (0.78, 0.8), (0.72, 1.12)))
-        slab(thick(path, 0.11, 0.05), 0.0, 0.12, "orange", b=0.04)
-
-
 @icon("tomato", (-16, 24))
 def tomato():
     with group("tomato"):
@@ -1624,6 +1567,83 @@ def tomato():
         slab(star_shape(0.78, 0.3, 0.05, 0.1, 5, 270), -0.06, 0.08, "green", b=0.05)
     with group("stem"):
         rod(0.12, (0, 0.6, 0), (0.12, 1.02, 0), dark("green", 0.82), 0.04, 0.1)
+
+
+@icon("egg", (-14, 10))
+def egg():
+    a = np.linspace(-90, 90, 31)[1:-1]
+    side = [(0.86 * math.cos(math.radians(e)) * (1 - 0.17 * math.sin(math.radians(e))), 1.08 * math.sin(math.radians(e))) for e in a]
+    with at(turn=-14):
+        spun([(0, -1.08)] + side + [(0, 1.08)], "cream", 0.02)
+        for w, z, r, up in ((-24, 0.5, 0.71, 26), (24, 0.5, 0.71, 26), (0, -0.05, 0.86, 2), (-46, -0.05, 0.86, 2), (46, -0.05, 0.86, 2), (-24, -0.58, 0.79, -26), (24, -0.58, 0.79, -26)):
+            round_stud(w, z, r, 0.27, "cream", up)
+
+
+@icon("pie", (-16, 26))
+def pie():
+    crust = mix("gold", "brown", 0.3)
+    with group("tin"):
+        spun([(0, -0.62), (0.78, -0.62), (1.02, -0.16), (0, -0.16)], "gray", 0.05)
+    with group("crust"):
+        spun([(0, -0.2), (1.12, -0.2), (1.16, 0.06), (0, 0.06)], crust, 0.09)
+        for i in range(9):
+            round_stud(i * 40 - 160, -0.07, 1.13, 0.24, crust)
+    with group("cream"):
+        spun([(0, 0), (0.94, 0), (0.86, 0.26), (0, 0.26)], "white", 0.11)
+        for i in range(8):
+            w = math.radians(i * 45 + 10)
+            ball(0.25, "white", x=0.62 * math.sin(w), z=0.32, t=0.62 * math.cos(w), step=9)
+        spun([(0, 0.2), (0.5, 0.2), (0.34, 0.56), (0, 0.56)], "white", 0.12)
+    with group("cherry"):
+        ball(0.27, "red", z=0.76)
+
+
+@icon("balloon", (-10, 6))
+def balloon():
+    with at(turn=-9):
+        with group("string"):
+            slab(thick(track(bez((0, -0.86), (0.3, -1.1), (-0.28, -1.32), (0.04, -1.62))), 0.1, 0.045), -0.05, 0.05, "white", b=0.03)
+        with group("balloon"):
+            spun([(0, -0.8), (0.2, -0.72, 0.12), (0.86, 0.02, 0.6), (0.82, 0.62, 0.5), (0.4, 1.0, 0.3), (0, 1.04)], "red", 0.3)
+            for w, z, r, up in ((-24, 0.52, 0.82, 16), (24, 0.52, 0.82, 16), (0, 0.06, 0.83, -10), (-46, 0.06, 0.83, -10), (46, 0.06, 0.83, -10)):
+                round_stud(w, z, r, 0.27, "red", up)
+        with group("knot"):
+            spun([(0, -0.92), (0.2, -0.92), (0.1, -0.7), (0, -0.7)], "red", 0.03)
+
+
+@icon("shoe", (-10, 8))
+def shoe():
+    with at(0.14, 0, turn=6):
+        with group("sole"):
+            slab(poly([(-1.0, -0.78), (1.1, -0.78), (1.16, -0.44), (-1.04, -0.44)], 0.13), -0.42, 0.42, "white", b=0.08)
+        with group("upper"):
+            slab(poly([(-0.98, -0.5), (1.1, -0.5, 0.1), (1.0, -0.08, 0.26), (0.36, 0.1, 0.2), (-0.02, 0.66, 0.08), (-0.94, 0.72, 0.1)], 0.12), -0.36, 0.36, "blue", b=0.1)
+            for x, z in ((-0.66, 0.36), (-0.66, -0.12), (-0.24, -0.12), (0.72, -0.24)):
+                stud(x, z, 0.25, "blue", 0.36)
+        with group("bolt"):
+            slab(moved(poly([(-0.2, -1.05, 0.1), (0.66, 0.24, 0.1), (0.16, 0.24, 0.1), (0.46, 1.0, 0.11), (-0.3, 1.0, 0.11), (-0.64, -0.16, 0.1), (-0.1, -0.16, 0.1)]), 0.2, -0.12, 0, 0.32), 0.34, 0.5, "yellow", b=0.04)
+        for i in range(3):
+            with group("lace%d" % i):
+                slab(moved(rect(0.4, 0.13, 0.06), 0.12 + 0.17 * i, 0.5 - 0.2 * i, -52), 0.3, 0.44, "white", b=0.04)
+    for i, (z, w) in enumerate(((0.42, 0.42), (0.0, 0.62), (-0.42, 0.42))):
+        with group("wind%d" % i):
+            slab(rect(w, 0.16, 0.07, -1.24 - w / 2, z), -0.08, 0.08, "yellow", b=0.05)
+
+
+@icon("rainbow")
+def rainbow():
+    for i, c in enumerate(("red", "orange", "yellow", "green", "blue")):
+        r = 1.16 - 0.17 * i
+        with group("band%d" % i):
+            slab(thick(track(line((-r, -0.5), (-r, -0.2)), bow(0, -0.2, r, 180, 0), line((r, -0.2), (r, -0.5))), 0.18, 0.02), -0.2 + 0.03 * i, 0.12 + 0.03 * i, c, b=0.03)
+            for w in range(9):
+                a = math.radians(14 + w * 19)
+                stud(r * math.cos(a), -0.2 + r * math.sin(a), 0.11, c, 0.12 + 0.03 * i, 14 + w * 19)
+    for s in (-1, 1):
+        with group("cloud%d" % s):
+            for x, z, q in ((-0.34, -0.62, 0.27), (0, -0.52, 0.36), (0.34, -0.62, 0.27)):
+                slab(circle(q, 0.82 * s + x, z), -0.28, 0.42, "white", b=0.1)
+            slab(rect(1.0, 0.3, 0.13, 0.82 * s, -0.76), -0.28, 0.42, "white", b=0.1)
 
 
 @icon("mic")

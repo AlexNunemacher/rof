@@ -20,6 +20,7 @@ Game/Client/LookScreen.luau
 Game/Client/Main.client.luau
 Game/Client/OffersScreen.luau
 Game/Client/OpenScreen.luau
+Game/Client/Party.luau
 Game/Client/Prompts.luau
 Game/Client/ResultsScreen.luau
 Game/Client/Screens.luau

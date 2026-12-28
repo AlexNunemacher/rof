@@ -296,7 +296,7 @@ return function(t)
 			t.ok(reads("Daily", "55%\nof 12,345 players\nwere fooled"))
 			if n < DAYS then t.equal(#d.big, 0) else
 				soon(function() return #d.big == 1 end, "seven", 3)
-				t.equal({ d.big[1].title, d.big[1].text }, { "CARD FULL!", "A golden eye for your shop sign!\nAnd " .. Config.DAILY.throws .. " free throws!" })
+				t.equal({ d.big[1].title, d.big[1].text }, { "CARD FULL!", "A golden eye for your shop sign!\nAnd " .. require(game:GetService("ReplicatedStorage").Game.Rules).money(Config.DAILY.coins) .. "!" })
 			end
 		end
 		fresh()

@@ -88,7 +88,7 @@ _Creator Hub, the game, **Publish settings**, **Content ratings**. Checked again
 | Kind of app | Game | |
 | Violence, blood, scary things, love, bad language, alcohol, crude humor | No | tomatoes only fly at a fake item, never at a person |
 | Gambling themes | 🛑 **Wait for Roblox's answer** | [[Monetization Plan]], section 6. A yes makes the game 13+ |
-| Things for Robux | Yes, as soon as something is on sale | 4 passes, 4 products |
+| Things for Robux | Yes, as soon as something is on sale | 8 passes, 8 products |
 | Random things for Robux | No | every offer says exactly what you get |
 | Can players talk to each other? | Yes | Roblox's own chat |
 | Block, report, moderated chat | Yes, all three | Roblox has them built in |

@@ -34,13 +34,13 @@ local FULL = {
 	{ "seagull300", "back", { paid = 4300, wear = "scratched" } }, { "empresseugenia", "back", { paid = 900 } }, { "bleepo", "back", { paid = 5, state = "fake", flaws = { count = "There are 3 buttons" } } },
 	{ "walthum", "back", { paid = 250, sticker = "REAL" } }, { "boltbot", "back", { paid = 5, state = "fake", trophy = true, flaws = { count = "Only 5 big rivets" } } }, { "manxter", "back", { from = "gift" } }, { "gameandclock", "back", { paid = 980 } },
 }
-local ALL = { "kit", "throws5", "throws25", "host", "stars", "thunder", "fireworks", "gold" }
+local ALL = {}; for _, q in require(game:GetService("ReplicatedStorage").Game.Config).OFFERS do table.insert(ALL, q.id) end
 local ME = {
-	empty = { coins = 60, shop = 1, tools = {}, eye = 0, settings = { music = 0, sound = 10, voice = 0, buzz = false }, extra = { throws = 0, hosts = 0, owns = {}, show = { "kit" }, look = {}, waits = 0 } },
+	empty = { coins = 60, shop = 1, tools = {}, eye = 0, settings = { music = 0, sound = 10, voice = 0, buzz = false }, extra = { parties = 0, hosts = 0, owns = {}, show = { "kit" }, look = {}, waits = 0 } },
 	normal = { coins = 1250, shop = 1, tools = { scale = true, lamp = true }, eye = 140, send = "u8", settings = { music = 5, sound = 8, voice = 8, buzz = true },
-		extra = { throws = 3, hosts = 0, owns = { kit = true, stars = true, fireworks = true }, show = ALL, look = { stamp = "kit", fx = "stars" }, waits = 1 } },
+		extra = { parties = 3, hosts = 0, owns = { kit = true, stars = true, fireworks = true }, show = ALL, look = { stamp = "kit", fx = "stars" }, waits = 1 } },
 	full = { coins = 1250000, shop = 2, tools = { scale = true, lamp = true, book = true }, eye = 2000, send = "u17", settings = { music = 10, sound = 10, voice = 10, buzz = true },
-		extra = { throws = 28, hosts = 2, owns = { kit = true, gold = true, lines = true, stars = true, thunder = true, fireworks = true }, show = ALL, look = { stamp = "gold", fx = "thunder" }, waits = 12, turn = 12 } },
+		extra = { parties = 28, hosts = 2, owns = { kit = true, gold = true, lines = true, stars = true, thunder = true, fireworks = true }, show = ALL, look = { stamp = "gold", fx = "thunder" }, waits = 12, turn = 12 } },
 }
 local LINES = { "It was my grandpa's best friend's!", "Look how it shines in the sun!", "There is only one in the whole world!", "My cat sleeps next to it every night!", "I found it on the very last day!" }
 local PEOPLE = { { id = 1, name = "Ann", spot = 1 }, { id = "bot1", name = "Rita", spot = 2 }, { id = 7, name = "Patrick_Grandmaster7", spot = 3 } }

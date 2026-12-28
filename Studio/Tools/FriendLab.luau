@@ -24,7 +24,7 @@
 	    ask, "send", { uid = "..." }    a wish to the server, as section 5 of the contract says
 	    me                              coins, shop, items ...               signs, x, y, z, studs      what stands on signs around this place, as this device shows it
 	    rec, from                       everything the server has told him since number from (lot, lotMe, toast, results ...)
-	    auto, { call = "real" or "fake" or "odd" (every second one), bids = 2, every = 1.5, from = 1, out = true, ready = true, throw = "rose" }     plays every auction alone from now on. auto alone: stops it
+	    auto, { call = "real" or "fake" or "odd" (every second one), bids = 2, every = 1.5, from = 1, out = true, ready = true, throw = "tomato" }     plays every auction alone from now on. auto alone: stops it
 	    leave                           goes home, like somebody who closes the app
 ]]
 local HttpService, LogService, Players, RunService = game:GetService("HttpService"), game:GetService("LogService"), game:GetService("Players"), game:GetService("RunService")
