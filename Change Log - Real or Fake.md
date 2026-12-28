@@ -8,7 +8,7 @@ Back to [[Game Plan]] · [[Map]] · [[Style Guide]] · [[Monetization Plan]]
 
 _Newest first. One entry per session. "Left to do" at the bottom is always the current list._
 
-> **Where it stands (2026-12-28):** money comes twice as fast, a caught fake pays half its value, snacks last two days, Builder Coins for Robux are built, and the tutorial ends with your first tool. All 1,172 checks pass, and this version is in your private Roblox game (version 56). The icon and the five page pictures are ready. The plan for the launch is written, down to the day and the button: [[Launch Plan]]. The game is not public and nothing is on sale. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. **Next: people.** The two tests with real players decide if it is fun, and nobody but you can find them.
+> **Where it stands (2026-12-28):** money comes twice as fast, a caught fake pays half its value, snacks last two days, Builder Coins for Robux are built, and the tutorial ends with your first tool. All 1,172 checks pass, and this version is in your private Roblox game (version 59). The icon and the five page pictures are ready. The plan for the launch is written, down to the day and the button: [[Launch Plan]]. The game is not public and nothing is on sale. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. **Next: people.** The two tests with real players decide if it is fun, and nobody but you can find them.
 
 ## 2026-12-28, evening: coin packs in one row, new things for Robux, the first tool
 - [x] **The four packs of Builder Coins stand side by side** in one row, on computer, tablet and phone. Everything else keeps its own line below
