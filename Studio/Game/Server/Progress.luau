@@ -123,7 +123,7 @@ local function treasure(player) -- the best thing in the back room that he could
 	return best
 end
 local function save(player, need, text, icon, go) -- a goal that he has to save coins for
-	return { text = text, icon = icon, have = math.min(Stock.all(player), need), need = need, go = go }
+	return { text = text, icon = icon, have = math.min(Stock.all(player) + Stock.builder(player), need), need = need, go = go }
 end
 local function firstFake(player, data) -- has he a proven fake that he could send to his first auction now?
 	if data.stats.days > FIRST or data.extra.nights > 0 or Clock.phase ~= "Shop" then return false end

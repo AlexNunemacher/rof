@@ -32,7 +32,7 @@ local LATEST = 45 -- seconds: some devices never say that they are ready. Then i
 local IDLE = 20 -- seconds: so long his card may lie in the back room
 local HOME = 1.2 -- seconds from the way home to the first thing of the small auction
 local BIDDERS = 3
-local CARD = 70 -- what the card costs, when he has so much
+local CARD = 140 -- what the card costs, when he has so much
 local CLEAR = { -- what the second guest can bring, and the mistake in it: everybody can see these. Not the yellow duck, he has just sold a fake one in the lesson
 	{ "captainduckworth", "count" }, { "bleepo", "count" }, { "winklo", "count" }, { "tamagotcha", "count" }, { "skyhoopster1", "count" }, { "captainduckworth", "color" }, { "splashtle", "count" }, { "bleepogrape", "count" },
 }
@@ -66,12 +66,12 @@ end
 ---------------------------------------------------------------- after the lesson: the two guests
 local bring = {
 	function(player)
-		return customer(player, "dog_3", { id = "skyhoopster1", fake = false, wear = "scratched" }, { ask = 80, low = 60, soft = true, tip = "worn", hide = { "offer", "tools", "fake", "hearts" } })
+		return customer(player, "dog_3", { id = "skyhoopster1", fake = false, wear = "scratched" }, { ask = 160, low = 120, soft = true, tip = "worn", hide = { "offer", "tools", "fake", "hearts" } })
 	end,
 	function(player)
 		local q = clear()
 		return customer(player, "pig_2", { id = q[1], fake = true, tier = "Good", seen = { q[2] }, wear = false },
-			{ ask = 80, low = 60, soft = true, tip = "fake", hide = { "offer", "tools", "hearts", "buy", "no", Offers.trades(player) == false and "cheap" or "send" } }) -- whoever may not trade cannot do anything with a fake
+			{ ask = 160, low = 120, soft = true, tip = "fake", hide = { "offer", "tools", "hearts", "buy", "no", Offers.trades(player) == false and "cheap" or "send" } }) -- whoever may not trade cannot do anything with a fake
 	end,
 }
 local function invite(player, data)
@@ -125,7 +125,7 @@ local function sell(player, q) -- the card goes onto the shelf by itself. "stock
 end
 local begin = {
 	robot = function(player, q)
-		q.uid = customer(player, "bear_2", { id = "boltbot", fake = true, tier = "Lazy", seen = { "count" }, wear = false, eyes = true }, { ask = 75, low = 55, book = { count = "2 eyes" }, only = { "count", "fake", "send" } })
+		q.uid = customer(player, "bear_2", { id = "boltbot", fake = true, tier = "Lazy", seen = { "count" }, wear = false, eyes = true }, { ask = 150, low = 110, book = { count = "2 eyes" }, only = { "count", "fake", "send" } })
 	end,
 	buy = function(player, q)
 		local mine -- he has bought it already, and then he left. It goes on with this one

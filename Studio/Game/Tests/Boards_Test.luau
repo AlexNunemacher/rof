@@ -1,6 +1,7 @@
 -- the leaderboards and the newspaper
 local Server, Game = game:GetService("ServerScriptService").Game, game:GetService("ReplicatedStorage").Game
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Fake = require(Game.Config), require(script.Parent.Fake)
 	local Bus, Live, Store, Profiles, Stock = require(Server.Bus), require(Server.Live), require(Server.Store), require(Server.Profiles), require(Server.Stock)
 	Store.memory()

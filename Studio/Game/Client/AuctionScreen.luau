@@ -127,7 +127,8 @@ function Auction.build(root)
 	gui.title = Ui.text(head, { text = "", size = 27, font = "sign", color = "cream", at = { 14, 3 }, box = UDim2.new(1, -28, 0, 36), fit = true })
 	gui.time = Ui.bar(head, { at = UDim2.new(0, 16, 1, -10), pin = { 0, 1 }, box = UDim2.new(1, -32, 0, 16), color = "yellow", stud = 14 })
 	-- what the seller says
-	gui.bubble = Ui.plate(mid, { color = "cream", studs = 0.1, round = 16, at = UDim2.new(0.5, 0, 0, 80), pin = { 0.5, 0 }, box = UDim2.new(1, -28, 0, 50), name = "Bubble", ink = 3 })
+	gui.bubble = Ui.plate(mid, { color = "cream", studs = 0.1, round = 16, at = { 14, 80 }, box = UDim2.new(1, -28, 0, 50), name = "Bubble", ink = 3 })
+	Bench.corner(head, parts.exit.gui, gui.bubble)
 	gui.say = Ui.text(gui.bubble, { text = "", size = 21, color = "ink", ink = false, wrap = true, at = { 12, 3 }, box = UDim2.new(1, -24, 1, -6), line = 0.88, fit = true })
 	-- the highest bid, or how many have called
 	gui.low = Ui.plate(mid, { color = "navy", clear = 0.08, round = 16, studs = 0.12, at = UDim2.new(0.5, 0, 1, -12), pin = { 0.5, 1 }, box = { 374, 82 }, name = "Low", hide = not low })
@@ -341,13 +342,14 @@ local function result()
 		title = m.right and "YOU WERE RIGHT!" or m.right == false and (real and "FALSE ACCUSATION!" or "WRONG THIS TIME") or "NO CALL"
 		text = lot.truth == "odd" and "Factory Error! It is real and worth a fortune." or others()
 	end
+	if m.catch and not m.won and not practice() then title, text = "YOU CAUGHT A FAKE!", "Your reward: " .. Rules.money(m.catch) .. "!" end
 	gui.overtitle.Text, gui.overtext.Text = title, text
 	Ui.clear(gui.gains)
 	local pays = m.won and lot.price and lot.price - (m.refund or 0) or 0
 	local got = (m.coins or 0) + pays
 	if pays <= 0 or got <= 0 or pays >= 10000 then pays, got = 0, m.coins or 0 end -- (five digits: there is no room for two)
 	if pays > 0 then gain("coin", "-" .. Rules.money(pays), false) end -- what it has cost him, and what his right call has brought: two numbers. One number for both does not fit to "You paid $25"
-	local sold = m.mine and not real and lot.price or 0 -- his fake: the text says "Sold for $90.", so what his row has brought is a second number here too
+	local sold = m.mine and not real and lot.price or 0 -- his fake: the text says "Sold for $90.", so what his right call has brought is a second number here too
 	if sold > 0 and sold < 10000 and got > sold then gain("coin", "+" .. Rules.money(sold), true); got -= sold else sold = 0 end
 	if got ~= 0 then gain(pays + sold > 0 and "check" or "coin", (got > 0 and "+" or "-") .. Rules.money(math.abs(got)), got > 0) end
 	if (m.eye or 0) ~= 0 then gain("eye", (m.eye > 0 and "+" or "") .. m.eye, m.eye > 0) end

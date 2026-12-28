@@ -5,6 +5,7 @@ local Game = game:GetService("ReplicatedStorage").Game
 local Device, Walls = require(script.Parent.Device), require(script.Parent.Walls)
 
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Catalog, Rules = require(Game.Config), require(Game.Catalog), require(Game.Rules)
 	local Forge, Profiles, Stock = require(Server.Forge), require(Server.Profiles), require(Server.Stock)
 	local dice = Random.new(4)

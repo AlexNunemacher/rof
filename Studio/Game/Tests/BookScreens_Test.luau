@@ -10,6 +10,7 @@ local PHONE = Walls.PHONE
 local DARK = Color3.fromRGB(34, 34, 62) -- the color of a picture that shows only the shape
 
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Catalog, Marks, Rules, Net = require(Game.Config), require(Game.Catalog), require(Game.Marks), require(Game.Rules), require(Game.Net)
 	local Live, Stock, Progress, Shops, Extras = require(Server.Live), require(Server.Stock), require(Server.Progress), require(Server.Shops), require(Server.Extras)
 	local Clock, Profiles = require(Server.Clock), require(Server.Profiles)
@@ -358,23 +359,24 @@ return function(t)
 		press(p.popcorn); t.equal({ #d.asked, said("from your 2nd auction on") }, { 0, true })
 		Profiles.tell(me, { extra = { nights = 1 } }); t.equal({ p.popcorn.on, line("snacks", "popcorn").Words.Does.Text }, { true, Config.SNACKS[2].text })
 	end)
-	t.test("the small shops: a snack works for one market day, then I can buy it again", function()
+	t.test("the small shops: a snack works until its last market day, then I can buy it again", function()
 		fresh(1000)
 		local p = open("Tools", "snacks")
 		for i, q in Config.SNACKS do
-			t.no(reads("Tools", "You had every snack today!"))
+			t.no(reads("Tools", "You have every snack!"))
 			press(p[q.id])
 			t.equal({ #wishes("snack"), wishes("snack")[i], Extras.has(me, q.id), Ui.seen(p[q.id].gui) }, { i, { id = q.id }, true, false })
 		end
-		t.ok(reads("Tools", "YOURS TODAY!")); t.ok(reads("Tools", "You had every snack today!"))
+		t.ok(reads("Tools", "IT WORKS!")); t.ok(reads("Tools", "You have every snack!"))
 		till("Bell")
 		t.no(Ui.seen(p.cup.gui), "the day is not over")
 		till("Shop")
+		t.no(Ui.seen(p.cup.gui), "it works a second day"); till("Bell"); till("Shop")
 		for _, q in Config.SNACKS do t.ok(Ui.seen(p[q.id].gui), q.id .. " on a new day") end
-		t.no(reads("Tools", "YOURS TODAY!"))
-		Profiles.tell(me, { snacks = { day = "x/" .. Clock.day - 1, cup = true } })
+		t.no(reads("Tools", "IT WORKS!"))
+		Profiles.tell(me, { snacks = { job = "x", cup = Clock.day - 1 } })
 		t.ok(Ui.seen(p.cup.gui), "eaten yesterday")
-		Profiles.tell(me, { snacks = { day = "x/" .. Clock.day, cup = true } }) -- in a playtest in Studio the server has another number than the window knows
+		Profiles.tell(me, { snacks = { job = "x", cup = Clock.day } }) -- in a playtest in Studio the server has another number than the window knows
 		t.no(Ui.seen(p.cup.gui), "eaten today")
 	end)
 
@@ -507,7 +509,7 @@ return function(t)
 			t.ok(closed() == before, "a closed window was drawn. Open: " .. tostring(other))
 		end
 		show("Book"); t.ok(reads("Book", "1 OF 5"))
-		show("Tools", "snacks"); t.ok(reads("Tools", "YOURS TODAY!")); t.ok(reads("Tools", "NEED " .. Rules.money(Config.SNACKS[2].price - Stock.coins(me)) .. " MORE"))
+		show("Tools", "snacks"); t.ok(reads("Tools", "IT WORKS!")); t.ok(reads("Tools", "NEED " .. Rules.money(Config.SNACKS[2].price - Stock.coins(me)) .. " MORE"))
 		show("Travel"); t.ok(reads("Travel", "THE AUCTION IS ON!"))
 		till("Shop")
 	end)
@@ -581,7 +583,7 @@ return function(t)
 			for _, page in { "tools", "snacks" } do
 				show("Tools", page)
 				for _, q in { { 0, false }, { 1250000, false }, { 1250000, true } } do
-					Profiles.tell(me, { coins = q[1], tools = { scale = q[2], lamp = q[2], book = q[2] }, snacks = { day = game.JobId .. "/" .. Clock.day, cup = q[2], popcorn = q[2], icecream = q[2] } })
+					Profiles.tell(me, { coins = q[1], tools = { scale = q[2], lamp = q[2], book = q[2] }, snacks = q[2] and { job = game.JobId, cup = Clock.day, popcorn = Clock.day, icecream = Clock.day } or false })
 					task.wait()
 					tidy("Tools", page .. " with " .. q[1] .. (q[2] and " and everything" or ""), bad)
 				end

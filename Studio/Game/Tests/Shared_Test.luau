@@ -1,6 +1,7 @@
 -- the shared modules: numbers, item list, small rules, messages
 local Game = game:GetService("ReplicatedStorage").Game
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Catalog, Rules, Net = require(Game.Config), require(Game.Catalog), require(Game.Rules), require(Game.Net)
 	t.test("47 items, the same as in the item builder", function()
 		t.equal(#Catalog.order, 47)

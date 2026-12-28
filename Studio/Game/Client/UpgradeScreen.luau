@@ -13,6 +13,13 @@ local gui = { tiles = {} }
 local busy, since = false, 0 -- since = when the window was opened
 local render
 
+local function odds(n) -- what the customers of this shop bring, in percent. Builder Coins cost Robux, so everybody has to see before what they change (rules of Roblox about paid random items)
+	local out = {}
+	for _, q in Rules.brings(n, State.me.rep or Config.REP.start) do
+		if q.part > 0 then table.insert(out, string.format("%s %.1f%%", q.level, q.part * 100)) end
+	end
+	return "Customers bring: " .. string.gsub(table.concat(out, ", "), "%.0%%", "%%")
+end
 local function level() return State.me.shop or 1 end
 local function build()
 	if busy or os.clock() - since < EARLY then return end
@@ -53,7 +60,7 @@ function Upgrade.build(root)
 	gui.most = most
 	Ui.icon(most, "crown", { at = UDim2.fromScale(0.5, 0.38), pin = { 0.5, 0.5 }, box = { 190, 190 }, z = 2 })
 	Ui.text(most, { text = "You have the biggest shop!", size = 40, font = "sign", ink = 5, at = UDim2.fromScale(0, 0.72), box = UDim2.new(1, 0, 0, 60), fit = true, z = 2 })
-	for _, key in { "coins", "shop" } do State.on(key, function() render() end) end
+	for _, key in { "coins", "build", "shop", "rep" } do State.on(key, function() render() end) end
 end
 
 function render()
@@ -66,8 +73,8 @@ function render()
 		q[1].Text, q[2].Text = tostring(now[what]), tostring(new[what])
 		q[2].TextColor3 = Ui.color(new[what] > now[what] and "yellow" or "cream")
 	end
-	gui.why.Text = new.buyers > now.buyers and "Rarer things come, and buyers come faster!" or "Rarer things come to a bigger shop!"
-	local coins = State.me.coins or 0
+	gui.why.Text = odds(level() + 1) .. (new.buyers > now.buyers and ". Faster buyers!" or "")
+	local coins = (State.me.coins or 0) + (State.me.build or 0)
 	local enough = coins >= new.price
 	gui.bar:set(coins / new.price, enough and "green" or "yellow")
 	gui.coins.Text = enough and "You have enough coins!" or Rules.money(coins) .. " of " .. Rules.money(new.price)

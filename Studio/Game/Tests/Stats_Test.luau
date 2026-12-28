@@ -150,8 +150,8 @@ return function(t)
 		Profiles.enter(ann); events()
 		Stock.earn(ann, 50, "shopper"); Stock.pay(ann, 120, "tool"); t.no(Stock.pay(ann, 9999, "tool"))
 		t.equal(events(), {
-			{ "LogEconomyEvent", "Ann", Enum.AnalyticsEconomyFlowType.Source, "Coins", 50, 350, "shopper" },
-			{ "LogEconomyEvent", "Ann", Enum.AnalyticsEconomyFlowType.Sink, "Coins", 120, 230, "tool" },
+			{ "LogEconomyEvent", "Ann", Enum.AnalyticsEconomyFlowType.Source, "Coins", 50, Config.START.coins + 50, "shopper" },
+			{ "LogEconomyEvent", "Ann", Enum.AnalyticsEconomyFlowType.Sink, "Coins", 120, Config.START.coins - 70, "tool" },
 		})
 		Profiles.leave(ann)
 	end)

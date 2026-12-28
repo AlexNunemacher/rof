@@ -1,8 +1,8 @@
 --[[
-	REAL OR FAKE - what costs Robux: looks and show, nothing that helps to win (Config.OFFERS, Server/Offers). The prices come live from Roblox, they are not the same in every country.
+	REAL OR FAKE - what costs Robux: Builder Coins, looks and show (Config.OFFERS, Server/Offers). The prices come live from Roblox, they are not the same in every country.
 	An offer that has no number at Roblox yet says SOON! and cannot be bought.
 
-	Screens.open("Offers", "looks" or "show" or the id of an offer)      two pages. "host" opens the page of the host: his music, his lights, his turn
+	Screens.open("Offers", "coins", "looks", "show" or the id of an offer)      three pages. "host" opens the page of the host: his music, his lights, his turn
 	Screens.open("Card", "kit")      one offer on a small card. It comes by itself, once (watch)
 	OffersScreen.start()
 	OffersScreen.watch()             waits for the right moment for the card: he has seen an auction of this visit to its end, something good has happened to him in it,
@@ -11,11 +11,11 @@
 	OffersScreen.info(offer), OffersScreen.prompt(offer), OffersScreen.people()       ask Roblox. A test can replace them
 	OffersScreen.closed(asset, bought)              the window of Roblox is closed. Bought: the button stays gray until the server says that it is his
 	OffersScreen.wait(seconds)                      a test can make it shorter
-	OffersScreen.parts      looks, show: the tabs      <id>: the button of an offer      music_<id>, lights_<id>, turn, back: the page of the host
+	OffersScreen.parts      coins, looks, show: the tabs      <id>: the button of an offer      music_<id>, lights_<id>, turn, back: the page of the host
 ]]
 local MarketplaceService, Players = game:GetService("MarketplaceService"), game:GetService("Players")
 local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
-local Config = require(Game:WaitForChild("Config"))
+local Config, Rules = require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules"))
 local Ui, State, Screens, Sounds, Line = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens), require(script.Parent.Sounds), require(script.Parent.Line)
 local Offers = { name = "Offers", mode = false, parts = {}, wait = task.wait }
 local Card = { name = "Card", mode = false, parts = {}, since = 0 }
@@ -31,10 +31,11 @@ local STUCK = 20 -- seconds: Roblox has not said that its window is closed. When
 local FRESH = 300 -- seconds: so long a price is good
 local AFTER, LIFE = 2, 60 -- seconds: the winners of the auction ask for their place before the card does. And after so long nobody remembers what was so good
 local PAGES = {
-	{ name = "looks", title = "LOOKS", icon = "star", color = "pink", key = Enum.KeyCode.Q, pad = Enum.KeyCode.ButtonL1 },
-	{ name = "show", title = "SHOW", icon = "mic", color = "purple", key = Enum.KeyCode.E, pad = Enum.KeyCode.ButtonR1 },
+	{ name = "coins", title = "COINS", icon = "coin", color = "gold", key = Enum.KeyCode.Q, pad = Enum.KeyCode.ButtonL1 },
+	{ name = "looks", title = "LOOKS", icon = "star", color = "pink", key = Enum.KeyCode.E, pad = Enum.KeyCode.ButtonR1, note = "Only looks and fun. Nothing here helps you win!" },
+	{ name = "show", title = "SHOW", icon = "mic", color = "purple", key = Enum.KeyCode.R, pad = Enum.KeyCode.ButtonX, note = "Only looks and fun. Nothing here helps you win!" },
 }
-local NOTE = "Only looks and fun. Nothing here helps you win!"
+local BUILD = "Builder Coins pay for shop levels and tools, never for bids!"
 local gui = { lists = {}, rows = {} }
 local now, since, hosting = PAGES[1], 0, false -- the page, since when the window is open, the page of the host is open
 local picks = { music = SHOW.music[1].id, lights = SHOW.lights[1].id } -- what I want at my show
@@ -84,7 +85,7 @@ end
 local function tries(v, q) return v.trial ~= nil and v.trial[q.id] == true end -- a free trial: his until he leaves. The price stays, so he can keep it
 local function has(q) -- another answer than before: he has got it
 	local v = me()
-	return q.id == "host" and v.hosts or q.throws and not q.once and v.throws or tostring(v.owns[q.id]) .. tostring(tries(v, q))
+	return q.id == "host" and v.hosts or q.build and not q.once and (State.me.build or 0) or q.throws and not q.once and v.throws or tostring(v.owns[q.id]) .. tostring(tries(v, q))
 end
 local function free() -- the buttons wake up again
 	local b = hosting and parts.turn or parts[busy]
@@ -253,16 +254,17 @@ function Offers.build(root)
 	local pages = Ui.box(panel.body, { name = "Pages" })
 	gui.pages = pages
 	for i, p in PAGES do
-		parts[p.name] = Ui.button(pages, { name = p.title, text = p.title, icon = p.icon, isize = 56, size = 28, color = p.color, at = { (i - 1) * 214, 0 }, box = { 204, TAB }, key = p.key, pad = p.pad, click = function() turn(p) end })
+		parts[p.name] = Ui.button(pages, { name = p.title, text = p.title, icon = p.icon, isize = 56, size = 28, color = p.color, at = { (i - 1) * 196, 0 }, box = { 188, TAB }, key = p.key, pad = p.pad, click = function() turn(p) end })
 		local scroll = Ui.scroll(pages, { name = p.name, at = { 0, TAB + GAP + 2 }, box = UDim2.new(1, 8, 1, -TAB - GAP - 2) })
 		Ui.pad(scroll, { 4, 4, 4, 8 })
 		Ui.list(scroll, { gap = GAP + 2 })
 		gui.lists[p.name] = scroll
 	end
-	gui.note = Ui.text(pages, { name = "Note", text = NOTE, size = 24, wrap = true, fit = true, at = { 436, 4 }, box = UDim2.new(1, -442, 0, TAB - 8) })
+	gui.note = Ui.text(pages, { name = "Note", text = "", size = 24, wrap = true, fit = true, at = { 592, 4 }, box = UDim2.new(1, -598, 0, TAB - 8) })
 	gui.empty = Ui.text(pages, { name = "Empty", text = "Come to your first auction. Then you find more here!", size = 30, color = "cream", wrap = true, at = { 40, TAB + 40 }, box = UDim2.new(1, -80, 0, 120), hide = true })
 	for i, q in Config.OFFERS do buildRow(q, i) end
 	buildHost(panel.body)
+	State.on("build", function() render() end)
 	State.on("extra", function() if paid and has(list[busy]) ~= had then free() else render() end end) -- here it is
 	State.on("phase", function() render() end)
 end
@@ -279,6 +281,8 @@ function render()
 		if q.page == now.name and gui.rows[q.id].gui.Visible then some = true end
 	end
 	gui.empty.Visible = not some
+	local mine = State.me.build or 0
+	gui.note.Text = now.note or mine > 0 and "You have " .. Rules.money(mine) .. " Builder Coins for shop levels and tools!" or BUILD
 	for _, p in PAGES do
 		gui.lists[p.name].Visible = p == now
 		parts[p.name]:set({ color = p == now and p.color or "navylight" })
@@ -287,7 +291,8 @@ end
 function Offers.open(what)
 	since = os.clock()
 	local q = list[what]
-	now = (q and q.page or what) == "show" and PAGES[2] or PAGES[1]
+	now = PAGES[1]
+	for _, p in PAGES do if p.name == (q and q.page or what) or what == "host" and p.name == "show" then now = p end end
 	hosting = what == "host"
 	if busy and not paid and since - asked > STUCK then busy = nil end
 	render()

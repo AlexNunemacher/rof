@@ -5,6 +5,7 @@ local Http = game:GetService("HttpService")
 local Server = game:GetService("ServerScriptService").Game
 local Game = game:GetService("ReplicatedStorage").Game
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Net = require(Game.Config), require(Game.Net)
 	local Bus, Store, Profiles, Fake = require(Server.Bus), require(Server.Store), require(Server.Profiles), require(script.Parent.Fake)
 	local games, sales = Store.open("Players_v1"), Store.open("Sales_v1")
@@ -739,7 +740,7 @@ return function(t)
 		for i = 1, 9 do table.insert(data.news, { text = "News " .. i, kind = "info", icon = "bell" }) end
 		local hello = Bus.helloFor(ann)
 		t.equal(Fake.secret(hello), nil)
-		t.equal(hello.me, { rep = Config.REP.start, eye = 7, shop = 1, tools = { scale = true }, found = {}, stats = data.stats, settings = { music = 5, sound = 8, voice = 8, buzz = true }, tut = 0, first = data.first, hints = {}, snacks = { day = "x/1", cup = true }, safe = true })
+		t.equal(hello.me, { rep = Config.REP.start, eye = 7, shop = 1, tools = { scale = true }, found = {}, stats = data.stats, settings = { music = 5, sound = 8, voice = 8, buzz = true }, tut = 0, first = data.first, hints = {}, snacks = { day = "x/1", cup = true }, build = 0, safe = true })
 		t.equal(#hello.news, 6); t.equal({ hello.news[1].text, hello.news[6].text }, { "News 4", "News 9" }, "the newest")
 		t.equal(Bus.helloFor(ann).news, {}, "only once"); t.equal(Bus.helloFor(bob).news, {})
 		Profiles.tell(ann, { eye = 8 })

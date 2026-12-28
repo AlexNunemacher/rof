@@ -2,6 +2,7 @@
 -- Stand-ins: Shops
 local Server, Game = game:GetService("ServerScriptService").Game, game:GetService("ReplicatedStorage").Game
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Net, Fake = require(Game.Config), require(Game.Net), require(script.Parent.Fake)
 	local Bus, Live, Store, Forge, Profiles, Stock, Models = require(Server.Bus), require(Server.Live), require(Server.Store), require(Server.Forge), require(Server.Profiles), require(Server.Stock), require(Server.Models)
 	local Shops, Offers = require(Server.Shops), require(Server.Offers)

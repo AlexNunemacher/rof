@@ -59,6 +59,14 @@ return function(t)
 		t.equal(#d.wishes("offer"), 1, "the server knows that he looks at the list")
 		sell(true)
 	end)
+	t.test("the page COINS: what he has, what it is for, and a pack that arrives", function()
+		open("Offers", "coins"); t.equal(rows(), { "starter", "double", "bigback", "coins1", "coins2", "coins3", "coins4" }); t.ok(reads("never for bids"))
+		t.equal(#State.me.extra.show, 8)
+		local n = State.me.build or 0; pay("coins1"); soon(function() return State.me.build == n + list.coins1.build end); soon(function() return reads("You have " .. "$") and reads("Builder Coins for") end)
+		pay("starter"); soon(function() return word("starter") ~= "SOON!" and extra().owns.starter end)
+		t.no(Ui.seen(parts.starter.gui), "only once")
+		require(Server.Profiles).get(me).extra.throws = 0; require(Server.Profiles).get(me).extra.starter = nil
+	end)
 	t.test("he sees more after his first auction, and all of it after his first sale", function()
 		open("Offers", "show"); t.equal(rows(), {}); t.ok(reads("Come to your first auction"))
 		Bus.fire("night", me, 1)
@@ -71,7 +79,7 @@ return function(t)
 	t.test("the prices come from Roblox, once. What Roblox does not sell stays SOON!", function()
 		table.clear(looked)
 		open("Offers", "looks")
-		soon(function() return word("gold") ~= "..." end)
+		soon(function() for _, id in { "kit", "stars", "fireworks", "gold" } do if word(id) == "..." then return false end end return true end); task.wait(0.3)
 		for _, id in { "kit", "stars", "fireworks", "gold" } do t.ok(string.find(word(id), " " .. list[id].robux + 1, 1, true), id .. ": " .. word(id)) end
 		t.equal(word("thunder"), "SOON!")
 		local n = #looked
@@ -250,7 +258,7 @@ return function(t)
 				people = q[2]
 				sell(q[3])
 				Profiles.tell(me, { extra = q[1] })
-				for _, page in { "looks", "show", "host" } do
+				for _, page in { "coins", "looks", "show", "host" } do
 					Screens.open("Offers", page)
 					for _, y in page == "host" and { 0 } or { 0, 1e5 } do
 						if page ~= "host" then Ui.home.OffersScreen.Root.Panel.Body.Pages[page].CanvasPosition = Vector2.new(0, y) end

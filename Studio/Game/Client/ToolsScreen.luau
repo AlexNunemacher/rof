@@ -16,7 +16,7 @@ local PAGES = {
 	{ name = "tools", title = "TOOLS", who = Lines.keepers.Tools, icon = "scale", color = "blue", list = Config.TOOLS, key = Enum.KeyCode.Q, pad = Enum.KeyCode.ButtonL1,
 		have = "YOU HAVE IT!", note = "A tool is yours for ever!", all = "You have every tool!", ask = function(id) return State.ask("tool", { id = id }) end },
 	{ name = "snacks", title = "SNACKS", who = Lines.keepers.Snacks, icon = "popcorn", color = "pink", list = Config.SNACKS, key = Enum.KeyCode.E, pad = Enum.KeyCode.ButtonR1,
-		have = "YOURS TODAY!", note = "A snack works until this market day ends!", all = "You had every snack today!", ask = function(id) return State.ask("snack", { id = id }) end },
+		have = "IT WORKS!", note = "A snack works today and tomorrow!", all = "You have every snack!", ask = function(id) return State.ask("snack", { id = id }) end },
 }
 local gui = { lists = {}, rows = {} }
 local now, since = PAGES[1], 0 -- now = the page I see. since = when the window was opened
@@ -24,10 +24,10 @@ local LATER = "It helps from your 2nd auction on!"
 local busy = {} -- [id] = true: I have pressed it, and the server has not answered yet. It stays when the window closes, or a second press would buy it twice
 local render, choose
 
-local function mine(p, id) -- do I have it? A snack: only today. What I ate on another server is gone already, so the number of the day is enough
+local function mine(p, id) -- do I have it? A snack: until its last market day. What I ate on another server is gone already
 	local all = State.me[p.name]
-	if not all or all[id] ~= true then return false end
-	return p.name == "tools" or State.day == nil or string.match(all.day or "", "%d+$") == tostring(State.day)
+	if not all or not all[id] then return false end
+	return p.name == "tools" or State.day == nil or all[id] >= State.day
 end
 local function useless(q) return q.id == "popcorn" and (State.me.extra and State.me.extra.nights or 0) == 0 end -- in his first real auction there are no tools yet (AuctionScreen.simple), so one more test is worth nothing
 local function buy(p, q)
@@ -86,13 +86,13 @@ function Tools.build(root)
 		for n, q in p.list do buildRow(list, p, n, q) end
 	end
 	gui.note = Ui.text(panel.body, { name = "Note", size = 25, wrap = true, at = { 484, 4 }, box = UDim2.new(1, -490, 0, TAB - 8) })
-	for _, key in { "coins", "tools", "snacks", "phase", "extra" } do State.on(key, function() render() end) end -- phase: a new day has begun. extra: his first real auction is over
+	for _, key in { "coins", "build", "tools", "snacks", "phase", "extra" } do State.on(key, function() render() end) end -- phase: a new day has begun. extra: his first real auction is over
 end
 
 ---------------------------------------------------------------- show it
 function render()
 	if Screens.now ~= "Tools" then return end
-	local coins, all, first = State.me.coins or 0, true, nil
+	local coins, all, first = (State.me.coins or 0) + (now.name == "tools" and State.me.build or 0), true, nil -- Builder Coins pay for tools, not for snacks
 	gui.panel.title.Text = string.upper(now.who) .. "'S " .. now.title
 	gui.panel.head.Icon.Image = Ui.ICONS[now.icon] or ""
 	gui.panel.head.Face.BackgroundColor3, gui.panel.head.Lip.BackgroundColor3 = Ui.color(now.color), Ui.shade(Ui.color(now.color), -0.42)

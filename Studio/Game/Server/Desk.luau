@@ -14,7 +14,8 @@
 ]]
 local Net = require(game:GetService("ReplicatedStorage").Game.Net)
 local S = script.Parent
-local Bus, Profiles, Stock, Models, Shops = require(S.Bus), require(S.Profiles), require(S.Stock), require(S.Models), require(S.Shops)
+local Bus, Profiles, Stock, Models, Shops, Extras = require(S.Bus), require(S.Profiles), require(S.Stock), require(S.Models), require(S.Shops), require(S.Extras)
+local Config = require(game:GetService("ReplicatedStorage").Game.Config)
 local Desk = {}
 
 local talks = {} -- [player] = { deal, o }
@@ -96,7 +97,7 @@ function Desk.start(now)
 		if not ok then return false, reason end
 		deal.fine = nil
 		if deal.due then -- a false accusation: coins for the insulted seller, and his good name
-			local fine = Stock.fine(player, deal.due, "accused") -- never more than he has
+			local fine = Stock.fine(player, Extras.has(player, "cup") and math.ceil(deal.due * Config.SNACK.fine) or deal.due, "accused") -- never more than he has
 			deal.due = nil
 			if fine > 0 then deal.fine = fine end
 			Bus.fire("accused", player, deal.item, fine)

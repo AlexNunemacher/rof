@@ -2,6 +2,7 @@
 -- Stand-ins: Models,Shops
 local Server, Game = game:GetService("ServerScriptService").Game, game:GetService("ReplicatedStorage").Game
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Net, Lines, Fake = require(Game.Config), require(Game.Net), require(Game.Lines), require(script.Parent.Fake)
 	local Bus, Live, Store, Forge, Clock, Profiles, Stock = require(Server.Bus), require(Server.Live), require(Server.Store), require(Server.Forge), require(Server.Clock), require(Server.Profiles), require(Server.Stock)
 	local Progress, Models, Shops, Desk, Extras = require(Server.Progress), require(Server.Models), require(Server.Shops), require(Server.Desk), require(Server.Extras)

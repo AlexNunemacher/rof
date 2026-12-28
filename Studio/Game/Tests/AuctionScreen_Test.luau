@@ -7,6 +7,7 @@ local Game = game:GetService("ReplicatedStorage").Game
 local Device, Walls = require(script.Parent.Device), require(script.Parent.Walls)
 
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Lines, Net, Profiles = require(Game.Config), require(Game.Lines), require(Game.Net), require(Server.Profiles)
 	local SHOW = Config.SHOW
 	local no -- what the server answers: nil = yes, or a reason

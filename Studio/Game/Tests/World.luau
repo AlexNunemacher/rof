@@ -47,11 +47,11 @@ function World.new(t, o)
 	for _, name in ORDER do if w.m[name] then w.m[name].start(w.now) end end
 	-- every coin that comes or goes has a reason. The statistics show where the money comes from
 	local Stock = w.m.Stock
-	for _, q in { { "earn", 1 }, { "pay", -1 }, { "fine", -1 } } do
+	for _, q in { { "earn", 1 }, { "pay", -1 }, { "spend", -1 }, { "fine", -1 } } do
 		local old = Stock[q[1]]
 		Stock[q[1]] = function(player, n, why)
 			local r = old(player, n, why)
-			local got = q[1] == "earn" and n or q[1] == "pay" and (r and n or 0) or r
+			local got = q[1] == "earn" and n or (q[1] == "pay" or q[1] == "spend") and (r and n or 0) or r
 			local me = w.players[player]
 			if me then me.money[why or "?"] = (me.money[why or "?"] or 0) + q[2] * (tonumber(got) or 0) end
 			return r

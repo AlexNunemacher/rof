@@ -64,7 +64,7 @@ The **Guidebook** shows what a real one looks like and its **normal price** (the
 | Serial book | $400 | numbers that were never made |
 | UV lamp | $1,200 | the hidden mark. The only way to spot a Factory Error |
 
-**A false accusation is punished.** Pointing at something that is fine costs a heart, 2 reputation and an apology of 10% of the normal price ($10, $40, $150, $600), and the item gets 15% more expensive. Nobody pays more than they have. At a market stall the price is fixed, the rest is the same. Calling a real item FAKE at the auction costs 5 Eye Points and 2 reputation, but no coins (that would be a bet) and never a rank. The lesson, the two arranged customers and the Fake of the Day stay free. A keeper has two of them for you every day.
+**A false accusation is punished.** Pointing at something that is fine costs a heart, 2 reputation and an apology of 15% of the normal price ($30, $120, $450, $1,800), and the item gets 15% more expensive. Nobody pays more than they have. At a market stall the price is fixed, the rest is the same. Calling a real item FAKE at the auction costs 5 Eye Points and 2 reputation, but no coins (that would be a bet) and never a rank. The lesson, the two arranged customers and the Fake of the Day stay free. A keeper has two of them for you every day.
 
 ### Four kinds of fake
 - **Lazy:** 3-4 mistakes, easy to see
@@ -81,11 +81,11 @@ Every item has one of five levels. **The tag shows what the item claims to be, n
 
 | Level | Tag | Normal price | Fakes | How good the fakes are | Level 1 | Level 3 | Level 5 | Level 7 | Level 10 |
 |---|---|---|---|---|---|---|---|---|---|
-| Common | gray | 100 | 35% | mostly Good and Decent | 80% | 60% | 45% | 32% | 20% |
-| Rare | blue | 400 | 35% | mostly Good | 18% | 30% | 36% | 37% | 34% |
-| Epic | purple | 1,500 | 40% | mostly Good, 1 of 4 Perfect | 2% | 9% | 16% | 24% | 32% |
-| Legendary | gold | 6,000 | 50% | Good and Perfect | never | 1% | 3% | 7% | 14% |
-| **Mythic** | pink | 20,000 | 50% | Good and Perfect | never | never | never | never | never |
+| Common | gray | 200 | 35% | mostly Good and Decent | 80% | 60% | 45% | 32% | 20% |
+| Rare | blue | 800 | 35% | mostly Good | 18% | 30% | 36% | 37% | 34% |
+| Epic | purple | 3,000 | 40% | mostly Good, 1 of 4 Perfect | 2% | 9% | 16% | 24% | 32% |
+| Legendary | gold | 12,000 | 50% | Good and Perfect | never | 1% | 3% | 7% | 14% |
+| **Mythic** | pink | 40,000 | 50% | Good and Perfect | never | never | never | never | never |
 
 The last columns show how often a customer brings one to a shop of that level.
 
@@ -124,7 +124,7 @@ Mixing these parts makes many different fakes from one model. This is how we avo
 2. You make an offer, or **point at a flaw** you found.
    - Real flaw: the price drops.
    - Nothing there: a false accusation. They lose a heart, the price goes up 15%, and you pay an apology and lose reputation.
-3. Prove it is fake and the seller panics. Send them away for reputation and a reward (10% of the normal price), or buy the fake for almost nothing.
+3. Prove it is fake and the seller panics. Send them away for reputation and a reward (half of the normal price of a real one), or buy the fake for almost nothing.
 4. No hearts left: they walk out.
 5. You said no? Then you learn if it was real. You bought it? Nobody tells you. A stall keeper never tells you, because the item is still for sale.
 
@@ -178,7 +178,7 @@ Each lot, 39 seconds:
 **Keeping it friendly:**
 - **A bid stops at twice the normal price** in the Guidebook. Factory Errors have the same limit, because a higher one would give the answer away.
 - In one auction you can spend at most **half the coins you have when the show begins** (or when you join later).
-- Your first 3 bad buys are refunded by the game, up to $300 each.
+- Your first 3 bad buys are refunded by the game, up to $600 each.
 - Items on your show stands are never for sale.
 - Computer bidders fill up to 5 people, and at least 2 are always there. So quiet servers still work, and friends cannot agree on a cheap price.
 
@@ -191,7 +191,7 @@ Each lot, 39 seconds:
 | **Your own lot broke your row of right calls** | It counts as a right call, so sending something in never costs you |
 | **Ties.** Two people bid the limit | The first one wins |
 | **Everybody sees the stamp** | The same item does not run again on the server where it ran last. The game says: "Everybody here has seen it. Try it on your next visit!" |
-| **Who pays the 3 refunds?** | The game, up to $300 each |
+| **Who pays the 3 refunds?** | The game, up to $600 each |
 | **Somebody leaves in the middle** | When the seller or the highest bidder leaves the server, the lot ends and nobody pays. The seller gets the item back, and nobody gets it for a smaller bid |
 
 ---
@@ -199,7 +199,7 @@ Each lot, 39 seconds:
 ## 7. Growing and coming back
 | Goal | What it is |
 |---|---|
-| **Eye Rank** | Rookie → Spotter → Appraiser → Expert → Master. Comes only from being right: fakes you catch, right calls, Factory Errors. Every new rank brings coins (100, 400, 1,500, 5,000) and a free color for the frame of your stamp (teal, blue, purple, pink) |
+| **Eye Rank** | Rookie → Spotter → Appraiser → Expert → Master. Comes only from being right: fakes you catch, right calls, Factory Errors. Every new rank brings coins (200, 800, 3,000, 10,000) and a free color for the frame of your stamp (teal, blue, purple, pink) |
 | **Shop level** | 10 levels in four buildings: Stall → Corner Shop (1,200 coins) → Boutique (5,000) → Gallery (17,000) → Legend Gallery (90,000), all of them in the table of section 8. 4 to 16 places on the shelves, 0 to 4 show stands, a bigger back room, more buyers, rarer items. **Precious things stand longer** on the shelf (from the Corner Shop on): not everybody can pay for them, and the auction is the fast way. So a big shop fills up |
 | **Collection** | A family is complete when you have found a real one of every item in it: sold (in your shop or at the auction) or won at the auction. Mythics are extra. Bonus: shoppers accept 5% higher prices for this family |
 | **Fake Files** (later) | A second book, one page for every kind of fake you have caught |
@@ -210,12 +210,12 @@ Each lot, 39 seconds:
 When you have all tools, the biggest shop and the best rank, the next goal on the screen is: Find all collectibles! A weekly drop brings this goal back.
 
 **Small rules that came while building:**
-- **Snacks** last one market day. Lemonade (40 coins): every customer has one more heart. Popcorn (60): one more test for every auction item. Ice Cream (25): you run faster.
+- **Snacks** last two market days, this one and the next. Lemonade (40 coins): every customer has one more heart, and a false accusation costs only half. Popcorn (60): one more test for every auction item, and 20% more for the real things you sell there. Ice Cream (25): you run faster, and people buy from your shelves 50% faster.
 - **Reputation** (the five stars): with more stars customers and shoppers come faster, and customers bring rare items more often.
 - **A higher Eye Rank** also brings better fakes to your counter, so it stays a challenge.
 - **While you are offline** one shopper every 10 minutes looks at your shelves, at most 30. When you come back, a window shows what was sold and how much it brought. Nobody gets angry while you are away, so staying away never costs you a star.
-- **Out of coins?** With less than 85 coins and nothing to sell you get 100 from the market, once per market day.
-- **The first 3 fakes** that angry buyers bring back are paid by the market, up to 300 coins each.
+- **Out of coins?** With less than 170 coins and nothing to sell you get 200 from the market, once per market day.
+- **The first 3 fakes** that angry buyers bring back are paid by the market, up to 600 coins each.
 - **Nobody bids:** the item goes back to its owner. A fake becomes a trophy, because everybody has seen the stamp.
 - **A computer bidder buys your fake:** you get the coins and keep the fake as a trophy.
 
@@ -256,17 +256,17 @@ So on paper a sharp player earns about 4 times more per customer than a guesser.
 
 | Level | Shop | Costs | Looks closely | Is careless |
 |---|---|---|---|---|
-| 2 | Corner Shop | 1,200 | day 3 | day 4 |
-| 3 | Big Corner Shop | 2,000 | day 4 | day 7 |
-| 4 | Boutique | 5,000 | day 6 | day 12 |
-| 5 | Grand Boutique | 7,500 | day 9 | day 19 |
-| 6 | Gallery | 17,000 | day 13 | day 31 |
-| 7 | Grand Gallery | 28,000 | day 20 | day 46 |
-| 8 | Star Gallery | 40,000 | day 26 | after day 60 |
-| 9 | Royal Gallery | 60,000 | day 35 | |
-| 10 | Legend Gallery | 90,000 | day 48 | |
+| 2 | Corner Shop | 1,200 | day 1 | day 1 |
+| 3 | Big Corner Shop | 2,500 | day 2 | day 2 |
+| 4 | Boutique | 6,000 | day 2 | day 4 |
+| 5 | Grand Boutique | 10,000 | day 3 | day 5 |
+| 6 | Gallery | 22,000 | day 5 | day 8 |
+| 7 | Grand Gallery | 40,000 | day 7 | day 12 |
+| 8 | Star Gallery | 75,000 | day 12 | day 19 |
+| 9 | Royal Gallery | 125,000 | day 17 | day 28 |
+| 10 | Legend Gallery | 200,000 | day 24 | day 40 |
 
-Before, there were three steps: day 4, 9 and 22. Now the biggest building stands on day 13, there is something new to build every few days, and after it four more levels wait for the best players. All prices are in `Config.SHOP`, one line per level.
+Before, there were three steps: day 4, 9 and 22. Now the biggest building stands on day 5, there is something new to build every few days, and after it four more levels wait for the best players. All prices are in `Config.SHOP`, one line per level.
 
 ---
 
@@ -333,7 +333,7 @@ The first version had five lessons and took more than five minutes. An average v
 1. **A robot with three eyes.** The book says two. Press WRONG!, stamp it FAKE!, send him away. Guaranteed win in the first minute.
 2. **A real card.** Buy it, pick a price, the camera turns to your shelf, and somebody buys it at once: "You paid $70 and got $100!"
 3. **A small auction, only for you,** against three bots. It waits for you. First a real Bleepo, an old handheld game, that all three bots call FAKE: look closely, trust your eyes, buy it cheap. Then your own fake duck: pick a sentence and watch your fake fool all three.
-4. **WELL DONE!** $100 as a present, and what happens now, soon and always. Your shop also sells while you are away.
+4. **WELL DONE!** $200 as a present, and what happens now, soon and always. Your shop also sells while you are away.
 
 **Then the real game, with a safety net:**
 - **Two arranged customers.** One brings a scratched shoe: find the scratches and the price falls. The other one brings a good fake. Catch it, keep it, and send it to the auction with one tap.

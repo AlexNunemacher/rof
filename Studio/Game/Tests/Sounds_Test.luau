@@ -3,6 +3,7 @@
 local Client, Game = game:GetService("StarterPlayer").StarterPlayerScripts.Game, game:GetService("ReplicatedStorage").Game
 
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Ui, State, Sounds, List, Config, Rules = require(Client.Ui), require(Client.State), require(Client.Sounds), require(Client.SoundList), require(Game.Config), require(Game.Rules)
 	local function parts(q) -- every recording behind a name
 		local out = {}

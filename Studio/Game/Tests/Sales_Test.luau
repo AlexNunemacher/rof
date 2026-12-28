@@ -6,6 +6,7 @@ local Server = game:GetService("ServerScriptService").Game
 local Shared = game:GetService("ReplicatedStorage").Game
 
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Rules = require(Shared.Config), require(Shared.Rules)
 	local Bus, Forge, Store, Fake = require(Server.Bus), require(Server.Forge), require(Server.Store), require(script.Parent.Fake)
 	local Profiles, Stock, Sales = require(Server.Profiles), require(Server.Stock), require(Server.Sales)

@@ -93,6 +93,11 @@ end
 
 ---------------------------------------------------------------- what stands where
 local function shop() return Config.SHOP[State.me.shop or 1] end
+local function roomy() -- in the back room, with the pass Big Back Room
+	local extra, more = State.me.extra, 0
+	for _, q in Config.OFFERS do if q.places and extra and extra.owns and extra.owns[q.id] then more += q.places end end
+	return shop().back + more
+end
 local function normal(v) return Rules.round(v.worth * Config.PRICE.choices[2]) end
 local function sort() -- [slot] = view, and what lies in the back room, the most valuable first
 	local on, back = {}, {}
@@ -203,10 +208,10 @@ local function buildShelf() -- the places of my shop. Again when it was built bi
 	local y = tight and 65 or 70 -- under the plate BACK ROOM
 	parts.fill.gui.Position, parts.fill.gui.Size, gui.hint.Position = UDim2.fromOffset(0, y), UDim2.new(0, LEFT - 8, 1, -y), UDim2.fromOffset(0, y)
 	gui.grid.CellSize = UDim2.new(1 / 8, -8, 0, tall)
-	gui.most.MaxSize = Vector2.new(1120, math.max(420, 82 + high + math.ceil(info.back / 8) * (tall + 8))) -- as high as the rows of the back room need
+	gui.most.MaxSize = Vector2.new(1120, math.max(420, 82 + high + math.ceil(roomy() / 8) * (tall + 8))) -- as high as the rows of the back room need
 	for _, f in gui.free do f:Destroy() end
 	gui.free = {}
-	for i = 1, info.back do gui.free[i] = Ui.plate(gui.scroll, { name = "Free", color = "navydark", clear = 0.5, round = 14, ink = 2, shine = false, order = 1000 + i }) end
+	for i = 1, roomy() do gui.free[i] = Ui.plate(gui.scroll, { name = "Free", color = "navydark", clear = 0.5, round = 14, ink = 2, shine = false, order = 1000 + i }) end
 end
 
 function Stock.build(root)
@@ -234,7 +239,7 @@ end
 
 ---------------------------------------------------------------- show it
 local function count(back)
-	local most = shop().back
+	local most = roomy()
 	gui.count.Text = #back .. " / " .. most .. (#back >= most and " FULL!" or "")
 	gui.count.TextColor3 = Ui.color(#back >= most and "orange" or "yellow")
 	for i, f in gui.free do f.Visible = i > #back end
@@ -250,7 +255,7 @@ end
 
 function render()
 	if Screens.now ~= "Stock" then return end
-	local is = tostring(State.me.shop) .. tostring(Ui.phone)
+	local is = tostring(State.me.shop) .. tostring(Ui.phone) .. roomy()
 	if gui.built ~= is then gui.built = is; Stock.pile:show({}); buildShelf() end
 	local on, back = sort()
 	if picked and on[picked] then picked = nil end

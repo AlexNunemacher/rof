@@ -11,6 +11,7 @@ local PARTS = { "eyes", "bluff", "bargain" }
 local ALL = { eyes = { name = "Ben", by = 1, n = 1 }, bluff = { name = "Ann", id = "boltbot", n = 3 }, bargain = { name = "Cat", by = 2, id = "grimjaw", price = 390, worth = 1000 } } -- Ann = me
 
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Net, Rules, Catalog = require(Game.Config), require(Game.Net), require(Game.Rules), require(Game.Catalog)
 	local Store, Forge, Profiles, Stock = require(Server.Store), require(Server.Forge), require(Server.Profiles), require(Server.Stock)
 	local Models, Progress, DailyServer = require(Server.Models), require(Server.Progress), require(Server.Daily)

@@ -79,6 +79,16 @@ function Rules.crowd(lot, me) -- what the people say when the stamp has come dow
 end
 
 ---------------------------------------------------------------- progress
+function Rules.brings(shop, rep) -- { { level, part = 0..1 } }: how often a customer of this shop level brings a thing of this level, with this reputation
+	local rich, all, out = Config.REP.rich[1] + (Config.REP.rich[2] - Config.REP.rich[1]) * rep / 100, 0, {}
+	for _, level in Config.LEVEL_ORDER do
+		local w = Config.LEVELS[level].bring[shop] * (level == "Common" and 1 or rich)
+		all += w
+		table.insert(out, { level = level, part = w })
+	end
+	for _, q in out do q.part /= all end
+	return out
+end
 function Rules.rank(eye) -- number and data of the rank, data of the next one or nil, and how far it is to the next (0..1)
 	local n = 1
 	for i, r in Config.RANKS do if eye >= r.at then n = i end end

@@ -237,7 +237,7 @@ return function(t)
 			if rng:NextNumber() < how.wrong * 2 then fake = not fake end
 			local right = fake == (q.fake ~= nil)
 			if right then eyes(special and Config.EYE.special or Config.EYE.call) elseif fake then reputation("accuse") end
-			if fake then return right, 0 end
+			if fake then return right, 0, right and Rules.round(math.min(q.V * Config.AUCTION.catch, Config.AUCTION.catchMost)) or 0 end -- he is alone with computer bidders, so nobody shares it with him
 			local best, says = 0, 0
 			for _ = 2, Config.AUCTION.bidders do
 				local real = (rng:NextNumber() < Config.BOTS.right[q.fake or "real"]) == (q.fake == nil)
@@ -245,20 +245,21 @@ return function(t)
 				best = math.max(best, Rules.between(rng, real and Config.BOTS.believes or Config.BOTS.doubts))
 			end
 			local price = Rules.round(q.worth * math.max(best * (1 + Config.AUCTION.step), Config.AUCTION.start))
-			if price > math.min(purse, q.V * 0.9) or q.fake and says > Config.AUCTION.bidders - says then return right, 0 end
+			if price > math.min(purse, q.V * 0.9) or q.fake and says > Config.AUCTION.bidders - says then return right, 0, 0 end
 			coins -= price; q.won = true
 			if q.fake and repaid < Config.AUCTION.refunds then repaid += 1; coins += math.min(price, Config.AUCTION.refundMost) end
 			table.insert(q.fake and fakes or back, q)
-			return right, price
+			return right, price, 0
 		end
 		local function evening()
 			local purse, row, own = coins * Config.AUCTION.half, 0, table.remove(fakes[1] and fakes or back, 1)
 			for n = 1, Config.LOT.COUNT do
-				local right, price = true, 0
-				if n == 1 and own then sell(own) else right, price = lot(n == Config.LOT.COUNT, purse) end
+				local right, price, caught = true, 0, 0
+				if n == 1 and own then sell(own) else right, price, caught = lot(n == Config.LOT.COUNT, purse) end
 				purse -= price
 				row = right and row + 1 or 0
 				if row > 0 then coins += Config.AUCTION.row[math.min(row, #Config.AUCTION.row)] end
+				coins += caught
 			end
 		end
 		local function home() -- fills the shelf, empties the bin, and buys what the goal on his screen says -> has he built the next shop?
@@ -270,11 +271,11 @@ return function(t)
 			while #back + #fakes > Config.SHOP[level].back - 2 and fakes[2] do coins += Rules.round(table.remove(fakes).V * Config.FAKE_WORTH) end
 			for _, tool in Config.TOOLS do
 				if tools[tool.id] then continue end
-				if coins >= tool.price + 150 then coins -= tool.price; tools[tool.id] = true end -- he always keeps some coins for his customers
+				if coins >= tool.price + 300 then coins -= tool.price; tools[tool.id] = true end -- he always keeps some coins for his customers
 				return false
 			end
 			local shop = Config.SHOP[level + 1]
-			if not shop or coins < shop.price + 200 then return false end
+			if not shop or coins < shop.price + 400 then return false end
 			coins -= shop.price; level += 1
 			return true
 		end
@@ -304,9 +305,9 @@ return function(t)
 		return first, owns, built
 	end
 
-	local function thing(more) local q = { level = "Common", V = 100, k = 1, worth = 100, seen = 0, hid = {} }; for k, v in more do q[k] = v end return q end
+	local function thing(more) local q = { level = "Common", V = Config.LEVELS.Common.price, k = 1, worth = Config.LEVELS.Common.price, seen = 0, hid = {} }; for k, v in more do q[k] = v end return q end
 	-- after the lesson he has the reward for the robot, a card sold with profit, two right calls, his own fake sold to the computer bidders, and the shoe with the scratches ...
-	local before = { coins = Config.START.coins + 10 + 30 + 30 + 80 - 64, eye = 7, clock = 0, things = { thing({ k = 0.79, worth = 79 }) } }
+	local before = { coins = Config.START.coins + 100 + 60 + 60 + 160 - 120, eye = 7, clock = 0, things = { thing({ k = 0.79, worth = 0.79 * Config.LEVELS.Common.price }) } }
 	-- ... and since 2026-12-26 also the gift, the robot that he has won, a fake that he keeps for his first real auction, and that auction comes soon
 	local now = { coins = before.coins + Config.START.gift - 25 - 5, eye = 12, clock = Config.DAY.SHOP - Config.DAY.SOON, easy = true, things = { before.things[1], thing({ won = true }), thing({ fake = "Good", proven = true }) } }
 
@@ -410,8 +411,8 @@ return function(t)
 		for _, who in { "careful", "careless" } do
 			local how = who == "careful" and World.KID or World.GUESS
 			local days = row(who .. ", now", how, now)
-			if who == "careful" then -- wanted: something new every 2 to 5 days, the first Gallery (level 6) after about two weeks, the last level after a month or more. The calculator can be wrong by a day
-				t.ok(days[2] >= 2 and days[2] <= 4, "Corner Shop on day " .. days[2]); t.ok(days[6] >= 12 and days[6] <= 20, "Gallery on day " .. days[6]); t.ok(days[10] >= 28, "the last one on day " .. days[10])
+			if who == "careful" then -- wanted: something new every 1 to 5 days, the first Gallery (level 6) within the first week, the last level after about four weeks (2026-12-28, the owner wants it faster). The calculator can be wrong by a day
+				t.ok(days[2] <= 2, "Corner Shop on day " .. days[2]); t.ok(days[6] >= 4 and days[6] <= 8, "Gallery on day " .. days[6]); t.ok(days[10] >= 20 and days[10] <= 35, "the last one on day " .. days[10])
 			end
 		end
 	end)

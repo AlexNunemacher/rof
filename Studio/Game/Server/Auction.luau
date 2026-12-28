@@ -161,6 +161,7 @@ local function result(show, r)
 	local bonus, refund, saves = 0, 0, nil -- saves = so often the market will still help him after this one
 	if seller and price and not isFake and not item.bonus and (item.from == "customer" or item.from == "stall") then
 		bonus = math.max(math.min(price * AUCTION.bonus, Rules.round(Rules.looks(item) * AUCTION.bonusMost) - price), 0)
+		if Extras.has(seller, "popcorn") and Config.SNACK.sale > 0 then bonus += Rules.round(price * Config.SNACK.sale) end
 	end
 	if buyer and isFake and Profiles.get(buyer).refunds < AUCTION.refunds then refund, saves = math.min(price, AUCTION.refundMost), AUCTION.refunds - Profiles.get(buyer).refunds - 1 end
 	if seller then show.more[r.seller] = { coins = bonus } end

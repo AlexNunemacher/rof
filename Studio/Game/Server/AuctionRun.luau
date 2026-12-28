@@ -48,7 +48,7 @@ local AuctionRun = {}
 local Run = {}
 Run.__index = Run
 
-local LOT, ROW = Config.LOT, Config.AUCTION.row
+local LOT, AUCTION, ROW = Config.LOT, Config.AUCTION, Config.AUCTION.row
 local SEE = 2 -- seconds: so long everybody can see the result, also when all of them want to go on
 local ANSWER = 5 -- seconds: so long somebody can answer when the computer has outbid him at the very end
 local SAID = 2 -- seconds: in the small auction the looking ends so long after the player has chosen his sentence
@@ -107,6 +107,12 @@ local function stamp(self) -- now the truth is out, and the result is fixed
 		fooled = isFake and not busted and real or 0, caught = isFake and fake or 0,
 	}
 	lot.result, lot.stamped = r, self.now
+	local eyes = 0 -- so many players share the reward for this fake
+	for _, p in self.all do
+		local me = lot.who[p.id]
+		if isFake and me and me.call == "fake" and not p.bot and not p.gone then eyes += 1 end
+	end
+	local share = eyes > 0 and AUCTION.catch > 0 and Rules.round(math.min(Rules.price(item.id) * AUCTION.catch / eyes, AUCTION.catchMost)) or 0
 	table.insert(self.done, lot)
 	for _, p in self.all do
 		local me, own = lot.who[p.id] or {}, p.id == lot.seller
@@ -114,6 +120,8 @@ local function stamp(self) -- now the truth is out, and the result is fixed
 		p.row = (own or me.right) and p.row + 1 or 0 -- a wrong or a missing call starts again, also for somebody who was not here
 		if me.right then p.rights += 1 end
 		local gain = p.row > 0 and ROW[math.min(p.row, #ROW)] or 0
+		me.catch = isFake and me.right and not p.bot and share > 0 and share or nil
+		gain += me.catch or 0
 		local pays = p.id == r.winner and r.price or 0
 		p.purse -= pays
 		me.eye = me.right and (lot.special and Config.EYE.special or Config.EYE.call) or me.right == false and not isFake and not self.practice and -Config.EYE.accuse or 0 -- a real one called FAKE costs him some
@@ -348,7 +356,7 @@ function Run:mine(id)
 	return {
 		run = self.id, n = lot.n, call = me.call, tests = Forge.tests(lot.item, me.tests), left = me.left, purse = p.purse,
 		lead = lot.topId == id or nil, skip = me.skip, row = p.row, next = ROW[math.min(p.row + 1, #ROW)], mine = own or nil, lines = own and lot.lines or nil,
-		right = me.right, eye = me.eye, coins = me.coins, won = me.won, -- these four come with the stamp
+		right = me.right, eye = me.eye, coins = me.coins, catch = me.catch, won = me.won, -- these five come with the stamp
 		easy = own and lot.result and not lot.result.ran and lot.easy or nil,
 	}
 end

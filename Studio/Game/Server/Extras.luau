@@ -1,8 +1,8 @@
 --[[
-	REAL OR FAKE - what the two stalls without collectibles sell: tools for ever (Digby), snacks for one market day (Chilly).
+	REAL OR FAKE - what the two stalls without collectibles sell: tools for ever (Digby), snacks for this market day and the next one (Chilly).
 
 	Extras.start()
-	Extras.has(player, "cup") -> bool      he has this snack today. cup: customers have one heart more, popcorn: one more test in the auction, icecream: he runs faster
+	Extras.has(player, "cup") -> bool      this snack still works. cup: customers have one heart more, and a false accusation costs half. popcorn: one more test in the auction, and more for what he sells there. icecream: he runs faster, and his shelves sell faster (Config.SNACK)
 	Wishes     tool, snack
 ]]
 local StarterPlayer = game:GetService("StarterPlayer")
@@ -12,7 +12,7 @@ local S = script.Parent
 local Bus, Clock, Profiles, Stock = require(S.Bus), require(S.Clock), require(S.Profiles), require(S.Stock)
 local Extras = {}
 
-local function today() return game.JobId .. "/" .. Clock.day end -- every server counts its days from 1
+-- data.snacks = { job = the server where he ate them, cup = the last market day on which it works }. Every server counts its days from 1
 local function find(list, id)
 	for _, q in list do if q.id == id then return q end end
 	return nil
@@ -21,7 +21,7 @@ end
 function Extras.has(player, id)
 	local data = Profiles.get(player)
 	local snacks = data and data.snacks
-	return snacks ~= nil and snacks.day == today() and snacks[id] == true
+	return snacks ~= nil and snacks.job == game.JobId and id ~= "job" and (snacks[id] or 0) >= Clock.day
 end
 
 local function pace(player) -- ice cream makes fast legs
@@ -29,9 +29,13 @@ local function pace(player) -- ice cream makes fast legs
 	if body then body.WalkSpeed = StarterPlayer.CharacterWalkSpeed * (Extras.has(player, "icecream") and Config.RUN or 1) end
 end
 local function clear(player, data) -- what he ate on another day or another server does not count any more
-	if not data.snacks or data.snacks.day == today() then return end
-	data.snacks = nil
-	Profiles.tell(player, { snacks = false })
+	local old, left = data.snacks, nil
+	if not old then return end
+	for _, q in Config.SNACKS do
+		if Extras.has(player, q.id) then left = left or { job = game.JobId }; left[q.id] = old[q.id] end
+	end
+	data.snacks = left
+	Profiles.tell(player, { snacks = left or false })
 	pace(player)
 end
 
@@ -53,7 +57,7 @@ function Extras.start()
 		if not data then return false, "loading" end
 		if not q then return false, "unknown" end
 		if data.tools[q.id] then return false, "You have it already!" end
-		if not Stock.pay(player, q.price, "tool") then return false, Stock.why(player, q.price) end
+		if not Stock.spend(player, q.price, "tool") then return false, Stock.why(player, q.price - Stock.builder(player)) end
 		data.tools[q.id] = true
 		Profiles.tell(player, { tools = data.tools })
 		return true
@@ -62,10 +66,10 @@ function Extras.start()
 		local data, q = Profiles.get(player), find(Config.SNACKS, wish.id)
 		if not data then return false, "loading" end
 		if not q then return false, "unknown" end
-		if Extras.has(player, q.id) then return false, "You had one today!" end
+		if Extras.has(player, q.id) then return false, "It still works!" end
 		if not Stock.pay(player, q.price, "snack") then return false, Stock.why(player, q.price) end
-		if not data.snacks or data.snacks.day ~= today() then data.snacks = { day = today() } end
-		data.snacks[q.id] = true
+		if not data.snacks or data.snacks.job ~= game.JobId then data.snacks = { job = game.JobId } end
+		data.snacks[q.id] = Clock.day + Config.SNACK.days - 1
 		Profiles.tell(player, { snacks = data.snacks })
 		pace(player)
 		return true

@@ -3,6 +3,7 @@
 local ServerStorage, Tags = game:GetService("ServerStorage"), game:GetService("CollectionService")
 local Server, Game = game:GetService("ServerScriptService").Game, game:GetService("ReplicatedStorage").Game
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Catalog, Rules, Net, Fake = require(Game.Config), require(Game.Catalog), require(Game.Rules), require(Game.Net), require(script.Parent.Fake)
 	local Bus, Live, Store, Forge = require(Server.Bus), require(Server.Live), require(Server.Store), require(Server.Forge)
 	local Profiles, Stock, Models, Shops = require(Server.Profiles), require(Server.Stock), require(Server.Models), require(Server.Shops)

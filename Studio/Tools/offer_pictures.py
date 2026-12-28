@@ -1,8 +1,8 @@
-# REAL OR FAKE - the pictures of the 4 passes, 4 products and 5 badges (512 x 512). Roblox shows them as a circle, so everything important lies inside it.
+# REAL OR FAKE - the pictures of the 6 passes, 9 products and 5 badges (512 x 512). Roblox shows them as a circle, so everything important lies inside it.
 #   python -I -B offer_pictures.py <folder with the big icons> <Art/Interface/Stud.png> <folder for the results> [name name ...]
-#   for example the results into Art/Roblox Page/Offers. The names are the ids in Config.OFFERS (kit, throws5, ...), nothing = all eight. About 20 seconds
+#   for example the results into Art/Roblox Page/Offers. The names are the ids in Config.OFFERS (kit, throws5, ...), nothing = all of them. About 40 seconds
 #   The badges need their names: b_open b_caught b_fooled b_card b_shop (Config.BADGES), into Art/Roblox Page/Badges
-# The big icons are our own: Art/Icons/make_icons.py with ICON_BIG=2 and ICON_FOLDER draws shop star rose confetti tomato box mic happy bolt spark goldcard stamp eye hammer glass cross crown.
+# The big icons are our own: Art/Icons/make_icons.py with ICON_BIG=2 and ICON_FOLDER draws shop star rose confetti tomato box mic happy bolt spark goldcard stamp eye hammer glass cross crown coin bag gift.
 # The studs and the light are ours too, nothing is copied. Needs numpy (the Python of Blender has it), ffmpeg, and page_words.ps1 beside it for "x5" and "x25".
 import math, os, subprocess, sys
 import numpy as np
@@ -194,6 +194,40 @@ def gold():
     img = put(img, I("goldcard"), 0.495, 0.515, 0.67, -6, glow=C["yellow"])
     return put(img, I("spark"), 0.70, 0.305, 0.23, 6), C["gold"]
 
+def pile(img, spots):
+    for x, y, size, turn in spots: img = put(img, I("coin"), x, y, size, turn)
+    return img
+def coins1():
+    img = ground(C["teal"], C["blue"], stud, 0.34)
+    return pile(img, [(0.33, 0.44, 0.30, -10), (0.66, 0.36, 0.27, 12), (0.52, 0.53, 0.42, 0)]), C["white"]
+def coins2():
+    img = ground(C["green"], C["teal"], stud, 0.34)
+    img = put(img, I("bag"), 0.50, 0.41, 0.56, 0, glow=C["yellow"])
+    return pile(img, [(0.28, 0.60, 0.24, -12), (0.73, 0.59, 0.24, 10)]), C["white"]
+def coins3():
+    img = ground(C["purple"], C["royal"], stud, 0.4, C["yellow"])
+    img = put(img, I("bag"), 0.33, 0.37, 0.40, -8); img = put(img, I("bag"), 0.67, 0.37, 0.40, 8)
+    img = put(img, I("bag"), 0.50, 0.44, 0.50, 0, glow=C["yellow"])
+    return pile(img, [(0.27, 0.62, 0.22, -12), (0.74, 0.62, 0.22, 12)]), C["gold"]
+def coins4():
+    img = ground(C["yellow"], C["orange"], stud, 0.5)
+    img = put(img, I("bag"), 0.30, 0.46, 0.40, -8); img = put(img, I("bag"), 0.70, 0.46, 0.40, 8)
+    img = put(img, I("bag"), 0.50, 0.48, 0.50, 0, glow=C["white"])
+    img = put(img, I("crown"), 0.50, 0.215, 0.27, 0)
+    return pile(img, [(0.25, 0.66, 0.20, -12), (0.76, 0.66, 0.20, 12)]), C["gold"]
+def starter():
+    img = ground(C["blue"], C["purple"], stud, 0.4, C["yellow"])
+    img = put(img, I("gift"), 0.50, 0.43, 0.58, 0, glow=C["yellow"])
+    img = pile(img, [(0.29, 0.66, 0.29, -10)])
+    return put(img, I("rose"), 0.72, 0.65, 0.29, 10), C["gold"]
+def double():
+    img = ground(C["orange"], C["red"], stud, 0.42, C["yellow"])
+    return pile(img, [(0.365, 0.40, 0.44, -8), (0.635, 0.40, 0.44, 8)]), C["gold"]
+def bigback():
+    img = ground(C["green"], C["blue"], stud, 0.34)
+    for x, y in ((0.32, 0.32), (0.68, 0.32), (0.5, 0.52)): img = put(img, I("box"), x, y, 0.36)
+    return img, C["white"]
+
 # ---- the badges. A silver or golden ring, so that nobody takes them for something that costs Robux
 def b_open():
     img = ground(C["green"], C["teal"], stud, 0.34)
@@ -224,11 +258,14 @@ def b_shop():
     return put(img, I("crown"), 0.5, 0.275, 0.33, 0), C["gold"]
 
 
-ALL = dict(kit=kit, throws5=throws5, throws25=throws25, host=host, stars=stars, thunder=thunder, fireworks=fireworks, gold=gold)
+ALL = dict(kit=kit, throws5=throws5, throws25=throws25, host=host, stars=stars, thunder=thunder, fireworks=fireworks, gold=gold,
+           coins1=coins1, coins2=coins2, coins3=coins3, coins4=coins4, starter=starter, double=double, bigback=bigback)
 BADGES = dict(b_open=b_open, b_caught=b_caught, b_fooled=b_fooled, b_card=b_card, b_shop=b_shop)
-WORDS = dict(throws5=("x5", 0.70, 0.695), throws25=("x25", 0.665, 0.765)) # the word and where its middle lies
+WORDS = dict(throws5=("x5", 0.70, 0.695), throws25=("x25", 0.665, 0.765), double=("2x", 0.5, 0.71), bigback=("+20", 0.5, 0.74),
+             coins1=("2,000", 0.5, 0.75), coins2=("8,000", 0.5, 0.75), coins3=("30,000", 0.5, 0.75), coins4=("100,000", 0.5, 0.75)) # the word and where its middle lies
 NAMES = dict(kit="Grand Opening Kit", throws5="5 Throws", throws25="25 Throws", host="Host a Show", stars="Star Shower",
-             thunder="Thunder Slam", fireworks="Fireworks", gold="Gold Card", b_open="My Own Shop", b_caught="Sharp Eyes", b_fooled="Fooled You", b_card="Golden Eye", b_shop="The Gallery")
+             thunder="Thunder Slam", fireworks="Fireworks", gold="Gold Card", coins1="2000 Builder Coins", coins2="8000 Builder Coins", coins3="30000 Builder Coins", coins4="100000 Builder Coins",
+             starter="Starter Pack", double="2x Coins", bigback="Big Back Room", b_open="My Own Shop", b_caught="Sharp Eyes", b_fooled="Fooled You", b_card="Golden Eye", b_shop="The Gallery")
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(out, exist_ok=True)
 for name in want or ALL:
@@ -240,6 +277,6 @@ for name in want or ALL:
         plain = os.path.join(out, NAMES[name] + " without words.png")
         os.replace(path, plain)
         subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(HERE, "page_words.ps1"), "-In", plain, "-Out", path,
-                        "-Text", text, "-Size", "0.25", "-Tilt", "-6", "-X", str(x), "-Y", str(y)], check=True, capture_output=True)
+                        "-Text", text, "-Size", "0.17" if "," in text else "0.25", "-Tilt", "-6", "-X", str(x), "-Y", str(y)], check=True, capture_output=True)
         os.remove(plain)
     print(NAMES[name], flush=True)

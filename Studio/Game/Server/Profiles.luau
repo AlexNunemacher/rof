@@ -79,7 +79,7 @@ function Profiles.new()
 		tut = 0, first = { lot = 0, gift = false, open = false, guests = 0, believed = false }, hints = {}, -- the first day, one thing after the other (Tutorial)
 		card = { marks = {}, full = 0 }, -- Fake of the Day (Daily)
 		buys = {}, news = {}, lost = {}, joined = Profiles.time(),
-		extra = { throws = 0, hosts = 0, visits = 0, nights = 0, sales = 0, look = {}, seen = {}, paid = {} }, -- what costs Robux, and when he may see it (Offers)
+		extra = { build = 0, throws = 0, hosts = 0, visits = 0, nights = 0, sales = 0, look = {}, seen = {}, paid = {} }, -- what costs Robux, and when he may see it (Offers)
 	}
 end
 
@@ -339,7 +339,7 @@ end
 function Profiles.start()
 	Bus.hello("me", function(player) -- coins come from Stock
 		local d = all[player]
-		return d and { rep = d.rep, eye = d.eye, shop = d.shop, tools = d.tools, found = d.found, stats = d.stats, settings = d.settings, tut = d.tut, first = d.first, hints = d.hints, snacks = d.snacks, safe = Profiles.safe(player) }
+		return d and { rep = d.rep, eye = d.eye, shop = d.shop, tools = d.tools, found = d.found, stats = d.stats, settings = d.settings, tut = d.tut, first = d.first, hints = d.hints, snacks = d.snacks, build = d.extra.build, safe = Profiles.safe(player) }
 	end)
 	Bus.hello("news", function(player)
 		local d = all[player]

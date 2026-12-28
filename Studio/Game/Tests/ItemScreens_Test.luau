@@ -5,6 +5,7 @@ local Game = game:GetService("ReplicatedStorage").Game
 local Device, Fake, Show = require(script.Parent.Device), require(script.Parent.Fake), require(script.Parent.Screens_Look)
 
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Catalog, Rules, Lines, Net = require(Game.Config), require(Game.Catalog), require(Game.Rules), require(Game.Lines), require(Game.Net)
 	local Forge, Profiles, Stock = require(Server.Forge), require(Server.Profiles), require(Server.Stock)
 	local dice, phase, d = Random.new(1), "Shop", nil

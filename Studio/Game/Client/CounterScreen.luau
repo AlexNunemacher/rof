@@ -90,6 +90,7 @@ function Counter.build(root)
 	button(mid, "exit", { icon = "cross", isize = 40, color = "gray", at = UDim2.new(1, -14, 0, 8), pin = { 1, 0 }, box = { 72, 66 }, key = Enum.KeyCode.X, pad = Enum.KeyCode.ButtonB, hint = false, click = function()
 		if view and view.over then Screens.close("Counter") else act("aside") end
 	end })
+	Bench.corner(gui.bubble, parts.exit.gui)
 	local low = Ui.box(mid, { at = UDim2.new(0.5, 0, 0, 79), pin = { 0.5, 0 }, box = { 300, 30 }, name = "Low" })
 	gui.low = low
 	Ui.list(low, { side = "x", gap = 12 })

@@ -6,6 +6,7 @@ local Client = game:GetService("StarterPlayer").StarterPlayerScripts.Game
 local Device, Walls = require(script.Parent.Device), require(script.Parent.Walls)
 
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Lines, Net, Rules, Profiles = require(Game.Config), require(Game.Lines), require(Game.Net), require(Game.Rules), require(Server.Profiles)
 	local Desk, Deal, Forge, Stock, Shops = require(Server.Desk), require(Server.Deal), require(Server.Forge), require(Server.Stock), require(Server.Shops)
 	local CALM = 0.7 -- seconds: after this a new page listens
@@ -227,7 +228,7 @@ return function(t)
 			lies({ id = "empresseugenia", fake = false, wear = false }, { ask = 28500, low = 20000 }); look("dear")
 			lies(OLD, WORN); look("old thing"); does("wrong", "worn"); task.wait(0.4); look("scratches found"); lies(FAKE, GOOD); look("good fake"); does("wrong", "count"); does("stamp"); task.wait(0.4); look("keep it")
 			caught(FAKE); task.wait(0.4); look("caught") -- the red row has jumped up for a moment
-			lies(REAL); does("buy"); soon(on); look("bought"); lies(REAL, { only = { "buy" } }); does("buy"); soon(function() return Ui.seen(parts.normal.gui) end); look("the lesson")
+			lies(REAL); does("buy"); soon(on); look("bought"); lies(REAL, { only = { "buy" } }); does("buy"); soon(function() return Ui.seen(parts.normal.gui) end); task.wait(0.4); look("the lesson")
 			lies(REAL); does("refuse"); soon(on); look("no")
 			local uid = keeps(); task.wait(0.4); look("kept")
 			if size == Walls.PHONE then

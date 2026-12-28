@@ -34,11 +34,11 @@ Config.LOT = {
 -- fakes = how many are fake.  tiers = how good the fakes are.  bring = how often a customer brings one [shop level 1 to 10]
 -- Lazy fakes are for the first days: most fakes have only one small mistake, the best ones none that you can see
 Config.LEVELS = {
-	Common = { n = 1, price = 100, fakes = 0.35, tiers = { Lazy = 12, Decent = 40, Good = 48 }, bring = { 80, 68, 60, 51, 45, 38, 32, 28, 24, 20 } },
-	Rare = { n = 2, price = 400, fakes = 0.35, tiers = { Lazy = 4, Decent = 28, Good = 58, Perfect = 10 }, bring = { 18, 25, 30, 34, 36, 37, 37, 36, 35, 34 } },
-	Epic = { n = 3, price = 1500, fakes = 0.40, tiers = { Decent = 10, Good = 65, Perfect = 25 }, bring = { 2, 6, 9, 13, 16, 20, 24, 27, 30, 32 } },
-	Legendary = { n = 4, price = 6000, fakes = 0.50, tiers = { Good = 42, Perfect = 58 }, bring = { 0, 1, 1, 2, 3, 5, 7, 9, 11, 14 } },
-	Mythic = { n = 5, price = 20000, fakes = 0.50, tiers = { Good = 40, Perfect = 60 }, bring = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } }, -- only at the auction
+	Common = { n = 1, price = 200, fakes = 0.35, tiers = { Lazy = 12, Decent = 40, Good = 48 }, bring = { 80, 68, 60, 51, 45, 38, 32, 28, 24, 20 } },
+	Rare = { n = 2, price = 800, fakes = 0.35, tiers = { Lazy = 4, Decent = 28, Good = 58, Perfect = 10 }, bring = { 18, 25, 30, 34, 36, 37, 37, 36, 35, 34 } },
+	Epic = { n = 3, price = 3000, fakes = 0.40, tiers = { Decent = 10, Good = 65, Perfect = 25 }, bring = { 2, 6, 9, 13, 16, 20, 24, 27, 30, 32 } },
+	Legendary = { n = 4, price = 12000, fakes = 0.50, tiers = { Good = 42, Perfect = 58 }, bring = { 0, 1, 1, 2, 3, 5, 7, 9, 11, 14 } },
+	Mythic = { n = 5, price = 40000, fakes = 0.50, tiers = { Good = 40, Perfect = 60 }, bring = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } }, -- only at the auction
 }
 Config.LEVEL_ORDER = { "Common", "Rare", "Epic", "Legendary", "Mythic" }
 -- what can be wrong. The first four can be seen, the others need a tool
@@ -83,18 +83,18 @@ Config.HAGGLE = {
 	step = { 0.3, 0.5 }, -- after a refused offer the price comes this far towards the lowest price
 	miss = 1.15, -- you point at something that is fine: price and lowest price go up by this. So tapping blindly costs more than it finds
 	rude = 0.6, -- an offer below 60% of the lowest price: the price does not move at all
-	fine = 0.10, -- WRONG! on something that is fine is a false accusation: so much of V he pays the insulted seller, never more than he has. The same as the reward for a real find
-	fineLeast = 10,
+	fine = 0.15, -- WRONG! on something that is fine is a false accusation: so much of V he pays the insulted seller, never more than he has.
+	fineLeast = 20,
 	flaw = 0.55, -- a proven mistake: price and lowest price fall to this part
 	cheap = 0.05, -- for this part of V a caught seller gives the fake away
-	bounty = 0.10, -- reward of the market for a fake that was sent away, part of V ...
-	bountyLeast = 10, -- ... but at least this
+	bounty = 0.5, -- reward of the market for a fake that was sent away: half of V, the normal price of a real one ...
+	bountyLeast = 20, -- ... but at least this
 }
 Config.STALL = { -- the goods on the four stalls with collectibles
 	price = { 0.58, 0.74 }, -- part of V, no haggling
 	special = { Rare = 65, Epic = 28, Legendary = 7 }, -- one place on all stalls holds a better item every day
 	hearts = 2, -- so often you may point at something that is fine before the keeper is angry until tomorrow
-	bounty = 0.08,
+	bounty = 0.5,
 	families = { -- what lies where. Families that are not in the game yet simply do not come
 		Toys = { "Robots", "Ducks", "Teddies", "Handheld games" }, Lost = { "Sneakers", "Ducks", "Cards" }, Gadgets = { "Handheld games", "Sneakers", "Robots" },
 		Antiques = { "Cards", "Handheld games", "Robots", "Cars", "Cameras", "Watches", "Crowns" }, -- at least 3 Common things each, or the 6 places cannot be filled
@@ -112,14 +112,14 @@ Config.SHOP = {
 	-- house = which of the four buildings. Two or more levels share one: the first opens some of its shelves, the next one the others. back = places in the back room, buyers = so much faster they come
 	[1] = { name = "Stall", house = 1, slots = 4, stands = 0, back = 8, buyers = 1, price = 0 },
 	[2] = { name = "Corner Shop", house = 2, slots = 6, stands = 1, back = 12, buyers = 1, price = 1200 },
-	[3] = { name = "Big Corner Shop", house = 2, slots = 8, stands = 2, back = 16, buyers = 1, price = 2000 },
-	[4] = { name = "Boutique", house = 3, slots = 10, stands = 2, back = 20, buyers = 1.05, price = 5000 },
-	[5] = { name = "Grand Boutique", house = 3, slots = 12, stands = 3, back = 24, buyers = 1.1, price = 7500 },
-	[6] = { name = "Gallery", house = 4, slots = 14, stands = 3, back = 28, buyers = 1.15, price = 17000 },
-	[7] = { name = "Grand Gallery", house = 4, slots = 16, stands = 4, back = 32, buyers = 1.2, price = 28000 },
-	[8] = { name = "Star Gallery", house = 4, slots = 16, stands = 4, back = 40, buyers = 1.4, price = 40000 },
-	[9] = { name = "Royal Gallery", house = 4, slots = 16, stands = 4, back = 48, buyers = 1.6, price = 60000 },
-	[10] = { name = "Legend Gallery", house = 4, slots = 16, stands = 4, back = 60, buyers = 1.8, price = 90000 },
+	[3] = { name = "Big Corner Shop", house = 2, slots = 8, stands = 2, back = 16, buyers = 1, price = 2500 },
+	[4] = { name = "Boutique", house = 3, slots = 10, stands = 2, back = 20, buyers = 1.05, price = 6000 },
+	[5] = { name = "Grand Boutique", house = 3, slots = 12, stands = 3, back = 24, buyers = 1.1, price = 10000 },
+	[6] = { name = "Gallery", house = 4, slots = 14, stands = 3, back = 28, buyers = 1.15, price = 22000 },
+	[7] = { name = "Grand Gallery", house = 4, slots = 16, stands = 4, back = 32, buyers = 1.2, price = 40000 },
+	[8] = { name = "Star Gallery", house = 4, slots = 16, stands = 4, back = 40, buyers = 1.4, price = 75000 },
+	[9] = { name = "Royal Gallery", house = 4, slots = 16, stands = 4, back = 48, buyers = 1.6, price = 125000 },
+	[10] = { name = "Legend Gallery", house = 4, slots = 16, stands = 4, back = 60, buyers = 1.8, price = 200000 },
 }
 Config.STAND = 100 -- the show stands are the slots 101, 102 ... up to 104 in the biggest shop. What stands there is never for sale
 Config.SHOPPERS = { -- people who buy from the shelves
@@ -147,9 +147,10 @@ Config.AUCTION = {
 	half = 0.5, -- all bids of one auction together: half the coins you have when the show begins (or when you join later)
 	bonus = 1, -- the game doubles the price for the seller of a real one ...
 	bonusMost = 1.3, -- ... up to 1.3 x V. Once per item, and only for things he bought from a customer or at a stall
-	row = { 10, 20, 40, 80, 150 }, -- coins from the game for the 1st, 2nd ... right call in a row in one auction
+	row = { 20, 40, 80, 150, 300 }, -- coins from the game for the 1st, 2nd ... right call in a row in one auction
+	catch = 0.5, catchMost = 6000, -- FAKE! called at a fake: the players who were right share half of V, but nobody gets more than this for one call. Shared, or friends could send in fakes only to call them
 	refunds = 3, -- the first bad buys are paid back by the game ...
-	refundMost = 300, -- ... up to this
+	refundMost = 600, -- ... up to this
 	bidders = 5, -- computer bidders fill up to this many people ...
 	botsLeast = 2, -- ... but so many are always there, or five friends could agree to let one of them have everything cheap
 	house = { Common = 55, Rare = 45 }, -- what the game puts in when players send in too few items
@@ -169,12 +170,13 @@ Config.TOOLS = {
 	{ id = "book", name = "Serial Book", finds = "serial", price = 400, text = "Knows every number that was ever made." },
 	{ id = "lamp", name = "UV Lamp", finds = "uv", price = 1200, text = "Shows the hidden mark. The only way to spot a Factory Error." },
 }
-Config.SNACKS = { -- they last until the end of the market day
-	{ id = "cup", name = "Lemonade", price = 40, text = "Every customer has one heart more today." },
-	{ id = "popcorn", name = "Popcorn", price = 60, text = "One more test for every auction item tonight." },
-	{ id = "icecream", name = "Ice Cream", price = 25, text = "You run faster today." },
+Config.SNACKS = { -- they last until the end of the next market day (SNACK.days)
+	{ id = "cup", name = "Lemonade", price = 40, text = "One more heart with every customer, and false accusations cost only half." },
+	{ id = "popcorn", name = "Popcorn", price = 60, text = "One more test for every auction item, and 20% more for the real things you sell there." },
+	{ id = "icecream", name = "Ice Cream", price = 25, text = "You run faster, and people buy from your shelves 50% faster." },
 }
-Config.RUN = 1.25 -- how much faster with ice cream
+Config.RUN = 1.35 -- how much faster with ice cream
+Config.SNACK = { days = 2, fine = 0.5, sale = 0.2, buyers = 1.5 } -- days = today and tomorrow.  fine = Lemonade, sale = Popcorn (once per thing, like the bonus of the auction), buyers = Ice Cream
 Config.REP = { -- reputation 0..100, shown as five stars
 	start = 40, most = 100,
 	sent = 2, deal = 0, gone = -1, wrong = -3, sold = 1, angry = -6, laugh = -1, accuse = -2, -- accuse = every WRONG! on something that is fine, and FAKE at the auction for a real one.    gone = a customer lost all hearts, wrong = a real one stamped FAKE. deal = 0: who buys everything blindly gets no stars
@@ -183,24 +185,33 @@ Config.REP = { -- reputation 0..100, shown as five stars
 }
 Config.EYE = { Lazy = 2, Decent = 3, Good = 5, Perfect = 8, odd = 25, call = 5, special = 10, daily = 15, accuse = 5 } -- Eye Points for being right. accuse = so many are lost when somebody calls a real one FAKE at the auction. No coins: nobody shall be able to bet on a call. A rank is never lost
 Config.RANKS = { -- gift = coins on reaching it. stamp = the frame of his stamp gets this color, for free. Every rank but the first has one
-	{ name = "Rookie", at = 0, gift = 0 }, { name = "Spotter", at = 25, gift = 100, stamp = "teal" }, { name = "Appraiser", at = 250, gift = 400, stamp = "blue" },
-	{ name = "Expert", at = 800, gift = 1500, stamp = "purple" }, { name = "Master", at = 2000, gift = 5000, stamp = "pink" },
+	{ name = "Rookie", at = 0, gift = 0 }, { name = "Spotter", at = 25, gift = 200, stamp = "teal" }, { name = "Appraiser", at = 250, gift = 800, stamp = "blue" },
+	{ name = "Expert", at = 800, gift = 3000, stamp = "purple" }, { name = "Master", at = 2000, gift = 10000, stamp = "pink" },
 }
 Config.NEVER_WRONG = { calls = 40, wrong = 1 } -- who has called REAL or FAKE so often on one visit and was wrong at most once: the owner hears of it once (Stats), there may be cheats. Nobody is punished
 Config.FAMILY_BONUS = 0.05 -- a complete family (a Mythic is extra): shoppers find 5% more fair for it
 Config.DAILY = { -- Fake of the Day
-	right = 150, wrong = 40,
+	right = 300, wrong = 80,
 	days = 7, throws = 3, -- every guess is a stamp on his card, right or wrong. So many make it full: a golden eye for the sign of his shop, and so many throws. A day without a guess costs nothing
 	few = 20, -- fewer guesses than this today: the sign says "3 OF 5" and not a percent
 }
 
----------------------------------------------------------------- what costs Robux: looks and show. Never coins, answers, luck or anything that helps to win (Monetization Plan.md)
+---------------------------------------------------------------- what costs Robux: looks, show, and Builder Coins (Monetization Plan.md). Never answers or luck
+-- BUILDER COINS pay for shop levels and tools, for nothing else. So nothing that was bought can go into a bid or into a thing that may be a fake: that would be gambling, or a paid random item, and Roblox forbids the one and has strict rules for the other
 Config.OFFERS = {
 	-- asset = its number at Roblox. 0 = not for sale yet: it is shown, but nobody can buy it.   robux = the planned price. What people see is the live price of Roblox
 	-- kind: a pass is his for ever, Roblox itself knows who has it. A product can be bought again and again, what it gives lies in the saved game (once = only one time)
 	-- Sentences for sellers cannot be sold: Roblox allows only 12 ready-made ones in the whole game (Shared/Lines)
 	-- after = when he sees it first: "auction" = he was at one auction, "sale" = he has sold something there. Nothing = from the first day on
 	-- wear = what he can put on: his stamp or the effect when his item is revealed      again = so many throws when he buys a "once" a second time (our window does not sell it twice, the shop of Roblox may)
+	-- build = so many Builder Coins.  guard = only for players whom Roblox allows paid random items: a bigger shop brings rarer things (the odds stand in the window BIGGER SHOP)
+	{ id = "starter", kind = "product", asset = 0, robux = 99, page = "coins", icon = "gift", guard = true, once = true, build = 6000, throws = 10, again = 10, name = "Starter Pack", text = "$6,000 Builder Coins and 10 throws! Only once." },
+	{ id = "double", kind = "pass", asset = 0, robux = 249, page = "coins", icon = "up", guard = true, name = "2x Coins", text = "Your shelves and caught fakes also bring the same in Builder Coins!" },
+	{ id = "bigback", kind = "pass", asset = 0, robux = 99, page = "coins", icon = "box", places = 20, name = "Big Back Room", text = "20 more places in your back room!" },
+	{ id = "coins1", kind = "product", asset = 0, robux = 49, page = "coins", icon = "coin", guard = true, build = 2000, name = "$2,000", text = "Builder Coins for shop levels and tools." },
+	{ id = "coins2", kind = "product", asset = 0, robux = 149, page = "coins", icon = "bag", guard = true, build = 8000, name = "$8,000", text = "Builder Coins for shop levels and tools." },
+	{ id = "coins3", kind = "product", asset = 0, robux = 399, page = "coins", icon = "trophy", guard = true, build = 30000, name = "$30,000", text = "Builder Coins for shop levels and tools." },
+	{ id = "coins4", kind = "product", asset = 0, robux = 999, page = "coins", icon = "crown", guard = true, build = 100000, name = "$100,000", text = "Builder Coins for shop levels and tools." },
 	{ id = "kit", kind = "product", asset = 0, robux = 49, page = "looks", icon = "shop", once = true, throws = 5, again = 10, wear = "stamp", name = "Grand Opening Kit", text = "A glowing OPEN sign, a star stamp and 5 throws!" },
 	{ id = "throws5", kind = "product", asset = 0, robux = 29, page = "show", icon = "rose", after = "auction", throws = 5, name = "5 Throws", text = "Roses and confetti for real treasures! (Fakes: always free.)" },
 	{ id = "throws25", kind = "product", asset = 0, robux = 119, page = "show", icon = "confetti", after = "auction", throws = 25, name = "25 Throws", text = "A big box of roses and confetti for real treasures!" },
@@ -235,7 +246,7 @@ Config.SHOW = { -- the fun around the auction
 }
 
 ---------------------------------------------------------------- beginning and safety net
-Config.START = { coins = 300, gift = 100 } -- gift = from the market when the lesson is over, once
+Config.START = { coins = 600, gift = 200 } -- gift = from the market when the lesson is over, once
 Config.SETTINGS = { most = 10, music = 5, sound = 8, voice = 8, buzz = true } -- loudness: 0 to 10, and what a new player has. buzz = phones shake
 Config.LOUD = 1.4 -- everything together. 1 = as mixed, that is about 7 dB quieter than other games on a phone. 1.4 = 3 dB louder. A limiter keeps the hardest stamp from cracking, but not above 1.8
 Config.LEARNED = 99 -- data.tut of somebody who has finished or skipped the lesson. Less: so many steps are done
@@ -249,8 +260,8 @@ Config.COACH = { -- the lesson and the hints
 Config.HINTS = { "bell", "call", "bid", "send", "offer", "stall", "tool" } -- help that comes when he needs it for the first time (Client/Hints). Who comes first is more important
 Config.AWAY = { hours = 3, show = 9 } -- WELCOME BACK: also when nothing was sold after so many hours. So many things it shows, the rest is "+3 more"
 Config.RESCUE = {
-	below = 85, gift = 100, wait = 5, -- less coins than this and nothing that could be sold: a gift after 5 seconds, once per market day
-	back = 3, backMost = 300, -- the first 3 fakes that angry buyers bring back are paid by the market, up to this much each
+	below = 170, gift = 200, wait = 5, -- less coins than this and nothing that could be sold: a gift after 5 seconds, once per market day
+	back = 3, backMost = 600, -- the first 3 fakes that angry buyers bring back are paid by the market, up to this much each
 }
 Config.DROPS = { -- the weekly drops: a new family comes at midnight UTC of its date ("2027-01-15"), also while the servers run. false = not planned yet
 	-- the dates have to go up from line to line, or the Fake of the Day is not the same on every server

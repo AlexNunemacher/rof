@@ -3,6 +3,7 @@
 local Server, Game = game:GetService("ServerScriptService").Game, game:GetService("ReplicatedStorage").Game
 
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Child, Fake = require(script.Parent.Child), require(script.Parent.Fake)
 	local c = Child.new(t, { fast = 5, seed = 5 })
 	local d = c.d

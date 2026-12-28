@@ -10,6 +10,14 @@ _Newest first. One entry per session. "Left to do" at the bottom is always the c
 
 > **Where it stands (2026-12-26, afternoon):** the game has a new first visit, reasons to come back tomorrow, and a finished sound mix. It also holds when several friends play at once. All 1,149 checks pass, and this version is in your private Roblox game (version 49). The plan for the launch is written, down to the day and the button: [[Launch Plan]]. The game is not public and nothing is on sale. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. **Next: people.** The two tests with real players decide if it is fun, and nobody but you can find them.
 
+## 2026-12-28, afternoon: more money, Builder Coins, better snacks
+- [x] **Everything is worth twice as much:** $200, $800, $3,000, $12,000 and $40,000. You start with $600. Tools, snacks and the first shop levels cost the same as before, the late levels cost more. Calculated for somebody who looks closely: the first bigger shop on day 1 or 2, the biggest building on day 5, the last level on day 24 (it was day 48)
+- [x] **Calling a fake pays half of what a real one is worth,** at the counter, at a stall and at the auction. At the auction everybody who was right shares it (at most $6,000 for one fake), or friends could send in fakes only to call them. So that nobody taps blindly, a false accusation costs 15% now instead of 10%
+- [x] **Coins for Robux: Builder Coins.** Four packs, a Starter Pack, 2x Coins and a Big Back Room, on a new page COINS. They pay for shop levels and tools, never for bids: that would be too close to gambling for Roblox → [[Monetization Plan]]. They say SOON! until they exist at Roblox
+- [x] **BIGGER SHOP shows in percent what the customers bring,** because Roblox asks for that
+- [x] **Snacks are worth it now.** They last two market days. Lemonade: one more heart, and false accusations cost half. Popcorn: one more test, and 20% more for what you sell at the auction. Ice Cream: you run faster, and your shelves sell 50% faster
+- [x] **Nothing lies under the shop level any more.** At the counter and at the auction the speech bubble ends beside it, and the cross stands below it. A test looks at that in every window size
+
 ## 2026-12-28: false accusations cost something, fakes hide better, ten shop levels
 - [x] **A false accusation is punished.** Whoever points at something that is fine pays the seller an apology (10% of the normal price: $10, $40, $150, $600, never more than they have) and loses 2 reputation, on top of the lost heart and the higher price. Calling a real item FAKE at the auction costs 5 Eye Points and 2 reputation, but never a rank and no coins. The lesson, the two arranged customers and the Fake of the Day stay free
 - [x] **Fakes are harder to see.** Most fakes have only one small mistake now. Lazy ones (3 or 4 mistakes) are 12 of 100 Common fakes and none from Epic on, and they get rarer with every Eye Rank. On 22 of the 30 collectibles of the launch the wrong color is only a shade away: a red-orange beak instead of a red one, a dark gray border instead of a white one. New shapes for all of them are on Roblox
@@ -424,7 +432,7 @@ Roblox version 7. The game is private: only you can open it.
 ### Saved
 | Where | What |
 |---|---|
-| **GitHub** (public since you changed it in the evening) | This whole folder: plans, scripts, art, pictures, the place file → [AlexNunemacher/real-or-fake](https://github.com/AlexNunemacher/real-or-fake) |
+| **GitHub** (public since you changed it in the evening) | This whole folder: plans, scripts, art, pictures, the place file → the repo `rof` |
 | **Roblox** (private game "Real or Fake") | The map |
 | **This PC** | `Real or Fake/Studio/Real or Fake.rbxl`, the same map |
 
@@ -462,28 +470,27 @@ Rewritten 2026-12-26. "Step" is the number in the [[Game Plan]], section 12.
 | Eye Rank, Fake of the Day, leaderboards | 10 | works, tested, played |
 | First visit: lesson, two arranged customers, seven tips | 9 | new since 2026-12-26: works, tested, played |
 | Reasons to come back: welcome window, stamp card, real numbers | 10 | new since 2026-12-26: works, tested, played |
-| Four shop buildings per player | 4b, 10 | works, tested, played |
+| Ten shop levels in four buildings per player | 4b, 10 | works, tested, played |
 | All windows | 8 | work, tested, played |
-| Robux shop | 14 | works, tested. Nothing is on sale yet |
+| Robux shop with Builder Coins, 2x Coins and looks | 14 | works, tested. Nothing is on sale yet: the 6 passes and 9 products have to be made at Roblox first |
 | Weekly drops | 12, 15 | ready, no date yet |
 | Sounds | 13 | all measured and mixed, but no human has heard them yet |
 
 ## The plan, in this order
-**Paused in the middle (2026-12-26, 16:50).** The game itself is complete, tested and saved. Only these three extras are half done:
+**Half done:**
 - [ ] **Icon and five pictures for the page.** The first round is made, and three judges have looked at it. The best icon is the robot face, half real and half fake. *The question* and *The stamp* are good and need small repairs. *Spot it*, *Your shop* and *The market* need a second round: nothing that looks like a famous brand, not more visitors than the market really has, and a mistake that you see at once. After that come new pictures for these notes, many still show the look of 2026-12-24
-- [ ] **The second stamp at the auction.** While one stamp falls, the other one still hangs in the picture. It should fly up and make room. Written, but not tried and not in the game yet
-- [ ] **One more reading of the code that never runs in Studio:** real saving, Roblox's text filter, real phones and slow networks. Only just begun. It is worth finishing before the first test with people
 
 **Next: is it fun?** Tutorial, reasons to come back and sound are built. Nothing big is added before both tests with real people → [[Test Day]].
 - [ ] 🚦 **Test 1: spotting fakes.** 5 people. First they play the first visit: watch and say nothing. Where do they stop and look around? Do they catch the robot within 60 seconds? Then customers, stalls and the auction until 20 minutes are over. Goal: all together catch clearly more fakes in the last half than in the first, and 4 of 5 want more. If not, change items and tools once and test again. Still not fun? Then stop
 - [ ] 🚦 **Test 2: fooling people.** 4 or more people. Goal: they laugh, argue or accuse each other, and most want another round. If not, don't build the plain shop version
 - [ ] Prices and fake rates, with the numbers from the tests (step 5)
+- [ ] Softer wrong colors for the families of the weekly drops (cameras, watches, crowns, teddies): there the fakes are still easy to see
 - [ ] Look and speed on a real, weak phone (step 7). The heaviest part is eight big shops full of goods. Since 2026-12-26 goods far away have less than half the triangles, and goods too small to see are not drawn at all
 
 **Launch to 16+**
 - [ ] The 7 points in the [[Monetization Plan]], section 9 (step 14)
 - [ ] Have the item names and the shapes of cars, shoes and watches checked. Closest to real brands: Tamagotcha, Mustank, Timberlog, Rolls-Choice Zero, Hasselblast, Rolliflip, Nite Mag, Rollo Submarino
-- [ ] **Icon and five pictures** for the page → [[Roblox Page]]. Half done, see *Paused in the middle* above
+- [ ] **Icon and five pictures** for the page → [[Roblox Page]]. Half done, see *Half done* above
 - [ ] **You:** all switches, five templates that delete a player's data when they ask for it, genre and second half of the name → [[Launch Plan]], part 1
 - [ ] **You:** Roblox's content questionnaire, and the final yes to go public. On the launch day it is only one question. The long form for younger players comes later, and there the question about gambling still waits for Roblox. The answers are ready in [[Roblox Page]]
 

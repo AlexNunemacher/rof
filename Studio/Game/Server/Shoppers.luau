@@ -17,7 +17,7 @@
 local Game = game:GetService("ReplicatedStorage").Game
 local Config, Catalog, Rules, Lines, Net = require(Game.Config), require(Game.Catalog), require(Game.Rules), require(Game.Lines), require(Game.Net)
 local S = script.Parent
-local Bus, Live, Forge, Profiles, Stock, Progress, Shops = require(S.Bus), require(S.Live), require(S.Forge), require(S.Profiles), require(S.Stock), require(S.Progress), require(S.Shops)
+local Bus, Live, Forge, Profiles, Stock, Progress, Shops, Extras = require(S.Bus), require(S.Live), require(S.Forge), require(S.Profiles), require(S.Stock), require(S.Progress), require(S.Shops), require(S.Extras)
 local Shoppers = { rng = Random.new() }
 
 local MOST = 3 -- people at the shelves of one shop
@@ -64,7 +64,7 @@ local function decide(player, uid, sure)
 	if not sure and r >= likely(item.price / (Rules.worth(item) * Progress.fair(player, item.id))) then return r < WANTS and "expensive" or "no", item end
 	if item.fake and not sure and Shoppers.rng:NextNumber() < Config.SHOPPERS.notice[item.fake.tier] then return "laugh", item end
 	Stock.remove(player, uid)
-	Stock.earn(player, item.price, "shopper")
+	Stock.earn(player, item.price, "shopper", item.fake ~= nil)
 	return "takes", item
 end
 local function refund(player, q) -- the fake is back, and his money goes. The first ones the market pays -> how much it has paid
@@ -152,7 +152,7 @@ function Shoppers.step(now)
 		if player:GetAttribute("Learning") then continue end
 		local _, all = wishes(player, onSale(player, {}))
 		if all == 0 then continue end
-		shop.wait -= dt * Progress.pull(player) * Shops.info(player).buyers * (all <= 1 and all or 1 + Config.SHOPPERS.more * (all - 1))
+		shop.wait -= dt * Progress.pull(player) * Shops.info(player).buyers * (Extras.has(player, "icecream") and Config.SNACK.buyers or 1) * (all <= 1 and all or 1 + Config.SHOPPERS.more * (all - 1))
 		if shop.wait <= 0 and #shop.people + #shop.angry < MOST then
 			local wanted = {} -- two people never want the same thing
 			for _, q in shop.people do wanted[q.uid] = true end

@@ -91,6 +91,7 @@ function Look.build(root)
 	gui.bubble = Ui.plate(mid, { name = "Bubble", color = "cream", studs = 0.1, round = 18, ink = 3.5, at = UDim2.new(0.5, 0, 0, 8), pin = { 0.5, 0 }, box = UDim2.new(1, -28, 0, 70) })
 	gui.say = Ui.text(gui.bubble, { size = 25, color = "ink", ink = false, wrap = true, line = 0.95, at = { 14, 4 }, box = UDim2.new(1, -28, 1, -8), fit = true })
 
+	Bench.corner(gui.bubble)
 	local side = Ui.box(root, { name = "Side", at = UDim2.new(1, -12, 0, 12), pin = { 1, 0 }, box = UDim2.new(0, RIGHT - 14, 1, -24), z = 4 })
 	bench = Bench.new(root, side, { wrong = claim, test = test })
 	bench.card.Size = UDim2.new(1, 0, 0, 78) -- no WRONG! button there: a Factory Error can always be seen

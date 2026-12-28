@@ -247,7 +247,7 @@ function Shops.start()
 		if not shop then return false, "You have the biggest shop already!" end
 		local house = plots[player] and building(plots[player])
 		if not Models.off and house and house:GetAttribute("Level") ~= shop.house and not waiting(plots[player], shop.house) then return false, "This shop is not ready yet!" end -- nobody pays for a building that this version of the market does not have
-		if not Stock.pay(player, shop.price, "upgrade") then return false, Stock.why(player, shop.price) end
+		if not Stock.spend(player, shop.price, "upgrade") then return false, Stock.why(player, shop.price - Stock.builder(player)) end
 		data.shop = level
 		Profiles.tell(player, { shop = level })
 		Bus.fire("level", player, level)

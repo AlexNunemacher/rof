@@ -32,11 +32,27 @@ local Spots, Marks = require(Game:WaitForChild("Spots")), require(Game:WaitForCh
 local Ui, State, Guide, Inspector, Fx = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Guide), require(script.Parent.Inspector), require(script.Parent.Fx)
 local Bench = { LEFT = 342, RIGHT = 232, CORNER = 54 }
 local TOP, LOW = 110, 8 -- the speech bubble and the hearts. Nothing below
+local LEVEL = 312 -- so far the level of his shop reaches in from the right edge, in the units of a big layer
 Bench.__index = Bench
 local TOOLS = {} -- scale -> its data
 for _, q in Config.TOOLS do TOOLS[q.id] = q end
 local KEYS = { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three }
 
+local function drop() -- so far everything under the level moves down, in units of a small layer. The bar of Roblox keeps its 58 pixels also in a small window
+	return Ui.phone and 0 or math.max(Bench.CORNER, (29 / Ui.scale + 28) / Ui.small - 8)
+end
+function Bench.corner(bubble, exit, second) -- second = a line right below the bubble, it ends beside the cross. the level of his shop (Hud) is wider than the right column: what the seller says ends beside it, and the cross moves under it. On a phone it is not there
+	local place, size = exit and exit.Position, bubble.Size
+	bubble.Position, bubble.AnchorPoint = UDim2.fromOffset(14, 8), Vector2.zero
+	local function fit()
+		local wide = Ui.phone and 0 or math.max(LEVEL / Ui.small - Bench.RIGHT, 0)
+		bubble.Size = wide > 0 and UDim2.new(1, -14 - wide, 0, size.Y.Offset) or size
+		if second then second.Size = UDim2.new(1, Ui.phone and -28 or -108, 0, second.Size.Y.Offset) end
+		if exit then exit.Position = place + UDim2.fromOffset(0, drop()) end
+	end
+	fit()
+	bubble.Destroying:Once(Ui.resized(fit))
+end
 function Bench.new(root, side, o)
 	local self = setmetatable({ root = root, o = o, state = {}, buttons = {}, z = 2, low = LOW, rooms = {}, asked = {}, busy = os.clock() }, Bench)
 	self.glass = Ui.make("TextButton", root, { Name = "Glass", Text = "", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), AutoButtonColor = false, ZIndex = 0, Selectable = false })
@@ -48,7 +64,7 @@ function Bench.new(root, side, o)
 	local function below() -- the buttons of Roblox lie in the top left corner
 		local top = Ui.top(true)
 		self.guide.gui.Position, self.guide.gui.Size = UDim2.new(0, 12, 0, top), UDim2.new(0, Bench.LEFT - 12, 0, math.min(Ui.size.Y / Ui.small - top - 12, 540))
-		local down = Ui.phone and 0 or Bench.CORNER -- the level of his shop stands over the right column (Hud). A phone has no room for both
+		local down = drop() -- the level of his shop stands over the right column (Hud). A phone has no room for both
 		side.Position, side.Size = place + UDim2.fromOffset(0, down), size - UDim2.fromOffset(0, down)
 	end
 	below()

@@ -3,6 +3,7 @@ local Server = game:GetService("ServerScriptService").Game
 local Game = game:GetService("ReplicatedStorage").Game
 
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Catalog, Rules, Net = require(Game.Config), require(Game.Catalog), require(Game.Rules), require(Game.Net)
 	local Bus, Forge, Clock, Profiles, Stock, Progress, Fake = require(Server.Bus), require(Server.Forge), require(Server.Clock), require(Server.Profiles), require(Server.Stock), require(Server.Progress), require(script.Parent.Fake)
 	local Icons = require(game:GetService("StarterPlayer").StarterPlayerScripts.Game.Icons)

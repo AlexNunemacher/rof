@@ -1,6 +1,7 @@
--- tools for ever, snacks for one market day
+-- tools for ever, snacks for two market days
 local Server, Game = game:GetService("ServerScriptService").Game, game:GetService("ReplicatedStorage").Game
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Net, Fake = require(Game.Config), require(Game.Net), require(script.Parent.Fake)
 	local Bus, Store, Clock, Profiles, Stock = require(Server.Bus), require(Server.Store), require(Server.Clock), require(Server.Profiles), require(Server.Stock)
 	Store.memory()
@@ -21,24 +22,24 @@ return function(t)
 		for _, id in { "cup", "name", "x", "" } do t.equal({ Net.call("tool", ann, { id = id }) }, { false, "unknown" }) end
 		t.equal({ Net.call("tool", Fake.player("No"), { id = "scale" }) }, { false, "loading" })
 	end)
-	t.test("snacks last until the next market day", function()
+	t.test("snacks last until the end of the next market day", function()
 		local ben = new("Ben", 200)
 		t.no(Extras.has(ben, "cup")); t.ok((Net.call("snack", ben, { id = "cup" }))); t.ok(Extras.has(ben, "cup")); t.no(Extras.has(ben, "popcorn")); t.equal(Stock.coins(ben), 160)
-		t.equal({ Net.call("snack", ben, { id = "cup" }) }, { false, "You had one today!" }); t.equal(Stock.coins(ben), 160)
+		t.equal({ Net.call("snack", ben, { id = "cup" }) }, { false, "It still works!" }); t.equal(Stock.coins(ben), 160)
 		t.ok((Net.call("snack", ben, { id = "popcorn" }))); t.ok(Extras.has(ben, "cup") and Extras.has(ben, "popcorn")); t.no(Extras.has(ben, "day"))
 		t.equal({ Net.call("snack", ben, { id = "day" }) }, { false, "unknown" }); t.equal({ Net.call("snack", ben, { id = "scale" }) }, { false, "unknown" })
 		Bus.fire("phase", "Auction", 0, 1); t.ok(Extras.has(ben, "popcorn"), "tonight it still counts")
-		day(2); t.no(Extras.has(ben, "cup")); t.equal(me(ben), { snacks = false }); t.equal(Profiles.get(ben).snacks, nil)
+		day(2); t.ok(Extras.has(ben, "cup"), "it works tomorrow too"); day(3); t.no(Extras.has(ben, "cup")); t.equal(me(ben), { snacks = false }); t.equal(Profiles.get(ben).snacks, nil)
 		t.ok((Net.call("snack", ben, { id = "cup" })), "a new day, a new one"); t.equal(Stock.coins(ben), 60)
 		Profiles.leave(ben); Profiles.enter(ben); t.ok(Extras.has(ben, "cup"), "back on the same day")
-		Profiles.get(ben).snacks.day = "another server/2"; Profiles.leave(ben); Profiles.enter(ben); t.no(Extras.has(ben, "cup")); t.equal(Bus.helloFor(ben).me.snacks, nil)
+		Profiles.get(ben).snacks.job = "another server"; Profiles.leave(ben); Profiles.enter(ben); t.no(Extras.has(ben, "cup")); t.equal(Bus.helloFor(ben).me.snacks, nil)
 		t.no(Extras.has(Fake.player("No"), "cup"))
 	end)
 	t.test("ice cream makes fast legs", function()
 		local cat = Fake.player("Cat"); local body = Instance.new("Model"); local legs = Instance.new("Humanoid"); legs.Parent = body; body.Parent = workspace.GameTest
 		cat.Character = body; Profiles.enter(cat); local speed = game:GetService("StarterPlayer").CharacterWalkSpeed
 		t.ok((Net.call("snack", cat, { id = "icecream" }))); t.near(legs.WalkSpeed, speed * Config.RUN, 0.01)
-		day(3); t.near(legs.WalkSpeed, speed, 0.01)
+		day(4); t.near(legs.WalkSpeed, speed * Config.RUN, 0.01); day(5); t.near(legs.WalkSpeed, speed, 0.01)
 	end)
 	t.test("no trouble", function() t.equal(Bus.errors, 0) end)
 end

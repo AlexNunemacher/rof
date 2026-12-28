@@ -3,6 +3,7 @@ local Server = game:GetService("ServerScriptService").Game
 local Game = game:GetService("ReplicatedStorage").Game
 
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Catalog, Rules, Net = require(Game.Config), require(Game.Catalog), require(Game.Rules), require(Game.Net)
 	local Bus, Forge, Profiles, Stock, Fake = require(Server.Bus), require(Server.Forge), require(Server.Profiles), require(Server.Stock), require(script.Parent.Fake)
 	local WAITS, POOR, BUSY = "It waits for the auction.", "Not enough coins!", "Some of your coins are busy. Try again in a moment!"

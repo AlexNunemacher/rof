@@ -66,6 +66,7 @@ end
 - **Safe for this PC:** the bench stops a test in the middle of its loop when the time is over, when a loop runs for 10 seconds without a pause (`t.breathe()`) or when Studio grows by 700 MB. The answer names the loop. No test begins when Studio has taken 9 GB or the PC has less than 600 MB of free RAM: then close the place, open it again, start the bench anew. Every loop needs an end that is sure to come (count the steps), also `while Clock.phase ~= "Bell"`. On 2026-12-25 one loop without an end took 13.7 GB, and the PC crashed.
 - **Playing it through the Studio tools:** `Ready.play()` in `Studio/Tools/Ready.luau` puts the newest files in, switches every sound off and brings `PlayLab`, which reads the screen as text (`P.see`, `P.buttons`, `P.help`). Orders for testing go to the `Door` (coins, items, the next auction, a night). Afterwards `Ready.save()` takes everything out again. Many things can only be seen this way: the camera, what lies over what, and how long it all feels.
 - **Several real players at once:** `Ready.play({ friends = 2 })` starts a server and 2 devices, each with the whole real game. These are three more Studio programs of about 2.6 GB each, so on this PC never more than 2 at once: save first, close and open the place again, and stop when less than 250 MB stay free. `Studio/Tools/FriendLab.luau` steers them from the server: `F.ask("Player2", "keys", "X", 1, "T")`, `F.ask("Player2", "see", "Hud")`, `F.ask("Player2", "rec")` (everything the server has told him about the auction), `auto` (plays every auction alone), `leave`, `F.more(1)` (somebody new comes, only after somebody has left), `F.logs()`, and orders for the Door also for only one of them: `F.door("learned", "Player2: item bleepo Good")`. `list_roblox_studios` shows the new programs, pictures come from the one of the player. The end: `F.stop()`, then `Ready.save()` as always. First done on 2026-12-26 with five market days, what it checked stands in the Change Log.
+- A test that counts coins by hand begins with `require(script.Parent.Numbers)(Config)`: round numbers that stay the same when the prices in Config change.
 - Test the rules, not the inside: what must always be true (coins never below 0, no item twice, nothing lost), every edge (full, empty, too late, twice, wrong owner), and that nothing secret is in a message (`Fake.secret`).
 
 ## 4. Server modules
@@ -104,6 +105,7 @@ Bus.helloFor(player) -> table
 | `night` | player, players | he was at an auction until the end. players = how many real players were there (Auction) |
 | `stage` | player, item, sold | the stamp came down on his thing at the big auction. sold = somebody has paid for it. Only for counting (Notes) |
 | `step1` | player, name | a step of the first visit is reached for the first time (Stats). Only for counting (Notes) |
+| `builder` | player, by, why | his Builder Coins have changed. Only Stock fires it |
 | `barred` | player | Roblox does not let him trade with others (Offers). Only for the log of the test day (Notes) |
 | `offer` | player, id, what | something about an offer for Robux. what: `asked` (he wants to buy it), `bought`, `trial` (a free trial of a pass begins), `used` (his show has begun), `card` (he has seen its card), and `list, "open"`: he has opened the window. Only for counting (Stats), nothing is given because of it |
 | `drop` | family | a weekly drop has come right now, while people play (Drops) |
@@ -154,6 +156,9 @@ Profiles.time = os.time              Profiles.kick = function(player, text) play
 Stock.coins(player) -> n                         -- free coins, without what is held          Stock.all(player) -> n     -- with it: what the player sees
 Stock.earn(player, n, why)
 Stock.pay(player, n, why) -> bool                -- false: not enough free coins, nothing happened
+Stock.builder(player) -> n                       -- BUILDER COINS: they come from Robux and pay for shop levels and tools, for nothing else. Never let them into a bid, a customer, a stall or a snack: that would be gambling with Robux
+Stock.build(player, n, why)                      -- so many more of them
+Stock.spend(player, n, why) -> bool              -- a shop level or a tool: first the Builder Coins, then the others      Stock.budget(player) -> n    -- both together
 Stock.fine(player, n, why) -> n                  -- takes at most n, never below 0
 Stock.hold(player, key, n or nil) -> bool        -- keeps coins aside, for example for the highest bid. The same key again = new amount, nil = free again
 Stock.held(player, key) -> n or nil

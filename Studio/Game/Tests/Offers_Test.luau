@@ -14,7 +14,8 @@ return function(t)
 	local owns, tried, policy, asked, people = {}, {}, {}, 0, {} -- what Roblox knows: owns[name] = { [asset] = true }, tried = the same, but it is only a free trial
 	function Offers.owns(player, id) asked += 1; while owns.slow do task.wait() end; if owns.broken then error("no answer") end return owns[player.Name] ~= nil and owns[player.Name][id] == true end
 	function Offers.paid(player, id) return not (tried[player.Name] and tried[player.Name][id]) end
-	function Offers.policy(player) if policy.broken then error("no answer") end return { IsPaidItemTradingAllowed = policy[player.Name] ~= false } end
+	function Offers.policy(player) if policy.broken then error("no answer") end return { IsPaidItemTradingAllowed = policy[player.Name] ~= false, ArePaidRandomItemsRestricted = true } -- so nobody here sees a pack of coins. Those have a test of their own, Builder_Test
+	 end
 	function Offers.find(id) for _, p in people do if p.UserId == id and p.Parent then return p end end return nil end
 	Offers.wait = function() task.wait() end
 	require(Server.Stock).start(); Live.start(); Shops.start(); Offers.start(now); Profiles.start()
@@ -39,7 +40,7 @@ return function(t)
 		local ids = {}
 		for _, q in Config.OFFERS do
 			t.no(ids[q.id], "twice: " .. q.id); ids[q.id] = true
-			t.ok(q.kind == "pass" or q.kind == "product", q.id); t.ok(q.robux > 0 and q.robux % 1 == 0, q.id); t.ok(q.page == "looks" or q.page == "show", q.id)
+			t.ok(q.kind == "pass" or q.kind == "product", q.id); t.ok(q.robux > 0 and q.robux % 1 == 0, q.id); t.ok(q.page == "looks" or q.page == "show" or q.page == "coins", q.id)
 			t.ok(#q.name <= 18, q.name); t.ok(#q.text <= 72, q.text); t.ok(q.after == nil or q.after == "auction" or q.after == "sale", q.id)
 			if q.kind == "pass" then t.no(q.throws, "a free trial of a pass must not leave anything behind") end
 		end
@@ -47,12 +48,12 @@ return function(t)
 	end)
 	t.test("nobody sees everything on his first day", function()
 		local ann = new("Ann")
-		t.equal(me(ann).show, { "kit" }); t.equal({ me(ann).throws, me(ann).nights }, { 0, 0 }); t.equal({ wish(ann, "buy", "gold") }, { false, "unknown" })
-		Bus.fire("night", ann, 1); t.equal(me(ann).show, { "kit", "throws5", "throws25", "host", "gold" }); t.equal(me(ann).throws, SHOW.gift); t.ok(string.find(told(ann), "free throws"))
+		t.equal(me(ann).show, { "bigback", "kit" }); t.equal({ me(ann).throws, me(ann).nights }, { 0, 0 }); t.equal({ wish(ann, "buy", "gold") }, { false, "unknown" })
+		Bus.fire("night", ann, 1); t.equal(me(ann).show, { "bigback", "kit", "throws5", "throws25", "host", "gold" }); t.equal(me(ann).throws, SHOW.gift); t.ok(string.find(told(ann), "free throws"))
 		t.equal(me(ann).nights, 1); local v = Fake.sent(Net, ann, "me"); t.equal(v[#v].extra.nights, 1, "his screens hear it at once")
 		Bus.fire("night", ann, 1); t.equal(me(ann).throws, SHOW.gift, "only once"); t.equal(me(ann).nights, 2)
-		Bus.fire("sold", ann, { id = "boltbot" }, 90, "shopper"); t.equal(#me(ann).show, 5)
-		Bus.fire("sold", ann, { id = "boltbot" }, 90, "auction"); t.equal(#me(ann).show, #Config.OFFERS)
+		Bus.fire("sold", ann, { id = "boltbot" }, 90, "shopper"); t.equal(#me(ann).show, 6)
+		Bus.fire("sold", ann, { id = "boltbot" }, 90, "auction"); t.equal(#me(ann).show, #Config.OFFERS - 6)
 		t.equal({ wish(ann, "buy", "thunder") }, { false, "This comes soon!" }); t.ok((wish(ann, "buy", "gold")))
 		for _, id in { "coins", "", "asset", "look" } do t.equal({ wish(ann, "buy", id) }, { false, "unknown" }); t.equal({ wish(ann, "wear", id) }, { false, "unknown" }) end
 		t.equal({ wish(ann, "fly") }, { false, "unknown" }); t.no((wish(ann, "buy"))); t.equal({ wish(Fake.player("No"), "open") }, { false, "loading" })
@@ -212,7 +213,7 @@ return function(t)
 		Bus.fire("phase", "Shop", 0, 2); Offers.step(now); out(a, b, c, d)
 	end)
 	t.test("who has a show always finds the way to take his turn", function()
-		local uma = new("Uma"); t.ok(pay(uma, "host"), "bought in the shop of Roblox, on his first day"); t.equal(me(uma).show, { "kit", "host" }); t.equal({ wish(uma, "host") }, { true, 1 }); out(uma)
+		local uma = new("Uma"); t.ok(pay(uma, "host"), "bought in the shop of Roblox, on his first day"); t.equal(me(uma).show, { "bigback", "kit", "host" }); t.equal({ wish(uma, "host") }, { true, 1 }); out(uma)
 	end)
 	t.test("a gold card brings one show a week", function()
 		owns.Hal = { [asset.gold] = true }

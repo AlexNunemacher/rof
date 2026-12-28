@@ -1,5 +1,5 @@
 --[[
-	REAL OR FAKE - what costs Robux: looks and show. Never coins, things, answers, luck or anything that helps to win. Why: Monetization Plan.md. The list: Config.OFFERS.
+	REAL OR FAKE - what costs Robux: looks, show and Builder Coins (Stock). Never things, answers or luck, and nothing for bids. Why: Monetization Plan.md. The list: Config.OFFERS.
 	An offer with asset = 0 is not for sale yet: everybody sees it, nobody can buy it.
 
 	Offers.start()   Offers.step(now)
@@ -24,9 +24,9 @@
 local MarketplaceService, Players = game:GetService("MarketplaceService"), game:GetService("Players")
 local PolicyService, RunService = game:GetService("PolicyService"), game:GetService("RunService")
 local Game = game:GetService("ReplicatedStorage").Game
-local Config, Net = require(Game.Config), require(Game.Net)
+local Config, Net, Rules = require(Game.Config), require(Game.Net), require(Game.Rules)
 local S = script.Parent
-local Bus, Live, Profiles, Progress, Shops = require(S.Bus), require(S.Live), require(S.Profiles), require(S.Progress), require(S.Shops)
+local Bus, Live, Profiles, Progress, Shops, Stock = require(S.Bus), require(S.Live), require(S.Profiles), require(S.Progress), require(S.Shops), require(S.Stock)
 local Offers = { wait = task.wait }
 
 local SHOW = Config.SHOW
@@ -41,7 +41,7 @@ for _, q in Config.OFFERS do
 	list[q.id] = q
 	if q.kind == "product" and q.asset ~= 0 then products[q.asset] = q end
 end
-local here = {} -- [player] = { owns = { [id] = true }: passes, trial = { [id] = true }: he only tries it out, try = { stamp = id, fx = id }: so he wears it on this visit, card = id: is shown to him on this visit, trades = true or false, asks, counted }
+local here = {} -- [player] = { owns = { [id] = true }: passes, trial = { [id] = true }: he only tries it out, try = { stamp = id, fx = id }: so he wears it on this visit, card = id: is shown to him on this visit, trades = true or false, sells = true or false: may he buy what has a guard (Config.OFFERS), asks, counted }
 local line = {} -- who hosts next: { player, music, lights, till = only kept for him until then, he has not paid yet }
 local clock = 0
 local shut = false -- this server is closing
@@ -76,7 +76,8 @@ local function free(player) -- the Gold Card: one show every week
 	return Offers.has(player, "gold") and extra(player).week ~= Profiles.time() // WEEK
 end
 local function turn(player) for i, q in line do if q.player == player then return i, q end end return nil end
-local function visible(mine, q) -- nobody sees everything on his first day
+local function visible(mine, q, me) -- nobody sees everything on his first day
+	if q.guard and not me.sells then return false end
 	return q.after == nil or q.after == "auction" and mine.nights > 0 or q.after == "sale" and mine.sales > 0
 end
 
@@ -87,7 +88,7 @@ local function view(player)
 	for _, q in Config.OFFERS do
 		local has = Offers.has(player, q.id)
 		if has then owns[q.id] = true end
-		if has or visible(mine, q) or q.id == "host" and hosts > 0 then table.insert(show, q.id) end -- he may have bought a show in the shop of Roblox
+		if has or visible(mine, q, me) or q.id == "host" and hosts > 0 then table.insert(show, q.id) end -- he may have bought a show in the shop of Roblox
 	end
 	local n, place = turn(player)
 	return { throws = mine.throws, nights = mine.nights, trades = if me.trades == false then false else nil, hosts = hosts, owns = owns, trial = me.trial, show = show, look = { stamp = Offers.look(player, "stamp"), fx = Offers.look(player, "fx") },
@@ -162,7 +163,9 @@ local function allowed(player) -- may he trade with others? Until Roblox has sai
 		if not me then return end
 		if ok and type(info) == "table" then
 			me.trades = info.IsPaidItemTradingAllowed ~= false
-			if not me.trades then tell(player); Bus.fire("barred", player) end -- his screens leave out what he may not do
+			me.sells = info.ArePaidRandomItemsRestricted ~= true
+			tell(player)
+			if not me.trades then Bus.fire("barred", player) end -- his screens leave out what he may not do
 			return
 		end
 		Offers.wait(AGAIN)
@@ -174,7 +177,7 @@ local function arrive(player) -- what is his, and is there a card for him?
 	if not me or not mine then return end
 	for _, q in Config.OFFERS do
 		local from = SHOW.cards[q.id]
-		if from and not me.card and q.asset ~= 0 and mine.visits >= from and visible(mine, q) and not mine.seen[q.id] and not Offers.has(player, q.id) then me.card = q.id end
+		if from and not me.card and q.asset ~= 0 and mine.visits >= from and visible(mine, q, me) and not mine.seen[q.id] and not Offers.has(player, q.id) then me.card = q.id end
 	end
 	if me.card then tell(player) end
 end
@@ -237,6 +240,7 @@ end
 local function give(player, mine, q)
 	local twice = q.once and mine[q.id] -- our window does not sell it again, but the shop of Roblox may
 	mine.throws += twice and q.again or q.throws or 0
+	if q.build then Stock.build(player, q.build, "pack") end
 	if q.once then
 		mine[q.id] = true
 		puton(player, q, true)
@@ -250,6 +254,7 @@ local function give(player, mine, q)
 			toast(player, n == 1 and "You host the next auction!" or "You are in line: " .. n .. " auctions to go!", q.icon)
 			told()
 		else toast(player, "You have a show! Go to THROW STUFF! and take your turn.", q.icon) end
+	elseif q.build then toast(player, "+" .. Rules.money(q.build) .. " Builder Coins! Use them for shop levels and tools.", q.icon)
 	elseif twice then toast(player, "You have the " .. q.name .. " already, so you get " .. q.again .. " throws!", q.icon)
 	else toast(player, q.throws and not q.once and q.throws .. " throws for you! Use them when the stamp has come down." or "Yours! " .. q.name .. "!", q.icon) end
 	tell(player)
@@ -341,7 +346,7 @@ function acts.wear(player, mine, me, wish)
 end
 function acts.buy(player, mine, me, wish)
 	local q = list[wish.id]
-	if not q or not (visible(mine, q) or Offers.has(player, q.id)) then return false, "unknown" end
+	if not q or not (visible(mine, q, me) or Offers.has(player, q.id)) then return false, "unknown" end
 	if q.asset == 0 then return false, "This comes soon!" end
 	if not Profiles.safe(player) then return false, "Your saved game is not here right now. Please join again later." end
 	if Offers.has(player, q.id) and not me.trial[q.id] then return false, "You have it already!" end
@@ -385,6 +390,8 @@ end
 function Offers.start(now)
 	clock = now or 0
 	Progress.trades = Offers.trades
+	function Stock.perks.double(player) return Offers.has(player, "double") end
+	function Stock.perks.places(player) return Offers.has(player, "bigback") and list.bigback.places or 0 end
 	Bus.on("ready", function(player, data)
 		local mine = data.extra
 		if not data.left or Profiles.time() - data.left > SHOW.visit then mine.visits += 1 end

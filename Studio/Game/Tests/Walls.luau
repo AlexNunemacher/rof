@@ -81,6 +81,12 @@ function Walls.new(d)
 			for _, p in texts do if touch(p[2], q[2], 1.5 * k) and not p[1]:IsDescendantOf(q[1]) then wrong(q[1].Name, "in", q[1].Parent.Name, "covers", p[1].Text) end end
 			for j = i + 1, #solids do if q[3] and solids[j][3] and touch(q[2], solids[j][2], 1) then wrong("two buttons in one place:", q[1].Name, solids[j][1].Name) end end
 		end
+		if (name == "Counter" or name == "Auction") and not Ui.phone then -- the level of his shop stands in the corner (Hud, its widest form): nothing may lie under it
+			local level = { all[3] - 298 * Ui.scale, 0, all[3], 29 + 24 * Ui.scale }
+			for _, list in { texts, solids } do for _, q in list do if touch(q[2], level, 1) then wrong("under the level of his shop:", q[1]:IsA("TextLabel") and q[1].Text or q[1].Name) end end end
+			local bubble = root:FindFirstChild(name == "Counter" and "Bubble" or "Head", true)
+			if bubble and touch(area(bubble), level, 1 + 0.04 * bubble.AbsoluteSize.X) then wrong("the bubble is under the level of his shop") end
+		end
 		if #texts < 3 then wrong("there is nothing to read") end
 	end
 	out.screen, out.tidy, out.area, out.inside, out.touch = screen, tidy, area, inside, touch

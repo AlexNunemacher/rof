@@ -9,6 +9,7 @@ local EARLY = 0.65 -- so long the window does not listen when it is new
 local LONG = 28000 -- no price on a shelf can be longer
 
 return function(t)
+	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Catalog, Net = require(Game.Config), require(Game.Catalog), require(Game.Net)
 	local Forge, Profiles, Stock = require(Server.Forge), require(Server.Profiles), require(Server.Stock)
 	local dice, stand = Random.new(3), nil -- stand = fn() -> what the auction answers

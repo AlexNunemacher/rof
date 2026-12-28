@@ -10,6 +10,11 @@
 	         Stock.hold(player, "auction", 50) -> bool    keeps coins aside: they are still his, but he cannot spend them. The same key again = new amount, nil = free again
 	         Stock.held(player, "auction") -> n or nil
 	         Stock.why(player, 50) -> text                why he cannot pay this, a sentence for him
+	BUILDER COINS   come from Robux (packs, 2x Coins). They pay for shop levels and tools, and for nothing else: never for a bid, a customer or a snack
+	         Stock.builder(player) -> n                   Stock.build(player, 500, "pack")      so many more
+	         Stock.spend(player, 50, "tool") -> bool      a shop level or a tool: first the Builder Coins, then the others
+	         Stock.budget(player) -> n                    what he has for such things
+	         Stock.perks = { double = fn(player), places = fn(player) }      Offers sets them: does he have 2x Coins, and how many more places in the back room
 	ITEMS    Stock.items(player) -> { [uid] = item }      only to look at
 	         Stock.get(player, uid) -> item or nil
 	         Stock.free(player) -> n                      free places in the back room, 0 = full
@@ -55,10 +60,40 @@ function Stock.coins(player)
 	for _, part in held[player] or {} do n -= part end
 	return n
 end
-function Stock.earn(player, n, why)
+Stock.perks = { double = function() return false end, places = function() return 0 end }
+local TWICE = { shopper = true, bounty = true } -- 2x Coins: not what other players pay, or two friends could make coins out of nothing
+function Stock.builder(player)
+	local data = Profiles.get(player)
+	return data and data.extra.build or 0
+end
+function Stock.build(player, n, why)
+	check(n)
+	local data = Profiles.get(player)
+	assert(data, "Stock.build: he is not here, the coins would be lost")
+	if n == 0 then return end
+	data.extra.build += n
+	Profiles.tell(player, { build = data.extra.build })
+	Bus.fire("builder", player, n, why)
+end
+function Stock.earn(player, n, why, once) -- once = never twice: he has to give it back soon
 	check(n)
 	assert(Profiles.get(player), "Stock.earn: he is not here, the coins would be lost")
 	change(player, n, why)
+	if TWICE[why] and not once and Stock.perks.double(player) then Stock.build(player, n, "double") end
+end
+function Stock.budget(player) return Stock.coins(player) + Stock.builder(player) end
+function Stock.spend(player, n, why)
+	check(n)
+	local data = Profiles.get(player)
+	if not data or n > Stock.budget(player) then return false end
+	local part = math.min(n, data.extra.build)
+	if part > 0 then
+		data.extra.build -= part
+		Profiles.tell(player, { build = data.extra.build })
+		Bus.fire("builder", player, -part, why)
+	end
+	change(player, part - n, why)
+	return true
 end
 function Stock.pay(player, n, why)
 	check(n)
@@ -102,7 +137,7 @@ end
 function Stock.get(player, uid) return Stock.items(player)[uid] end
 function Stock.free(player)
 	if not Profiles.get(player) then return 0 end
-	local n = shop(player).back
+	local n = shop(player).back + Stock.perks.places(player)
 	for _, item in Stock.items(player) do
 		if item.at == "back" or item.at == "auction" then n -= 1 end -- what waits for the auction may come back and needs its place
 	end

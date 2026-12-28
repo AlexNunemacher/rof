@@ -215,7 +215,7 @@ local function buildLevel() -- the upper right corner
 	local need = Ui.text(bar.gui, { name = "Need", text = "", size = 21, fit = true, at = { 4, 0 }, box = UDim2.new(1, -8, 1, 0), z = 6 })
 	local could
 	local function show()
-		local level, coins = State.me.shop or 1, State.me.coins or 0
+		local level, coins = State.me.shop or 1, (State.me.coins or 0) + (State.me.build or 0)
 		local new = Config.SHOP[level + 1]
 		word.Text = "LV " .. level
 		local can = new ~= nil and coins >= new.price
@@ -224,8 +224,7 @@ local function buildLevel() -- the upper right corner
 		if can and could == false then Ui.pop(b.gui, 1.15) end
 		could = can
 	end
-	State.on("coins", show)
-	State.on("shop", show)
+	for _, key in { "coins", "build", "shop" } do State.on(key, show) end
 	show()
 	local function fit() -- between the clock and the edge
 		local free = root.AbsoluteSize.X / Ui.scale - TOPROW
@@ -258,7 +257,7 @@ local function buildSides() -- the big buttons left and right
 	end
 	big(left, "stock", { icon = "box", word = "ITEMS", color = "orange", order = 1, key = Enum.KeyCode.Q, click = function() Screens.toggle("Stock") end })
 	big(left, "book", { icon = "guide", word = "BOOK", color = "teal", order = 2, key = Enum.KeyCode.G, click = function() Screens.toggle("Book") end })
-	big(left, "extras", { icon = "gift", word = "EXTRAS", color = "pink", order = 3, key = Enum.KeyCode.B, click = function() Screens.toggle("Offers", "looks") end })
+	big(left, "extras", { icon = "gift", word = "EXTRAS", color = "pink", order = 3, key = Enum.KeyCode.B, click = function() Screens.toggle("Offers", "coins") end })
 	big(right, "auction", { icon = "hammer", word = "AUCTION", color = "royal", order = 1, key = Enum.KeyCode.T, click = function() Hud.auction() end })
 	big(right, "shop", { icon = "shop", word = "MY SHOP", color = "blue", order = 2, key = Enum.KeyCode.H, click = home })
 	big(right, "gear", { icon = "gear", word = "", color = "gray", order = 3, click = function() Screens.toggle("Settings") end })
