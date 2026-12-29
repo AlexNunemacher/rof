@@ -13,7 +13,7 @@ Back to [[Game Plan]] · [[Inbox]] · Market → [[2026-12-23 Market Research - 
 - 16 things to buy at launch, from 49 to 999 Robux. Shop themes and a bundle follow in the first update.
 - **Plan on about 0.3 Robux per visit, roughly $1,140 per million visits.** That is my estimate, not a promise.
 - **Why not plain coins?** Then a player could pay Robux to bid on things that may be fake. That is very close to gambling, and Roblox can take a game down for it. At least 13 of the 14 games I checked sell their in-game money, but none of them has an auction like ours. The estimate above is from before Builder Coins, so it is probably too low.
-- **Biggest open risk:** Roblox has not confirmed that an auction with hidden fakes is allowed. Ask now (section 6).
+- **The auction with hidden fakes is allowed,** the owner said on 2026-12-28 (section 6). Keep the answer in writing.
 - **Where it stands (2026-12-26):** all offers are in the game code, with their windows, icons, sounds and effects. They say SOON! until they exist at Roblox (section 9).
 
 ---
@@ -91,7 +91,7 @@ Add one new look a month, so fans always have something left to buy.
 - **Creator Rewards:** 5 Robux a day for each paying Roblox user who plays 10+ minutes, if you are among their first 3 games that day.
 - **Roblox Plus sign-ups:** up to 750 Robux for each new member who joins through a button in our shop. Never a popup.
 - **Share links:** 35% of the first $100 a new or returning Roblox player spends in 60 days. They must play 10+ minutes on day one, and the game must average 100+ daily players for those 60 days. Put one on your YouTube channel page. In the TikTok bio a link works only from 1,000 followers on.
-- **US players aged 18+ (age-checked):** their purchases pay about 42% more, but only if avatars are set to **R15 Only**. Set that now.
+- **US players aged 18+ (age-checked):** their purchases pay about 42% more, but only if avatars are set to **R15 Only**. That is done.
 
 ---
 
@@ -111,7 +111,7 @@ Roblox bans "betting, wagering, or casino-style mechanics", and simulated gambli
 **A bad sign:** one forum user says their game was taken down for betting, even with play money.
 
 ### The question for Roblox
-- [ ] **You:** send this now at [roblox.com/support](https://www.roblox.com/support)
+- [x] The owner said on 2026-12-28 that the auction is allowed. The question stays here, in case Roblox has to be asked again at [roblox.com/support](https://www.roblox.com/support). Questions 2 to 4 are still worth an answer:
 
 > In my game, players auction collectibles to each other for coins. Every auction has 5 items: 4 from players, and the last one always from the game itself. It can be real or fake too. When players send in fewer than 4 items, the game adds its own. Computer bidders fill every auction up to 5 people, and at least 2 of them are always there. (New players first play a short practice auction with 3 computer bidders. There the game decides what the computers call, so everybody wins once. The very first own fake of a player in a real auction also meets easy computer bidders, but only when it is Common or Rare and no other real player takes part. The game says so afterwards.) Players start with 600 coins and get all others by playing. These coins can't be bought. There is a second kind, Builder Coins, that can be bought with Robux. They pay only for a bigger shop and for tools, never for bids or items. Whoever calls FAKE at a fake gets a share of half its normal price, for free and without any stake. The game makes 35 to 50% of all items as hidden fakes, worth about 5% of a real one. A few items are real misprints, worth 20 times the normal price. Sellers may send in a fake on purpose. For each item the seller can choose one of 12 ready-made sentences, such as "It came here on a pirate ship", and the other bidders see it. Each one goes through the text filter first. Before bidding, every buyer can look at the item and run two free tests on it (a third one with popcorn, a snack for 60 coins). Only in the practice auction, and until new players have seen one real auction to the end, these tests are not on the screen yet, so there is less to learn at once. They can look, call and bid. Calling an item real or fake is free, and right calls bring points and 10 to 150 coins. There is also one free guess a day outside the auction: 150 coins when it is right, 40 when it is wrong. Seven guesses fill a card, that brings a decoration for the shop sign and three roses or confetti to throw. Missing a day costs nothing. A bid stops at twice the normal price, and in one auction nobody can spend more than half of the coins they came with. If more players call a fake FAKE than REAL, there is no sale and nobody pays. If not, the highest bidder pays the seller, or the game for its own items. A player who buys a fake this way keeps it, so players can lose coins. (The calls of computer bidders count only when there is a tie, or when the item comes from the game.) The game pays back the first three bad buys of every player, up to 300 coins each. When a real item is sold for the first time, the game adds coins for the seller, up to 1.3 times the normal price in total. Robux buys only looks, show effects, roses, confetti and tomatoes to throw, and the role of the host, most of them used at the auction. It never buys coins, items or answers.
 > 1. Is this allowed, or is it simulated gambling? If it isn't allowed, would it be if a fooled buyer gets all coins back and only loses skill points?
@@ -128,7 +128,7 @@ Roblox bans "betting, wagering, or casino-style mechanics", and simulated gambli
 | No, or no answer until the launch | A fooled buyer gets all coins back but loses some Eye Points. The game pays the seller a small fixed reward, never the bid, or second accounts could print coins |
 | No to that too | Players only call REAL or FAKE for points, without bids |
 
-The auction is already built, and you can test it with friends while you wait: the game isn't public. Only the launch needs the answer.
+The auction is already built, and you can test it with friends: the game is not public.
 
 ---
 

@@ -9,16 +9,16 @@ Back to [[Game Plan]] · [[Change Log - Real or Fake]]
 
 _Two tests with real people decide if this game is fun. No numbers and no computer player can answer that. You need 5 friends aged 16+. Test 1 takes 25 minutes with each of them, on any day. Test 2 is one evening of 45 minutes, with at least 4 of them together._
 
-**First of all, send Roblox the question about the auction.** The text is ready in [[Monetization Plan]], section 6, and an answer can take days. The two tests don't have to wait for it, because nobody else can get into the game. The launch does.
+**The auction is allowed,** you said on 2026-12-28. Step 1 and 2 below are done since then, so begin with step 3.
 
 ## Let them in (30 minutes, only you can do this, a day or two before)
 The game stays private the whole time, as long as you never press **Continue** in step 2.
-1. **Open the Roblox version in Studio** (not the file on the PC) and set three things:
-   - **Server size 8:** File, Experience Settings, Places. Not there? Then at [create.roblox.com](https://create.roblox.com): the game, Configuration, Places, the place, Access. The market has 8 shops, and now up to 60 people may come onto one server. Number nine would be sent away. The log warns you too (see *Where the numbers stand*)
-   - **Avatars on R15 only:** File, Avatar Settings, the button with the three dots
-   - **Roblox's new chat:** click *TextChatService* in the Explorer, then set *ChatVersion* to *TextChatService* in the Properties window
-2. **File, Publish.** Friends and phones always play the last *published* version, not the last saved one
-   - 🛑 A window may offer **Invite** and **Continue**. Press **Invite**. If a list of friends opens, invite nobody yet. Continue asks about age-restricted content, and the button Publish after that question opens the game for everybody aged 16+. If you see something else, close the window and show me a picture of it
+1. ✅ **Three settings, done 2026-12-28:**
+   - **Server size 8.** To change it later: [create.roblox.com](https://create.roblox.com), the game, Configure, Places. Studio does not have it any more. A Studio window that was open before still shows 60 and writes a warning, that goes away when you open the place again
+   - **Avatars on R15 only** (File, Avatar Settings, the three dots)
+   - **Roblox's new chat** (*TextChatService*, *ChatVersion*)
+2. ✅ **File, Publish, done 2026-12-28** (version 60). Do it again after every repair: friends and phones always play the last *published* version, not the last saved one
+   - 🛑 A window offers **Invite** and **Continue**. Press **Done**, at the bottom right. Never press Continue: it asks about age-restricted content, and the button Publish after that question opens the game for everybody aged 16+
    - Did I repair something between the tests? After every new Publish **everybody leaves the game once**. A server that is still running keeps the old version
 3. **Play it on your own phone,** until your first auction is over (10 minutes)
    - The very first start is the slowest, because the phone fetches every shape for the first time. I can't see that in Studio. Count the seconds until you can tap SERVE!, and look if something is still missing then: the shop, the customer, the thing on the counter

@@ -241,7 +241,7 @@ When you have all tools, the biggest shop and the best rank, the next goal on th
 
 **Never sold:** coins, 2x coins, answers, X-ray, luck, faster customers, stall restocks, extra shelves, a shop helper.
 
-**Open risk:** Roblox has not confirmed that the auction is allowed. The question to send now is in the [[Monetization Plan]].
+**The auction is allowed,** the owner said on 2026-12-28 → [[Monetization Plan]], section 6.
 
 ### Numbers on paper (V = what a real item is worth)
 - 35% of customer items are fake on average (by level: section 3, Rare items). A fake is worth 5% of V.
@@ -289,7 +289,7 @@ Before, there were three steps: day 4, 9 and 22. Now the biggest building stands
 - **Auction safety:** an item that is sent in is locked, and it stays in the seller's save until it is paid. If the server crashes, it is in the back room again on the next visit (or the coins are there, if the sale was already written down). No copies, no losses.
 - **Roblox systems in use:** Input Action System for keys and controller, PreferredInput for button hints, the new Audio API, player IDs in save keys, PolicyService (who may trade), AnalyticsService (the first visit step by step, coins, calls, offers).
 - **Not in use yet:** ConfigService, which changes numbers live. For now a number is changed in `Config.luau` and the game is published again.
-- **Avatars:** must be set to **R15 only** (File, Avatar Settings). Still to do, see [[Map]], section 9. Roblox pays the higher rate for US players aged 18+ only then.
+- **Avatars:** set to **R15 only**. Roblox pays the higher rate for US players aged 18+ only then.
 - Read the current Roblox guides before building each step. They change often.
 
 ## 11. Look and sound (all new)
@@ -310,7 +310,7 @@ Before, there were three steps: day 4, 9 and 22. Now the biggest building stands
 | 1 | **Item rules:** 3 test items (robot, card, sneaker) with every real and fake part written down | S | You can play it on paper |
 | 2 | **Inspection prototype:** one table, gray models, scale, stamps | M | Works on phone and PC |
 | 🚦 | **TEST 1: is spotting fun?** 5 people aged 16+, 20 minutes each. How it goes: [[Test Day]] | | All together catch clearly more fakes in their last ten minutes than in the first ones, and 4 of 5 want more |
-| 3 | **Auction:** calls, bids, reveal, 5 items per evening. The holes in section 6 are closed. Still open: send the question to Roblox ([[Monetization Plan]], section 6) | M | 4 people can play 10 lots |
+| 3 | **Auction:** calls, bids, reveal, 5 items per evening. The holes in section 6 are closed. | M | 4 people can play 10 lots |
 | 🚦 | **TEST 2: is fooling people fun?** 4 or more real people. How it goes: [[Test Day]] | | People laugh, argue or accuse each other, and most want another round. When everybody looks well, only 1 or 2 of 10 fakes get sold |
 | 4 | **Haggling:** hearts, offers, pointing at flaws | M | Finding a flaw clearly beats guessing |
 | 4b | **Your shop:** every player gets a shop when joining, with the name on the sign. Pick stock at the market stalls, put it on your shelves, customers buy it | M | One full round works: buy, check, shelve, sell |
@@ -368,7 +368,7 @@ Who knows the game already can press SKIP, from step 2 on. Who leaves in the mid
 | Too small to see on a phone | Big items, two fingers bring them closer. The test on a real phone is still open |
 | Someone copies it | Launch small and update weekly |
 | Pawn Shop Empire takes off first | On 2026-12-23 it was 19 days old and had got most of its players in one day. Check it weekly |
-| Roblox says no to the auction | Ask before the game goes public. A softer version is described in the [[Monetization Plan]], section 6. It is not built yet |
+| Roblox says no to the auction | The owner says it is allowed (2026-12-28). Should that change: a softer version is described in the [[Monetization Plan]], section 6. It is not built yet |
 | Rating questions | Bidding uses earned coins only. A 16+ launch asks only one question. The gambling question comes with the full form, before younger players may join |
 
 ## 15. Open questions for you

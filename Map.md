@@ -267,10 +267,10 @@ Draw calls and triangles in one picture, shadows included. **Our limits are 500 
 WINKLO, BLEEPO and SNAPPO gave no results in a quick web search. BOLTBOT only turned up a [dead 2015 US trademark for batteries](https://markinton.com/trademark/boltbot-86744722). This was a quick look, not a legal check.
 
 ## 9. Still open
-- [ ] Look at it on your own phone. First press File, Publish in Studio: a phone shows the last published version, not the last saved one. The game stays private as long as you never press **Continue** in that window → [[Test Day]]
-- [ ] **Server size: 60 now, must be 8,** because there are 8 shops and 8 bid stands. Only you can change it: Studio, File, Experience Settings, Places
-- [ ] **Avatars: R15 only** (File, Avatar Settings, the button with the three dots). The [[Monetization Plan]] needs it for the higher 18+ rate
-- [ ] **Roblox's new chat:** click *TextChatService* in the Explorer, then set *ChatVersion* to *TextChatService* in the Properties window. Do it before you publish. No script may change that
+- [ ] Look at it on your own phone. It is published since 2026-12-28, only for you → [[Test Day]], step 3
+- [x] **Server size 8,** because there are 8 shops and 8 bid stands (2026-12-28)
+- [x] **Avatars: R15 only.** The [[Monetization Plan]] needs it for the higher 18+ rate
+- [x] **Roblox's new chat** is on (2026-12-28). The file on the PC still has the old one. To change it there: *TextChatService*, *ChatVersion*. No script may do it
 - [ ] The waterfall has no sound yet. You can hear the fountain, people and birds by day, crickets and a murmur at the stage during the auction, the bell, and the crowd after the stamp: it cheers, laughs, says "oh!" or is sad with you (step 13 of the [[Game Plan]]). Nobody has listened to all of it critically yet → [[Test Day]]
 - [x] Shop levels 3 and 4 (Boutique, Gallery)
 - [ ] Try SLIM on the houses and the bell tower. Weak phones then still see far buildings ([Roblox page](https://create.roblox.com/docs/workspace/streaming/slim)). It only works in the Roblox version, not in the local file

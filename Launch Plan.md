@@ -11,7 +11,7 @@ _From the two tests to the first 100 real players. Looked up on 2026-12-26 and c
 
 > 🛑 **Start only when both are done:**
 > - Both tests went well. Every visitor is wasted while the first visit loses people
-> - Roblox has answered the question about the auction ([[Monetization Plan]], section 6). No answer? Then we build the softer auction first. It stands in the table below that question
+> - The auction is allowed: the owner said so on 2026-12-28. Have the answer in writing before the launch
 
 ## 1. The week before (2 hours, only you)
 All of it in the Creator Hub, on the page of the game. Nothing here makes the game public.
