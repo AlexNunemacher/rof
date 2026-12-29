@@ -11,7 +11,7 @@ _From the two tests to the first 100 real players. Looked up on 2026-12-26 and c
 
 > 🛑 **Start only when both are done:**
 > - Both tests went well. Every visitor is wasted while the first visit loses people
-> - The auction is allowed: the owner said so on 2026-12-28. Have the answer in writing before the launch
+> - The auction is allowed: Roblox told the owner so (2026-12-28). Have the answer in writing before the launch
 
 ## 1. The week before (2 hours, only you)
 All of it in the Creator Hub, on the page of the game. Nothing here makes the game public.

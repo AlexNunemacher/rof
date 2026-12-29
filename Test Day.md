@@ -9,7 +9,7 @@ Back to [[Game Plan]] · [[Change Log - Real or Fake]]
 
 _Two tests with real people decide if this game is fun. No numbers and no computer player can answer that. You need 5 friends aged 16+. Test 1 takes 25 minutes with each of them, on any day. Test 2 is one evening of 45 minutes, with at least 4 of them together._
 
-**The auction is allowed,** you said on 2026-12-28. Step 1 and 2 below are done since then, so begin with step 3.
+**The auction is allowed:** Roblox told you so (2026-12-28). Step 1 and 2 below are done since then, so begin with step 3.
 
 ## Let them in (30 minutes, only you can do this, a day or two before)
 The game stays private the whole time, as long as you never press **Continue** in step 2.

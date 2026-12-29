@@ -87,7 +87,7 @@ _Creator Hub, the game, **Publish settings**, **Content ratings**. Checked again
 |---|---|---|
 | Kind of app | Game | |
 | Violence, blood, scary things, love, bad language, alcohol, crude humor | No | tomatoes only fly at a fake item, never at a person |
-| Gambling themes | 🛑 **Take the words of Roblox's answer** | The auction is allowed, the owner said on 2026-12-28. Whether it counts as a gambling *theme* is a question of its own: [[Monetization Plan]], section 6. A yes makes the game 13+ |
+| Gambling themes | 🛑 **Take the words of Roblox's answer** | The auction is allowed, Roblox told the owner so (2026-12-28). Whether it counts as a gambling *theme* is a question of its own: [[Monetization Plan]], section 6. A yes makes the game 13+ |
 | Things for Robux | Yes, as soon as something is on sale | 8 passes, 8 products |
 | Random things for Robux | No | every offer says exactly what you get |
 | Can players talk to each other? | Yes | Roblox's own chat |
@@ -106,6 +106,6 @@ _Creator Hub, the game, **Publish settings**, **Content ratings**. Checked again
 - [x] The five pictures and the icon, made from the finished game: `Art/Roblox Page`, in the order of their numbers
 - [ ] **You:** choose the second half of the name, and say yes or no to the pictures
 - [ ] **You:** make the five badges (see *Badges*), then give Claude their numbers
-- [x] The auction is allowed (the owner, 2026-12-28)
+- [x] The auction is allowed: Roblox told the owner so (2026-12-28)
 - [ ] **You:** content questionnaire (answers above). Server size 8, R15 and the new chat are done
 - [ ] **You:** all other switches, day by day → [[Launch Plan]]

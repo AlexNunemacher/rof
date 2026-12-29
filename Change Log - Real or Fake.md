@@ -15,7 +15,7 @@ _Newest first. One entry per session. "Left to do" at the bottom is always the c
 - [x] **Servers for 8 people** instead of 60, because there are 8 shops. For this you gave my tools the permission to edit the place information
 - [x] **Roblox's new chat is on.** Tried in a short game: it starts folded up, and when it is open it ends above our big buttons and covers nothing. No errors. Only looked at on the computer, not on a phone
 - [x] **Avatars were already on R15 only,** nothing to change
-- [x] **The auction is allowed,** you said. The notes no longer call it the biggest risk
+- [x] **The auction is allowed:** Roblox told you so. The notes no longer call it the biggest risk
 
 ## 2026-12-28, evening: coin packs in one row, new things for Robux, the first tool
 - [x] **The four packs of Builder Coins stand side by side** in one row, on computer, tablet and phone. Everything else keeps its own line below
@@ -462,7 +462,7 @@ Rewritten 2026-12-26. "Step" is the number in the [[Game Plan]], section 12.
 
 ## Only you can do these
 **For the first test, in this order.** Every step with its buttons: [[Test Day]]
-- [x] **Is the auction allowed?** Yes, you said on 2026-12-28. If that came from Roblox in writing, save the answer in this folder, and look what it says about the *gambling* question of the questionnaire → [[Roblox Page]]
+- [x] **Is the auction allowed?** Yes, Roblox told you so (2026-12-28). Save the answer in this folder, and look what it says about the *gambling* question of the questionnaire → [[Roblox Page]]
 - [ ] **Ask 7 people aged 16+ if they want to test,** so that 5 come. This is the most important step of all. At least 4 of them should be online at the same time for Test 2. They need the Roblox app and a finished age check
 - [x] **Three settings:** server size 8, avatars on R15 only, the new chat. Done 2026-12-28
 - [ ] **Look at the game on your phone.** It is published since 2026-12-28, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], step 3

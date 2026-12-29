@@ -241,7 +241,7 @@ When you have all tools, the biggest shop and the best rank, the next goal on th
 
 **Never sold:** coins, 2x coins, answers, X-ray, luck, faster customers, stall restocks, extra shelves, a shop helper.
 
-**The auction is allowed,** the owner said on 2026-12-28 → [[Monetization Plan]], section 6.
+**The auction is allowed:** Roblox told the owner so (2026-12-28) → [[Monetization Plan]], section 6.
 
 ### Numbers on paper (V = what a real item is worth)
 - 35% of customer items are fake on average (by level: section 3, Rare items). A fake is worth 5% of V.
@@ -368,7 +368,7 @@ Who knows the game already can press SKIP, from step 2 on. Who leaves in the mid
 | Too small to see on a phone | Big items, two fingers bring them closer. The test on a real phone is still open |
 | Someone copies it | Launch small and update weekly |
 | Pawn Shop Empire takes off first | On 2026-12-23 it was 19 days old and had got most of its players in one day. Check it weekly |
-| Roblox says no to the auction | The owner says it is allowed (2026-12-28). Should that change: a softer version is described in the [[Monetization Plan]], section 6. It is not built yet |
+| Roblox says no to the auction | Roblox told the owner it is allowed (2026-12-28). Should that change: a softer version is described in the [[Monetization Plan]], section 6. It is not built yet |
 | Rating questions | Bidding uses earned coins only. A 16+ launch asks only one question. The gambling question comes with the full form, before younger players may join |
 
 ## 15. Open questions for you
