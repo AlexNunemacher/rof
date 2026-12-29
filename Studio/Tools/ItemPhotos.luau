@@ -15,7 +15,7 @@
 local Http, ServerStorage = game:GetService("HttpService"), game:GetService("ServerStorage")
 local BASE = "http://localhost:8766/Studio/"
 local V, rad = Vector3.new, math.rad
-local ALL = { "ItemsRobots", "ItemsCards", "ItemsSneakers", "ItemsCars", "ItemsCharon", "ItemsCarsRare", "ItemsDucks", "ItemsTeddies", "ItemsCameras", "ItemsHandhelds", "ItemsWatches", "ItemsCrowns" }
+local ALL = { "ItemsRobots", "ItemsCards", "ItemsSneakers", "ItemsCars", "ItemsCharon", "ItemsCarsRare", "ItemsDucks", "ItemsTeddies", "ItemsCameras", "ItemsHandhelds", "ItemsWatches", "ItemsCrowns", "BlenderPhones", "BlenderFigures", "BlenderMusic", "BlenderTreasures", "BlenderConsoles", "BlenderSpace", "BlenderFossils", "BlenderInstruments", "BlenderCoins", "BlenderTrains", "BlenderSneakers", "BlenderDucks", "BlenderHandheldGames", "BlenderTeddies", "BlenderCameras", "BlenderWatches", "BlenderCrowns" }
 
 return function(o)
 	local key = "photos"
@@ -34,7 +34,7 @@ return function(o)
 		m.Name, m.Source, m.Parent = name, src, lab
 		return true
 	end
-	for _, n in { "Kit", "Shapes", "ShapeIds", "ItemKit", "Thin", "Studs", "Hidden", "Bake", "Check", "Layout" } do load("Builder/" .. n, n) end
+	for _, n in { "Kit", "Shapes", "ShapeIds", "ItemKit", "Thin", "Studs", "Hidden", "Bake", "Check", "Layout", "BlenderKit" } do load("Builder/" .. n, n) end
 	load("Scripts/ItemMotion", "ItemMotion")
 	local Kit, Items, Motion, Shapes = require(lab.Kit), require(lab.ItemKit), require(lab.ItemMotion), require(lab.Shapes)
 	shared.rofLab[key] = Shapes.live

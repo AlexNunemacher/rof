@@ -1,0 +1,16 @@
+add("Phones", true, "Common", "nokio3310", "Nokio 3310", "The phone of 2000 that never breaks",
+	{ "5 slots above the name", "Only 4 slots above the name" }, { "The screen is gray green", "The screen is yellow green" }, { "NOKIO", "NOIKO" }, { "Keys * and # tilt upwards", "Keys * and # tilt downwards" },
+	{ 133, 92 }, mark("snake", "back", "side"), { "NK", "MK" })
+-- uv: 0, 9, -2.2, 180, 5
+-- uvwrong: -4.5, 14, -1.15, -115, 0
+-- moves: a pixel worm runs around its food, four keys are pressed, the blue line glows
+-- mark: snake
+-- .####....
+-- ##..##...
+-- #....#...
+-- ##.......
+-- .#####...
+-- .....##..
+-- #.....#..
+-- ##...##.#
+-- .#######.

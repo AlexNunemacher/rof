@@ -96,8 +96,8 @@ Config.STALL = { -- the goods on the four stalls with collectibles
 	hearts = 2, -- so often you may point at something that is fine before the keeper is angry until tomorrow
 	bounty = 0.5,
 	families = { -- what lies where. Families that are not in the game yet simply do not come
-		Toys = { "Robots", "Ducks", "Teddies", "Handheld games" }, Lost = { "Sneakers", "Ducks", "Cards" }, Gadgets = { "Handheld games", "Sneakers", "Robots" },
-		Antiques = { "Cards", "Handheld games", "Robots", "Cars", "Cameras", "Watches", "Crowns" }, -- at least 3 Common things each, or the 6 places cannot be filled
+		Toys = { "Robots", "Ducks", "Teddies", "Handheld games", "Figures", "Trains" }, Lost = { "Sneakers", "Ducks", "Cards", "Phones", "Music" }, Gadgets = { "Handheld games", "Sneakers", "Robots", "Phones", "Consoles", "Music", "Space" },
+		Antiques = { "Cards", "Robots", "Cars", "Cameras", "Watches", "Crowns", "Treasures", "Fossils", "Music", "Instruments", "Coins" }, -- at least 3 Common things each, or the 6 places cannot be filled
 	},
 }
 
@@ -110,11 +110,12 @@ Config.ROOM = { -- how much room an item has: width, height, depth in studs. Nei
 ---------------------------------------------------------------- the player's shop
 Config.SHOP = {
 	-- house = which of the four buildings. Two or more levels share one: the first opens some of its shelves, the next one the others. back = places in the back room, buyers = so much faster they come
+	-- news = families that customers bring only to a shop of this level and bigger ones: a beginner learns a few things first, and every new shop brings something new. Stalls, auction and Fake of the Day have everything from the start
 	[1] = { name = "Stall", house = 1, slots = 4, stands = 0, back = 8, buyers = 1, price = 0 },
-	[2] = { name = "Corner Shop", house = 2, slots = 6, stands = 1, back = 12, buyers = 1, price = 1200 },
-	[3] = { name = "Big Corner Shop", house = 2, slots = 8, stands = 2, back = 16, buyers = 1, price = 2500 },
-	[4] = { name = "Boutique", house = 3, slots = 10, stands = 2, back = 20, buyers = 1.05, price = 6000 },
-	[5] = { name = "Grand Boutique", house = 3, slots = 12, stands = 3, back = 24, buyers = 1.1, price = 10000 },
+	[2] = { name = "Corner Shop", house = 2, slots = 6, stands = 1, back = 12, buyers = 1, price = 1200, news = { "Phones", "Figures" } },
+	[3] = { name = "Big Corner Shop", house = 2, slots = 8, stands = 2, back = 16, buyers = 1, price = 2500, news = { "Music", "Treasures" } },
+	[4] = { name = "Boutique", house = 3, slots = 10, stands = 2, back = 20, buyers = 1.05, price = 6000, news = { "Consoles", "Space" } },
+	[5] = { name = "Grand Boutique", house = 3, slots = 12, stands = 3, back = 24, buyers = 1.1, price = 10000, news = { "Fossils" } },
 	[6] = { name = "Gallery", house = 4, slots = 14, stands = 3, back = 28, buyers = 1.15, price = 22000 },
 	[7] = { name = "Grand Gallery", house = 4, slots = 16, stands = 4, back = 32, buyers = 1.2, price = 40000 },
 	[8] = { name = "Star Gallery", house = 4, slots = 16, stands = 4, back = 40, buyers = 1.4, price = 75000 },
@@ -270,6 +271,9 @@ Config.DROPS = { -- the weekly drops: a new family comes at midnight UTC of its 
 	{ family = "Cameras", date = false },
 	{ family = "Watches", date = false },
 	{ family = "Crowns", date = false },
+	{ family = "Instruments", date = false },
+	{ family = "Coins", date = false },
+	{ family = "Trains", date = false },
 }
 
 return Config

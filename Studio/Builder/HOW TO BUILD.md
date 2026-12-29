@@ -7,7 +7,9 @@ Read first: `../../Style Guide.md`, then `Kit.luau` (the header explains the API
 |---|---|
 | `Kit` | Building blocks: boxes, text, letters, awnings, lamps, trees |
 | `Layout` | Where everything stands, and the ways the visitors walk (`WALK`) |
-| `Items<Family>` (12 files, three for the cars) | The 47 collectibles. How to build one: `HOW TO BUILD ITEMS.md` |
+| `Items<Family>` (12 files, three for the cars) | The first 47 collectibles, drawn in code. How to build one: `HOW TO BUILD ITEMS.md` |
+| `Blender<Family>` (17 files) | The other 47, modeled in Blender. Made by `Studio/Blender/run.sh`, never edit them by hand. How to model one: `Studio/Blender/HOW TO MODEL.md` |
+| `BlenderKit` | Turns such a file into a normal collectible: studs, light copies, fakes, upload |
 | `ItemKit`, `Shapes` | The builder for collectibles, and the curved shapes they are made of |
 | `Studs` | Lays the studs on a collectible: it finds the faces of a shape and gives each one its own row of whole studs (one picture for all items) |
 | `Bake`, `Thin`, `Hidden` | Melt a finished item into three copies: big (hand, stage, roofs), light (shelves) and one single piece for players who are far away. `Hidden` finds the triangles that nobody can ever see, `Thin` takes some away on the light copy. A full build also writes down what the copies are made of (`ServerStorage.Collectibles.Recipes`), so the running game can build them in a thousandth of a second |

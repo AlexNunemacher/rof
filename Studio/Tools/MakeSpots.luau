@@ -99,7 +99,21 @@ return function(MapBuilder)
 		empresseugenia = { count = { part = "eug.bird" }, color = { part = "eug.square", from = { 0, 5 } }, seams = { part = "eug.wings", box = "x -3.5 3.5 z 5 12" }, uv = { 0, 11.8, 5, 0, 40 }, uvwrong = { 0, 4.6, 6.8, 0, 0 } },
 		ninedragoncrown = { count = { part = "nine.dragon" }, color = { part = "nine.cap" }, uv = { 0, 11.5, 0, 0, -40, tilt = 5 } },
 		henryslostcrown = { count = { part = "henry.cross" }, color = { box = "x -3 3 z 5 12" }, label = { fake = true }, seams = { part = "henry.stump" }, uv = { 3.6, 12.8, 3.6, 35, 25 } },
-	}
+	}	-- things from Blender: the places of their marks stand in Studio/Blender/facts/<id>.lua, in the lines "-- uv: x, y, z, yaw, pitch" and "-- uvwrong: ..."
+	-- a line "-- where: count = { box = ... }" there is the same as one in the table above
+	for id in Items.info do
+		if WHERE[id] and WHERE[id].uv then continue end
+		local ok, facts = pcall(Http.GetAsync, Http, BASE .. "Blender/facts/" .. id .. ".lua", true)
+		if not ok then continue end
+		local w = WHERE[id] or {}
+		for _, what in { "uv", "uvwrong" } do
+			local line = string.match(facts, "%-%- " .. what .. ": ([%d%., %-]+)")
+			if line then w[what] = {}; for n in string.gmatch(line, "[%d%.%-]+") do table.insert(w[what], tonumber(n)) end end
+		end
+		for more in string.gmatch(facts, "%-%- where: ([^\n]+)") do for what, q in loadstring("return { " .. more .. " }")() do w[what] = q end end
+		WHERE[id] = w
+	end
+
 
 	---------------------------------------------------------------- an item as triangles
 	local function plainPart(p) -- a normal part as corners and triangles that look outwards

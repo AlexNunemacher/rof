@@ -3,16 +3,16 @@ local Game = game:GetService("ReplicatedStorage").Game
 return function(t)
 	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Catalog, Rules, Net = require(Game.Config), require(Game.Catalog), require(Game.Rules), require(Game.Net)
-	t.test("47 items, the same as in the item builder", function()
-		t.equal(#Catalog.order, 47)
-		t.equal(#Catalog.launch, 30)
+	t.test("94 items, the same as in the item builder", function()
+		t.equal(#Catalog.order, 94)
+		t.equal(#Catalog.launch, 61)
 		local n = {}
 		for _, id in Catalog.launch do local q = Catalog.items[id]; n[q.level] = (n[q.level] or 0) + 1 end
 		t.ok(n.Common >= 7, "too few Common things for the customers")
 		local mb = game:GetService("ServerStorage"):FindFirstChild("MapBuilder")
 		if mb then
 			local Items = require(mb.Collection)
-			t.equal(#Items.names, 47)
+			t.equal(#Items.names, 94)
 			for _, id in Items.names do
 				local a, b = Items.info[id], Catalog.items[id]
 				t.ok(b, id .. " is missing")

@@ -10,7 +10,7 @@
 	nil         = load, then rebuild everything
 ]]
 local HttpService = game:GetService("HttpService")
-local FILES = { "Kit", "Layout", "Shapes", "ShapeIds", "ItemKit", "Thin", "Studs", "Hidden", "Bake", "Collection", "Publish", "Film", "ItemsRobots", "ItemsCards", "ItemsSneakers", "ItemsCars", "ItemsCharon", "ItemsCarsRare", "ItemsDucks", "ItemsTeddies", "ItemsCameras", "ItemsHandhelds", "ItemsWatches", "ItemsCrowns", "Build", "Ground", "Shop", "ShopProps", "ShopParts", "ShopStall", "ShopBoutique", "ShopGallery", "Stage", "Landmark", "Stall", "Arrival", "Boards", "StyleShop", "FakeOfDay", "Decor", "Gardens", "Corners", "Town", "Nature", "Moon", "Arrows", "Folk", "Visitors", "Light", "ShowThings", "GameCode", "Install", "Check" }
+local FILES = { "Kit", "Layout", "Shapes", "ShapeIds", "ItemKit", "Thin", "Studs", "Hidden", "Bake", "Collection", "Publish", "Film", "ItemsRobots", "ItemsCards", "ItemsSneakers", "ItemsCars", "ItemsCharon", "ItemsCarsRare", "ItemsDucks", "ItemsTeddies", "ItemsCameras", "ItemsHandhelds", "ItemsWatches", "ItemsCrowns", "BlenderKit", "BlenderPhones", "BlenderFigures", "BlenderMusic", "BlenderTreasures", "BlenderConsoles", "BlenderSpace", "BlenderFossils", "BlenderInstruments", "BlenderCoins", "BlenderTrains", "BlenderSneakers", "BlenderDucks", "BlenderHandheldGames", "BlenderTeddies", "BlenderCameras", "BlenderWatches", "BlenderCrowns", "Build", "Ground", "Shop", "ShopProps", "ShopParts", "ShopStall", "ShopBoutique", "ShopGallery", "Stage", "Landmark", "Stall", "Arrival", "Boards", "StyleShop", "FakeOfDay", "Decor", "Gardens", "Corners", "Town", "Nature", "Moon", "Arrows", "Folk", "Visitors", "Light", "ShowThings", "GameCode", "Install", "Check" }
 
 return function(names)
 	local store = game:GetService("ServerStorage")

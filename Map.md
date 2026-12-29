@@ -54,7 +54,7 @@ Numbers are studs. A player is about 5 high. North is the stage, south is the ga
 | **Auction yard** | north | 8 bid stands in shop colors, 6 benches in one row |
 | **SHOW TIME!** | stand left of the yard | Sells Host a Show and the Market Party ([[Monetization Plan]]). It says SOON! until the offers exist at Roblox |
 | **NEXT 5 ITEMS** | board right of the yard | Who has sent something in for tonight, but never what it is: the question marks stay. The fifth place shows the level of tonight's special item |
-| **Auction stage** | north end | Show table, two screens, REAL and FAKE stamps, bell tower with a working clock. **Six show windows** in the two wings hold the Mythics, they can only be won here. Two of them come with a weekly drop, their plates say COMING SOON until then |
+| **Auction stage** | north end | Show table, two screens, REAL and FAKE stamps, bell tower with a working clock. **Six show windows** in the two wings hold the Mythics, they can only be won here. All six are in the game from the first day |
 | **Fake moon** | north-east sky, right of the stage | Comes down on ropes at night. Price tag: $5 |
 | **Fake of the Day** | south-east | Round tent with the daily item and two big buttons |
 | **Paint shop** | south-west | Here you will paint your shop. It has a sign SOON!, its job comes with the first update. Paint splashes on the street lead to it |
@@ -67,13 +67,13 @@ Numbers are studs. A player is about 5 high. North is the stage, south is the ga
 | # | Side | Name | Color | On the roof | On the shelves | On the stand | In front |
 |---|---|---|---|---|---|---|---|
 | 1 | west | ROBO | red | Boltbot | robots | Seagull 300 | wind-up key |
-| 2 | west | CARDS | orange | Winklo | cards | Bugnotti Charon | card boxes |
+| 2 | west | CARDS | orange | Winklo | cards | Apolla 11 Helmet | card boxes |
 | 3 | west | DUCKY | teal | Ruba Duck | ducks | Mustank | ducks in a tub |
-| 4 | west | CROWN | purple | Empress Eugenia | crowns, Royal Acorn | Velocari 250 | crown on a cushion |
+| 4 | west | CROWN | purple | Empress Eugenia | treasures and a crown | Velocari 250 | crown on a cushion |
 | 5 | east | KICKS | blue | Sky Hoopster 1 | sneakers | Manxter | shoe boxes |
-| 6 | east | TEDDY | pink | Theodore 1902 | teddies | Bugnotti Noir | toy chest |
-| 7 | east | SNAP | yellow | Snappo | cameras | Grand Sekai | camera on legs |
-| 8 | east | PIXEL | green | Bleepo | handheld games | Rollo Submarino | arcade machine |
+| 6 | east | TEDDY | pink | Theodore 1902 | figures | Bugnotti Noir | toy chest |
+| 7 | east | SNAP | yellow | Snappo | phones | Wurlibox 1015 | camera on legs |
+| 8 | east | PIXEL | green | Bleepo | a handheld game and consoles | Moon Buggy '71 | arcade machine |
 
 All items are real models from the [[Item List]], with their small movements. They are examples until a player moves in.
 

@@ -41,6 +41,7 @@ return function(t)
 		soon(function() return #drawn:GetChildren() == 1 end, 1.5, "he is drawn")
 		t.equal(Folk.waiting(1), nil, "he is still walking")
 		soon(function() return Folk.waiting(1) == f.folder end, WALK + 1, "he has arrived")
+		soon(function() return math.abs(where(drawn:GetChildren()[1]).Z - 8.5) < 0.8 end, 0.5, "he is drawn there with the next pictures") -- the clock says when he is there, a busy PC draws him a moment later
 		local at = where(drawn:GetChildren()[1])
 		t.near(at.X, 4, 0.8, "x"); t.near(at.Z, 8.5, 0.8, "z")
 		soon(function() return table.find(sounds, "door") end, 1, "the bell")

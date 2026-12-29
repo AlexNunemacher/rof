@@ -1,27 +1,39 @@
 ---
 tags: [design, items]
 game: "Real or Fake"
-date: 2026-12-25
-status: all 47 models built, 30 in the game, 17 wait as weekly drops
+date: 2026-12-29
+status: all 94 models built, 61 in the game, 33 wait as weekly drops
 ---
 # Real or Fake: Item List
 Back to [[Game Plan]] · Look → [[Style Guide]] · Done and left → [[Change Log - Real or Fake]]
 
-**47 items in 10 families,** each built from photos of a real collectible, with its own name and its own signs. Every model has studs, moves a little and has a fake version. 30 are for launch, the other 17 come as four weekly drops: teddies, cameras, watches, crowns.
+**94 items in 20 families,** each built from photos of a real collectible, with its own name and its own signs. Every model has studs, moves a little and has a fake version. 61 are for launch, the other 33 come as seven weekly drops: teddies, cameras, watches, crowns, instruments, coins, trains. Items 48 to 94 were modeled in Blender on 2026-12-29 (`Art/Blender Models`), and they get the same studs as the others.
+
+**A beginner does not meet all of them at once.** The seven new families of the launch come to your counter with your shop level, the window BIGGER SHOP says which. Stalls, auction and Fake of the Day have everything from the start.
 
 | Family | Common | Rare | Epic | Legendary | Mythic | Total | When |
 |---|---|---|---|---|---|---|---|
 | Robots | 1 | 1 | 1 | 1 | 1 | 5 | launch |
 | Cards | 1 | 1 | 1 | 1 | 1 | 5 | launch |
-| Sneakers | 1 | 1 | 1 | 1 | 1 | 5 | launch |
+| Sneakers | 2 | 1 | 1 | 1 | 1 | 6 | launch |
 | Cars | - | - | 2 | 4 | 1 | 7 | launch |
-| Ducks | 2 | 1 | 1 | - | - | 4 | launch |
-| Handheld games | 2 | 1 | 1 | - | - | 4 | launch |
-| Teddies | 1 | 1 | 1 | 1 | - | 4 | drop 1 |
-| Cameras | 1 | 1 | 1 | 1 | - | 4 | drop 2 |
-| Watches | - | 1 | 2 | 1 | 1 | 5 | drop 3 |
-| Crowns | - | 1 | 1 | 1 | 1 | 4 | drop 4 |
-| **All** | **9** | **9** | **12** | **11** | **6** | **47** | |
+| Ducks | 2 | 1 | 1 | 1 | - | 5 | launch |
+| Handheld games | 2 | 1 | 1 | 1 | - | 5 | launch |
+| Phones | 1 | 1 | 1 | 1 | - | 4 | launch, customers from shop level 2 |
+| Figures | 1 | 1 | 1 | 1 | - | 4 | launch, customers from shop level 2 |
+| Music | 1 | 1 | 1 | 1 | - | 4 | launch, customers from shop level 3 |
+| Treasures | 1 | - | 1 | 1 | 1 | 4 | launch, customers from shop level 3 |
+| Consoles | 1 | 1 | 1 | 1 | - | 4 | launch, customers from shop level 4 |
+| Space | 1 | 1 | 1 | 1 | - | 4 | launch, customers from shop level 4 |
+| Fossils | 1 | 1 | 1 | - | 1 | 4 | launch, customers from shop level 5 |
+| Teddies | 1 | 1 | 1 | 1 | 1 | 5 | drop 1 |
+| Cameras | 1 | 1 | 1 | 1 | 1 | 5 | drop 2 |
+| Watches | 1 | 1 | 2 | 1 | 1 | 6 | drop 3 |
+| Crowns | 1 | 1 | 1 | 1 | 1 | 5 | drop 4 |
+| Instruments | 1 | 1 | 1 | - | 1 | 4 | drop 5 |
+| Coins | 1 | 1 | 1 | - | 1 | 4 | drop 6 |
+| Trains | 1 | 1 | 1 | 1 | - | 4 | drop 7 |
+| **All** | **22** | **18** | **22** | **20** | **12** | **94** | 61 at launch |
 
 **How a drop works (built 2026-12-25):**
 1. Write its date into `Config.DROPS` in `Studio/Game/Shared/Config.luau`, for example `date = "2027-01-15"`. The dates have to go up from line to line.
@@ -79,7 +91,7 @@ Back to [[Game Plan]] · Look → [[Style Guide]] · Done and left → [[Change 
 | 46 | **Bugnotti Charon** | Cars | Legendary | 6,000 | Corner Shop customers, daily special place, auction |
 | 47 | **Grand Sekai** | Watches | Epic | 1,500 | customers, daily special place, auction |
 
-"Auction" means the special item. When players send in fewer than 4 items, the game adds Common and Rare ones. Players can also put up a Mythic that they have won. When a Mythic comes up (15%), each one has the same chance. One certain Mythic then shows up in a server about every 2 hours and 40 minutes at launch (4 Mythics), and every 4 hours when all 6 are out.
+"Auction" means the special item. When players send in fewer than 4 items, the game adds Common and Rare ones. Players can also put up a Mythic that they have won. When a Mythic comes up (15%), each one has the same chance. One certain Mythic then shows up in a server about every 4 hours at launch (6 Mythics), and about every 8 hours when all 12 are out.
 
 ## 2. Real or fake?
 In every box: **real** / fake. You can check the first four columns with your eyes, and all of them are built into the models. The last three need the Scale, the UV Lamp and the Serial Book. You buy them at the TOOLS stall.
@@ -289,9 +301,9 @@ Slow and small, always fitting the real thing. In a shop only the biggest moveme
 ## 5. Where you see them on the map now
 These are the examples that you see in the building mode. When you press Play, the game puts its own goods on the stalls and its own item into the tent. A shop keeps its examples until a player moves in. The Mythics always stay in their show windows.
 - **Stalls:** only Common items for sale, as planned (the big sign on the ANTIQUES roof is a Rare one, the Walthum). In four stalls a real one stands beside its fake: Boltbot, Sky Hoopster 1, Theodore 1902 and Bleepo
-- **Player shops:** every shop shows the family of its theme on shelves and roof, with a car or a watch on the stand
-- **Auction:** the six Mythics stand in the show windows beside the stage. Two of them come with a weekly drop: Patrick Grandmaster (drop 3) and Henry's Lost Crown (drop 4). Until then their plates say COMING SOON
+- **Player shops:** robots, cards, ducks, treasures and crowns, sneakers, figures, phones, consoles. On the stand a car, a jukebox, the Moon Buggy or the space helmet
+- **Auction:** the six Mythics stand in the show windows beside the stage. All six are in the game from the first day: Nite Mag, Machino Man, King Toot's Mask, Rolls-Choice Zero, Winklo Painter and Stanley Rex
 - **Fake of the Day:** Captain Duckworth with two mistakes. In the game a new item comes every day at midnight UTC
 
 ## 6. New families for later
-The first goods on the map had more kinds than we have families: vase, globe, snow globe, rocket, radio, lamp, trophy, gem, book, cap, dino, boat, mask. They are good ideas for weekly drops after these 47.
+The first goods on the map had more kinds than we have families: vase, rocket, radio, dino and mask are built now. Globe, snow globe, lamp, trophy, gem, book, cap and boat are still good ideas for weekly drops after these 94.

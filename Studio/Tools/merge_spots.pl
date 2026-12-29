@@ -13,10 +13,14 @@ for my $file (@files) {
 	my $new = text($file);
 	while ($new =~ /^(\t(\w+) = \[\[\n(.*?)\]\],\n)/smg) {
 		my ($block, $id, $rows) = ($1, $2, $3);
-		$game =~ /^(\t$id = \[\[\n(.*?)\]\],\n)/sm or die "$id is not in Spots.luau";
+		$n++;
+		if ($game !~ /^\t$id = \[\[\n/m) { # a new item: at the end of the table
+			$game =~ s/(\nlocal ITEMS = \{\n.*?)(\n\}\n)/$1 . "\n" . substr($block, 0, -1) . $2/se or die "the table ITEMS was not found";
+			print "$id: new\n"; next;
+		}
+		$game =~ /^(\t$id = \[\[\n(.*?)\]\],\n)/sm or die;
 		my ($old, $was) = ($1, $2);
 		if ($was =~ /^(eyes .*\n)/m) { my $eyes = $1; $block =~ s/^(skin )/$eyes$1/m }
-		$n++;
 		if ($old eq $block) { $same++; next }
 		my @moved;
 		for my $what (qw(count color label seams uv uvwrong)) {

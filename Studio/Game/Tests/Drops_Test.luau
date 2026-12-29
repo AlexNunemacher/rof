@@ -6,6 +6,7 @@ return function(t)
 	local Config, Catalog, Rules, Net = require(Game.Config), require(Game.Catalog), require(Game.Rules), require(Game.Net)
 	local Bus, Profiles, Drops, Forge, Live = require(Server.Bus), require(Server.Profiles), require(Server.Drops), require(Server.Forge), require(Server.Live)
 	local begin, plan = table.clone(Catalog.launch), Config.DROPS
+	local teddies = #Catalog.families.Teddies
 	local FRIDAY = Rules.dropDay("2027-01-15")
 	local function fresh(dates) -- as in a new server: only what is in the game from the beginning
 		table.clear(Catalog.launch)
@@ -26,7 +27,9 @@ return function(t)
 				t.ok(day > last, q.family .. ": the dates have to go up"); last = day
 			end
 		end
-		t.equal(#begin + 17, #Catalog.order, "every thing is in the game or comes one day")
+		local later = 0
+		for _, q in plan do later += #Catalog.families[q.family] end
+		t.equal(#begin + later, #Catalog.order, "every thing is in the game or comes one day")
 		local known = {}
 		for _, list in Config.STALL.families do for _, f in list do known[f] = true end end
 		for _, q in plan do t.ok(known[q.family], q.family .. " lies on no stall") end
@@ -43,11 +46,11 @@ return function(t)
 	t.test("a family comes on its day and stays", function()
 		fresh({ "2027-01-15", "2027-01-22" })
 		t.equal(Rules.drops(FRIDAY - 1), nil); t.equal(#Catalog.launch, #begin)
-		t.equal({ Rules.drops(FRIDAY) }, { "Teddies", 0 }); t.equal(#Catalog.launch, #begin + 4)
+		t.equal({ Rules.drops(FRIDAY) }, { "Teddies", 0 }); t.equal(#Catalog.launch, #begin + teddies)
 		for _, id in Catalog.families.Teddies do t.ok(Catalog.items[id].launch, id) end
-		t.equal({ Rules.drops(FRIDAY) }, { "Teddies", 0 }); t.equal(#Catalog.launch, #begin + 4, "twice is the same as once")
+		t.equal({ Rules.drops(FRIDAY) }, { "Teddies", 0 }); t.equal(#Catalog.launch, #begin + teddies, "twice is the same as once")
 		t.equal({ Rules.drops(FRIDAY + 6) }, { "Teddies", 6 })
-		t.equal({ Rules.drops(FRIDAY + 7) }, { "Cameras", 0 }); t.equal(#Catalog.launch, #begin + 8)
+		t.equal({ Rules.drops(FRIDAY + 7) }, { "Cameras", 0 }); t.equal(#Catalog.launch, #begin + teddies + #Catalog.families.Cameras)
 		local grown = table.clone(Catalog.launch)
 		fresh({ "2027-01-15", "2027-01-22" })
 		Rules.drops(FRIDAY + 30)

@@ -36,7 +36,7 @@ sub openverse {
 	return @r;
 }
 sub grab {
-	my ($u, $dir, $name, $page, $lic, $title) = @_; my $raw = "$dir/.raw_$name"; my $try = $u;
+	my ($u, $dir, $name, $page, $lic, $title) = @_; my $raw = "$dir/.raw_$name"; my $try = $u; $u =~ s/\?utm_.*//; $try = $u;
 	if ($u =~ m{^https://upload\.wikimedia\.org/wikipedia/([^/]+)/(\w)/(\w\w)/([^/]+)$} && $u !~ /\.tiff?$/i) { $try = "https://upload.wikimedia.org/wikipedia/$1/thumb/$2/$3/$4/1280px-$4" }
 	fetch($try, $raw) or fetch($u, $raw) or die "download failed: $u\n";
 	system(qq(ffmpeg -v error -y -i "$raw" -frames:v 1 -vf "scale='min(1200,iw)':'min(1200,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2" -q:v 3 "$dir/$name.jpg"));
@@ -52,10 +52,10 @@ if ($cmd =~ /^(find|cat|wiki)$/) {
 	else { push @r, commons("generator=search&gsrnamespace=6&gsrlimit=$n&gsrsearch=" . enc("$q filetype:bitmap"), "commons.wikimedia.org") if $where ne "openverse"; push @r, openverse($q, $n) if $where ne "commons" }
 	my @ok; @r = grep { $_->{thumb} } @r;
 	open(my $cf, ">", "$tmp/get.cfg"); for my $x (0 .. $#r) { print $cf qq(url = "$r[$x]{thumb}"\noutput = "$tmp/r$x.img"\n) } close $cf;
-	system(qq(curl -s -L -Z --parallel-max 5 -m 40 --retry 2 -A "$UA" -K "$tmp/get.cfg"));
+	system(qq(curl -s -L -Z --parallel-max 5 -m 40 --retry 1 --retry-max-time 20 -A "$UA" -K "$tmp/get.cfg"));
 	for my $x (0 .. $#r) {
 		my $p = $r[$x]; my ($i, $f) = (@ok + 1, "$tmp/r$x.img"); my $o = sprintf("%s/p%02d.jpg", $tmp, $i); next unless -s $f;
-		system(qq(ffmpeg -v error -y -i "$f" -frames:v 1 -vf "scale=296:222:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=300:226:(ow-iw)/2:(oh-ih)/2:white,drawtext=fontfile='$FONT':text='$i':x=6:y=4:fontsize=30:fontcolor=white:box=1:boxcolor=red" -q:v 4 "$o" 2>$tmp/err.txt));
+		system(qq(ffmpeg -v error -y -i "$f" -frames:v 1 -vf "scale=296:222:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=300:226:(ow-iw)/2:(oh-ih)/2:white,format=yuvj420p,drawtext=fontfile='$FONT':text='$i':x=6:y=4:fontsize=30:fontcolor=white:box=1:boxcolor=red" -q:v 4 "$o" 2>"$tmp/err.txt"));
 		push @ok, $p if -s $o;
 	}
 	if (!@ok) { remove_tree($tmp); die "nothing found for '$q' ($where)\n" }

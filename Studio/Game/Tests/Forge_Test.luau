@@ -95,12 +95,12 @@ return function(t)
 		table.sort(names)
 		local title = string.format("%d customers, shop %d, rank %d, rich %.1f, tools: %s", CUSTOMERS, o.level, o.rank, o.rich, #names > 0 and table.concat(names, " ") or "none")
 		t.test(title, function()
-			local rng = Random.new(100 + i)
+			local rng, later = Random.new(100 + i), Rules.later(o.level)
 			local last, levels, ids, fakes, tiers, kinds, worn, odd, single, marked = nil, {}, {}, {}, {}, {}, 0, 0, 0, 0
 			for _ = 1, CUSTOMERS do
 				local item = sound(Forge.customer(rng, { level = o.level, tools = o.tools, rich = o.rich, rank = o.rank, last = last }), not o.tools.lamp)
 				local level = Catalog.items[item.id].level
-				t.ok(launch[item.id], "not in the game yet")
+				t.ok(launch[item.id], "not in the game yet"); t.no(later[item.id], "only a bigger shop gets this")
 				t.ok(item.id ~= last, "the same thing twice in a row")
 				t.ok(not item.fake or provable(item, o.tools), "nobody can prove this fake")
 				last = item.id
@@ -129,8 +129,8 @@ return function(t)
 					all.n += f
 					table.insert(text, level .. " " .. percent(n, CUSTOMERS, want[level]))
 					local list = 0
-					for id in launch do if Catalog.items[id].level == level then list += 1 end end
-					for id in launch do if Catalog.items[id].level == level then share(ids[id] or 0, n, 1 / list, id) end end
+					for id in launch do if Catalog.items[id].level == level and not later[id] then list += 1 end end
+					for id in launch do if Catalog.items[id].level == level and not later[id] then share(ids[id] or 0, n, 1 / list, id) end end
 				end
 			end
 			share(worn, CUSTOMERS, Config.WEAR.chance, "worn")
@@ -145,6 +145,24 @@ return function(t)
 		end)
 	end
 
+	t.test("every bigger shop brings new families, and at the end all of them come", function()
+		local plan, known = {}, {}
+		for _, q in Config.DROPS do plan[q.family] = true end
+		for n, shop in Config.SHOP do
+			for _, family in shop.news or {} do
+				t.ok(Catalog.families[family] and not plan[family] and not known[family], family .. " is no family, comes with a weekly drop or stands there twice")
+				known[family] = true
+				for _, id in Catalog.families[family] do t.ok(Rules.later(n - 1)[id] and not Rules.later(n)[id], id .. " in shop " .. n) end
+			end
+			t.equal(Rules.news(n) ~= nil, shop.news ~= nil)
+			for _, level in { "Common", "Rare", "Epic" } do -- enough to choose from, also in the smallest shop
+				local list = 0
+				for id in launch do if Catalog.items[id].level == level and not Rules.later(n)[id] then list += 1 end end
+				t.ok(list >= 5, "too few " .. level .. " things in shop " .. n)
+			end
+		end
+		t.equal(Rules.later(#Config.SHOP), {})
+	end)
 	t.test("hidden mistakes of every kind of fake", function()
 		local rng, n = Random.new(9), 4000
 		for tier, q in Config.TIERS do

@@ -81,7 +81,7 @@ return function(o)
 		m.Parent = lab
 		return m
 	end
-	for _, n in { "Kit", "Shapes", "ShapeIds", "ItemKit", "Thin", "Studs", "Hidden", "Bake", "Layout" } do local ok, err = pcall(load, "Builder/" .. n, n); if not ok and n ~= "ShapeIds" then error(n .. ": " .. err) end end
+	for _, n in { "Kit", "Shapes", "ShapeIds", "ItemKit", "Thin", "Studs", "Hidden", "Bake", "Layout", "BlenderKit" } do local ok, err = pcall(load, "Builder/" .. n, n); if not ok and n ~= "ShapeIds" then error(n .. ": " .. err) end end
 	load("Scripts/ItemMotion", "ItemMotion")
 	load("Tools/ItemAudit", "ItemAudit")
 	for _, n in o.files or {} do load("Builder/" .. n, n) end

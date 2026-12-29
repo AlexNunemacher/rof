@@ -197,20 +197,25 @@ local function move(f, t, dt)
 	local q = f.path[1]
 	local turnTo = f.yaw
 	if q then
-		local d = (q - f.pos) * Vector3.new(1, 0, 1)
-		local left = d.Magnitude
 		f.speed += (f.pace - f.speed) * math.min(dt * 8, 1)
 		local go = f.speed * dt
-		if left <= go + 0.05 then
-			f.pos = q
-			table.remove(f.path, 1)
-			if not f.path[1] and f.spot == "out" then f.done = true end
-		else
-			local p = f.pos + d.Unit * go
-			f.pos = point(p.X, p.Z)
-			if inside(p) then f.pos = Vector3.new(p.X, FLOOR, p.Z) end
-			turnTo = math.deg(math.atan2(-d.X, -d.Z))
-			f.step += go
+		while q do -- a slow device takes long steps: what is left after a corner counts for the next piece of the way
+			local d = (q - f.pos) * Vector3.new(1, 0, 1)
+			local left = d.Magnitude
+			if left <= go + 0.05 then
+				f.pos = q
+				table.remove(f.path, 1)
+				go = math.max(go - left, 0)
+				q = f.path[1]
+				if not q and f.spot == "out" then f.done = true end
+			else
+				local p = f.pos + d.Unit * go
+				f.pos = point(p.X, p.Z)
+				if inside(p) then f.pos = Vector3.new(p.X, FLOOR, p.Z) end
+				turnTo = math.deg(math.atan2(-d.X, -d.Z))
+				f.step += go
+				break
+			end
 		end
 	else f.speed += (0 - f.speed) * math.min(dt * 10, 1) end
 	if not f.rung and f.pos.Z < DOOR then -- the bell on the door, when he comes in. Only in my shop, and quieter while I talk to somebody
@@ -315,7 +320,7 @@ function Folk.start()
 	return RunService.Heartbeat:Connect(function()
 		local t = os.clock()
 		if t - last < 1 / 32 then return end
-		local dt = math.min(t - last, 0.1)
+		local dt = math.min(t - last, 0.6) -- with less than that a slow device draws him later than the server thinks he is there
 		last = t
 		tick += 1
 		if t > slow then

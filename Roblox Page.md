@@ -27,7 +27,7 @@ Can you spot the fake?
 
 🔍 A customer puts a collectible on your counter. Look closely, check the Guidebook and use your tools. Real? Buy it. Fake? Stamp it!
 🏪 Run your own shop in a studded market town. Buy low, sell high, build it bigger.
-🤖 Find 30 collectibles: robots, cards, sneakers, cars, ducks and handheld games. Can you find all four Mythics?
+🤖 Find 61 collectibles: robots, cards, sneakers, cars, phones, consoles, fossils, treasures and more. Can you find all six Mythics?
 🔨 Every 6 minutes the bell rings. Everybody meets at the stage, calls REAL or FAKE in secret and bids. Then the big stamp comes down!
 🤫 Got a good fake? Send it in and try to fool the whole market.
 📅 Fake of the Day: one item, one guess, the same for every player in the world. Seven guesses fill your stamp card!

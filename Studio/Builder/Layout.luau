@@ -36,22 +36,22 @@ Layout.SHOPS = {
 	{ n = 1, color = "red", name = "ROBO", item = "robot", style = 1, wall = "Brick", cf = at(-90, 0, 84, 90),
 		roof = "boltbot", shelf = { "boltbot", "aibark", "grimjaw", "goldenboltbot" }, stand = "seagull300" },
 	{ n = 2, color = "orange", name = "CARDS", item = "card", style = 3, wall = "Plain", cf = at(-90, 0, 32, 90),
-		roof = "winklo", shelf = { "winklo", "splashtle", "blazard", "midnightlotus" }, stand = "bugnotticharon" },
+		roof = "winklo", shelf = { "winklo", "splashtle", "blazard", "midnightlotus" }, stand = "apollahelmet" },
 	{ n = 3, color = "teal", name = "DUCKY", item = "duck", style = 2, wall = "Brick", cf = at(-90, 0, -20, 90),
-		roof = "rubaduck", shelf = { "rubaduck", "captainduckworth", "floaty92", "discoducky" }, stand = "mustank" },
+		roof = "rubaduck", shelf = { "rubaduck", "captainduckworth", "discoducky", "swarduckski" }, stand = "mustank" },
 	{ n = 4, color = "purple", name = "CROWN", item = "crown", style = 4, wall = "Plank", cf = at(-90, 0, -72, 90),
-		roof = "empresseugenia", shelf = { "tincrownoflombardo", "empresseugenia", "ninedragoncrown", "royalacorn" }, stand = "velocari250" },
+		roof = "empresseugenia", shelf = { "luckykitty", "mingdragon", "ninedragoncrown", "faberjay" }, stand = "velocari250" },
 	{ n = 5, color = "blue", name = "KICKS", item = "sneaker", style = 2, wall = "Brick", cf = at(90, 0, 84, -90),
-		roof = "skyhoopster1", shelf = { "skyhoopster1", "yeti350", "timberlog", "dasherwings" }, stand = "manxter" },
+		roof = "skyhoopster1", shelf = { "skyhoopster1", "chuckster", "yeti350", "dasherwings" }, stand = "manxter" },
 	{ n = 6, color = "pink", name = "TEDDY", item = "teddy", style = 4, wall = "Plain", cf = at(90, 0, 32, -90),
-		roof = "theodore1902", shelf = { "theodore1902", "farnelflyer", "builditbear", "beanyprincess" }, stand = "bugnottinoir" },
+		roof = "theodore1902", shelf = { "funkoopup", "bearbrix", "lalubu", "kaijuro" }, stand = "bugnottinoir" },
 	{ n = 7, color = "yellow", name = "SNAP", item = "camera", style = 3, wall = "Brick", cf = at(90, 0, -20, -90),
-		roof = "snappo", shelf = { "snappo", "nikonaut", "rolliflip", "hasselblast" }, stand = "grandsekai", standTurn = 45 },
+		roof = "snappo", shelf = { "nokio3310", "dialtone500", "brickola", "pearphone" }, stand = "wurlibox" },
 	{ n = 8, color = "green", name = "PIXEL", item = "handheld", style = 1, wall = "Plank", cf = at(90, 0, -72, -90),
-		roof = "bleepo", shelf = { "bleepo", "tamagotcha", "bleepogrape", "gameandclock" }, stand = "rollosubmarino", standTurn = 45 },
+		roof = "bleepo", shelf = { "bleepo", "nintoaster", "munchyman", "superplay" }, stand = "moonbuggy" },
 }
 -- the Mythics can only be won at the auction, so they stand behind glass in the two wings of the stage: wide one below, two tall ones above
-Layout.MYTHICS = { { "nitemag", "machinoman", "winklopainter" }, { "rollschoicezero", "patrickgrandmaster", "henryslostcrown" } }
+Layout.MYTHICS = { { "nitemag", "machinoman", "kingtoot" }, { "rollschoicezero", "winklopainter", "stanleyrex" } }
 Layout.DAILY = { item = "captainduckworth", fake = { count = true, label = true } } -- the example in the case of FAKE OF THE DAY
 
 Layout.STAGE = at(0, 0, -112, 0)
@@ -59,12 +59,12 @@ Layout.LANDMARK = at(0, 0, 22, 0)
 -- six market stalls, open to the north and the south. top, goods = collectibles (Items...), or tools and snacks from Stall (mini).
 -- The stalls sell Commons only, the picture on the roof may be anything that fits. Goods 1 to 3 stand on the north counter, 4 to 6 on the south one. A name with ? at the end is a fake with two mistakes (STALL_FAKE): it stands on the same counter as the real one
 Layout.STALLS = {
-	{ id = "Toys", keeper = "rabbit", name = "TOYS", a = "pink", cf = at(-32, 0, 70, 0), top = "rubaduck", goods = { "boltbot", "rubaduck", "boltbot?", "theodore1902", "winklo", "captainduckworth" } },
+	{ id = "Toys", keeper = "rabbit", name = "TOYS", a = "pink", cf = at(-32, 0, 70, 0), top = "rubaduck", goods = { "boltbot", "rubaduck", "boltbot?", "funkoopup", "winklo", "captainduckworth" } },
 	{ id = "Tools", keeper = "mole", name = "TOOLS", a = "blue", cf = at(32, 0, 70, 0), top = "magnifier", goods = { "magnifier", "scale", "uvlamp", "stamp", "book", "magnifier" } },
-	{ id = "Lost", keeper = "raccoon", name = "LOST & FOUND", a = "orange", cf = at(-37, 0, 21, 0), top = "skyhoopster1", wall = "notes", goods = { "skyhoopster1", "snappo", "skyhoopster1?", "tamagotcha", "theodore1902", "winklo" } },
-	{ id = "Antiques", keeper = "owl", name = "ANTIQUES", a = "teal", cf = at(37, 0, 21, 0), top = "walthum", wall = "paintings", goods = { "theodore1902", "snappo", "theodore1902?", "boltbot", "captainduckworth", "winklo" } },
+	{ id = "Lost", keeper = "raccoon", name = "LOST & FOUND", a = "orange", cf = at(-37, 0, 21, 0), top = "skyhoopster1", wall = "notes", goods = { "skyhoopster1", "nokio3310", "skyhoopster1?", "chuckster", "walkmate", "winklo" } },
+	{ id = "Antiques", keeper = "owl", name = "ANTIQUES", a = "teal", cf = at(37, 0, 21, 0), top = "walthum", wall = "paintings", goods = { "theodore1902", "trilobyte", "theodore1902?", "luckykitty", "captainduckworth", "winklo" } },
 	{ id = "Snacks", keeper = "penguin", name = "SNACKS", a = "curtain", cf = at(-32, 0, -27, 0), top = "popcorn", goods = { "popcorn", "cup", "icecream", "donut", "popcorn", "cup" } },
-	{ id = "Gadgets", keeper = "fox", name = "GADGETS", a = "yellow", cf = at(32, 0, -27, 0), top = "bleepo", goods = { "bleepo", "tamagotcha", "bleepo?", "snappo", "boltbot", "tamagotcha" } },
+	{ id = "Gadgets", keeper = "fox", name = "GADGETS", a = "yellow", cf = at(32, 0, -27, 0), top = "bleepo", goods = { "bleepo", "tamagotcha", "bleepo?", "walkmate", "ataroo", "saturnus" } },
 }
 
 Layout.STALL_FAKE = { count = true, label = true }

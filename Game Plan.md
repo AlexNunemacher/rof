@@ -92,7 +92,8 @@ The last columns show how often a customer brings one to a shop of that level.
 - **Where they come from:** customers (a better shop gets rarer items), and **one special place at the market stalls each day**, in another place every day. First come, first served: do you check it slowly or grab it fast?
 - **What you do with one:** sell it for a lot, send it to the auction, or keep it on a show stand, where everybody sees it (from the Corner Shop on).
 - **Mythic items come only from the special item at the auction** (section 6). No customer and no stall ever has one. After that, the only way to get one is from the player who owns it.
-- **47 items in 10 families** are built as models, 6 of them Mythic → [[Item List]]. **30 are switched on for launch:** robots, cards, sneakers, cars, ducks and handheld games, with 4 Mythics. With only four families the stalls showed the same few things again and again. The other 17 come as weekly drops, one date per family (`Config.DROPS`). The golden Boltbot from the fountain is the Legendary robot.
+- **94 items in 20 families** are built as models, 12 of them Mythic → [[Item List]]. **61 are switched on for launch, in 13 families:** robots, cards, sneakers, cars, ducks, handheld games, phones, figures, music, treasures, consoles, space and fossils, with 6 Mythics. The other 33 come as seven weekly drops, one date per family (`Config.DROPS`): teddies, cameras, watches, crowns, instruments, coins, trains.
+- **New families reach your counter with your shop level,** so nobody has to learn 61 things at once: Corner Shop phones and figures, Big Corner Shop music and treasures, Boutique consoles and space, Grand Boutique fossils (`news` in `Config.SHOP`). The window BIGGER SHOP says it before you build. Stalls, auction and Fake of the Day have everything from the start. The golden Boltbot from the fountain is the Legendary robot.
 - **Factory Errors happen only on Common and Rare items.** At 20x, a Common one is worth more than an Epic, and a Rare one more than a Legendary. So cheap items stay exciting. About 1 in 80 customers brings one, but only when you own the UV lamp. Saying "Factory Error!" about something else costs 10% of its price, or everybody would ask about every item.
 - **No green level.** Green means REAL in this game.
 - **Never for Robux:** no luck, no better customers ([[Monetization Plan]], section 3).
@@ -105,7 +106,7 @@ The last columns show how often a customer brings one to a shop of that level.
 **Fair rule:** every fake a customer brings can be caught with tools you already own. And a Common or Rare fake with only one visible mistake always has a wrong UV mark. So one mistake and the right mark means: Factory Error. One exception: a fake that a customer brought before you had the UV lamp can have the right mark, also when it comes to the auction later.
 
 ### Example item: Boltbot (wind-up robot)
-All 47 items with their mistakes → [[Item List]]
+All 94 items with their mistakes → [[Item List]]
 | | Real | Possible fakes |
 |---|---|---|
 | Rivets | 6 | 5 |
@@ -321,7 +322,7 @@ Before, there were three steps: day 4, 9 and 22. Now the biggest building stands
 | 9 | **First 3 minutes,** with **computer bidders** for the practice auction and for empty servers | M | A new player catches a fake within 60 seconds, unaided |
 | 10 | **Progress:** Eye Rank, shop levels, collection, Fake of the Day, real names on the 4 leaderboards (Fake Files later) | M | There is always a next goal on screen |
 | 11 | **Saving and safety:** item IDs, auction transfers, cheat checks | L | Leaving or crashing mid-auction never copies or loses an item |
-| 12 | **Items for launch:** 30 items in 6 families (robots, cards, sneakers, cars, ducks, handheld games), 4 Mythics among them → [[Item List]]. 17 more are ready as four weekly drops. ✅ **The models of all 47 are finished** (2026-12-24), each with a real and a fake version. Price, texts and serial numbers are in the game too, and so are the UV lamp and the serial book | L | Every item has at least 5 kinds of fake |
+| 12 | **Items for launch:** 61 items in 13 families, 6 Mythics among them → [[Item List]]. 33 more are ready as seven weekly drops. ✅ **The models of all 94 are finished** (47 on 2026-12-24, 47 modeled in Blender on 2026-12-29), each with a real and a fake version. Price, texts and serial numbers are in the game too, and so are the UV lamp and the serial book | L | Every item has at least 5 kinds of fake |
 | 13 | **Sound and effects:** stamp, drum roll, crowd | S | The reveal feels great with your eyes closed |
 | 14 | **Robux shop** | S | Nothing sold gives answers or luck, and the list in the [[Monetization Plan]], section 9, is ticked off |
 | 15 | **Playtest, then launch to 16+.** Day by day: [[Launch Plan]]. Also icon, pictures and text for the page at Roblox ([[Roblox Page]]) and [[Short Videos]]. The game already counts what we need for the [[Monetization Plan]], section 8 | M | No blocker bugs, first weekly drop is ready |
@@ -350,7 +351,7 @@ Who knows the game already can press SKIP, from step 2 on. Who leaves in the mid
 
 ## 13. Smallest version worth launching
 - 1 square, 8 shops, stalls and the auction
-- 30 items in 6 families and 5 levels, Common to Mythic ([[Item List]]). 3 tools, all 7 checks
+- 61 items in 13 families and 5 levels, Common to Mythic ([[Item List]]). 3 tools, all 7 checks
 - Haggling, shelves, 10 shop levels in 4 buildings, Eye Rank, Collection
 - Fake of the Day
 - Launch shop: Builder Coins, 2x Coins, Speed Shoes, Rainbow Trail, Market Party, Grand Opening Kit, Host a Show, 3 Reveal Effects, Gold Card

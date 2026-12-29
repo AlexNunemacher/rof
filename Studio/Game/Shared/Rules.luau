@@ -89,6 +89,19 @@ function Rules.brings(shop, rep) -- { { level, part = 0..1 } }: how often a cust
 	for _, q in out do q.part /= all end
 	return out
 end
+function Rules.later(shop) -- { [id] = true }: things that no customer brings to a shop of this level yet (news of the bigger ones)
+	local out = {}
+	for n = shop + 1, #Config.SHOP do
+		for _, family in Config.SHOP[n].news or {} do
+			for _, id in Catalog.families[family] or {} do out[id] = true end
+		end
+	end
+	return out
+end
+function Rules.news(shop) -- "Phones and Figures": what customers bring from this level on, or nil
+	local list = Config.SHOP[shop] and Config.SHOP[shop].news
+	return list and table.concat(list, " and ")
+end
 function Rules.rank(eye) -- number and data of the rank, data of the next one or nil, and how far it is to the next (0..1)
 	local n = 1
 	for i, r in Config.RANKS do if eye >= r.at then n = i end end

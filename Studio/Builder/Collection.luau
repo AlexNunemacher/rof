@@ -18,7 +18,8 @@
 local dir = script.Parent
 local Items = require(dir.ItemKit)
 local Kit = require(dir.Kit)
-Items.FILES = { "ItemsRobots", "ItemsCards", "ItemsSneakers", "ItemsCars", "ItemsCharon", "ItemsCarsRare", "ItemsDucks", "ItemsTeddies", "ItemsCameras", "ItemsHandhelds", "ItemsWatches", "ItemsCrowns" }
+Items.FILES = { "ItemsRobots", "ItemsCards", "ItemsSneakers", "ItemsCars", "ItemsCharon", "ItemsCarsRare", "ItemsDucks", "ItemsTeddies", "ItemsCameras", "ItemsHandhelds", "ItemsWatches", "ItemsCrowns",
+	"BlenderPhones", "BlenderFigures", "BlenderMusic", "BlenderTreasures", "BlenderConsoles", "BlenderSpace", "BlenderFossils", "BlenderInstruments", "BlenderCoins", "BlenderTrains", "BlenderSneakers", "BlenderDucks", "BlenderHandheldGames", "BlenderTeddies", "BlenderCameras", "BlenderWatches", "BlenderCrowns" } -- the ones from Blender: Studio/Blender, BlenderKit.luau
 if #Items.names == 0 then
 	for _, n in Items.FILES do
 		local m = dir:FindFirstChild(n)
