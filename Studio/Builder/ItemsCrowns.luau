@@ -451,7 +451,7 @@ return function(Items: any)
 		local R, H = 9, 6.66
 		local M = H / 2 -- the middle of the wall
 		local flowers = s:check("count", 4, 3)
-		local GLASS = s:check("color", c(140, 8, 20), c(255, 126, 178))
+		local GLASS = s:check("color", c(140, 8, 20), c(176, 36, 66))
 		local label = s:check("label", "LOMBARDO", "LOMBARDI")
 		local copied = s:check("seams", false, true) -- real: beaten by hand, every flower a little different
 		local VELVET, GREEN = c(112, 10, 24), c(12, 74, 38)
@@ -617,7 +617,7 @@ return function(Items: any)
 	Items.add("henryslostcrown", { name = "Henry's Lost Crown", family = "Crowns", level = "Mythic", yaw = 0 }, function(s)
 		plain = s.rec ~= nil
 		local n = s:check("count", 5, 4)
-		local SKY = s:check("color", c(116, 138, 176), c(14, 24, 92))
+		local SKY = s:check("color", c(116, 138, 176), c(72, 94, 150))
 		local stamp = s:check("label", "", "GOLD")
 		local clean = s:check("seams", false, true)
 		local BODY, RUBY, VELVET, CLOTH = c(172, 116, 24), c(176, 8, 62), c(52, 14, 68), c(104, 10, 22) -- BODY = gold with studs
@@ -890,7 +890,7 @@ return function(Items: any)
 	Items.add("empresseugenia", { name = "Empress Eugenia", family = "Crowns", level = "Epic", yaw = -10 }, function(s)
 		plain = s.rec ~= nil
 		local n = s:check("count", 8, 6)
-		local STONE = s:check("color", c(8, 118, 62), c(24, 62, 190))
+		local STONE = s:check("color", c(8, 118, 62), c(8, 104, 108))
 		local label = s:check("label", "EUGENIA", "EUGENA")
 		local same = s:check("seams", false, true)
 		local step = 360 / n
@@ -1172,7 +1172,7 @@ return function(Items: any)
 	Items.add("ninedragoncrown", { name = "Nine Dragon Crown", family = "Crowns", level = "Legendary", yaw = -14 }, function(s)
 		plain = s.rec ~= nil
 		local dragons = s:check("count", 9, 8)
-		local CLOTH = s:check("color", c(24, 78, 54), c(32, 60, 158))
+		local CLOTH = s:check("color", c(24, 78, 54), c(26, 70, 84))
 		local number = s:check("label", "9", "6")
 		local painted = s:check("seams", false, true)
 		local BLUE, LIGHT, NAVY, PALE, INK = c(14, 56, 110), c(28, 84, 142), c(32, 30, 78), c(84, 128, 164), c(16, 26, 52) -- kingfisher feathers: dark, light, the violet ones, their edges. INK = the cloth of the flaps

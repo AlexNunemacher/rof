@@ -112,7 +112,7 @@ local function burst(real) -- confetti, or a red cloud
 		bits = { real = {}, fake = {} }
 		for kind, colors in { real = { "real", "yellow", "blue", "pink" }, fake = { "fake", "orange", "navy" } } do
 			for _, c in colors do
-				table.insert(bits[kind], Ui.make("ParticleEmitter", p, { Enabled = false, Texture = Ui.PICTURES.stud, Color = ColorSequence.new(Ui.color(c)), Size = NumberSequence.new(0.75), LightInfluence = 0.4,
+				table.insert(bits[kind], Ui.make("ParticleEmitter", p, { Enabled = false, Texture = Ui.PICTURES.brick, Color = ColorSequence.new(Ui.color(c)), Size = NumberSequence.new(0.75), LightInfluence = 0.4,
 					Speed = NumberRange.new(20, 38), SpreadAngle = Vector2.new(75, 75), Acceleration = Vector3.new(0, -34, 0), Drag = 1.2, Lifetime = NumberRange.new(1.4, 2.6), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-260, 260),
 					Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.85, 0), NumberSequenceKeypoint.new(1, 1) }) }))
 			end

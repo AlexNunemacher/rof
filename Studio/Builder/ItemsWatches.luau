@@ -223,8 +223,8 @@ return function(Items: any)
 		local GOLD, INK, SHADE = c(204, 142, 48), c(20, 20, 26), c(84, 78, 68)
 		local SATIN, DARK = Color3.new(0.74, 0.72, 0.68), Color3.new(0.42, 0.39, 0.35) -- the dark fields of brushed and of polished steel
 		local blue = s:check("color", true, false)
-		local LAKE = blue and c(107, 117, 145) or c(40, 172, 158) -- the crests of the waves, all other tones are darker steps of it
-		local NIGHT, SHORE = blue and c(12, 28, 58) or c(6, 62, 68), blue and c(50, 64, 94) or c(14, 100, 100) -- the depth, the ring with the minutes
+		local LAKE = blue and c(107, 117, 145) or c(83, 131, 151) -- the crests of the waves, all other tones are darker steps of it
+		local NIGHT, SHORE = blue and c(12, 28, 58) or c(8, 38, 61), blue and c(50, 64, 94) or c(38, 77, 98) -- the depth, the ring with the minutes
 		base:mesh("sekai.foot", function() return G.move(G.scale(G.super(6, 6, { n = 20 }), 9, 1.6, 13), CF(0, 0.8, 0)) end, WALNUT, "Stud") -- the wooden stand
 
 		-- case, measured in the photo: slim round middle, long lugs that bend down to the wrist and end in a cut corner, a polished edge along the whole side
@@ -539,7 +539,7 @@ return function(Items: any)
 		local LINK, LINK_M = c(164, 155, 140), c(188, 180, 166)
 		local A, B, ZC, Y0, N = 10.3, 6.4, -4.1, 6.3, 20 -- the way of the bracelet
 		local function slim(j) return 1 - 0.03 * min(j - 1, 4) end -- it gets narrower over the first five links, from 49 to 43 % of the ring
-		local INK, RING = c(18, 16, 14), s:check("color", c(26, 21, 15), c(34, 62, 120))
+		local INK, RING = c(18, 16, 14), s:check("color", c(26, 21, 15), c(28, 38, 64))
 		local MARK, LUME, SHADE, FRAME = c(214, 208, 196), c(124, 150, 184), c(56, 52, 46), c(124, 117, 106)
 		local DARK = Color3.new(0.5, 0.47, 0.42) -- the dark fields of polished steel
 		-- our sign: a sea shell, h = height, stands on y = 0
@@ -763,7 +763,7 @@ return function(Items: any)
 		local ENAMEL, PRINT = c(222, 217, 203), c(26, 27, 36)
 		local BROWN = Color3.new(0.62, 0.52, 0.42) -- the dark fields of the golden rings
 		local blue = base:check("color", true, false)
-		local HAND_L, HAND_D = blue and c(20, 56, 148) or c(38, 38, 41), blue and c(10, 29, 90) or c(17, 17, 20)
+		local HAND_L, HAND_D = blue and c(20, 56, 148) or c(40, 50, 84), blue and c(10, 29, 90) or c(20, 26, 50)
 		-- stand: a foot and a round cradle, the watch sits in its slot and leans back
 		local s = base:turn(CF(-0.9, 9.6, -5) * rx(-14)) -- middle of the watch
 		base:mesh("walthum.foot", function() return G.scale(G.lathe({ { 0.86, 0 }, { 0.96, 0.04 }, { 1, 0.14 }, { 1, 0.86 }, { 0.96, 0.96 }, { 0.86, 1 } }, { n = 40 }), 5, 1.4, 4.2) end, WALNUT, "Stud", { at = CF(-0.9, 0, -3.1) })
@@ -946,7 +946,7 @@ return function(Items: any)
 		foot(base, 9, 13)
 		local s = base:turn(CF(0, 12.5, 0) * rx(-10) * CF(0, 0, 3.4)) -- middle of the opening, leaning back
 		local GOLD_L, GOLD, GOLD_D, DEEP = c(188, 128, 78), c(164, 103, 58), c(106, 66, 40), c(24, 19, 23)
-		local RUBY, INK, DARK = s:check("color", c(136, 6, 48), c(14, 52, 168)), c(24, 24, 30), c(44, 40, 35)
+		local RUBY, INK, DARK = s:check("color", c(136, 6, 48), c(96, 16, 96)), c(24, 24, 30), c(44, 40, 35)
 		local METAL, METAL_P, SHINY, SHADE = c(152, 143, 128), c(142, 133, 119), c(202, 194, 180), c(84, 78, 70) -- a warm steel, the sky makes it blue again. P = the same steel where it has no studs
 		-- case: stands out behind the slanted sides of the ring, polished line on its edge
 		local E, X, M, Y = 5, 7.42, 3.3, 7.8 -- half width at the top, in the middle, height where it starts to get narrower, half height
@@ -1285,7 +1285,7 @@ return function(Items: any)
 		local ENAMEL, PLATE, PRINT = c(214, 208, 196), c(217, 211, 199), c(26, 27, 38)
 		local HAND_L, HAND_D = c(78, 73, 70), c(38, 35, 34)
 		local brown = base:check("color", true, false)
-		local LEATHER, SEAM, LINING = brown and c(88, 53, 39) or c(45, 39, 36), brown and c(52, 31, 23) or c(24, 20, 18), brown and c(138, 92, 62) or c(94, 84, 76)
+		local LEATHER, SEAM, LINING = brown and c(88, 53, 39) or c(66, 46, 38), brown and c(52, 31, 23) or c(38, 26, 21), brown and c(138, 92, 62) or c(116, 88, 68)
 		foot(base, 10, 13)
 		base:sh("soft", 0, 1.3, 0.4, 8.4, 1.7, 9, CREAM, "Stud") -- cushion on the foot
 		local s = base:turn(CF(0, 13.8, 0) * rx(-10) * CF(0, 0, 4)) -- middle of the case, leaning back

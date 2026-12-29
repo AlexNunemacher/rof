@@ -57,7 +57,7 @@ Ui.FONT = {
 	ui = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.Heavy),
 	sign = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Bold),
 }
-Ui.PICTURES = { stud = "rbxassetid://113942572941408", rays = "rbxassetid://90120523748204", glow = "rbxassetid://127844260038113", stripes = "rbxassetid://130523700868152", star = "rbxassetid://92122313670759" }
+Ui.PICTURES = { stud = "rbxassetid://113942572941408", brick = "rbxassetid://86016639895688", rays = "rbxassetid://90120523748204", glow = "rbxassetid://127844260038113", stripes = "rbxassetid://130523700868152", star = "rbxassetid://92122313670759" }
 Ui.ICONS = require(script.Parent.Icons)
 Ui.scale, Ui.size, Ui.phone = 1, Vector2.new(960, 540), false
 Ui.small = 1 -- the windows around an item are drawn this much smaller than all others, so there is more room for it. Not on a phone, there nobody could read them any more

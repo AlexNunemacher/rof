@@ -163,10 +163,10 @@ Left the real one, right the fake with its four mistakes (a few are on a side yo
 
 | Item | Looks like | Count | Color | Label | Print, seams | Weight | UV mark | Serial starts with |
 |---|---|---|---|---|---|---|---|---|
-| **Theodore 1902** | slim old teddy with very long arms, a worn snout and a red silk bow | **4 claws on each hand** / 3 | **red bow** / pink | **THEODORE** / THEODOR | **mouth sewn like an upside-down V** / one straight line | **300 g** / 220 g | **paw, left foot** / none or right foot | **T** / I |
-| **Farnel Flyer** | pilot bear with leather helmet, goggles and a white scarf | **4 patches on the jacket** / 3 | **amber goggles** / blue | **FARNEL** / FARMEL | **zipper in the middle** / to one side | **340 g** / 250 g | **propeller, back** / none or on the belly | **FF** / EF |
-| **Build-It Bear** | bear sewn from colored patches, gives a small hug | **9 squares on the belly** / 8 | **green ears** / blue | **BUILD-IT** / BIULD-IT | **cross stitches** / straight ones | **380 g** / 280 g | **needle, left ear** / none or right ear | **BB** / 8B |
-| **Beany Princess** | purple bean bag bear with a white rose and a gold name tag | **4 leaves under the rose** / 3 | **purple fur** / blue | **BEANY PRINCESS** / BEANY PRINCES | **shiny double gold edge on the tag** / flat yellow one | **600 g** / 300 g | **rose, back** / paw | **BP** / 8P |
+| **Theodore 1902** | slim old teddy with very long arms, a worn snout and a red silk bow | **4 claws on each hand** / 3 | **red bow** / pink-red | **THEODORE** / THEODOR | **mouth sewn like an upside-down V** / one straight line | **300 g** / 220 g | **paw, left foot** / none or right foot | **T** / I |
+| **Farnel Flyer** | pilot bear with leather helmet, goggles and a white scarf | **4 patches on the jacket** / 3 | **amber goggles** / yellow | **FARNEL** / FARMEL | **zipper in the middle** / to one side | **340 g** / 250 g | **propeller, back** / none or on the belly | **FF** / EF |
+| **Build-It Bear** | bear sewn from colored patches, gives a small hug | **9 squares on the belly** / 8 | **green ears** / blue-green | **BUILD-IT** / BIULD-IT | **cross stitches** / straight ones | **380 g** / 280 g | **needle, left ear** / none or right ear | **BB** / 8B |
+| **Beany Princess** | purple bean bag bear with a white rose and a gold name tag | **4 leaves under the rose** / 3 | **purple fur** / blue-purple | **BEANY PRINCESS** / BEANY PRINCES | **shiny double gold edge on the tag** / flat yellow one | **600 g** / 300 g | **rose, back** / paw | **BP** / 8P |
 
 ### Cameras
 ![[Items Cameras.jpg]]
@@ -176,10 +176,10 @@ Left the real one, right the fake with its four mistakes (a few are on a side yo
 
 | Item | Looks like | Count | Color | Label | Print, seams | Weight | UV mark | Serial starts with |
 |---|---|---|---|---|---|---|---|---|
-| **Snappo** | flat family camera, a flash tower rises out of its top | **5 light rings in the lens** / 4 | **red badge** / orange | **SNAPPO** / SNAPO | **even squares in the left window** / crooked | **250 g** / 180 g | **eye, bottom** / none or on the lens | **S** / 5 |
-| **Nikonaut** | black diving camera with orange rubber and a huge round lens | **4 screws on the flash shoe** / 3 | **orange panels** / deep red | **NIKONAUT** / NIKONUAT | **straight grooves in the panels** / wavy | **310 g** / 230 g | **fish, bottom** / none or on the strap | **NK** / MK |
-| **Rolliflip** | tall black camera with two lenses, one above the other | **8 ridges at the name plate** / 7 | **both lenses blue** / one is green | **ROLLIFLIP** / ROLLYFLIP | **leather grain** / smooth | **480 g** / 350 g | **two eyes, back** / one eye | **RF** / PF |
-| **Hasselblast** | silver camera that "flew to the moon", its lens ring turns | **4 arrows on the sticker** / 3 | **orange sticker** / yellow | **HASSELBLAST** / HASELBLAST | **5 small crosses on the glass** / missing | **700 g** / 420 g | **rocket, inside the lid** / rocket on the bottom | **HB** / H8 |
+| **Snappo** | flat family camera, a flash tower rises out of its top | **5 light rings in the lens** / 4 | **red badge** / red-orange | **SNAPPO** / SNAPO | **even squares in the left window** / crooked | **250 g** / 180 g | **eye, bottom** / none or on the lens | **S** / 5 |
+| **Nikonaut** | black diving camera with orange rubber and a huge round lens | **4 screws on the flash shoe** / 3 | **orange panels** / a bit too red | **NIKONAUT** / NIKONUAT | **straight grooves in the panels** / wavy | **310 g** / 230 g | **fish, bottom** / none or on the strap | **NK** / MK |
+| **Rolliflip** | tall black camera with two lenses, one above the other | **8 ridges at the name plate** / 7 | **both lenses blue** / one is teal | **ROLLIFLIP** / ROLLYFLIP | **leather grain** / smooth | **480 g** / 350 g | **two eyes, back** / one eye | **RF** / PF |
+| **Hasselblast** | silver camera that "flew to the moon", its lens ring turns | **4 arrows on the sticker** / 3 | **orange sticker** / a bit too yellow | **HASSELBLAST** / HASELBLAST | **5 small crosses on the glass** / missing | **700 g** / 420 g | **rocket, inside the lid** / rocket on the bottom | **HB** / H8 |
 
 ### Handheld games
 ![[Items Handheld games.jpg]]
@@ -202,11 +202,11 @@ Left the real one, right the fake with its four mistakes (a few are on a side yo
 
 | Item | Looks like | Count | Color | Label | Print, seams | Weight | UV mark | Serial starts with |
 |---|---|---|---|---|---|---|---|---|
-| **Walthum** | old silver pocket watch with an open lid and blue hands | **11 Roman numerals** / 10, the IX is missing | **blue hands** / black | **WALTHUM** / WALTHUN | **round badge on the lid** / narrow oval | **110 g** / 75 g | **gear, lid** / none or on the back | **WA** / VA |
-| **Rollo Submarino** | steel diving watch, its black ring clicks around | **6 marks on the ring** / 5, the 40 is missing | **black ring** / blue | **SUBMARINO** / SUBMARINA | **glowing dot at 4 o'clock sits straight** / crooked | **190 g** / 130 g | **shell, back** / none or on the strap | **RS** / PS |
+| **Walthum** | old silver pocket watch with an open lid and blue hands | **11 Roman numerals** / 10, the IX is missing | **blue hands** / blue-gray | **WALTHUM** / WALTHUN | **round badge on the lid** / narrow oval | **110 g** / 75 g | **gear, lid** / none or on the back | **WA** / VA |
+| **Rollo Submarino** | steel diving watch, its black ring clicks around | **6 marks on the ring** / 5, the 40 is missing | **black ring** / dark blue | **SUBMARINO** / SUBMARINA | **glowing dot at 4 o'clock sits straight** / crooked | **190 g** / 130 g | **shell, back** / none or on the strap | **RS** / PS |
 | **Grand Sekai** | steel watch with a deep blue dial full of waves, its hand glides without ticking | **11 hour bars** / 10 | **dark blue dial** / blue-green | **Grand Sekai** / Grand Sekia | **waves run sideways** / up and down | **112 g** / 80 g | **wave, back** / none or on the strap | **SK** / ZK |
-| **Royal Acorn** | eight-sided steel watch without a dial, you see the wheels turn | **8 screws on the ring** / 7 | **ruby-red stones** / blue | **ROYAL ACORN** / ROYAL ACRON | **all wheels touch** / the big one hangs free and stands still | **160 g** / 115 g | **acorn, back** / leaf | **RA** / PA |
-| **Patrick Grandmaster** | very thick rose-gold watch with two faces, its case turns between the straps | **4 buttons at the side** / 3 | **brown strap** / black | **PATRICK** / PATRIK | **laurel leaves follow the ring** / some point the wrong way | **230 g** / 160 g | **arrow to the left, second face** / arrow to the right | **99** / 66 |
+| **Royal Acorn** | eight-sided steel watch without a dial, you see the wheels turn | **8 screws on the ring** / 7 | **ruby-red stones** / purple | **ROYAL ACORN** / ROYAL ACRON | **all wheels touch** / the big one hangs free and stands still | **160 g** / 115 g | **acorn, back** / leaf | **RA** / PA |
+| **Patrick Grandmaster** | very thick rose-gold watch with two faces, its case turns between the straps | **4 buttons at the side** / 3 | **brown strap** / too dark | **PATRICK** / PATRIK | **laurel leaves follow the ring** / some point the wrong way | **230 g** / 160 g | **arrow to the left, second face** / arrow to the right | **99** / 66 |
 
 ### Crowns
 ![[Items Crowns.jpg]]
@@ -216,10 +216,10 @@ Left the real one, right the fake with its four mistakes (a few are on a side yo
 
 | Item | Looks like | Count | Color | Label | Print, seams | Weight | UV mark | Serial starts with |
 |---|---|---|---|---|---|---|---|---|
-| **Tin Crown of Lombardo** | broad gold ring with green fields, flowers and stones | **4 flowers around the front stone** / 3 | **dark red stones** / pink | **LOMBARDO** / LOMBARDI | **every flower a little different** / all the same | **200 g** / 140 g | **nail, inside** / none or outside | **TC** / IC |
-| **Empress Eugenia** | gold crown carried by eight birds, with rows of diamond leaves | **8 birds** / 6 | **green stones** / blue | **EUGENIA** / EUGENA | **feathers in rows** / smooth wings, all birds look the same way | **420 g** / 300 g | **eagle, inside** / none or outside | **EE** / EF |
-| **Nine Dragon Crown** | blue and green crown full of gold dragons, birds and hanging pearls | **9 dragons** / 8 | **green cap** / blue | **9** / 6 | **clouds with gold edges** / flat, only painted | **980 g** / 610 g | **dragon eye, inside** / scale | **ND** / MD |
-| **Henry's Lost Crown** | gold crown with pearls and a purple cap, one lily is broken off | **5 crosses** / 4 | **light blue stones** / dark blue | **no stamp at all** / GOLD on the front | **the break is rough** / cut off clean | **1,300 g** / 700 g | **map, inside** / plain cross | **no number, only a line** / a number |
+| **Tin Crown of Lombardo** | broad gold ring with green fields, flowers and stones | **4 flowers around the front stone** / 3 | **dark red stones** / pink-red | **LOMBARDO** / LOMBARDI | **every flower a little different** / all the same | **200 g** / 140 g | **nail, inside** / none or outside | **TC** / IC |
+| **Empress Eugenia** | gold crown carried by eight birds, with rows of diamond leaves | **8 birds** / 6 | **green stones** / teal | **EUGENIA** / EUGENA | **feathers in rows** / smooth wings, all birds look the same way | **420 g** / 300 g | **eagle, inside** / none or outside | **EE** / EF |
+| **Nine Dragon Crown** | blue and green crown full of gold dragons, birds and hanging pearls | **9 dragons** / 8 | **green cap** / teal | **9** / 6 | **clouds with gold edges** / flat, only painted | **980 g** / 610 g | **dragon eye, inside** / scale | **ND** / MD |
+| **Henry's Lost Crown** | gold crown with pearls and a purple cap, one lily is broken off | **5 crosses** / 4 | **light blue stones** / a bit too dark | **no stamp at all** / GOLD on the front | **the break is rough** / cut off clean | **1,300 g** / 700 g | **map, inside** / plain cross | **no number, only a line** / a number |
 
 ## 3. What moves
 Slow and small, always fitting the real thing. In a shop only the biggest movements are left, because the light copy stands there.

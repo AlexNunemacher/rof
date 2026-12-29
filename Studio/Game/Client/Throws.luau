@@ -40,7 +40,7 @@ local function sweep() for _, m in lies do m:Destroy() end; table.clear(lies) en
 local function burst(at, colors, n, speed)
 	local p = Ui.make("Part", workspace, { Name = "Fx", Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false, Transparency = 1, Size = Vector3.one, CFrame = CFrame.new(at) })
 	for _, c in colors do
-		local e = Ui.make("ParticleEmitter", p, { Enabled = false, Texture = Ui.PICTURES.stud, Color = ColorSequence.new(Ui.color(c)), Size = NumberSequence.new(0.6), LightInfluence = 0.4, Speed = NumberRange.new(speed * 0.5, speed), SpreadAngle = Vector2.new(180, 180),
+		local e = Ui.make("ParticleEmitter", p, { Enabled = false, Texture = Ui.PICTURES.brick, Color = ColorSequence.new(Ui.color(c)), Size = NumberSequence.new(0.6), LightInfluence = 0.4, Speed = NumberRange.new(speed * 0.5, speed), SpreadAngle = Vector2.new(180, 180),
 			Acceleration = Vector3.new(0, -30, 0), Drag = 1.4, Lifetime = NumberRange.new(0.8, 1.8), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-260, 260) })
 		task.delay(0.03, e.Emit, e, n) -- in the moment when it is made it does not listen yet
 	end

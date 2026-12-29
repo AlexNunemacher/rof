@@ -505,7 +505,7 @@ Rewritten 2026-12-26. "Step" is the number in the [[Game Plan]], section 12.
 
 **Launch to 16+**
 - [ ] The 7 points in the [[Monetization Plan]], section 9 (step 14)
-- [ ] Have the item names and the shapes of cars, shoes and watches checked. Closest to real brands: Tamagotcha, Mustank, Timberlog, Rolls-Choice Zero, Hasselblast, Rolliflip, Nite Mag, Rollo Submarino
+- [x] **Item names and shapes stay as they are.** Your decision of 2026-12-28. If a brand ever complains, reserve names are ready
 - [x] **Icon and five pictures** for the page → [[Roblox Page]]. Ready since 2026-12-28. **You:** look at them and upload them
 - [ ] **You:** all switches, five templates that delete a player's data when they ask for it, genre and second half of the name → [[Launch Plan]], part 1
 - [ ] **You:** Roblox's content questionnaire, and the final yes to go public. On the launch day it is only one question. The long form for younger players comes later, and there the question about gambling needs the exact words of Roblox. The answers are ready in [[Roblox Page]]

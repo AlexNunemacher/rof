@@ -649,7 +649,7 @@ return function(Items: any)
 		local name = s:check("label", "THEODORE", "THEODOR")
 		B.footR:mesh(name == "THEODORE" and "theodore.name" or "theodore.name.fake", function() return word(name, name == "THEODORE" and 4 or 3.55, 0.85, 0.07, { gap = 0.5 }) end, WOOL, "Smooth", { at = B.fall("R") * CF(0.02, 0.82, 8.2) * rz(90) })
 		-- silk bow: ribbon around the neck, two loops, two ends, a knot
-		local SILK = s:check("color", c(178, 16, 26), c(240, 110, 160))
+		local SILK = s:check("color", c(178, 16, 26), c(204, 52, 74))
 		local at = CF(0, 11.05, 2.05) * rx(-12)
 		body:mesh("theodore.ribbon", function() return cover(BS, BS.find(11.25), BS.find(12.05), 0, 360, { nu = 36, nv = 3, out = 0.1, deep = 0.12 }) end, SILK, "Glossy", SOFT)
 		body:mesh("theodore.loops", bowloops, SILK, "Gloss", { at = at, crease = 60 })
@@ -886,7 +886,7 @@ return function(Items: any)
 		H:mesh("farnel.buckle", function() return G.join(G.frame(G.roundRect(1.15, 0.95, 0.2, 3), G.roundRect(0.78, 0.58, 0.1, 3), 0.17, { bevel = 0.04 }), G.move(G.cube(0.1, 0.8, 0.12), CF(0, 0, 0.1))) end, c(122, 120, 126), "Chrome", { at = CF(7.5, -1.1, 4.27) * ry(46) * rz(-20), crease = 40 })
 
 		-- goggles, pushed up on the forehead, their band runs around the helmet
-		local GLASS = s:check("color", c(244, 150, 30), c(44, 116, 220))
+		local GLASS = s:check("color", c(244, 150, 30), c(240, 188, 40))
 		local frames = {}
 		for i, d in { -1, 1 } do frames[i] = place(HS, HS.front, 1.9 * d, 6.45, 0.36) * rx(12) * rz(-7 * d) end
 		H:mesh("farnel.goggles", function()
@@ -909,7 +909,7 @@ return function(Items: any)
 		local s = base:turn(CF(0, 0, -1.8))
 		local BLUE, RED, SUN, TEAL, CREAM = c(48, 92, 154), c(188, 52, 50), c(226, 172, 72), c(70, 150, 138), c(222, 208, 180)
 		local NAVY, SKY, LINEN, BROWN, CARD = c(38, 40, 74), c(124, 170, 212), c(172, 184, 184), c(62, 38, 30), c(170, 124, 82)
-		local INSIDE = s:check("color", c(92, 158, 62), c(48, 104, 224))
+		local INSIDE = s:check("color", c(92, 158, 62), c(52, 144, 110))
 		local B = bear(s, {
 			id = "buildit", fur = { body = BLUE, ears = LINEN }, k = 3, hide = { body = true, head = true, armL = true, armR = true, legL = true, legR = true },
 			body = { { 0, 0 }, { 0.45, 3.3, 2.9, 2.7 }, { 1.7, 4.45, 4, 3.6 }, { 3.8, 4.85, 4.4, 3.8 }, { 6, 4.5, 4, 3.45 }, { 8, 3.65, 3.2, 2.85 }, { 9.7, 2.6, 2.2, 2.2 }, { 10.7, 1.8, 1.5, 1.6 }, { 11.2, 0 } },
@@ -1125,7 +1125,7 @@ return function(Items: any)
 	-- BEANY PRINCESS: slumped purple bean bag bear, arms and legs like flat bags, silk ribbon, white rose on the chest, paper tag with a gold edge at the ear
 	Items.add("beanyprincess", { name = "Beany Princess", family = "Teddies", level = "Legendary", yaw = -6 }, function(base)
 		local s = base:turn(CF(0, 0, -2.1))
-		local FUR = s:check("color", c(108, 50, 128), c(44, 76, 164))
+		local FUR = s:check("color", c(108, 50, 128), c(80, 58, 144))
 		local SEAM, SATIN, LEAF, VEIN = Items.shade(FUR, 0.55), c(126, 52, 126), c(128, 158, 124), c(84, 112, 84)
 		local GOLD, PAPER, INK = c(222, 154, 28), c(238, 236, 230), c(92, 40, 140)
 		local COOL = Color3.new(0.6, 0.4, 0.58)

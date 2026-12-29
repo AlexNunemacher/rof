@@ -22,7 +22,7 @@ function Party.on()
 	return name and ends and State.now() < ends and name or nil
 end
 local function near(at) return (workspace.CurrentCamera.CFrame.Position - at).Magnitude < FAR end
-function Party.boom(at) if near(at) then Fx.play("fireworks", at, 2.8) end end
+function Party.boom(at) if near(at) then Fx.play("fireworks", at, 2.8, true) end end
 function Party.balloon(at)
 	local assets = ReplicatedStorage:FindFirstChild("GameAssets")
 	local m = near(at) and assets and assets:FindFirstChild("Show") and assets.Show:FindFirstChild("balloon")

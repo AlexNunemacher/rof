@@ -2,6 +2,7 @@
 	REAL OR FAKE - what happens round an item when it is revealed: bought looks (Config.OFFERS, wear = "fx"). They never show what is real, they come after the stamp.
 
 	Fx.play("stars", position, size)      in the world, for everybody. size = 1 on the stage. Every device plays it by itself
+	Fx.play("fireworks", position, size, true)   high over the streets: full colors in front of the bright sky, where light alone would only look pale
 	Fx.screen(root, "stars", at)          a small one on my own screen, when my own stamp comes down. at = UDim2 of its middle
 	Fx.names                              { stars = true, thunder = true, fireworks = true }
 
@@ -13,6 +14,7 @@ local Fx = { names = {} }
 local V = Vector3.new
 local rnd = Random.new()
 local COLORS = { "yellow", "pink", "blue", "real", "orange" }
+local SKY = { "red", "yellow", "pink", "real", "orange" } -- no blue: the sky is blue
 
 local function point(at, long) -- an invisible place in the world, it goes away by itself
 	local p = Ui.make("Part", workspace, { Name = "Fx", Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false, Transparency = 1, Size = V(1, 1, 1), CFrame = CFrame.new(at) })
@@ -20,7 +22,7 @@ local function point(at, long) -- an invisible place in the world, it goes away 
 	return p
 end
 local function rain(p, picture, o) -- one kind of particle
-	local e = Ui.make("ParticleEmitter", p, { Enabled = false, Texture = picture, Color = ColorSequence.new(o.color or Color3.new(1, 1, 1)), LightInfluence = 0, LightEmission = o.glow or 0,
+	local e = Ui.make("ParticleEmitter", p, { Enabled = false, Texture = picture, Color = ColorSequence.new(o.color or Color3.new(1, 1, 1)), LightInfluence = 0, LightEmission = o.glow or 0, Brightness = o.bright or 1,
 		Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, o.size * 0.3), NumberSequenceKeypoint.new(0.12, o.size), NumberSequenceKeypoint.new(1, o.size * (o.last or 0.6)) }),
 		Speed = NumberRange.new(o.speed[1], o.speed[2]), SpreadAngle = Vector2.new(o.wide or 180, o.wide or 180), Acceleration = V(0, -(o.fall or 0), 0), Drag = o.drag or 0,
 		Lifetime = NumberRange.new(o.life[1], o.life[2]), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-120, 120),
@@ -61,7 +63,7 @@ function play.thunder(at, k) -- lightning strikes three times beside the item
 			a = b
 		end
 		local p = point(to, 3)
-		emit(rain(p, Ui.PICTURES.stud, { color = Ui.color("yellow"), glow = 0.6, size = 0.6 * k, speed = { 16 * k, 30 * k }, fall = 40, life = { 0.4, 0.8 } }), 18)
+		emit(rain(p, Ui.PICTURES.brick, { color = Ui.color("yellow"), glow = 0.15, size = 0.6 * k, speed = { 16 * k, 30 * k }, fall = 40, life = { 0.4, 0.8 } }), 18)
 	end
 	for i, x in { -4.6, 4.6, 0 } do
 		task.delay((i - 1) * 0.55, function()
@@ -72,28 +74,34 @@ function play.thunder(at, k) -- lightning strikes three times beside the item
 		end)
 	end
 end
-function play.fireworks(at, k) -- five rockets go up behind the item
+function play.fireworks(at, k, sky) -- five rockets go up behind the item
 	for i, x in { -9, 9, -4, 5, 0 } do
 		task.delay((i - 1) * 0.38, function()
-			local color = Ui.color(COLORS[i])
+			local color = Ui.color((sky and SKY or COLORS)[i])
 			local from, to = at + V(x * 0.7, -5, -3) * k, at + V(x, 9 + i % 3 * 2.4, -4) * k
 			local p = Ui.make("Part", workspace, { Name = "Fx", Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false, Material = Enum.Material.Neon, Color = color, Size = V(0.5, 1.4, 0.5) * k, CFrame = CFrame.new(from) })
 			Debris:AddItem(p, 4)
-			local tail = rain(p, Ui.PICTURES.stud, { color = Ui.color("yellow"), glow = 0.5, size = 0.45 * k, speed = { 1, 3 }, fall = 10, life = { 0.25, 0.5 } })
+			local tail = rain(p, Ui.PICTURES.brick, { color = Ui.color("yellow"), glow = 0.15, size = 0.45 * k, speed = { 1, 3 }, fall = 10, life = { 0.25, 0.5 } })
 			tail.Rate, tail.Enabled = 60, true
 			Ui.sound("rocket", { at = from })
 			Ui.tween(p, 0.5, { CFrame = CFrame.new(to) }, "Quad").Completed:Wait()
 			if not p.Parent then return end
 			tail.Enabled, p.Transparency = false, 1
-			emit(rain(p, Ui.PICTURES.stud, { color = color, glow = 0.45, size = 1 * k, last = 0.3, speed = { 22 * k, 26 * k }, fall = 14, drag = 2.4, life = { 0.9, 1.3 } }), 38)
-			emit(rain(p, Ui.PICTURES.stud, { color = Ui.color("white"), glow = 0.7, size = 0.6 * k, speed = { 6 * k, 12 * k }, fall = 8, drag = 2, life = { 0.5, 0.8 } }), 12)
+			if sky then -- two balls of color, one in the other. They stay longer
+				emit(rain(p, Ui.PICTURES.brick, { color = color, bright = 1.6, size = 1.2 * k, last = 0.5, speed = { 25 * k, 27 * k }, fall = 10, drag = 2.4, life = { 1.4, 1.9 } }), 56)
+				emit(rain(p, Ui.PICTURES.brick, { color = Ui.color(SKY[i % #SKY + 1]), bright = 1.6, size = 0.9 * k, last = 0.5, speed = { 12 * k, 14 * k }, fall = 8, drag = 2.2, life = { 1.1, 1.5 } }), 24)
+				Ui.sound("bang", { at = to })
+				return
+			end
+			emit(rain(p, Ui.PICTURES.brick, { color = color, glow = 0.1, size = 1 * k, last = 0.3, speed = { 22 * k, 26 * k }, fall = 14, drag = 2.4, life = { 0.9, 1.3 } }), 38)
+			emit(rain(p, Ui.PICTURES.brick, { color = Ui.color("white"), glow = 0.15, size = 0.6 * k, speed = { 6 * k, 12 * k }, fall = 8, drag = 2, life = { 0.5, 0.8 } }), 12)
 			Ui.sound("bang", { at = to })
 		end)
 	end
 end
 for id in play do Fx.names[id] = true end
 
-function Fx.play(id, at, size) if play[id] then play[id](at, size or 1) end end
+function Fx.play(id, at, size, sky) if play[id] then play[id](at, size or 1, sky) end end
 
 local SMALL = { stars = { "star", 12, 230, "sparkle" }, thunder = { "bolt", 7, 260, "thunder" }, fireworks = { "spark", 14, 250, "bang" } } -- icon, how many, how far (units), sound
 function Fx.screen(root, id, at)

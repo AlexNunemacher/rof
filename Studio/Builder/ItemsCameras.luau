@@ -134,7 +134,7 @@ return function(Items: any)
 	------------------------------------------------------------------------------------------------
 	-- SNAPPO: the family camera of the sixties. Wide flat box, light front with a chrome frame, the flash tower rises out of the top
 	Items.add("snappo", { name = "Snappo", family = "Cameras", level = "Common", yaw = 24 }, function(s)
-		local PANEL, CREAM, RED = c(230, 226, 216), c(206, 196, 176), s:check("color", c(190, 14, 34), c(240, 124, 14))
+		local PANEL, CREAM, RED = c(230, 226, 216), c(206, 196, 176), s:check("color", c(190, 14, 34), c(212, 58, 22))
 		local CHROME, PLATE, RIM, WALL = c(132, 130, 125), c(168, 164, 156), c(154, 150, 143), c(46, 43, 42)
 		-- our sign: an eye. w = width
 		local function eye(w, d)
@@ -326,7 +326,7 @@ return function(Items: any)
 	------------------------------------------------------------------------------------------------
 	-- NIKONAUT: the diver's camera of the eighties. Rugged block, two ribbed orange panels, huge lens with a knob on both sides, tall finder
 	Items.add("nikonaut", { name = "Nikonaut", family = "Cameras", level = "Rare", yaw = 22 }, function(s)
-		local ORANGE, wavy = s:check("color", c(222, 82, 30), c(150, 16, 30)), s:check("seams", false, true)
+		local ORANGE, wavy = s:check("color", c(222, 82, 30), c(188, 40, 30)), s:check("seams", false, true)
 		local BLACK, COAL, HOLE = c(57, 54, 54), c(45, 41, 39), c(20, 19, 21) -- neutral: the sky already adds a little blue
 		local RIM, PLATE, WHITE = c(122, 119, 113), c(154, 150, 143), c(222, 222, 218)
 		-- body, block in the middle, finder tower
@@ -545,7 +545,7 @@ return function(Items: any)
 		local COAL, HOLE = c(42, 38, 35), c(20, 19, 21)
 		local SILVER, BRIGHT, PRINT, STEEL = c(156, 154, 146), c(188, 185, 176), c(214, 212, 204), c(148, 144, 135) -- plates, letters and crank, print, darker turned rings
 		local BLUE = { c(32, 37, 58), c(38, 45, 78), c(54, 63, 114), c(96, 104, 146) } -- glass, two colors deep inside, window in it
-		local glassB = s:check("color", BLUE, { c(26, 48, 32), c(34, 80, 44), c(56, 126, 66), c(112, 154, 114) })
+		local glassB = s:check("color", BLUE, { c(28, 45, 50), c(34, 66, 72), c(46, 98, 104), c(98, 132, 132) })
 		local grain = s:check("seams", true, false) -- real leather has a grain: the studs. The leather of a fake is smooth, so it stays plain (and a bit darker, because plain parts look lighter)
 		local function leather(b, name, draw, at) b:mesh(name, draw, grain and c(66, 62, 60) or c(58, 55, 53), grain and "Stud" or "Flat", { at = at }) end
 		-- outline with round top and bottom edges. hw = half width, bt, bb = how much they bulge, r = corners
@@ -789,7 +789,7 @@ return function(Items: any)
 	Items.add("hasselblast", { name = "Hasselblast", family = "Cameras", level = "Legendary", yaw = 36 }, function(s)
 		local SILVER, EDGE, METAL, CONE = c(158, 153, 145), c(156, 152, 146), c(170, 166, 157), c(156, 154, 148) -- painted sheets, the body below them, bare metal, cone of the lens
 		local COAL, HOLE, PRINT, CLOTH = c(43, 40, 39), c(20, 19, 21), c(222, 222, 218), c(150, 146, 136)
-		local STICKER = s:check("color", c(186, 90, 38), c(212, 170, 24))
+		local STICKER = s:check("color", c(186, 90, 38), c(200, 126, 32))
 		local BAND = STICKER:Lerp(c(90, 40, 16), 0.34)
 		local fromV = CFrame.fromMatrix
 		local function at(m, x, y, z) return G.move(m, CF(x, y, z or 0)) end

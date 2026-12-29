@@ -8,7 +8,9 @@
 	items   which ones, nothing = all.  families = { "Cars" }: all of these families
 	fake    true = the fake with all its mistakes instead of the real one.  t = movement at this second
 	fov     angle of the camera in degrees (30 = like a real product photo). Is set for the whole Studio window until clear = true
-	Then: screen_capture for each place, and Studio/Tools/item_sheets.sh makes the pictures for Art/Items
+	wall    "pairs" = all of them in ONE picture, each real one with its fake (all four mistakes) to its right. "real" = only the real ones. cols = so many places in a row (4)
+	        For a picture of 1920 x 1080 (Tools/PagePictures.luau, HOW A PICTURE IS MADE, 1). Gives back one camera place. How Art/Items is made since 2026-12-28
+	Then, without wall: screen_capture for each place, and Studio/Tools/item_sheets.sh makes the pictures for Art/Items
 ]]
 local Http, ServerStorage = game:GetService("HttpService"), game:GetService("ServerStorage")
 local BASE = "http://localhost:8766/Studio/"
@@ -43,6 +45,40 @@ return function(o)
 	local plot = Instance.new("Folder"); plot.Name = "Plot_" .. key; plot.Parent = workspace
 	local fov = o.fov or 30
 	local out = {}
+	if o.wall then
+		local cells, cols = {}, o.cols or 4
+		for _, id in list do table.insert(cells, { id }); if o.wall == "pairs" then table.insert(cells, { id, true }) end end
+		local rows = math.ceil(#cells / cols)
+		local W = 40
+		local H = W * cols / rows * 9 / 16 -- one place: 40 wide, all together are 16:9
+		local b = Kit.new("Wall", plot, CFrame.new(o.x or 3000, 0, o.z or 0))
+		b:box(0, -30, -16, W * cols + 60, H * rows + 60, 2, Kit.C.navylight or Color3.fromRGB(58, 64, 110), "PlainBig")
+		for i, q in cells do
+			local id, fake = q[1], q[2]
+			local info, size = Items.info[id], Items.size(id)
+			local col, row = (i - 1) % cols, (i - 1) // cols
+			local last = #cells - row * cols -- the last row stands in the middle
+			local x = (col - (math.min(cols, last) - 1) / 2) * W
+			local y = (rows - 1 - row) * H
+			local paint = fake and Kit.C.red or Items.LEVELS[info.level].color
+			b:box(x, y + 0.8, -2, W - 4, 4.6, 30, paint, "Smooth").CastShadow = false -- else the row below stands in the dark
+			b:text(CFrame.new(x, y + 3.1, 13.3), W - 6, 4, (fake and "FAKE " or "") .. string.upper(info.name), { color = Color3.new(1, 1, 1), dist = 5000, font = Kit.UI_FONT })
+			local yaw = info.yaw or 0
+			local a = rad(math.abs(yaw))
+			local w, d = size.X * math.cos(a) + size.Z * math.sin(a), size.X * math.sin(a) + size.Z * math.cos(a)
+			local k = math.min((W - 6) / w, (H - 9) / size.Y, 32 / d)
+			Items.build(id, b, CFrame.new(x, y + 5.4, -2) * CFrame.Angles(0, rad(yaw), 0), k, { still = true, fake = fake and { count = true, color = true, label = true, seams = true } or nil })
+			task.wait()
+		end
+		for _, g in plot:GetDescendants() do if g:IsA("SurfaceGui") then g.MaxDistance = 5000 end end -- the words too, from so far away
+		local view = o.fov or 18
+		workspace.CurrentCamera.FieldOfView = view
+		local mid = b.origin * V(0, H * rows / 2 - 2, 0)
+		local eye = mid + V(0, 26, H * rows / 2 / math.tan(rad(view / 2)) + 6)
+		workspace.CurrentCamera.CFrame = CFrame.lookAt(eye, mid)
+		task.wait(3) -- only words that the camera has seen for a moment are in the picture
+		return string.format("%d places, %d x %d | %.2f, %.2f, %.2f | %.2f, %.2f, %.2f", #cells, cols, rows, eye.X, eye.Y, eye.Z, mid.X, mid.Y, mid.Z)
+	end
 	for i, id in list do
 		local info = Items.info[id] or error("no item " .. id)
 		local b = Kit.new("Booth", plot, CFrame.new((o.x or 3000) + (i - 1) * 130, 0, o.z or 0))

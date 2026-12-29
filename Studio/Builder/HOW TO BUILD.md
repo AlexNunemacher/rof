@@ -199,9 +199,9 @@ print(Check.fakes())                            -- builds every item with every 
 | `ItemSink.luau` | Finds moving pieces that sink into something. See `HOW TO BUILD ITEMS.md` |
 | `lab.sh`, `lint.pl`, `GameLab.luau` | The test bench for the game code. See `Studio/Game/HOW THE GAME CODE WORKS.md`, section 3 |
 | `ScreenLab.luau` | Shows a window of the game in Edit, with example data, also as big as on a phone |
-| `ItemPhotos.luau` | Photo studio: every collectible in its own booth, same light, same view. Gives back the camera places |
+| `ItemPhotos.luau` | Photo studio. `wall = "real"` or `"pairs"`: a whole family on one shelf wall with names, one capture of 1920 x 1080 is the finished picture for `Art/Items` (all of them at once take too long, `All Items` is put together with ffmpeg). Without `wall`: every collectible in its own booth |
 | `ItemHoles.luau` | Looks at every collectible from ten sides for thin cracks and spots of a wrong color. See `HOW TO BUILD ITEMS.md`, section 7 |
-| `item_sheets.sh` | Makes one picture sheet out of those photos, with name and level (needs ffmpeg). Result: `Art/Items` |
+| `item_sheets.sh` | Makes one picture sheet out of photos from single booths, with name and level (needs ffmpeg). Not needed for `Art/Items` any more |
 | `Ready.luau` | The local place in one step: `Ready.play()` before a playtest (newest files in, no sound, on request a simulated phone), `Ready.save()` before saving, `Ready.weak()` a weak phone, `Ready.slow()` a bad network. The last two stay in Studio until you switch them off, so read the head first. `Ready.play({ friends = 2 })` starts a server with two real players |
 | `FriendLab.luau` | The hand for such a server: what each player sees, presses, sends in, calls and bids. It starts three more Studio programs and needs nearly all memory of this PC for a moment. How to: its first lines, and `Studio/Game/HOW THE GAME CODE WORKS.md`, section 3 |
 | `changes_for_roblox.pl` | Writes only the changed lines of the scripts, for the Roblox version, on request in small packets. See "Two copies of the place" |
