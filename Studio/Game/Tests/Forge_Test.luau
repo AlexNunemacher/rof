@@ -434,7 +434,7 @@ return function(t)
 	end)
 
 	---------------------------------------------------------------- what tools show, and the words for it
-	t.test("all 47 things, every mark", function()
+	t.test("all 94 things, every mark", function()
 		local rng = Random.new(51)
 		for _, id in Catalog.order do
 			local q = Catalog.items[id]

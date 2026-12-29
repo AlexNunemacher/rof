@@ -4,8 +4,9 @@ local Game = game:GetService("ReplicatedStorage").Game
 local MapBuilder = game:GetService("ServerStorage").MapBuilder
 local MISTAKES = { "count", "color", "label", "seams" }
 local PLACES = { "count", "color", "label", "seams", "uv", "uvwrong" }
--- these are compared with the shapes of the item, one of every family. All 47 take 12 seconds: do that once, in two halves, after a change of many items
-local CLOSE = { "boltbot", "winklo", "timberlog", "mustank", "rubaduck", "farnelflyer", "nikonaut", "bleepogrape", "royalacorn", "henryslostcrown" }
+-- these are compared with the shapes of the item, one of every family. All 94 take 30 seconds: do that once, in two halves, after a change of many items
+local CLOSE = { "boltbot", "winklo", "timberlog", "mustank", "rubaduck", "farnelflyer", "nikonaut", "bleepogrape", "royalacorn", "henryslostcrown",
+	"pearphone", "lalubu", "grammo", "mingdragon", "munchyman", "sputnip", "buzzamber", "stratoblaster", "pieceofeight", "scotsmin" }
 local AIR = { ["grimjaw color"] = true } -- two pieces, nothing lies between them
 
 return function(t)

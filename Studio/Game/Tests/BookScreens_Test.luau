@@ -134,7 +134,7 @@ return function(t)
 		t.ok(reads("Book", "3 OF " .. #Catalog.launch)); t.equal({ list().Robots.Count.Text, list().Cards.Count.Text }, { "1 OF 5", "2 OF 5" })
 		t.equal(through(mine, "3 found"), #Catalog.launch)
 	end)
-	t.test("the book: what I found earlier stays in it, and 47 things need only as many pictures as fit on the screen", function()
+	t.test("the book: what I found earlier stays in it, and 94 things need only as many pictures as fit on the screen", function()
 		fresh(0, {}, everything())
 		show("Book")
 		t.equal(list().CanvasPosition.Y, 0, "it opens at the beginning")
@@ -212,7 +212,7 @@ return function(t)
 		end
 		return grid
 	end
-	t.test("the book: all 47 pages say the same as the counter, nothing is missing, and no word about a fake", function()
+	t.test("the book: all 94 pages say the same as the counter, nothing is missing, and no word about a fake", function()
 		fresh(0, { scale = true, lamp = true, book = true })
 		local bench = require(Client.Bench).new(Ui.box(home), Ui.box(home), { test = function() return true end })
 		show("Book")

@@ -148,7 +148,7 @@ return function(t)
 	end
 	t.test("on the bench it begins switched off", function() t.equal(Models.off, true, "or a test that forgets it changes the map") end)
 	Models.off = false
-	table.clear(Catalog.launch) -- or all 47 would be loaded
+	table.clear(Catalog.launch) -- or all 94 would be loaded
 	local first, given, lost = {}, nil, nil
 	local shelf = Instance.new("Folder"); shelf.Parent = place
 	t.test("they answer at once, long before a shape is here", function()
@@ -272,7 +272,7 @@ return function(t)
 		for _, x in new do t.ok(touches(x, where, by), "it is in the middle of the face") end
 		same(read(build("light", item("boltbot", { count = true, eyes = true }))), read(build("light", item("boltbot"))), "from far away nobody sees it")
 	end)
-	t.test("no item has a word in it that gives a fake away", function() -- all 47. They are only written down, so no shape is needed
+	t.test("no item has a word in it that gives a fake away", function() -- all 94. They are only written down, so no shape is needed
 		local bench = Kit.new("Bench", nil, CFrame.new())
 		local function look(id, fake)
 			Items.build(id, bench, CFrame.new(), 1, { record = Items.recorder(true), melted = true, fake = fake })
