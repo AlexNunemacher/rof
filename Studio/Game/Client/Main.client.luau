@@ -29,7 +29,7 @@ for _, name in { "CounterScreen", "AuctionScreen", "LookScreen", "StockScreen", 
 end
 for _, name in { "Sounds", "Hud", "Corners", "Line", "Toasts", "Folk", "Prompts", "World", "Stage", "Throws", "Party", "View" } do start(get(name), name) end
 for _, name in { "CounterScreen", "AuctionScreen", "ResultsScreen", "DailyScreen", "OffersScreen", "OpenScreen", "BackScreen" } do start(get(name), name) end
-for _, name in { "Coach", "Tutorial", "Hints" } do start(get(name), name) end
+for _, name in { "Coach", "Tutorial", "Hints", "Vfx" } do start(get(name), name) end
 local all = State.start()
 local World = get("World")
 if all.tut and World then pcall(World.home, 8) end -- the lesson begins in his own shop. Everybody else arrives at the gate and does not see his shop from there. Seconds, at most. With a good connection it is a third of one

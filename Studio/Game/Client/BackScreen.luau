@@ -9,7 +9,7 @@
 local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local Catalog, Config, Rules = require(Game:WaitForChild("Catalog")), require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules"))
 local Ui, State, Screens, Line = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens), require(script.Parent.Line)
-local Stock, Hud = require(script.Parent.StockScreen), require(script.Parent.Hud)
+local Stock, Hud, Vfx = require(script.Parent.StockScreen), require(script.Parent.Hud), require(script.Parent.Vfx)
 local Back = { name = "Back", mode = false, parts = {} }
 local parts = Back.parts
 local MOST = Config.AWAY.show -- so many things can be seen. One more place says how many are missing
@@ -121,6 +121,7 @@ local function show(list, coins, back) -- one after the other, and the sum grows
 	if run ~= mine then return end
 	gui.stamp.Visible = true
 	Ui.pop(gui.stamp, 1.8)
+	Vfx.screen(gui.stamp, "tick", nil, { size = 1.5, color = "fake" })
 	Ui.sound("stamp", { volume = 0.6, shake = false })
 end
 local function most(sold) -- what can be seen: first what is new in his Guidebook, then the most precious. The rest is a number

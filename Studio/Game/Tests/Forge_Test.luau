@@ -334,7 +334,7 @@ return function(t)
 			before = item.id
 			t.breathe()
 		end
-		for id in launch do t.ok((ids[id] or 0) > 40, id .. " never comes") end
+		for id in launch do t.ok((ids[id] or 0) > 0.4 * 3000 / #Catalog.launch, id .. " never comes") end
 		local want = 0
 		for id in launch do want += Config.LEVELS[Catalog.items[id].level].fakes / #Catalog.launch end
 		share(fakes, 3000, want, "fakes")

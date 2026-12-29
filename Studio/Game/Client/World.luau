@@ -18,7 +18,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Game = ReplicatedStorage:WaitForChild("Game")
 local Catalog, Config, Rules = require(Game:WaitForChild("Catalog")), require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules"))
 local Ui, State, Screens = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens)
-local Offers = require(script.Parent.OffersScreen)
+local Offers, Vfx = require(script.Parent.OffersScreen), require(script.Parent.Vfx)
 local World = {}
 
 local function at(...) -- a thing of the map, if it has been streamed in
@@ -259,13 +259,58 @@ function World.mythics(plates)
 	end
 end
 
+---------------------------------------------------------------- a new building, and a sale
+local WORK, DONE = { 0.45, 0.9, 1.35 }, 2.1 -- seconds after the first brick: here a row of them lands, and now it is finished (Scripts/MarketLife lets them fall)
+local fell = 0 -- when a building fell into place here the last time
+function World.site(house) -- bricks fall from the sky: everybody near sees the dust, and how it is finished
+	fell = os.clock()
+	local cf, size = house:GetBoundingBox()
+	local k, low = size.X / 30, cf.Position.Y - size.Y / 2
+	local mid = Vector3.new(cf.Position.X, low, cf.Position.Z)
+	Vfx.play("site", mid, { size = k })
+	for i, t in WORK do task.delay(t, Vfx.play, "knock", mid + Vector3.new(0, size.Y * i / 5, 0), { size = k }) end
+	task.delay(DONE, function() if house:IsDescendantOf(workspace) then Vfx.play("built", mid + Vector3.new(0, size.Y * 0.45, 0), { size = k, floor = low }) end end)
+end
+local function mark(name) local s = State.me.plot and at("Shops", "Shop " .. State.me.plot); return s, s and s:FindFirstChild(name, true) end
+local function news()
+	State.on("sold", function(v) -- coins jump out of the place where it stood
+		local _, spot = mark((v.slot or 0) > Config.STAND and "PedestalSlot_" .. v.slot - Config.STAND or "ShelfSlot_" .. (v.slot or 0))
+		if spot then Vfx.play("sale", spot.Position + Vector3.new(0, 1.2, 0)) end
+	end)
+	local level
+	State.on("shop", function(n) -- a new level that needs no new building: it shines anyway
+		local more = level ~= nil and n > level
+		level = n
+		if more then task.delay(1.6, function() -- the bricks of a new building start to fall up to a second later
+			local s = mark("OwnerName")
+			if s and os.clock() - fell > 2.5 then
+				local cf, size = s:GetBoundingBox()
+				Vfx.play("built", cf.Position, { size = size.X / 30, floor = cf.Position.Y - size.Y / 2 })
+			end
+		end) end
+	end)
+end
+
+---------------------------------------------------------------- light round the Mythics in the show windows
+local shines = {} -- [name plate] = stop
+local UP, IN = 4.6, 0 -- studs: from the plate to the middle of the thing over it
+local function shine()
+	for _, x in CollectionService:GetTagged("MythicName") do
+		local item = Catalog.items[x:GetAttribute("Item")]
+		local is = item ~= nil and item.launch and (workspace.CurrentCamera.CFrame.Position - x.Position).Magnitude < Config.VFX.far
+		if is and not shines[x] then shines[x] = Vfx.loop("aura", x.Position + Vector3.new(0, UP, IN), { size = 0.9, color = "Mythic" })
+		elseif not is and shines[x] then shines[x](); shines[x] = nil end
+	end
+	for x, stop in shines do if not x:IsDescendantOf(workspace) then stop(); shines[x] = nil end end
+end
+
 local NOISE = { ShopBuilding = { "Falling", "build" }, Pigeon = { "Flying", "wings" } } -- what Scripts/MarketLife moves on this device can be heard: a new shop falls into place, a pigeon flies up. tag = { attribute, sound }
 function World.start()
 	local known = setmetatable({}, { __mode = "k" }) -- the same pigeon goes out of sight and comes back: it is heard once, not twice
 	for tag, q in NOISE do
 		local function listen(m)
 			if known[m] then return end
-			known[m] = m:GetAttributeChangedSignal(q[1]):Connect(function() if m:GetAttribute(q[1]) then Ui.sound(q[2], { at = m:GetPivot().Position }) end end)
+			known[m] = m:GetAttributeChangedSignal(q[1]):Connect(function() if not m:GetAttribute(q[1]) then return end; Ui.sound(q[2], { at = m:GetPivot().Position }); if tag == "ShopBuilding" then World.site(m) end end)
 		end
 		CollectionService:GetInstanceAddedSignal(tag):Connect(listen)
 		CollectionService:GetInstanceRemovedSignal(tag):Connect(function(m) -- it is gone, or out of sight. The connection would hold it for ever, a weak table does not help
@@ -274,11 +319,12 @@ function World.start()
 		end)
 		for _, m in CollectionService:GetTagged(tag) do listen(m) end
 	end
+	news()
 	task.spawn(function()
 		local live = ReplicatedStorage:WaitForChild("Live")
 		while Players.LocalPlayer.Parent do
 			shops(live); boards(live); stalls(live); World.fooled(live); World.eyes(live)
-			World.mythics(CollectionService:GetTagged("MythicName"))
+			World.mythics(CollectionService:GetTagged("MythicName")); shine()
 			task.wait(1)
 		end
 	end)

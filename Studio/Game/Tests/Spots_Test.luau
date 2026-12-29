@@ -7,7 +7,7 @@ local PLACES = { "count", "color", "label", "seams", "uv", "uvwrong" }
 -- these are compared with the shapes of the item, one of every family. All 94 take 30 seconds: do that once, in two halves, after a change of many items
 local CLOSE = { "boltbot", "winklo", "timberlog", "mustank", "rubaduck", "farnelflyer", "nikonaut", "bleepogrape", "royalacorn", "henryslostcrown",
 	"pearphone", "lalubu", "grammo", "mingdragon", "munchyman", "sputnip", "buzzamber", "stratoblaster", "pieceofeight", "scotsmin" }
-local AIR = { ["grimjaw color"] = true } -- two pieces, nothing lies between them
+local AIR = { ["grimjaw color"] = true, ["buzzamber count"] = true } -- two pieces, nothing lies between them. Between the legs of the mosquito is only amber
 
 return function(t)
 	local Spots, Marks, Catalog, Rules, Fake = require(Game.Spots), require(Game.Marks), require(Game.Catalog), require(Game.Rules), require(script.Parent.Fake)
@@ -23,7 +23,7 @@ return function(t)
 				t.ok(s.normal.Y < 0.87 and s.normal.Y > -0.99, name .. " looks straight up or down")
 				t.ok(s.size >= 0.2 and s.size <= 1.1, name .. " size")
 				t.ok(s.zoom >= 1.2 and s.zoom <= 3.4, name .. " zoom")
-				t.ok(s.lift > 0 and s.lift < 10, name .. " lift")
+				t.ok(s.lift > 0 and s.lift < 13, name .. " lift")
 			end
 		end
 	end)

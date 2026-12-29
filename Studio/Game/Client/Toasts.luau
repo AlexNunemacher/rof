@@ -11,7 +11,7 @@
 
 local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local Catalog, Config, Rules = require(Game:WaitForChild("Catalog")), require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules"))
-local Ui, State, Hud, Screens, Line = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Hud), require(script.Parent.Screens), require(script.Parent.Line)
+local Ui, State, Hud, Screens, Line, Vfx = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Hud), require(script.Parent.Screens), require(script.Parent.Line), require(script.Parent.Vfx)
 local Toasts = {}
 local COLORS = { good = "real", bad = "fake", info = "navylight" }
 local MOST = 3
@@ -60,6 +60,7 @@ function Toasts.fly(n, from)
 	local s = Ui.scale
 	local to = (goal.AbsolutePosition + Vector2.new(24, goal.AbsoluteSize.Y / 2) - root.AbsolutePosition) / s
 	local start = from and (from - root.AbsolutePosition) / s or Vector2.new(Ui.size.X / 2, Ui.size.Y * 0.55)
+	Vfx.screen(root, "burst", UDim2.fromOffset(start.X, start.Y), { z = 19 })
 	for i = 1, n do
 		task.delay(i * 0.045, function()
 			local a = math.random() * 6.28
@@ -69,7 +70,7 @@ function Toasts.fly(n, from)
 			task.wait(0.22)
 			Ui.tween(c, 0.4, { Position = UDim2.fromOffset(to.X, to.Y), Size = UDim2.fromOffset(28, 28) }, "Quad", "In").Completed:Once(function()
 				c:Destroy()
-				if i % math.max(n // COINS, 1) == 0 then Ui.sound("coin") end
+				if i % math.max(n // COINS, 1) == 0 then Ui.sound("coin"); Vfx.screen(root, "coin", UDim2.fromOffset(to.X, to.Y), { z = 19 }) end
 			end)
 		end)
 	end
@@ -85,6 +86,7 @@ function Toasts.big(o)
 	Ui.text(f, { text = o.title, size = 54, font = "sign", ink = 6, at = UDim2.fromScale(0, 0.56), box = UDim2.new(1, 0, 0, 60), z = 4, fit = true })
 	Ui.text(f, { text = o.text or "", size = 27, ink = 4, valign = "top", at = UDim2.fromScale(0, 0.79), box = UDim2.new(1, 0, 0, 60), z = 4, fit = true })
 	Ui.pop(f, 0.3)
+	Vfx.screen(root, "reward", UDim2.new(0.5, 0, 0.42, -60), { z = 9, color = o.color or "yellow" })
 	Ui.sound(o.sound or "fanfare")
 	task.delay(BIG, function() Ui.show(f, false); task.wait(0.15); f:Destroy() end)
 end

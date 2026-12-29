@@ -18,7 +18,7 @@ local RunService = game:GetService("RunService")
 local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local Config, Rules = require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules"))
 local Ui, State, Screens = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens)
-local Bench, Inspector, Toasts, Line = require(script.Parent.Bench), require(script.Parent.Inspector), require(script.Parent.Toasts), require(script.Parent.Line)
+local Bench, Inspector, Toasts, Line, Vfx = require(script.Parent.Bench), require(script.Parent.Inspector), require(script.Parent.Toasts), require(script.Parent.Line), require(script.Parent.Vfx)
 local Daily = { name = "Daily", mode = true, parts = {} }
 local parts = Daily.parts
 local LEFT, RIGHT = Bench.LEFT, Bench.RIGHT
@@ -104,7 +104,9 @@ local function finish(o, fresh) -- fresh: he has guessed right now, so it is a l
 		local mine = now
 		task.delay(Bench.SLAM + FALL, function()
 			if now ~= mine or many(o) == 0 then return end
-			Ui.pop(mark(many(o), o.card.marks[many(o)]), 2.2)
+			local new = mark(many(o), o.card.marks[many(o)])
+			Ui.pop(new, 2.2)
+			Vfx.screen(new, "tick", nil, { color = "gold" })
 			Ui.sound("stamp", { speed = 1.25, volume = 0.6, shake = false })
 		end)
 		if bench.look then bench.look.moved = false; bench.look:home() end

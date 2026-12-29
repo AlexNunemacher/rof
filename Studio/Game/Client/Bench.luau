@@ -29,7 +29,7 @@
 local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local Catalog, Config, Rules = require(Game:WaitForChild("Catalog")), require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules"))
 local Spots, Marks = require(Game:WaitForChild("Spots")), require(Game:WaitForChild("Marks"))
-local Ui, State, Guide, Inspector, Fx = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Guide), require(script.Parent.Inspector), require(script.Parent.Fx)
+local Ui, State, Guide, Inspector, Fx, Vfx = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Guide), require(script.Parent.Inspector), require(script.Parent.Fx), require(script.Parent.Vfx)
 local Bench = { LEFT = 342, RIGHT = 232, CORNER = 54 }
 local TOP, LOW = 110, 8 -- the speech bubble and the hearts. Nothing below
 local LEVEL = 312 -- so far the level of his shop reaches in from the right edge, in the units of a big layer
@@ -222,6 +222,7 @@ function Bench.slam(root, word, bench, o)
 		Ui.sound(o and o.sound or "stamp")
 		if bench and bench.look then bench.look:shake() end
 		Ui.shake(s)
+		Vfx.screen(root, "stamp", at, { z = 5, color = word == "FAKE" and "fake" or "real" }) -- behind the word, it can always be read
 		if look.fx then Fx.screen(root, look.fx, at) end
 		if o and o.done then o.done() end
 	end)

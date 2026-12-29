@@ -4,4 +4,4 @@ add("Space", true, "Rare", "sputnip", "Sputnip 1", "The first satellite, polishe
 -- uv: -4.8, 0, 0, 0, -80
 -- uvwrong: -9.3, 2.4, 1.6, -60, 50
 -- moves: the ball rolls slowly in its cup, the red lamp beeps
--- where: color = { from = { 15, 25 } }
+-- where: color = { from = { 15, 25 } }, seams = { from = { 40, 50 } }

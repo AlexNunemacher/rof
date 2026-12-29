@@ -36,7 +36,7 @@ return function(t)
 	end
 	local function reads(text) return d.reads("Open", text) end
 	local function cross() return d.buttons[Screens.cross()] end
-	local function papers() local n = 0; for _, x in Ui.home.OpenScreen.Root:GetChildren() do if x.Name == "Confetti" then n += 1 end end return n end
+	local function papers() local n = 0; for _, x in Ui.home.OpenScreen.Root:GetDescendants() do if x.Name == "confetti" then n += 1 end end return n end
 	local function closed(note) soon(function() return Screens.now == nil end, note); t.equal(wishes("tut"), { { act = "open" } }, note) end
 	local function has(tools, coins) State.me.tools, State.me.coins, State.me.build = tools, coins or 600, 0 end
 	local function again(phase) -- a quiet market day, nothing on the screen. He has a tool already, so there is no second page

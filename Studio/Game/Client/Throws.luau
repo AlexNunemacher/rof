@@ -13,7 +13,7 @@ local Players, RunService = game:GetService("Players"), game:GetService("RunServ
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage:WaitForChild("Game"):WaitForChild("Config"))
 local Net = require(ReplicatedStorage.Game:WaitForChild("Net"))
-local Ui, State = require(script.Parent.Ui), require(script.Parent.State)
+local Ui, State, Vfx = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Vfx)
 local Throws = { parts = {} }
 
 local SHOW = Config.SHOW
@@ -21,7 +21,7 @@ local TABLE = Vector3.new(0, 9, -112) -- where the item stands
 local FLOOR = 5.8 -- the round floor of the stage
 local FLY, FAR = 0.75, 230 -- seconds, studs: from further away nobody sees it
 local MOST = 40 -- so many things may lie there
-local LOOK = { tomato = { "red", "fake", "red" }, egg = { "yellow", "white", "yellow" }, pie = { "orange", "cream", "orange" } } -- the button, and the two colours that fly around
+local LOOK = { tomato = { "red", "red" }, egg = { "yellow", "cream" }, pie = { "orange", "orange" } } -- the button, and the streak behind it in the air. How it bursts: VfxList
 local rnd = Random.new()
 local lies = {} -- what lies on the stage, the oldest first
 local bar, lotKey, open
@@ -37,20 +37,18 @@ local function keep(m)
 	if #lies > MOST then table.remove(lies, 1):Destroy() end
 end
 local function sweep() for _, m in lies do m:Destroy() end; table.clear(lies) end
-local function burst(at, colors, n, speed)
-	local p = Ui.make("Part", workspace, { Name = "Fx", Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false, Transparency = 1, Size = Vector3.one, CFrame = CFrame.new(at) })
-	for _, c in colors do
-		local e = Ui.make("ParticleEmitter", p, { Enabled = false, Texture = Ui.PICTURES.brick, Color = ColorSequence.new(Ui.color(c)), Size = NumberSequence.new(0.6), LightInfluence = 0.4, Speed = NumberRange.new(speed * 0.5, speed), SpreadAngle = Vector2.new(180, 180),
-			Acceleration = Vector3.new(0, -30, 0), Drag = 1.4, Lifetime = NumberRange.new(0.8, 1.8), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-260, 260) })
-		task.delay(0.03, e.Emit, e, n) -- in the moment when it is made it does not listen yet
-	end
-	task.delay(2.5, function() p:Destroy() end)
+local function streak(m, what) -- behind it in the air: so the eye can follow it
+	local p = m:FindFirstChildWhichIsA("BasePart", true)
+	if not p or Ui.calm() then return end
+	local a, b = Ui.make("Attachment", p, { Position = Vector3.new(0, 0.55, 0) }), Ui.make("Attachment", p, { Position = Vector3.new(0, -0.55, 0) })
+	Ui.make("Trail", p, { Attachment0 = a, Attachment1 = b, Lifetime = 0.2, FaceCamera = true, LightInfluence = 0.3, Color = ColorSequence.new(Ui.color(LOOK[what][2])),
+		Transparency = NumberSequence.new(0.35, 1), WidthScale = NumberSequence.new(1, 0.1) })
 end
 
 ---------------------------------------------------------------- one throw. Where it lands is by chance on every device, only the look of the floor differs
 local function land(what, m, at)
 	m:Destroy()
-	burst(at, { LOOK[what][2], LOOK[what][3] }, 9, 16)
+	Vfx.play(what, at)
 	Ui.sound("splat", { at = at })
 	local s = Throws.pattern("splat_" .. what)
 	if not s then return end
@@ -67,6 +65,7 @@ function Throws.fly(what, from)
 	local goal = TABLE + Vector3.new(rnd:NextNumber(-1.2, 1.2), rnd:NextNumber(0.6, 3.4), 2.2)
 	m:PivotTo(CFrame.new(from))
 	m.Parent = workspace
+	streak(m, what)
 	Ui.sound("whoosh", { at = from })
 	local t0, key = os.clock(), lotKey
 	local con

@@ -101,7 +101,7 @@ return function(t)
 		local function rays() return layer.Big:FindFirstChildOfClass("ImageLabel").Rotation end
 		local none = count()
 		T.fly(5); task.wait(0.3); t.ok(count() > none, "normally coins fly"); d.soon(function() return count() == none end, "all have landed", 3)
-		T.big({ title = "SPOTTER!", text = "New Eye Rank!" }); task.wait(0.4); t.ok(rays() > 1, "and the rays turn"); layer.Big:Destroy()
+		T.big({ title = "SPOTTER!", text = "New Eye Rank!" }); task.wait(0.4); t.ok(rays() > 1, "and the rays turn"); layer.Big:Destroy() d.soon(function() return count() == none end, "the last sparks are gone", 4)
 		function Ui.calm() return true end
 		T.fly(5); task.wait(0.3); t.equal(count(), none, "no coins")
 		T.big({ title = "SPOTTER!", text = "New Eye Rank!" }); task.wait(0.4); t.equal(rays(), 0, "the rays stand still"); layer.Big:Destroy()

@@ -568,9 +568,10 @@ function Ui.stamp(p, word, o)
 		for x = 0, 1 do Ui.icon(inner, "star", { at = UDim2.new(x, x == 0 and 22 or -22, 0.5, 0), pin = { 0.5, 0.5 }, box = { 42, 42 }, z = 3 }) end
 		return g
 	end
-	local inner = make("Frame", g, { BackgroundColor3 = c, BackgroundTransparency = 0.82, Position = UDim2.new(0, 8, 0, 8), Size = UDim2.new(1, -16, 1, -16) })
+	-- cream paper under the word: red on a red shoe can't be read
+	local inner = make("Frame", g, { BackgroundColor3 = col("cream"), BackgroundTransparency = 0.38, Position = UDim2.new(0, 8, 0, 8), Size = UDim2.new(1, -16, 1, -16) })
 	Ui.round(inner, 14); Ui.ink(inner, 8, o.frame or c)
-	Ui.text(inner, { text = word, size = o.size or 72, color = c, ink = false, font = "sign", fit = true, at = { 10, 0 }, box = UDim2.new(1, -20, 1, 0) })
+	Ui.text(inner, { text = word, size = o.size or 72, color = c, ink = 4, inkcolor = "cream", font = "sign", fit = true, at = { 10, 0 }, box = UDim2.new(1, -20, 1, 0) })
 	return g
 end
 

@@ -231,6 +231,12 @@ Config.BADGES = { -- the badges of Roblox stand on his profile. asset = its numb
 	{ id = "card", asset = 0, goal = 1, icon = "eye", name = "Golden Eye", text = "Fill a stamp card at the Fake of the Day." },
 	{ id = "shop", asset = 0, goal = 6, icon = "crown", name = "The Gallery", text = "Own a Gallery (shop level 6)." },
 }
+Config.VFX = { -- the effects (Client/Vfx, VfxList)
+	most = 420, phone = 170, -- so many particles at once. Above that every new effect gets fewer of them
+	weak = 0.55, low = 3, -- a phone, or a graphics level of 3 and less: so much of everything
+	far = 130, -- studs: from further away nobody sees an effect, if VfxList does not say something else
+	calms = 1.35, -- so fast the shaking of the camera stops, per second. 1 = the giant stamp
+}
 Config.SHOW = { -- the fun around the auction
 	throws = { "tomato", "egg", "pie" }, -- only at a fake when the stamp has come down, never at a player. For everybody, for free, as many as he wants
 	free = 0.12, -- seconds between two throws

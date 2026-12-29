@@ -4,3 +4,4 @@ add("Coins", true, "Rare", "owlcoin", "Owl of Athena", "Thick silver coin of Ath
 -- uv: 0, 0, 0, 0, -80
 -- uvwrong: 0, 1.4, -3.7, 180, 10
 -- moves: the coin turns slowly to both sides on its brass swivel
+-- where: color = { from = { 0, 25 } }

@@ -20,7 +20,7 @@ All of it in the Creator Hub, on the page of the game. Nothing here makes the ga
 |---|---|---|
 | **Name** | Publish Settings, Game Details | **Real or Fake? Auction Night.** Two public games already use the first half → [[Roblox Page]] |
 | **Genre** | the same page, in the same save | *Simulation*, subgenre *Tycoon*. Locked for 30 days afterwards |
-| **Text, icon, five pictures** | [[Roblox Page]] | At least 3 days before: Roblox looks at every picture first. Without a picture of its own a game gets no place on the front page (Home). Leave several switched on: if one is refused later, the next takes its place |
+| **Text, icon, six pictures** | [[Roblox Page]] | At least 3 days before: Roblox looks at every picture first. Without a picture of its own a game gets no place on the front page (Home). Leave several switched on: if one is refused later, the next takes its place |
 | **Devices** | Publish Settings | Computer, phone, tablet. Console and VR stay off until somebody has played it with a controller |
 | **Security** | Studio: File, Experience Settings, Security | Everything off: web requests, sales and teleports of other people's games. The game needs none of them |
 | **Who meets whom** | Configurations, Custom matchmaking | *Occupancy* from 2 to 6, *Friends* from 15 to 20. Then the first few players land in one market, not in three empty ones |
@@ -60,7 +60,7 @@ An auction with 4 real people is the heart of this game, and strangers come one 
 - **The same hour every week,** each time with a reason to come: seven weekly drops with 33 new collectibles are built and waiting → [[Item List]]
 
 ## 4. Videos (from day 3 on, 15 minutes a day)
-**One film for the page,** on the first day. It is ready: `Art/Roblox Page/Page video.mp4`, 22 seconds of the real game. Creator Hub, the game, **Configurations**, **Places**, the place, **Videos**. It also plays on Home. In Roblox's own test two known games got 30% and 41% more plays there, which is no promise for a new one.
+**One film for the page,** on the first day. It is ready: `Art/Roblox Page/Page video.mp4`, 26 seconds of the real game. Creator Hub, the game, **Configurations**, **Places**, the place, **Videos**. It also plays on Home. In Roblox's own test two known games got 30% and 41% more plays there, which is no promise for a new one.
 - Roblox checks it first, usually within a day, sometimes much longer. Three uploads a month are free, refused ones count
 - Refused without a good reason? Ask Roblox's support, then write in its developer forum. There somebody got their film through
 

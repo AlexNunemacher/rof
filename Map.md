@@ -179,6 +179,7 @@ Draw calls and triangles in one picture, shadows included. **Our limits are 500 
 - The giant collectibles on the roofs throw no shadow. Nobody sees it up there, and it cost 100,000 triangles.
 - **From far away every collectible turns into one simple piece** without movement (a watch on a shelf from 35 studs, a car on a roof from 100). You don't see the change, and without it the market would be too heavy for phones.
 - **What would only be a dot is not drawn at all** (new 2026-12-26). On a phone that begins at about 130 studs for things on a shelf, on a computer screen at about 340. Together with the lighter copies this saves a quarter: the view over the whole map needed 589,000 triangles before.
+- **With all effects at once** (stamp, thunder, tomatoes, confetti, measured 2026-12-29): 431 pieces in the air, 156 draw calls and 91,000 triangles in that place, still 60 pictures a second. More than that is left out on purpose, on a phone much earlier → [[Style Guide]], *Effects*
 - This PC: a steady 60 pictures a second in all places of this table, day and night, and with the eight biggest shops by day. The slowest single picture took 19 thousandths of a second.
 - 13,489 parts, 2,375 of them cast a shadow.
 - **Looks right at every graphics level** (checked at 1, 4, 10 and 21 of 21).
@@ -286,5 +287,6 @@ WINKLO, BLEEPO and SNAPPO gave no results in a quick web search. BOLTBOT only tu
 ![[24 Shop street at night.jpg|400]] ![[25 Fountain at night.jpg|400]]
 ![[30 Show windows with the Mythics.jpg|400]] ![[31 Real and fake at the stalls.jpg|400]]
 
-The phone pictures 21, 22 and 29 are from the day before, with the first simple goods.
-**Nearly all pictures show the look of 2026-12-24.** Since then all collectibles have studs, and signs and trims have studs that fit. Only 33 and 34 are newer.
+![[38 The stamp comes down.jpg|400]]
+
+**Nearly all pictures are from 2026-12-29,** with the 94 collectibles on shelves and stalls. Older are only 16, 26 and 34 to 37.

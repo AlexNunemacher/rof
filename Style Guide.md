@@ -112,13 +112,25 @@ Texture source: `Art/Stud Textures/make_studs.ps1` draws all of them.
 - Lamps glow in every look, but only light the ground at Night.
 - All three looks are in `Studio/Builder/Light.luau`.
 
-## 7. Speed
+## 7. Effects
+After the advice of a VFX video and our own research (2026-12-29). The lists stand in `Studio/Game/Client/VfxList.luau`, the pictures in `Art/Effects/`.
+1. **Many layers, one job each:** dark, flash, jagged star, ring, wave on the ground, sparks, bricks, dust, late smoke, glints, a mark on the floor, light. One picture alone always looks cheap.
+2. **Something dark behind the light.** Without it nobody sees an effect in daylight. Never pure black: a very dark blue, plum or sea color.
+3. **Never all gone at once:** the flash after 0.15 seconds, sparks after half a second, bricks after 1 to 2, the smoke last.
+4. **Big at once, then slower and slower.** Nothing grows evenly.
+5. **Weight and material:** the stamp is iron (hard flash, cracks, bricks that fall fast), a tomato is wet, an egg cracks and its yolk follows slowly, a pie is soft and white. Food never shines.
+6. **Studs here too:** the bits are little stud bricks, the smoke is a studded cloud.
+7. **Kind to the eyes:** no bright flash over the whole screen, never more than two in one second. With Reduce Motion nothing flies, flashes or shakes.
+8. **Kind to phones:** a phone gets about half the bits and no extra layers. When the air is full, new effects get only their two main layers.
+9. **Never in front of what counts:** the word on a stamp stays readable, and the light round a Mythic stays behind it, so no flaw is hidden.
+
+## 8. Speed
 - Small decoration never collides, never casts a shadow and is never touchable. The building kit does this by itself.
 - Few lights, no light shadows.
 - One material family, so the phone draws many blocks at once.
 - Numbers and limits: see [[Map]].
 
-## 8. Check list for every new place
+## 9. Check list for every new place
 Score each from 0 to 10. Under 8 means: fix it.
 1. **Studs:** on every surface, 1 per stud. Smaller ones on small parts.
 2. **Clean studs:** none cut, stretched or flickering. `Check.studs` counts them.
@@ -135,7 +147,7 @@ Score each from 0 to 10. Under 8 means: fix it.
 13. **Camera:** stand on every player spot with the player's camera (16 studs behind the head). No wall, shelf or sign may stand in front of it.
 14. **Names stay clear:** no rope, lamp or flag crosses a name, seen from the arrival and from the street.
 
-## 9. How we build
+## 10. How we build
 - All pieces are scripts in `Studio/Builder/`. `Kit.luau` holds the materials, colors and shared parts.
 - Change a script, run it, and the piece is rebuilt. Nothing is placed by hand.
 - `Studio/Tools/serve.ps1` lets Studio read these scripts.

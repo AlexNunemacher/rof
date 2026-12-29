@@ -12,14 +12,13 @@
 local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local Config, Rules = require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules"))
 local Ui, State, Screens, Line = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens), require(script.Parent.Line)
-local Hud, Toasts = require(script.Parent.Hud), require(script.Parent.Toasts)
+local Hud, Toasts, Vfx = require(script.Parent.Hud), require(script.Parent.Toasts), require(script.Parent.Vfx)
 local Open = { name = "Open", mode = false, parts = {} }
 local parts = Open.parts
 local EARLY = 0.6 -- seconds: it opens by itself. A tap that was meant for something else must not press a button in it
 local HIGH, STEP = 72, 80 -- one line, and from one to the next
 local MAIN, SHOP, GAP, BUTTON, DOWN = 400, 214, 14, 80, 264 -- the two buttons: how wide, how high, and where they begin
-local COINS, PAPERS = 10, 30 -- so many coins fly, so many pieces of confetti fall
-local COLORS = { "yellow", "pink", "blue", "purple", "orange", "teal" } -- not green and red: they mean REAL and FAKE
+local COINS = 10 -- so many coins fly
 local LINES = { -- word, its colour, picture, sentence
 	{ "NOW", "teal", "hand", "Serve your customers!" },
 	{ "SOON", "royal", "hammer", "First 2 customers. Then the auction!" },
@@ -32,7 +31,6 @@ local run, since, busy = 0, 0, false -- run counts how often it was opened. sinc
 local stage -- true: the big button leads to the auction
 local after -- the second page is open: this happens when he leaves it
 local buying = false -- the server thinks about the tool
-local rnd = Random.new()
 local render
 
 function Open.others() return not Hud.soon() end
@@ -131,16 +129,6 @@ function render()
 	parts.main.gui.Position = UDim2.new(0.5, stage and -(SHOP + GAP) / 2 or 0, 0, DOWN)
 	parts.shop.gui.Visible = stage
 end
-local function confetti() -- falls from the upper edge over everything
-	if Ui.calm() then return end
-	for i = 1, PAPERS do
-		local x, size = rnd:NextNumber(0, 1), rnd:NextNumber(12, 22)
-		local paper = Ui.make("Frame", gui.root, { Name = "Confetti", BackgroundColor3 = Ui.color(COLORS[i % #COLORS + 1]), BorderSizePixel = 0, Size = UDim2.fromOffset(size, size * 0.6), Position = UDim2.new(x, 0, 0, -90), Rotation = rnd:NextNumber(0, 360), ZIndex = 8 })
-		task.delay(rnd:NextNumber(0, 0.9), function()
-			Ui.tween(paper, rnd:NextNumber(1.6, 2.6), { Position = UDim2.new(x, rnd:NextNumber(-70, 70), 1, 40), Rotation = paper.Rotation + rnd:NextNumber(-540, 540) }, "Sine", "In").Completed:Once(function() paper:Destroy() end)
-		end)
-	end
-end
 function Open.open(v)
 	v = v or {}
 	run += 1
@@ -151,7 +139,7 @@ function Open.open(v)
 	Ui.choose(parts.main)
 	if v.party then
 		Ui.sound("fanfare")
-		confetti()
+		Vfx.screen(gui.root, "party", nil, { z = 8 })
 	end
 	if v.gift then
 		gui.coins.Text = "+" .. Rules.money(v.gift)

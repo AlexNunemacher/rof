@@ -39,25 +39,44 @@ For parents: this is a guessing game about looking closely. Everybody knows that
 About 890 characters. If the page says it is too long, take out the line about the Fake of the Day first.
 
 ## Pictures
-| | What it shows | Words |
-|---|---|---|
-| **Icon** | one big collectible, half real, half fake, with the big stamp | none, Roblox writes the name below |
-| **1. The question** | a player at the counter, a huge item, REAL and FAKE stamps left and right | REAL OR FAKE? |
-| **2. The stamp** | the stage at night, the stamp has just hit a car, the crowd shouts | BUSTED! |
-| **3. Spot it** | two items side by side, a magnifier on the mistake | SPOT IT! |
-| **4. Your shop** | a full shop with an OPEN sign, shoppers in front | YOUR SHOP! |
-| **5. The market** | the whole studded town at the bell | none |
+New since 2026-12-29, all modeled and rendered in Blender with the real collectibles of the game. They lie in `Art/Roblox Page`, 1920 x 1080, ready to upload. The first ones, with words on them, are in the folder `First pictures`.
 
-- One idea per picture, readable as big as a stamp, 1920 x 1080. The icon is 512 x 512
-- Only things that are really in the game. Nothing important at the bottom, the player count covers it
-- No dice, chips, playing cards or slot machines: Roblox does not allow gambling pictures, and our game has none
+| | What it shows | What it says without words |
+|---|---|---|
+| **Icon** | the player grins and holds the big FAKE stamp towards you | stamp fakes |
+| **1. Stamp it** | through your own eyes: King Toot's Mask has just got the stamp | you decide |
+| **2. Caught** | the vase is a fake, the seller sweats, the player grins | catch the one who tricks you |
+| **3. Here it comes** | the big stamp comes at you | the same as the icon, but wide |
+| **4. Trick them** | auction at night, from behind: only we see the FAKE sticker, the whole crowd bids | trick others yourself |
+| **5. Spot it** | two ducks, the magnifier shows a crooked eye | look closely |
+| **6. Everybody wants it** | your hand holds up Stanley Rex for $40K, two customers can't wait | get rich |
+
+![[1 Stamp it.jpg|400]] ![[2 Caught.jpg|400]]
+![[3 Here it comes.jpg|400]] ![[4 Trick them.jpg|400]]
+![[5 Spot it.jpg|400]] ![[6 Everybody wants it.jpg|400]]
+
+**Rules behind them.** From the video you sent, the best games of this kind and Roblox's own pages:
+1. **One picture = the verb of the game.** In one second everybody must know what you *do*: stamp, catch, trick, look, sell
+2. **No text on top.** Nobody reads it. The only word is on the stamp, because it belongs there
+3. **One big thing, at most three figures,** and nothing else to look at. The background is simple and blurred
+4. **A clear feeling:** grin, shock, greed. Big eyes, readable as small as a stamp
+5. **Bright, but not garish.** Overdone colors look like cheap AI pictures
+6. **Only what the game has:** real collectibles, real prices, animals as sellers, square bid signs. No coins that look like casino chips, no red splashes that look like blood, nothing that looks like a famous brand. That is why no sneaker is in them
+7. **Nothing important at the bottom,** the player count covers it
+
+**How to test them.** No picture can promise clicks, only real players can tell:
+- Start with **1, 2, 4, 5 and 6**: five different ideas. Number 3 comes later, against the winner
+- Look after **7 days** at *qualified play-through rate* (Creator Hub, **Thumbnails**, the numbers below each picture). With fewer than about 1,000 visitors a day the differences are mostly luck, so don't change anything too early
+- Then keep the best one and make two new pictures **of the same idea**. Different ideas first, small changes later
+- New ones in 15 minutes: `bash Studio/Tools/thumbs.sh caught draft` for a quick look, `final` for the real size. All scenes are in `Studio/Tools/thumb_scenes.py`, a different collectible is one word: `item="Lucky Kitty"`
+- Since October 2026 Roblox no longer recommends games on Home that have no pictures of their own
 
 **How they get onto the page** (Creator Hub, looked up on [Roblox's page](https://create.roblox.com/docs/production/publishing/thumbnails) on 2026-12-26). In the left menu of the game: **Configurations**, **Places**, then the place itself.
 1. **Icon** → **Change** → choose the icon → **Save Changes**
-2. **Thumbnails**, tab **Home Page** → **Edit active thumbnails** → upload all five, leave 2 to 5 of them on **Active** → **Save changes** → **Start**. Roblox then tries them out and shows everybody the one that works best for them. In Roblox's own test games won 8.5% on average with it. Leave several switched on, also later
-3. Tab **Experience Detail Page** → the same five, in the order of the table
+2. **Thumbnails**, tab **Home Page** → **Edit active thumbnails** → upload all six, leave five of them on **Active** (all but number 3) → **Save changes** → **Start**. Roblox then tries them out and shows everybody the one that works best for them. In Roblox's own test games won 8.5% on average with it. Leave several switched on, also later
+3. Tab **Experience Detail Page** → the same six, in the order of the table
 - Roblox looks at every picture first. That can take a while, so do it before the launch day
-- **On the launch day: the film.** It is ready: `Art/Roblox Page/Page video.mp4`, 22 seconds of the real game (stamp, market, a robot with three eyes, your shop, the auction). It has no sound, because I can't record the sound of the game. Same place as the thumbnails, but **Videos** in the left menu. Roblox shows it before all pictures and also on its front page. Two known games in Roblox's own test got 30% and 41% more plays there with one
+- **On the launch day: the film.** It is ready: `Art/Roblox Page/Page video.mp4`, 26 seconds of the real game (stamp, market, a dog figure without its button, your shop, the auction, tomatoes). It has no sound, because I can't record the sound of the game. Same place as the thumbnails, but **Videos** in the left menu. Roblox shows it before all pictures and also on its front page. Two known games in Roblox's own test got 30% and 41% more plays there with one
 - Roblox takes it only **once the game is public**, and every try counts as one of the 3 free uploads a month. It keeps all the rules I found: 1920 x 1080 (your first game had a smaller copy refused), only the real game, no voices, no advertising words
 
 ## Badges
@@ -103,7 +122,7 @@ _Creator Hub, the game, **Publish settings**, **Content ratings**. Checked again
 - What else younger players need (100 good plays, the fee) stands in [[Release Checklist]]
 
 ## Before the page goes live
-- [x] The five pictures and the icon, made from the finished game: `Art/Roblox Page`, in the order of their numbers
+- [x] Six pictures and the icon: `Art/Roblox Page`, in the order of their numbers. New since 2026-12-29
 - [ ] **You:** choose the second half of the name, and say yes or no to the pictures
 - [ ] **You:** make the five badges (see *Badges*), then give Claude their numbers
 - [x] The auction is allowed: Roblox told the owner so (2026-12-28)

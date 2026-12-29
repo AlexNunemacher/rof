@@ -360,7 +360,7 @@ add("Trains", false, "Common", "tinnyexpress", "Tinny Express", "Tin wind-up eng
 	{ "8 spokes in every wheel", "Only 7 spokes in every wheel" }, { "The roof is dark red", "The roof is orange-red" }, { "TINNY", "TINY" }, { "The middle ring is straight", "The middle ring is crooked" },
 	{ 420, 300 }, mark("gear", "bottom", "roof"), { "TE", "TF" })
 add("Trains", false, "Rare", "shinkanzen", "Shinkanzen 0", "The first bullet train, white and blue",
-	{ "8 windows on each side", "Only 7 windows on each side" }, { "Window band as blue as the skirt", "Window band is greenish blue" }, { "SHINKANZEN", "SHINKAZEN" }, { "Windshield post in the middle", "Windshield post off the middle" },
+	{ "8 windows on each side", "Only 7 windows on each side" }, { "Band as blue as the skirt", "Window band is greenish blue" }, { "SHINKANZEN", "SHINKAZEN" }, { "Windshield post in the middle", "Windshield post off the middle" },
 	{ 1450, 1050 }, mark("rocket", "bottom", "roof"), { "SO", "S0" })
 add("Trains", false, "Epic", "scotsmin", "Flying Scotsmin", "Apple green steam engine with moving rods",
 	{ "5 white rings around the boiler", "Only 4 white rings on the boiler" }, { "Wheels as green as the boiler", "The wheels are bluish green" }, { "FLYING SCOTSMIN", "FLYING SCOSTMIN" }, { "The handrail runs level", "The handrail slopes down" },

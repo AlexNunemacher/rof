@@ -12,12 +12,13 @@ local RunService = game:GetService("RunService")
 local Game = ReplicatedStorage:WaitForChild("Game")
 local Config, Rules = require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules"))
 local Tools = require(ReplicatedStorage:WaitForChild("MarketTools"))
-local Ui, State, Inspector, View, Fx = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Inspector), require(script.Parent.View), require(script.Parent.Fx)
+local Ui, State, Inspector, View, Fx, Vfx = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Inspector), require(script.Parent.View), require(script.Parent.Fx), require(script.Parent.Vfx)
 local Stage = {}
 
 local FALL, CROWD = Config.LOT.FALL, Config.LOT.CROWD
 local SWISH, EARLY = 0.42, 0.04 -- seconds before the hit: the air in front of the stamp, it is silent again when he hits. The hit itself: a loudspeaker is always a little late, and too late is worse than too early
-local TABLE = Vector3.new(0, 9, -112) -- where the item stands
+local TABLE, FLOOR = Vector3.new(0, 9, -112), 5.8 -- where the item stands, and the round floor under it
+local SHINES = { Legendary = true, Mythic = true }
 local FAR = 230 -- studs: from further away nobody sees the show
 local STAY, BACK = 2.3, 0.8 -- seconds: the stamp rests on the item, and flies home
 local ASIDE = CFrame.new(0, 11.5, 2) -- so far the other stamp goes up meanwhile: out of the picture of the stage camera, and in front of the big letters
@@ -105,34 +106,22 @@ local function top() -- how high the item stands, there the stamp stops
 	return clamp(cf.Position.Y + size.Y / 2, 10, 13)
 end
 
-local bits
-local function burst(real) -- confetti, or a red cloud
-	if not bits then
-		local p = Ui.make("Part", workspace, { Name = "GameConfetti", Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, Transparency = 1, Size = Vector3.new(8, 1, 6), CFrame = CFrame.new(TABLE + Vector3.new(0, 2, 0)) })
-		bits = { real = {}, fake = {} }
-		for kind, colors in { real = { "real", "yellow", "blue", "pink" }, fake = { "fake", "orange", "navy" } } do
-			for _, c in colors do
-				table.insert(bits[kind], Ui.make("ParticleEmitter", p, { Enabled = false, Texture = Ui.PICTURES.brick, Color = ColorSequence.new(Ui.color(c)), Size = NumberSequence.new(0.75), LightInfluence = 0.4,
-					Speed = NumberRange.new(20, 38), SpreadAngle = Vector2.new(75, 75), Acceleration = Vector3.new(0, -34, 0), Drag = 1.2, Lifetime = NumberRange.new(1.4, 2.6), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-260, 260),
-					Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.85, 0), NumberSequenceKeypoint.new(1, 1) }) }))
-			end
-		end
-	end
-	for _, e in bits[real and "real" or "fake"] do task.delay(0.03, e.Emit, e, real and 26 or 18) end -- in the moment when it is made it does not listen yet
-end
-
-
-local shaking = 0 -- until when the camera shakes
 local function hit()
 	felt = true
-	shaking = os.clock() + 0.45
 	if not near() then return end
 	local real = lot.truth ~= "fake"
-	burst(real)
+	Vfx.play(real and "real" or "fake", TABLE + Vector3.new(0, 2, 0), { floor = FLOOR }) -- it also shakes the picture (camera)
 	if lot.fx then Fx.play(lot.fx, TABLE + Vector3.new(0, 3, 0)) end -- the seller has bought this show
 	local mine = State.lotMe
 	task.delay(CROWD, Ui.sound, Rules.crowd(lot, mine), { at = TABLE })
 	screens()
+end
+
+local shines -- { key, stop }: light round the rarest things as long as they stand there. Everybody knows their level already, it says nothing about real or fake
+local function shine()
+	local key = lot and near() and SHINES[lot.level] and lot.stage ~= "wait" and lot.stage ~= "reveal" and lot.n .. lot.level or nil
+	if shines and shines.key ~= key then shines.stop(); shines = nil end
+	if key and not shines then shines = { key = key, stop = Vfx.loop("aura", TABLE + Vector3.new(0, 3, 0), { size = 1.7, color = lot.level }) } end
 end
 
 function Stage.aside(since) -- like a pair of scales: one stamp falls, the other one flies up and makes room. 0 = at home, 1 = quite up. since = seconds since the hit
@@ -188,9 +177,8 @@ local function camera(t)
 	if lot.stage == "reveal" and not Ui.calm() then -- closer and closer until it falls
 		if hitAt and t >= hitAt then fov = 44 + 10 * smooth((t - hitAt) / 0.5) else fov = 56 - 12 * smooth((t - (wobble or t)) / (Config.LOT.STAMP + FALL)) end
 	end
-	local jolt = t < shaking and not Ui.calm() and (shaking - t) * 2.2 or 0
 	cam.FieldOfView = eye.fov + (fov - eye.fov) * k
-	cam.CFrame = eye.from:Lerp(spot.CFrame, k) * CFrame.new(sin(t * 71) * jolt, cos(t * 83) * jolt, 0)
+	cam.CFrame = eye.from:Lerp(spot.CFrame, k) * Vfx.jolt()
 	cam.Focus = CFrame.new(TABLE)
 end
 
@@ -282,6 +270,7 @@ local function news(v)
 	if not lot or key ~= now then
 		if not lot or lot.stage ~= "reveal" then wobble, hitAt, felt, boom = nil, nil, nil, nil; for _, s in stamps do s.goal = nil end end
 		if lot and lot.stage == "reveal" and not lot.truth and not lot.ran then wobble = t end
+		if lot and lot.stage == "inspect" and old ~= nil and near() then Vfx.play("arrive", TABLE + Vector3.new(0, 3, 0)) end -- the next thing stands on the table
 		key = now
 	end
 	if lot and (lot.truth or lot.ran) then wobble = nil end
@@ -297,7 +286,7 @@ local function news(v)
 	end
 	if lot and old and lot.topId ~= before and lot.topId and folk[lot.topId] then folk[lot.topId].up = t end
 	before = lot and lot.topId
-	screens(); cover(); crowd(); calls()
+	screens(); cover(); crowd(); calls(); shine()
 end
 
 function Stage.start()
@@ -316,7 +305,7 @@ function Stage.start()
 			if t > slow then slow = t + 1; screens(); cover() end
 			return
 		end
-		if t > slow then slow = t + 0.25; screens(); cover(); crowd(); calls() end
+		if t > slow then slow = t + 0.25; screens(); cover(); crowd(); calls(); shine() end
 		if t - last < 1 / 40 then return end
 		last = t
 		if near() then stampStep(t); folkStep(t) elseif not home then hitAt, wobble = nil, nil; stampStep(t) end
