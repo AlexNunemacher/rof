@@ -66,7 +66,7 @@ Always repair the **first big drop** before anything else. Every later step gets
 | `Fooled` | how many believed one of your fakes. Computer bidders count too | |
 | `Talk` | how a talk ended, with a customer or with a keeper of a stall | many `left`: they lose patience too fast |
 | `Loaded`, `Gone` | seconds until they could play, or until they gave up | over 20 seconds |
-| `Skip`, `Rank`, `Offer` | lesson skipped, new Eye Rank, something for Robux: seen, opened, asked for, bought or used | |
+| `Skip`, `Rank`, `Offer` | lesson skipped, new Eye Rank, something for Robux: card seen (`card`), window opened (`open`), tried on the own shop (`try`), coins were missing and the small pack was shown (`need`), asked for, bought or used | |
 
 ## 4. When is a number real?
 - **200 new players:** can still be wrong by 7 in 100. 50 people say nothing at all

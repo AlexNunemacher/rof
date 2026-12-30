@@ -10,13 +10,14 @@
 ]]
 local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local Catalog, Config, Rules = require(Game:WaitForChild("Catalog")), require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules"))
-local Ui, State, Screens, Vfx = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens), require(script.Parent.Vfx)
+local Ui, State, Screens, Line, Vfx = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens), require(script.Parent.Line), require(script.Parent.Vfx)
 local Wanted = { name = "Wanted", mode = false, parts = {} }
 local parts = Wanted.parts
 local DAY, EARLY = 86400, 0.3 -- the press that opened this window must not press a button in it too
 local LOW, GAP, NOTE = 72, 12, 32 -- a button, the room between things, the line at the bottom
 local NAME, PAYS, GIVE = 54, 40, 82 -- on a poster: the name in two lines, what it brings, its button
 local POSTERS = #Config.WANTED
+local READS = 4 -- seconds: so long no message comes over the words that say what it was
 local RANK = { REAL = 1, FAKE = 3 } -- his own notes: what he takes for real comes first
 local gui = { posters = {} }
 local page, since = "board", 0 -- "board", "ask" (are you sure?), "end" (what it was)
@@ -74,7 +75,9 @@ local function give()
 	if not v then to("board") return end
 	busy = true
 	render()
+	Line.hold(8)
 	local ok, answer = State.ask("wanted", { uid = v.uid })
+	Line.hold(ok and READS or 0)
 	busy = false
 	if not ok then to("board") return end
 	over = { truth = answer.truth, coins = answer.coins, eye = answer.eye, flaws = answer.flaws, id = q.id }

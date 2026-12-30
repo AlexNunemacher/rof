@@ -38,7 +38,15 @@ return function(t)
 		finger = true; Hud.corners()
 		walls.screen(Walls.PHONE)
 		task.wait(); task.wait()
-		for _, name in { "stock", "auction" } do t.near(area(name)[2], 58 + 0.14 * (Walls.PHONE[2] - 58), 2, name) end
+		for _, size in { Walls.PHONE, { 705, 338 }, { 844, 390 } } do -- the stick and the jump button of Roblox: 70 and 74 pixels wide, 20 from the lower edge
+			walls.screen(size); task.wait(); task.wait()
+			for _, name in { "stock", "book", "extras", "auction", "shop", "gear" } do
+				local a = area(name)
+				t.ok(a[2] >= 58 and a[4] <= size[2] - 94, name .. " ends at " .. a[4] .. ", the thumbs begin at " .. size[2] - 94)
+			end
+		end
+		walls.screen({ 1024, 768 }); task.wait(); task.wait()
+		for _, name in { "stock", "auction" } do t.near(area(name)[2], 58 + 0.14 * (768 - 58), 2, name .. " on a tablet") end
 		finger = false; Hud.corners()
 		task.wait()
 		t.ok(area("auction")[2] > 100, "a mouse again")

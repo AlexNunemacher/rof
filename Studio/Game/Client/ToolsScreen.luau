@@ -114,8 +114,9 @@ function render()
 		if not has then all = false; first = first or can and q.id end
 		b:set({ on = can and not busy[q.id], glow = now.name == "tools" and first == q.id and next(busy) == nil }) -- a tool is always worth it, a snack is only for fun
 	end
-	gui.note.Text = all and now.all or now.note
-	gui.note.TextColor3 = Ui.color(all and "yellow" or "white")
+	local built = now.name == "tools" and not all and (State.me.build or 0) or 0 -- the bar at the top shows only his normal coins
+	gui.note.Text = built > 0 and "You also have " .. Rules.money(built) .. " Builder Coins!" or all and now.all or now.note
+	gui.note.TextColor3 = Ui.color((all or built > 0) and "yellow" or "white")
 end
 
 function Tools.open(which)

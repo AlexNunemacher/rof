@@ -257,7 +257,7 @@ function Hud.corners()
 	local touch = Ui.touch()
 	for i, f in { left, right } do
 		f.AnchorPoint = Vector2.new(i - 1, touch and 0 or 1)
-		f.Position = UDim2.new(i - 1, i == 1 and 14 or -14, touch and 0.14 or 1, touch and 0 or -14)
+		f.Position = UDim2.new(i - 1, i == 1 and 14 or -14, touch and (Ui.phone and 0.02 or 0.14) or 1, touch and 0 or -14) -- a phone is so low that three of them only fit above the thumbs when they begin right at the top
 	end
 end
 local function buildSides() -- the big buttons left and right
@@ -269,6 +269,7 @@ local function buildSides() -- the big buttons left and right
 	Ui.list(right, { gap = 14 })
 	Hud.corners()
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(Hud.corners)
+	Ui.resized(Hud.corners)
 	local function big(parent, name, o)
 		parts[name] = Ui.button(parent, { name = name, icon = o.icon, isize = 56, small = o.word, color = o.color, box = { WIDE, 84 }, order = o.order, key = o.key, click = o.click, hide = true })
 		return parts[name]

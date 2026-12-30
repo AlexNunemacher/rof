@@ -190,9 +190,10 @@ The first visit and coming back have their own page: [[Numbers to Watch]].
 - [x] Every purchase is given exactly once, even after a crash (2026-12-25, tested with made-up receipts, not with a real one yet)
 - [x] Trials and refunds are handled: the game checks who owns a pass right now (2026-12-25)
 - [x] Calm wording. No countdowns, no fake discounts (2026-12-25)
-- [ ] **The offers exist at Roblox:** 8 passes (2x Coins, Big Back Room, Speed Shoes, Rainbow Trail, Star Shower, Thunder Slam, Fireworks, Gold Card) and 8 products (Starter Pack, four packs of Builder Coins, Grand Opening Kit, Market Party, Host a Show). They can never be deleted, so this waits for your yes. Then their numbers go into `Config.OFFERS`. Names and prices stand in section 2, and all 16 pictures are ready in `Art/Roblox Page/Offers`
+- [x] Nobody pays twice for the same thing without getting something for it: whoever has a pass from a pack and buys it again on Roblox's own page gets a show to host (2026-12-29)
+- [ ] **The offers exist at Roblox:** 11 passes (2x Coins, Big Back Room, Speed Shoes, Color Wheel, Candy Theme, Space Theme, Rainbow Trail, Star Shower, Thunder Slam, Fireworks, Gold Card) and 10 products (Starter Pack, Shop Boss Pack, Collector Bundle, four packs of Builder Coins, Grand Opening Kit, Market Party, Host a Show). They can never be deleted, only taken off sale. Then their numbers go into `Config.OFFERS`. Names and prices stand in section 2, and all 21 pictures are ready in `Art/Roblox Page/Offers`
 - [ ] **You:** switch on the free trial of the Gold Card (Creator Hub, page of the pass). The game can handle it already. Only its card does not mention the trial yet
-- [ ] The 8 products stay **unlisted** in the Creator Hub, so only our own window sells them. Roblox's own shop would sell the Kit a second time (if that ever happens, it brings a show to host instead)
+- [ ] The 10 products stay **unlisted** in the Creator Hub, so only our own window sells them. Roblox's own shop would sell the Kit or a pack a second time (if that ever happens, it brings a show to host instead)
 - [ ] **You:** keep private servers switched off (Creator Hub) until private markets are built (section 5)
 - [ ] One test purchase of a pass and of a product in the private game (in Studio they cost nothing)
 - [ ] Nothing people paid for gets weaker later without telling them

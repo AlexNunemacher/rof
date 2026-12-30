@@ -84,7 +84,8 @@ function render()
 	local coins = (State.me.coins or 0) + (State.me.build or 0)
 	local enough = coins >= new.price
 	gui.bar:set(coins / new.price, enough and "green" or "yellow")
-	gui.coins.Text = enough and "You have enough coins!" or Rules.money(coins) .. " of " .. Rules.money(new.price)
+	local built = State.me.build or 0 -- the bar at the top shows only his normal coins
+	gui.coins.Text = enough and "You have enough coins!" or Rules.money(coins) .. " of " .. Rules.money(new.price) .. (built > 0 and " (with " .. Rules.money(built) .. " Builder Coins)" or "")
 	parts.build:set({ text = "BUILD IT! " .. Rules.money(new.price), on = enough and not busy, glow = enough and not busy })
 end
 

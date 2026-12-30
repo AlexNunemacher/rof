@@ -26,6 +26,10 @@ The first update from the plan, moved forward because you wanted it now.
 - [x] **Cards for offers,** for example the Starter Pack after your first real auction. One per visit at most, each only once, and only after an auction that went well. OFFERS in the settings switches them off
 - [x] **What I left out on purpose:** countdowns, "only 2 left", sales that never end, and coins for Robux when you want to bid. The last one would be paying for luck. Why and where it comes from: [[Monetization Plan]], section 4
 - [x] **Read once more by somebody else:** an agent that had not written it went through all of the new code. No way to lose coins or things, but eight mistakes, all repaired. The worst one: whoever had taken off his first theme and then bought the second one would have lost it again at once
+- [x] **Played, on a small phone and on a computer.** I tried a theme and colors on, bought with made-up offers in a trial copy, handed a duck in at the Wanted board and won an auction. Repaired on the way: on a small phone SHOP and the gear reached into the thumb buttons, a message covered IT IS REAL!, and after a purchase only the shop window said how many Builder Coins are left (now the tools and the shop levels say it too)
+
+![[39 The candy shop.jpg]]
+![[40 You need more coins.jpg]]
 
 ## 2026-12-29, evening: published again, only for you
 - [x] **Version 67 is published:** 94 collectibles, softer fakes for the weekly drops, new effects. Before, your phone still got version 60 from 2026-12-28. Afterwards I asked Roblox: the game is still private, and a server holds 8 people. Nobody was invited
@@ -545,7 +549,7 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 | Reasons to come back: welcome window, stamp card, real numbers | 10 | new since 2026-12-26: works, tested, played |
 | Ten shop levels in four buildings per player | 4b, 10 | works, tested, played |
 | All windows | 8 | work, tested, played |
-| Robux shop with Builder Coins, 2x Coins and looks | 14 | works, tested. Nothing is on sale yet: the 8 passes and 8 products have to be made at Roblox first |
+| Robux shop with 21 offers: Builder Coins, 2x Coins, packs, themes, looks | 14 | works, tested. Nothing is on sale yet: the 11 passes and 10 products have to be made at Roblox first |
 | Weekly drops | 12, 15 | ready, no date yet |
 | Sounds | 13 | all measured and mixed, but no human has heard them yet |
 
