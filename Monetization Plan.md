@@ -199,7 +199,7 @@ The first visit and coming back have their own page: [[Numbers to Watch]].
 - [ ] **You:** keep private servers switched off (Creator Hub) until private markets are built (section 5)
 - [ ] One test purchase of a pass and of a product in the private game (in Studio they cost nothing)
 - [ ] Nothing people paid for gets weaker later without telling them
-- [ ] Content questionnaire answered truthfully. All of it is filled in since 2026-12-30, only the question about gambling waits for the owner. *Random things for Robux* is a **Yes**, because Builder Coins buy shop levels and these raise the chance of rare things → [[Roblox Page]]
+- [x] Content questionnaire sent on 2026-12-30, rating *Minimal*. Gambling: **No**, the owner's answer. *Random things for Robux* is a **Yes**, because Builder Coins buy shop levels and these raise the chance of rare things → [[Roblox Page]]
 
 ---
 

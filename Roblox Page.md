@@ -96,12 +96,22 @@ A badge stands on the player's own Roblox profile, where friends can see it. It 
 - Whoever has earned one before it existed gets it on the next visit
 - Roblox shows how many players have each badge. So you also see where people stop playing
 
-## Questionnaire: what I would answer
+## Questionnaire: sent on 2026-12-30
 _Creator Hub, the game, **Publish settings**, **Content ratings**. Checked against the code and [Roblox's page](https://create.roblox.com/docs/production/promotion/content-ratings) on 2026-12-26. Read it once yourself: a wrong answer can cost you the game._
 
 **On launch day it is one question.** Is there age-restricted content? **No.** Then everybody from 16 on can play.
 
-**Where it stands (2026-12-30):** the whole form is filled in except the question about gambling. Nothing is sent. The answers can be changed and sent again at any time.
+**The result:** Roblox rates the game **Minimal**, its lowest level. The countries' own ratings are assigned too. They show up step by step from early 2027, Australia first (January 27):
+
+| Where | Age |
+|---|---|
+| America | Everyone |
+| Europe, Russia, Korea, Taiwan, Saudi Arabia, Australia, rest of the world | 3+ or for all |
+| Germany | 12+ ("Increased Incentives to Buy") |
+| Indonesia | 13+ |
+| Brazil | 14, or 18 where random things for Robux are on |
+
+No country is closed. To change an answer: Creator Hub, **Content rating**, **Edit**, then send it again. If the higher ages ever hurt: Builder Coins only for tools and paint, then *Random things for Robux* becomes a No.
 
 **For players from 9 on, the whole form.** One of Roblox's pages says that its own reviewers fill it in and you only check it, another one still asks you. So here are the answers for both cases:
 
@@ -109,7 +119,7 @@ _Creator Hub, the game, **Publish settings**, **Content ratings**. Checked again
 |---|---|---|
 | Kind of app | Game | |
 | Violence, blood, scary things, love, bad language, alcohol, crude humor | No | tomatoes only fly at a fake item, never at a person |
-| Gambling, simulated gambling or gambling themes | 🛑 **Your answer** | Roblox calls it gambling to trade money, Robux or valuable things of the game *for a game of chance*. A theme is a casino, chips, slot machines, also as decoration. **For No:** we have none of that, bids are earned coins, and everybody can test an item first. **For Yes:** a bidder can lose coins on a fake. A yes makes the game 13+, and Roblox forbids gambling that can be played. If the answer you got from Roblox on 2026-12-28 says something about it, take those words |
+| Gambling, simulated gambling or gambling themes | **No** (your answer, 2026-12-30) | Roblox calls it gambling to trade money, Robux or valuable things of the game *for a game of chance*. A theme is a casino, chips, slot machines, also as decoration. We have none of that, bids are earned coins, and everybody can test an item first. **So it must stay like this:** no chips, wheels or slot machines, not even for an event, and never bought coins for bids. If Roblox's message of 2026-12-28 says something else, change the answer |
 | Things for Robux | Yes, as soon as something is on sale | 11 passes, 10 products |
 | Random things for Robux, *or something that raises their chance* | **Yes** (until 2026-12-30 this table said No) | every offer says exactly what you get. But Builder Coins pay for shop levels, and a bigger shop brings rarer things. The game already hides them from players whom Roblox does not allow paid random items. Some countries may give the game a higher age for a yes. If you don't want that: Builder Coins only for tools and paint, then it is No |
 | Trading for bought coins (auction house) | No | bids take only earned coins, bought ones never |
@@ -130,5 +140,5 @@ _Creator Hub, the game, **Publish settings**, **Content ratings**. Checked again
 - [ ] **You:** say yes or no to the pictures. Then they can be uploaded
 - [x] Name, text and genre are on the page. The five badges exist
 - [x] The auction is allowed: Roblox told the owner so (2026-12-28)
-- [ ] **You:** the one open answer of the content questionnaire (gambling, see above)
+- [x] The content questionnaire is sent, the rating is *Minimal*
 - [x] Server size 8, R15, the new chat and all other switches of the week before → [[Launch Plan]]

@@ -27,7 +27,7 @@ You said: put the bacon hair character into the thumbnails, upload the 21 pictur
 - [x] **Quick Words:** our five are in a group of their own, *Market*. Roblox is checking them
 - [x] **The five templates** that delete a player's data when they ask for it. The names are the same as in the code
 - [x] **Version 79 is published,** still only for you. 52 checks passed (badges, settings, offers)
-- [ ] **The questionnaire: 8 of 9 parts are filled in, nothing is sent.** Only the question about gambling is open: it is a statement in your name → [[Roblox Page]]
+- [x] **The questionnaire is sent, and the ratings are there.** Your answer to the gambling question: **No**. Roblox gives the game **Minimal**, its lowest level. America: Everyone. Europe and most of the world: 3+. Higher: Germany 12+, Indonesia 13+, Brazil 14 or 18. No country is closed → [[Roblox Page]]
 - [x] **One old answer was wrong, found while filling it in.** "Random things for Robux" is **Yes**: Roblox also counts purchases that raise the *chance* of rare things. Builder Coins pay for shop levels, and a bigger shop brings rarer things
 - [x] **GitHub stays public.** Your decision
 
@@ -624,7 +624,7 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 - [x] **Item names and shapes stay as they are.** Your decision of 2026-12-28. If a brand ever complains, reserve names are ready
 - [x] **Icon and six new pictures** for the page → [[Roblox Page]]. New with Dibs since 2026-12-30. **You:** look at them and say if I shall upload them
 - [x] **All switches, the five templates, genre and name.** Done 2026-12-30 → [[Launch Plan]], part 1
-- [ ] **You:** one answer for Roblox's content questionnaire: is there gambling or a gambling theme in the game? All other parts are filled in, nothing is sent yet → [[Roblox Page]]
+- [x] **Roblox's content questionnaire.** Sent 2026-12-30, rating *Minimal* → [[Roblox Page]]
 - [ ] **You:** the final yes to go public
 
 ## After launch
