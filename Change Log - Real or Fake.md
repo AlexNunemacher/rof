@@ -8,7 +8,7 @@ Back to [[Game Plan]] · [[Map]] · [[Style Guide]] · [[Monetization Plan]]
 
 _Newest first. One entry per session. "Left to do" at the bottom is always the current list._
 
-> **Where it stands (2026-12-29):** the game has 94 collectibles in 20 families (61 in 13 families at the launch, 33 more as seven weekly drops), all effects are rebuilt, and the Roblox page has six new pictures, an icon and a film. All 1,190 checks passed. Everything is published for you alone since the evening of 2026-12-29 (version 67), so your phone gets it too. The plan for the launch is written, down to the day and the button: [[Launch Plan]]. The game is not public and nothing is on sale. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. **Next: people.** The two tests with real players decide if it is fun, and nobody but you can find them.
+> **Where it stands (2026-12-30):** the first big update is built and tested: Paint Shop with Color Wheel and Themes, Wanted board, and a shop for Robux with 21 offers. The game has 94 collectibles in 20 families. All 1,267 checks passed. It is saved on this PC and on GitHub. **Your phone still gets the older version 67**, because the new one is not published yet, and the offers do not exist at Roblox yet, so they all say SOON!. The game is not public and nothing is on sale. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]]. **Next: people.** The two tests with real players decide if it is fun, and nobody but you can find them.
 
 ## 2026-12-29, night: Paint Shop, themes, Wanted board, and the shop for Robux
 The first update from the plan, moved forward because you wanted it now.
@@ -27,6 +27,7 @@ The first update from the plan, moved forward because you wanted it now.
 - [x] **What I left out on purpose:** countdowns, "only 2 left", sales that never end, and coins for Robux when you want to bid. The last one would be paying for luck. Why and where it comes from: [[Monetization Plan]], section 4
 - [x] **Read once more by somebody else:** an agent that had not written it went through all of the new code. No way to lose coins or things, but eight mistakes, all repaired. The worst one: whoever had taken off his first theme and then bought the second one would have lost it again at once
 - [x] **Played, on a small phone and on a computer.** I tried a theme and colors on, bought with made-up offers in a trial copy, handed a duck in at the Wanted board and won an auction. Repaired on the way: on a small phone SHOP and the gear reached into the thumb buttons, a message covered IT IS REAL!, and after a purchase only the shop window said how many Builder Coins are left (now the tools and the shop levels say it too)
+- [x] **All 1,267 checks passed,** in 64 test files
 
 ![[39 The candy shop.jpg]]
 ![[40 You need more coins.jpg]]
@@ -533,7 +534,9 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 - [ ] **Choose the second half of the name.** Two public games already use the first half: a pawn shop from November (23,000 visits, nobody plays it any more) and, since 2026-12-24, one with ducks and fakes (150 visits). Whoever types our name finds them too. My proposal: **Real or Fake? Auction Night** → [[Roblox Page]]
 - [ ] **Upload the icon, the six pictures and the film,** at least 3 days before the launch, because Roblox looks at every picture first. They are in `Art/Roblox Page`, what goes where: [[Roblox Page]]
 - [ ] **Decide if the GitHub page stays public.** Everybody can read the plans and scripts there, also how the fakes are made
-- [ ] **Say yes to the 8 passes and 8 products** of the Robux shop. Roblox never lets anybody delete them, so I don't create them without you
+- [ ] **Create the 11 passes and 10 products** of the Robux shop at Roblox and write their numbers into the game. You have allowed it in Studio (2026-12-30). Roblox never lets anybody delete them, they can only be switched off
+- [ ] **Bring the update into the private Roblox version and publish it,** still only for you
+- [ ] **Their 21 pictures** lie in `Art/Roblox Page/Offers`. Studio only lets me upload from folders you have allowed: allow this one (Assistant settings, MCP Permissions, Local file access), or upload them by hand in the Creator Hub
 - [ ] **Make the five badges** (free, 5 minutes). Pictures, names and texts are ready → [[Roblox Page]]. Give me their numbers, then they work
 - [ ] **Two switches in the Creator Hub,** on the launch day. *Analytics:* press Activate Analytics ([[Numbers to Watch]]). It needs a confirmed email and 2-step login. *Leaderboard:* create one with the store `Eyes_v1`. Then Roblox's own list of players shows everybody who of their friends has the best eyes, and we don't have to build anything
 - [ ] **Dates for the first weekly drops,** when you know the launch day
