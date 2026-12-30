@@ -8,7 +8,27 @@ Back to [[Game Plan]] · [[Map]] · [[Style Guide]] · [[Monetization Plan]]
 
 _Newest first. One entry per session. "Left to do" at the bottom is always the current list._
 
-> **Where it stands (2026-12-30, evening):** two big updates are finished. First the Paint Shop with Color Wheel and Themes, the Wanted board and a shop for Robux with 21 offers. Then saving between tests, daily jobs, a special guest, medals, crowns and goals for months. All 1,320 checks passed. They are saved on this PC, on GitHub and in the private game at Roblox. **Your phone gets them too: version 75 is published, only for you.** Nobody else can see the game. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]], for the time after it: [[Update Plan]]. **Next: people.** The two tests with real players decide what comes after that → [[Test Day]]
+> **Where it stands (2026-12-30, evening):** two big updates are finished. First the Paint Shop with Color Wheel and Themes, the Wanted board and a shop for Robux with 21 offers. Then saving between tests, daily jobs, a special guest, medals, crowns and goals for months. All 1,320 checks passed. They are saved on this PC, on GitHub and in the private game at Roblox. **Your phone gets them too: version 79 is published, only for you.** Nobody else can see the game. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]], for the time after it: [[Update Plan]]. **Next: people.** The two tests with real players decide what comes after that → [[Test Day]]
+
+## 2026-12-30, evening: the page at Roblox, badges, and a face for the pictures
+You said: put the bacon hair character into the thumbnails, upload the 21 pictures, make the badges, and do the Creator Hub, the templates and the questionnaire.
+
+**A character of our own: Dibs**
+- [x] **The bacon hair is not in the pictures.** That hair, the jacket and the shirt are designs of Roblox, not ours, and Roblox looks at every picture of a page. So the game has its own figure now: **Dibs**, with a purple wave of hair, a yellow hoodie with a magnifying glass and a pencil behind the ear
+- [x] **Icon and all six pictures are new,** with Dibs instead of the man. Same scenes, same collectibles → [[Roblox Page]]
+
+**Done at Roblox**
+- [x] **The name is decided: Real or Fake? Auction Night.** Name, text and genre (Simulation, Tycoon) are on the page. The genre is locked until 2027-01-29
+- [x] **The 21 pictures** of the Robux shop are uploaded, every offer has its own
+- [x] **The five badges exist and are in the game.** Roblox knows all five numbers, and the running game reads them without a mistake. No badge has been earned yet
+- [x] **Devices:** computer, phone, tablet. VR was still on, now it is off like console
+- [x] **Who meets whom:** *Occupancy* 6, *Friends* 20, so the first few players land in one market
+- [x] **Quick Words:** our five are in a group of their own, *Market*. Roblox is checking them
+- [x] **The five templates** that delete a player's data when they ask for it. The names are the same as in the code
+- [x] **Version 79 is published,** still only for you. 52 checks passed (badges, settings, offers)
+- [ ] **The questionnaire: 8 of 9 parts are filled in, nothing is sent.** Only the question about gambling is open: it is a statement in your name → [[Roblox Page]]
+- [x] **One old answer was wrong, found while filling it in.** "Random things for Robux" is **Yes**: Roblox also counts purchases that raise the *chance* of rare things. Builder Coins pay for shop levels, and a bigger shop brings rarer things
+- [x] **GitHub stays public.** Your decision
 
 ## 2026-12-30: saving between tests, reasons to come back, months of goals
 You said: progress is not saved between tests, nobody should leave the first auction, and people should come back every day for a long time.
@@ -554,19 +574,19 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 - [x] **Tests in Studio are saved.** The switch *Enable Studio Access to API Services* is on since 2026-12-30, you allowed it. Tried with Roblox's real store: play, stop, play again, and coins, shop level and lesson were still there. NEW GAME in the settings begins from the start. **Always open the game from Roblox** (Studio, File, Open from Roblox): the file on this PC never saves
 - [ ] **Ask 7 people aged 16+ if they want to test,** so that 5 come. This is the most important step of all. At least 4 of them should be online at the same time for Test 2. They need the Roblox app and a finished age check
 - [x] **Three settings:** server size 8, avatars on R15 only, the new chat. Done 2026-12-28
-- [ ] **Look at the game on your phone,** version 75 of 2026-12-30 is published, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], step 3
+- [ ] **Look at the game on your phone,** version 79 of 2026-12-30 is published, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], step 3
 - [ ] **Listen to the game for 15 minutes,** with and without headphones. I can measure loudness, but only you can hear if it sounds good
 - [ ] **Let the testers in** and do both tests. Then give me the two tables
 
 **Before the launch.** The whole list, with days and buttons: [[Launch Plan]]
-- [ ] **Choose the second half of the name.** Two public games already use the first half: a pawn shop from November (23,000 visits, nobody plays it any more) and, since 2026-12-24, one with ducks and fakes (150 visits). Whoever types our name finds them too. My proposal: **Real or Fake? Auction Night** → [[Roblox Page]]
+- [x] **The name: Real or Fake? Auction Night.** Your decision of 2026-12-30, it is on the page
 - [ ] **Upload the icon, the six pictures and the film,** at least 3 days before the launch, because Roblox looks at every picture first. They are in `Art/Roblox Page`, what goes where: [[Roblox Page]]
-- [ ] **Decide if the GitHub page stays public.** Everybody can read the plans and scripts there, also how the fakes are made
+- [x] **The GitHub page stays public.** Your decision of 2026-12-30. Everybody can read the plans and scripts there, also how the fakes are made
 - [x] **The 11 passes and 10 products** of the Robux shop exist at Roblox. Done 2026-12-30, after you had allowed it in Studio
 - [x] **Both updates are in the private Roblox version.** Done 2026-12-30
-- [x] **Published, still only for you.** Done 2026-12-30, version 75
-- [ ] **Their 21 pictures** at Roblox. They lie in `Art/Roblox Page/Offers`. Studio only lets me upload from folders you have allowed: allow this one (Assistant settings, MCP Permissions, Local file access), or upload them by hand in the Creator Hub
-- [ ] **Make the five badges** (free, 5 minutes). Pictures, names and texts are ready → [[Roblox Page]]. Give me their numbers, then they work
+- [x] **Published, still only for you.** Done 2026-12-30, version 79
+- [x] **Their 21 pictures** are at Roblox. Done 2026-12-30
+- [x] **The five badges** exist and are in the game. Done 2026-12-30
 - [ ] **Two switches in the Creator Hub,** on the launch day. *Analytics:* press Activate Analytics ([[Numbers to Watch]]). It needs a confirmed email and 2-step login. *Leaderboard:* create one with the store `Eyes_v1`. Then Roblox's own list of players shows everybody who of their friends has the best eyes, and we don't have to build anything
 - [ ] **Dates for the first weekly drops,** when you know the launch day
 
@@ -601,9 +621,10 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 **Launch to 16+**
 - [ ] The 7 points in the [[Monetization Plan]], section 9 (step 14)
 - [x] **Item names and shapes stay as they are.** Your decision of 2026-12-28. If a brand ever complains, reserve names are ready
-- [x] **Icon and six new pictures** for the page → [[Roblox Page]]. Ready since 2026-12-29. **You:** look at them and upload them
-- [ ] **You:** all switches, five templates that delete a player's data when they ask for it, genre and second half of the name → [[Launch Plan]], part 1
-- [ ] **You:** Roblox's content questionnaire, and the final yes to go public. On the launch day it is only one question. The long form for younger players comes later, and there the question about gambling needs the exact words of Roblox. The answers are ready in [[Roblox Page]]
+- [x] **Icon and six new pictures** for the page → [[Roblox Page]]. New with Dibs since 2026-12-30. **You:** look at them and say if I shall upload them
+- [x] **All switches, the five templates, genre and name.** Done 2026-12-30 → [[Launch Plan]], part 1
+- [ ] **You:** one answer for Roblox's content questionnaire: is there gambling or a gambling theme in the game? All other parts are filled in, nothing is sent yet → [[Roblox Page]]
+- [ ] **You:** the final yes to go public
 
 ## After launch
 - [ ] **Look at the numbers** after the first week → [[Numbers to Watch]]. The game counts them already

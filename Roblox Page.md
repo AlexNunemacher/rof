@@ -2,24 +2,24 @@
 tags: [marketing, launch]
 game: "Real or Fake"
 date: 2026-12-25
-status: draft, nothing uploaded
+status: name, text, genre, badges and shop pictures are at Roblox. Icon, thumbnails and film are not uploaded yet
 ---
 # Real or Fake: Roblox Page
 Back to [[Game Plan]] · [[Monetization Plan]] · The days around the launch: [[Launch Plan]] · Rules for pictures → [[Marketing - Thumbnail and Icon]]
 
-_Everything a visitor sees before pressing Play. Ready to paste on the day the game goes public._
+_Everything a visitor sees before pressing Play. Name, text and genre are on the page since 2026-12-30. The game is still private._
 
 ## Name
 **Real or Fake? Auction Night**
 
-The second half is needed now. Two public games already use the first half (looked up on 2026-12-26):
+Decided by you, on the page since 2026-12-30. The second half was needed: Two public games already use the first half (looked up on 2026-12-26):
 - *[💎] Real or Fake?*, since 2026-11-10: a pawn shop where you inspect things and call them real or fake. 23,000 visits, nobody playing any more
 - *Real Or Fake?*, since 2026-12-24: also ducks and fakes, 8 players per server, 150 visits
 
-Whoever types only the first half finds them too. Roblox also recommends a game less when name, pictures and files look like those of an older one ([its page](https://create.roblox.com/docs/en-us/discovery)). Ours are all our own, so a name of our own is enough. **You decide.** Another second half is fine too, as long as it is easy to say and to type.
+Whoever types only the first half finds them too. Roblox also recommends a game less when name, pictures and files look like those of an older one ([its page](https://create.roblox.com/docs/en-us/discovery)). Ours are all our own, so a name of our own is enough.
 
 ## Genre
-**Simulation**, subgenre **Tycoon** (a game about running a business). Creator Hub, **Publish Settings**, **Game Details**. Choose both in the same save: after that they are locked for 30 days.
+**Simulation**, subgenre **Tycoon** (a game about running a business). Creator Hub, **Publish Settings**, **Game Details**. Done 2026-12-30, now locked until 2027-01-29.
 
 ## Text for the page
 ```text
@@ -37,16 +37,16 @@ Good eyes win here. The coins you bid with are earned, never sold. Robux never t
 
 For parents: this is a guessing game about looking closely. Everybody knows that some things are fake, and nobody can lose anything real.
 ```
-About 980 characters. If the page says it is too long, take out the line about the crowns first.
+988 of 1,000 characters, as Roblox counts them. If the page says it is too long, take out the line about the crowns first.
 
 ## Pictures
-New since 2026-12-29, all modeled and rendered in Blender with the real collectibles of the game. They lie in `Art/Roblox Page`, 1920 x 1080, ready to upload. The first ones, with words on them, are in the folder `First pictures`.
+New since 2026-12-30, all modeled and rendered in Blender with the real collectibles of the game. The player in them is **Dibs**, a figure of our own: purple wave of hair, yellow hoodie with a magnifying glass, a pencil behind the ear. The classic bacon hair stays out, because that hair and its clothes are designs of Roblox. They lie in `Art/Roblox Page`, 1920 x 1080, ready to upload. The first ones, with words on them, are in the folder `First pictures`.
 
 | | What it shows | What it says without words |
 |---|---|---|
-| **Icon** | the player grins and holds the big FAKE stamp towards you | stamp fakes |
+| **Icon** | Dibs grins and holds the big FAKE stamp towards you | stamp fakes |
 | **1. Stamp it** | through your own eyes: King Toot's Mask has just got the stamp | you decide |
-| **2. Caught** | the vase is a fake, the seller sweats, the player grins | catch the one who tricks you |
+| **2. Caught** | the vase is a fake, the seller sweats, Dibs grins | catch the one who tricks you |
 | **3. Here it comes** | the big stamp comes at you | the same as the icon, but wide |
 | **4. Trick them** | auction at night, from behind: only we see the FAKE sticker, the whole crowd bids | trick others yourself |
 | **5. Spot it** | two ducks, the magnifier shows a crooked eye | look closely |
@@ -92,7 +92,7 @@ A badge stands on the player's own Roblox profile, where friends can see it. It 
 | **The Gallery** | Own a Gallery (shop level 6). | after about two weeks |
 
 - The pictures are ready: `Art/Roblox Page/Badges`
-- **Only you can make them** (5 minutes, 5 a day are free): Creator Hub, hover over the game, **⋯**, **Create Badge**. Then **Copy Asset ID** of each one and tell Claude the five numbers. They belong into `Config.BADGES`. Until then nothing happens
+- **All five exist since 2026-12-30,** and their numbers are in `Config.BADGES`. Five a day are free, each further one costs 100 Robux
 - Whoever has earned one before it existed gets it on the next visit
 - Roblox shows how many players have each badge. So you also see where people stop playing
 
@@ -101,18 +101,21 @@ _Creator Hub, the game, **Publish settings**, **Content ratings**. Checked again
 
 **On launch day it is one question.** Is there age-restricted content? **No.** Then everybody from 16 on can play.
 
-**Later, for players from 9 on, the whole form.** One of Roblox's pages says that its own reviewers fill it in and you only check it, another one still asks you. So here are the answers for both cases:
+**Where it stands (2026-12-30):** the whole form is filled in except the question about gambling. Nothing is sent. The answers can be changed and sent again at any time.
+
+**For players from 9 on, the whole form.** One of Roblox's pages says that its own reviewers fill it in and you only check it, another one still asks you. So here are the answers for both cases:
 
 | It asks about | Answer | Because |
 |---|---|---|
 | Kind of app | Game | |
 | Violence, blood, scary things, love, bad language, alcohol, crude humor | No | tomatoes only fly at a fake item, never at a person |
-| Gambling themes | 🛑 **Take the words of Roblox's answer** | The auction is allowed, Roblox told the owner so (2026-12-28). Whether it counts as a gambling *theme* is a question of its own: [[Monetization Plan]], section 6. A yes makes the game 13+ |
+| Gambling, simulated gambling or gambling themes | 🛑 **Your answer** | Roblox calls it gambling to trade money, Robux or valuable things of the game *for a game of chance*. A theme is a casino, chips, slot machines, also as decoration. **For No:** we have none of that, bids are earned coins, and everybody can test an item first. **For Yes:** a bidder can lose coins on a fake. A yes makes the game 13+, and Roblox forbids gambling that can be played. If the answer you got from Roblox on 2026-12-28 says something about it, take those words |
 | Things for Robux | Yes, as soon as something is on sale | 11 passes, 10 products |
-| Random things for Robux | No | every offer says exactly what you get |
+| Random things for Robux, *or something that raises their chance* | **Yes** (until 2026-12-30 this table said No) | every offer says exactly what you get. But Builder Coins pay for shop levels, and a bigger shop brings rarer things. The game already hides them from players whom Roblox does not allow paid random items. Some countries may give the game a higher age for a yes. If you don't want that: Builder Coins only for tools and paint, then it is No |
+| Trading for bought coins (auction house) | No | bids take only earned coins, bought ones never |
 | Can players talk to each other? | Yes | Roblox's own chat |
 | Block, report, moderated chat | Yes, all three | Roblox has them built in |
-| Only with invited friends? | No | private servers are switched off |
+| Can chat be limited to friends? | Yes | Roblox's own help says so: it has the switch itself |
 | Real crimes or tricks for them | No | our fakes are toys with silly mistakes |
 | Real place of a player, forbidden symbols, terror | No | |
 | Hangout, hot topics in the news | No | |
@@ -123,9 +126,9 @@ _Creator Hub, the game, **Publish settings**, **Content ratings**. Checked again
 - What else younger players need (100 good plays, the fee) stands in [[Release Checklist]]
 
 ## Before the page goes live
-- [x] Six pictures and the icon: `Art/Roblox Page`, in the order of their numbers. New since 2026-12-29
-- [ ] **You:** choose the second half of the name, and say yes or no to the pictures
-- [ ] **You:** make the five badges (see *Badges*), then give Claude their numbers
+- [x] Six pictures and the icon: `Art/Roblox Page`, in the order of their numbers. New with Dibs since 2026-12-30
+- [ ] **You:** say yes or no to the pictures. Then they can be uploaded
+- [x] Name, text and genre are on the page. The five badges exist
 - [x] The auction is allowed: Roblox told the owner so (2026-12-28)
-- [ ] **You:** content questionnaire (answers above). Server size 8, R15 and the new chat are done
-- [ ] **You:** all other switches, day by day → [[Launch Plan]]
+- [ ] **You:** the one open answer of the content questionnaire (gambling, see above)
+- [x] Server size 8, R15, the new chat and all other switches of the week before → [[Launch Plan]]

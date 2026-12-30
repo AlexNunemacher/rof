@@ -285,11 +285,11 @@ Config.CROWNS = { -- the Grand Reopening: from the biggest shop back to the stal
 	paints = { [1] = "ruby", [3] = "emerald", [5] = "diamond" },
 }
 Config.BADGES = { -- the badges of Roblox stand on his profile. asset = its number at Roblox, 0 = not made yet, then nothing happens. goal = so much of it (Server/Badges counts it out of his saved game). A new one needs a line there
-	{ id = "open", asset = 0, goal = 1, icon = "shop", name = "My Own Shop", text = "Open your own shop." },
-	{ id = "caught", asset = 0, goal = 10, icon = "stamp", name = "Sharp Eyes", text = "Catch 10 fakes." },
-	{ id = "fooled", asset = 0, goal = 1, icon = "happy", name = "Fooled You!", text = "Somebody at the auction believes your fake." },
-	{ id = "card", asset = 0, goal = 1, icon = "eye", name = "Golden Eye", text = "Fill a stamp card at the Fake of the Day." },
-	{ id = "shop", asset = 0, goal = 6, icon = "crown", name = "The Gallery", text = "Own a Gallery (shop level 6)." },
+	{ id = "open", asset = 71348960084874, goal = 1, icon = "shop", name = "My Own Shop", text = "Open your own shop." },
+	{ id = "caught", asset = 1345841475452712, goal = 10, icon = "stamp", name = "Sharp Eyes", text = "Catch 10 fakes." },
+	{ id = "fooled", asset = 2137974756924762, goal = 1, icon = "happy", name = "Fooled You!", text = "Somebody at the auction believes your fake." },
+	{ id = "card", asset = 348817006330266, goal = 1, icon = "eye", name = "Golden Eye", text = "Fill a stamp card at the Fake of the Day." },
+	{ id = "shop", asset = 3958035966059739, goal = 6, icon = "crown", name = "The Gallery", text = "Own a Gallery (shop level 6)." },
 }
 Config.VFX = { -- the effects (Client/Vfx, VfxList)
 	most = 420, phone = 170, -- so many particles at once. Above that every new effect gets fewer of them

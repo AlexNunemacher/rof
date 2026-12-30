@@ -192,14 +192,14 @@ The first visit and coming back have their own page: [[Numbers to Watch]].
 - [x] Calm wording. No countdowns, no fake discounts (2026-12-25)
 - [x] Nobody pays twice for the same thing without getting something for it: whoever has a pass from a pack and buys it again on Roblox's own page gets a show to host (2026-12-29)
 - [x] **The offers exist at Roblox** (created 2026-12-30, with the owner's yes): 11 passes (2x Coins, Big Back Room, Speed Shoes, Color Wheel, Candy Theme, Space Theme, Rainbow Trail, Star Shower, Thunder Slam, Fireworks, Gold Card) and 10 products (Starter Pack, Shop Boss Pack, Collector Bundle, four packs of Builder Coins, Grand Opening Kit, Market Party, Host a Show). They can never be deleted, only taken off sale. Their numbers stand in `Config.OFFERS`, 0 there would mean SOON!. At Roblox the coin packs are called "2,000 Builder Coins" and so on
-- [ ] **Their pictures at Roblox:** all 21 are ready in `Art/Roblox Page/Offers`, there they still have a grey standard picture. In the game everything has its own icon already. Either the owner allows that folder in Studio (Assistant settings, MCP Permissions, Local file access), or uploads them by hand in the Creator Hub
+- [x] **Their pictures at Roblox:** all 21 are uploaded (2026-12-30) in the Creator Hub
 - [ ] **You, if you like: cheaper prices in poorer countries** (*Managed Pricing*, Creator Hub, Monetization). Roblox wants the owner to accept it there first, so all offers were created without it. The game always shows the price Roblox really takes, so nothing has to be changed for it
 - [ ] **You:** switch on the free trial of the Gold Card (Creator Hub, page of the pass). The game can handle it already. Only its card does not mention the trial yet
 - [ ] The 10 products stay **unlisted** in the Creator Hub, so only our own window sells them. Roblox's own shop would sell the Kit or a pack a second time (if that ever happens, it brings a show to host instead)
 - [ ] **You:** keep private servers switched off (Creator Hub) until private markets are built (section 5)
 - [ ] One test purchase of a pass and of a product in the private game (in Studio they cost nothing)
 - [ ] Nothing people paid for gets weaker later without telling them
-- [ ] Content questionnaire answered truthfully. A 16+ launch only asks one question. The full form comes before younger players or rewarded video
+- [ ] Content questionnaire answered truthfully. All of it is filled in since 2026-12-30, only the question about gambling waits for the owner. *Random things for Robux* is a **Yes**, because Builder Coins buy shop levels and these raise the chance of rare things → [[Roblox Page]]
 
 ---
 

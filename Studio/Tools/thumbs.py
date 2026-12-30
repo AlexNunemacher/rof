@@ -33,7 +33,7 @@ def lerp(a, b, t): return a + (b - a) * t
 def smooth(t): t = max(0, min(1, t)); return t * t * (3 - 2 * t)
 def mixc(a, b, t): return tuple(lerp(p, q, t) for p, q in zip(a, b))
 
-SKIN, HAIR = (243, 199, 160), ((98, 62, 38), (132, 86, 52), (74, 45, 28))
+SKIN = (240, 190, 150)
 RED, WOOD, GOLD, NAVY, CREAM = (214, 30, 34), (196, 128, 66), (238, 176, 58), (30, 44, 96), (246, 238, 220)
 
 
@@ -292,43 +292,42 @@ def limb(root, joint, target, hint, material, thick=0.94, long=2.0, cuff=None, c
     z = (way[-1] - way[-2]).normalized(); x = z.cross(Vector((0, 0, 1)) if abs(z.z) < 0.95 else Vector((0, 1, 0))).normalized(); y = z.cross(x)
     M = Matrix((x, y, z)).transposed().to_4x4(); M.translation = way[-1]
     return root @ M
-def bacon_hair(at):
-    """brown strips like bacon, a parting in front. The head has radius 0.62 and is 1.2 high, its foot is at 0"""
-    ms = [mat(c, 0.42, coat=0.15) for c in HAIR]
-    lathe([(0.60, 1.02), (0.675, 1.06), (0.685, 1.12), (0.65, 1.2), (0.56, 1.29), (0.36, 1.36), (0, 1.385)], at, ms[2], 48)
-    Rr = 0.70
-    def strand(a0, a1, z0, z1, w, m, wave=0.035, out=0.1, top=0.32, n=26, phase=0.0, thick=0.15):
-        """from the crown over the edge and down the side: a = the angle around the head in degrees (0 = front), z1 = where it ends"""
-        path, ups = [], []
-        for i in range(n + 1):
-            t = i / n; a = radians(lerp(a0, a1, smooth(t * 1.15)))
-            if t < top: q = t / top; rr = lerp(0.10, Rr, sin(q * pi / 2)); z = lerp(1.37, z0, 1 - cos(q * pi / 2))
-            else: q = (t - top) / (1 - top); rr = Rr + out * q * q + wave * sin(q * 9 + phase) * 0.6; z = lerp(z0, z1, q)
-            path.append(Vector((sin(a) * rr, -cos(a) * rr, z))); k = smooth((t - top * 0.4) / (top * 0.9)); ups.append(Vector((sin(a) * k, -cos(a) * k, 1.001 - k)).normalized())
-        sweep(path, lambda t: (w * (1 - 0.72 * smooth((t - 0.72) / 0.28)), thick * (1 - 0.5 * smooth((t - 0.8) / 0.2))), at, m, up=lambda t: ups[min(int(t * n + 0.5), n)], r=0.75)
-    for k, a in enumerate(range(64, 300, 21)): strand(a, a + 4 * (-1) ** k, 1.12, (0.18, 0.34, 0.1, 0.28)[k % 4], 0.31, ms[k % 2], phase=k * 1.7, out=0.09)
-    # the fringe: out of the parting to both sides
-    for s in (-1, 1):
-        strand(4 * s, 74 * s, 1.16, 0.62, 0.27, ms[0], out=0.13, phase=1, thick=0.17)
-        strand(6 * s, 54 * s, 1.21, 0.86, 0.25, ms[1], out=0.12, phase=2.4, thick=0.2)
-        strand(8 * s, 31 * s, 1.25, 1.03, 0.22, ms[0], out=0.12, phase=0.4, thick=0.24)
-    strand(-10, 9, 1.27, 1.08, 0.17, ms[1], out=0.12, thick=0.27, phase=2)
-def bacon(at, hands=((-1.6, -0.6, 2.2), (1.6, -0.6, 2.2)), hints=((-0.6, 0.6, -1), (0.6, 0.6, -1)), feet=((-0.5, 0, 0), (0.5, 0, 0)), lean=0, turn=0, head=(0, 0, 0), big=1.18, face=None, shirt=(255, 138, 34), apron=NAVY, pants=(58, 70, 108), hat=False, reach=(2.0, 2.0)):
-    """the player. hands, feet = where they are, in studs from the feet: first the one at the left of the picture. -> matrices of the two hands"""
-    skin, cloth, legs = mat(SKIN, 0.42, soft=0.12), mat(shirt, 0.7), mat(pants, 0.65)
+HOODIE, HAIR = (255, 196, 28), (122, 48, 214)
+def wave(at):
+    """the hair of Dibs: short at the back, and a thick wave in front that flips up"""
+    m, tip = mat(HAIR, 0.42, studs=0.45, deep=0.035, coat=0.3), mat((150, 78, 236), 0.4, coat=0.35)
+    lathe([(0, 1.07), (0.655, 1.07), (0.67, 1.11), (0.65, 1.2), (0.56, 1.29), (0.4, 1.33), (0, 1.34)], at, m, 48)
+    arc = [Vector((0.655 * cos(a), 0.655 * sin(a), 0.8)) for a in (radians(-8 + 196 * i / 40) for i in range(41))]
+    sweep(arc, lambda t: (0.62, 0.13), at, m, up=lambda t: Vector((cos(radians(-8 + 196 * t)), sin(radians(-8 + 196 * t)), 0)), r=0.6, end=0.06)
+    for i, (x, high, on) in enumerate(((-0.42, 0.62, 0.1), (-0.14, 0.82, 0.14), (0.15, 0.92, 0.18), (0.43, 0.7, 0.18))):
+        z = lambda q: 1.14 + q * high
+        way = curve([(x, 0.5, 1.1), (x, 0.1, 1.36), (x, -0.36, 1.3), (x + on * 0.3, -0.68, z(0.3)), (x + on * 0.8, -0.8, z(0.58)), (x + on * 1.4, -0.66, z(0.82)), (x + on * 1.9, -0.42, z(0.86))], 40)
+        sweep(way, lambda t: (0.44 - 0.14 * smooth((t - 0.55) / 0.45), 0.42 - 0.16 * smooth((t - 0.55) / 0.45)), at, m if i % 2 else tip, up=lambda t: Vector((0, 0.9 * t, 1 - 0.9 * t)), r=0.8, end=0.13)
+def lens(at, k=1.0):
+    """the print on the hoodie: a magnifying glass"""
+    ink, light = mat((40, 30, 84), 0.6, name="print"), mat((214, 244, 255), 0.5, name="print light")
+    q = at @ R(0, 45, 0); decal([(x * k, z * k) for x, z in ((-0.055, -0.5), (0.055, -0.5), (0.055, -0.2), (-0.055, -0.2))], q, ink, None, 0.004)
+    decal(oval(0, 0.02 * k, 0.25 * k, 0.25 * k), at, ink, None, 0.006); decal(oval(0, 0.02 * k, 0.175 * k, 0.175 * k), at, light, None, 0.01); decal(oval(-0.06 * k, 0.08 * k, 0.035 * k, 0.06 * k, 35), at, mat((255, 255, 255), 0.4), None, 0.014)
+def pencil(at):
+    """behind the ear"""
+    lathe([(0, 0), (0.045, 0.12), (0.045, 0.62), (0.05, 0.62), (0.05, 0.7), (0.045, 0.7), (0.045, 0.78), (0, 0.79)], at, mat((255, 120, 40), 0.4), 12); lathe([(0, -0.004), (0.046, 0.121), (0, 0.13)], at, mat((250, 214, 160), 0.6), 12); ball(0.02, at @ T(0, 0, 0.02), mat((30, 26, 40), 0.5), 2)
+def dibs(at, hands=((-1.6, -0.6, 2.2), (1.6, -0.6, 2.2)), hints=((-0.6, 0.6, -1), (0.6, 0.6, -1)), feet=((-0.5, 0, 0), (0.5, 0, 0)), lean=0, turn=0, head=(0, 0, 0), big=1.18, face=None, reach=(2.0, 2.0)):
+    """the player in all pictures is Dibs, our own figure: purple wave, yellow hoodie with a magnifying glass, a pencil behind the ear. hands, feet = where they are, in studs from the feet: first the one at the left of the picture. -> matrices of the two hands"""
+    skin, yellow, deep, blue = mat(SKIN, 0.42, soft=0.12), mat(HOODIE, 0.6, studs=0.5, deep=0.045), mat((232, 158, 10), 0.6), mat((48, 66, 150), 0.7, studs=0.5, deep=0.03)
     hip = at @ T(0, 0, 2) @ R(lean, 0, turn)
-    box(2, 1, 2, hip @ T(0, 0, 1), cloth, 0.14)
-    if apron:
-        a = mat(apron, 0.6, studs=0.5, deep=0.05); g = mat(GOLD, 0.35, metal=0.4)
-        box(1.5, 0.12, 1.5, hip @ T(0, -0.55, 0.72), a, 0.06); box(2.06, 1.1, 0.34, hip @ T(0, 0, 0.3), a, 0.06)
-        for s in (-1, 1): box(0.24, 1.12, 0.12, hip @ T(s * 0.55, 0, 1.99), a, 0.05); box(0.24, 0.1, 0.62, hip @ T(s * 0.55, -0.54, 1.7), a, 0.05)
-        box(0.62, 0.06, 0.34, hip @ T(0, -0.63, 0.98), g, 0.05)
+    box(2.02, 1.02, 1.9, hip @ T(0, 0, 1.06), yellow, 0.16); box(2.04, 1.05, 0.22, hip @ T(0, 0, 0.12), deep, 0.07); box(1.12, 0.14, 0.5, hip @ T(0, -0.5, 0.42), deep, 0.06)
+    ring = [Vector((0.62 * cos(a), 0.5 * sin(a) + 0.02, 1.98 + 0.1 * sin(a))) for a in (2 * pi * i / 40 for i in range(41))]
+    sweep(ring, lambda t: (0.3, 0.26), hip, deep, r=0.9); box(1.3, 0.5, 0.62, hip @ T(0, 0.6, 1.72) @ R(-14, 0, 0), yellow, 0.22)
+    for s in (-1, 1): sweep(curve([(s * 0.2, -0.56, 1.9), (s * 0.23, -0.6, 1.72), (s * 0.22, -0.57, 1.5)], 12), lambda t: (0.06, 0.06), hip, mat((255, 252, 240), 0.6), up=(0, 1, 0), r=1, end=0.03)
+    lens(hip @ T(0, -0.52, 1.12), 0.95)
     out = []
-    for s, h, hint, far in zip((-1, 1), hands, hints, reach): out.append(limb(at, at.inverted() @ (hip @ T(s * 1.46, 0, 1.55)).translation, h, hint, skin, cuff=cloth, long=far))
-    for s, f in zip((-1, 1), feet): limb(at, at.inverted() @ (hip @ T(s * 0.5, 0, -0.05)).translation, f, (0, -1, 0), legs, thick=0.97, long=2.02)
-    H = hip @ T(0, 0, 1.98) @ R(*head) @ S(big)
+    for s, h, hint, far in zip((-1, 1), hands, hints, reach): out.append(limb(at, at.inverted() @ (hip @ T(s * 1.48, 0, 1.55)).translation, h, hint, skin, cuff=yellow, cuffed=0.62, long=far))
+    for s, f in zip((-1, 1), feet):
+        limb(at, at.inverted() @ (hip @ T(s * 0.5, 0, -0.05)).translation, f, (0, -1, 0), blue, thick=0.97, long=2.02)
+        box(1.0, 1.1, 0.34, at @ T(*f) @ T(0, -0.04, 0.17), mat((250, 250, 250), 0.45), 0.1); box(1.03, 1.13, 0.12, at @ T(*f) @ T(0, -0.04, 0.06), mat((255, 110, 60), 0.5), 0.04)
+    H = hip @ T(0, 0, 2.0) @ R(*head) @ S(big)
     lathe(rounded(0.62, 1.2, 0.26), H, skin, 64)
-    bacon_hair(H)
+    wave(H); pencil(H @ T(-0.69, -0.42, 0.72) @ R(-68, 0, 6))
     if face: face(H, 0.62)
     return out
 ANIMALS = { # head, belly, inside of the ears, ears
@@ -430,7 +429,7 @@ def sticker(at, image, wide, high, bend=0, glow=0.0):
     t.image = bpy.data.images.load(image, check_existing=True); nt.links.new(t.outputs["Color"], b.inputs["Base Color"]); nt.links.new(t.outputs["Alpha"], b.inputs["Alpha"]); b.inputs["Roughness"].default_value = 0.6
     if glow: nt.links.new(t.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = glow
     o = put(me, at, M); m = o.modifiers.new("t", "SOLIDIFY"); m.thickness = 0.02; return o
-def hand(points, thick, sleeve=(255, 138, 34), part=0.46):
+def hand(points, thick, sleeve=HOODIE, part=0.46):
     """your own arm in the picture: from outside to the hand"""
     w = curve(points, 34); sweep(w, lambda t: (thick, thick), T(), mat(SKIN, 0.42, soft=0.12), r=0.3, end=0.2 * thick)
     sweep(w[:int(35 * part)], lambda t: (thick * 1.13, thick * 1.13), T(), mat(sleeve, 0.65, studs=0.5), r=0.3, end=0.08)

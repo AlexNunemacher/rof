@@ -16,12 +16,14 @@ _From the two tests to the first 100 real players. Looked up on 2026-12-26 and c
 ## 1. The week before (2 hours, only you)
 All of it in the Creator Hub, on the page of the game. Nothing here makes the game public.
 
+> ✅ **Done on 2026-12-30:** everything in this table except the icon, the six pictures and the film. Of the security switches, web requests are off (checked); the two others still need one look. Roblox is still checking the Quick Words. The devices were hard to find: they are under **Advanced settings**
+
 | What | Where | What to choose |
 |---|---|---|
 | **Name** | Publish Settings, Game Details | **Real or Fake? Auction Night.** Two public games already use the first half → [[Roblox Page]] |
-| **Genre** | the same page, in the same save | *Simulation*, subgenre *Tycoon*. Locked for 30 days afterwards |
+| **Genre** | the same page, in the same save | *Simulation*, subgenre *Tycoon*. Locked until 2027-01-29 |
 | **Text, icon, six pictures** | [[Roblox Page]] | At least 3 days before: Roblox looks at every picture first. Without a picture of its own a game gets no place on the front page (Home). Leave several switched on: if one is refused later, the next takes its place |
-| **Devices** | Publish Settings | Computer, phone, tablet. Console and VR stay off until somebody has played it with a controller |
+| **Devices** | Advanced settings | Computer, phone, tablet. Console and VR stay off until somebody has played it with a controller |
 | **Security** | Studio: File, Experience Settings, Security | Everything off: web requests, sales and teleports of other people's games. The game needs none of them |
 | **Who meets whom** | Configurations, Custom matchmaking | *Occupancy* from 2 to 6, *Friends* from 15 to 20. Then the first few players land in one market, not in three empty ones |
 | **Deleting a player's data** | Configurations, Data stores manager, tab RTBF Deletion, Create Template | The five below |

@@ -22,6 +22,7 @@ def rubber_duck(at, k=1.0, wrong=True):
         ball(1, E @ T(px, pz, 0.1) @ Matrix.Diagonal((r * 0.5, r * 0.54, 0.13, 1)), black, 4); ball(0.07, E @ T(px - 0.08, pz + 0.12, 0.22), shine, 3)
 
 
+BROW = (78, 30, 150)
 PRINT = lambda: os.path.join(WORK, "print_solid.png")
 WOODEN = lambda: mat((214, 142, 76), 0.5, studs=0.7, coat=0.2)
 def scared(look, k=1.0): return lambda H, w: (eyes(H, w, 0.5, 1.4, 0.38, 0.43, look=look, pupil=0.36, rim=0.05), brows(H, w, 0.5, 1.98, 0.32, (-22, -22), (0, 0), 0.13, (110, 60, 20)), mouth("shock", H, w, 0.34, 1.75 * k))
@@ -56,9 +57,9 @@ def caught(o):
     what = o.get("item", "Ming Dragon Vase"); objs, size = item(what, T(0.75, -0.25, 2.6), high=float(o.get("high", 4.1)))
     print_on(objs, PRINT(), T(0.75, -2.4, float(o.get("print", 4.3))) @ R(90, 0, 0) @ R(0, 0, 8), 2.75, 1.17, 3.2)
     P = T(-0.85, -0.6, 5.35) @ R(0, -16, 0) @ R(14, 0, 0); g = stamp(P, 2.2, 1.4, 0.72).translation
-    def glad(H, w): eyes(H, w, look=(0.6, -0.1), lid=(0.14, 0.14)); brows(H, w, tilt=(18, 18), up=(-0.02, 0.05)); mouth("grin", H, w, 0.37, 1.15)
+    def glad(H, w): eyes(H, w, z=0.66, look=(0.6, 0)); brows(H, w, tilt=(20, 20), up=(-0.03, 0.0), color=BROW); mouth("grin", H, w, 0.35, 1.18)
     B = T(-3.3, 0.7, 0.35); q = B.inverted() @ g
-    bacon(B, hands=((-1.8, 0.6, 0.4), (q.x + 0.1, q.y - 0.12, q.z + 0.12)), hints=((-1, 0.6, 0), (0.8, 0.3, -0.6)), reach=(2.0, 2.75), turn=18, lean=3, head=(3, -5, -4), big=1.5, face=glad)
+    dibs(B, hands=((-1.8, 0.6, 0.4), (q.x + 0.1, q.y - 0.12, q.z + 0.12)), hints=((-1, 0.6, 0), (0.8, 0.3, -0.6)), reach=(2.0, 2.75), turn=18, lean=3, head=(3, -5, -4), big=1.5, face=glad)
     animal(o.get("who", "panda"), T(3.55, 1.3, 0), hands=((-1.5, -1.1, 4.75), (1.55, -1.1, 4.8)), hints=((-1, 0, -0.5), (1, 0, -0.5)), turn=-14, lean=-6, head=(-2, 6, 2), big=1.1, face=scared((-0.75, -0.45)), shirt=(48, 176, 110))
     sweat(((2.05, -0.2, 6.75, 0.17, -30), (5.05, -0.2, 6.85, 0.19, 30), (5.3, -0.2, 6.0, 0.13, 45), (1.75, -0.2, 6.05, 0.12, -45)))
     for n, (x, z, k) in enumerate(((-0.85, 3.25, 0.2), (-1.15, 4.35, 0.15), (2.15, 6.75, 0.17), (-0.1, 6.55, 0.15), (1.95, 2.75, 0.2), (-0.35, 2.8, 0.15), (1.55, 7.2, 0.13))): bricks(T(x, -1.8, z), 1, (((232, 30, 40), CREAM, GOLD)[n % 3],), 0.02, (k, k + 0.01))
@@ -67,7 +68,7 @@ def caught(o):
 @scene
 def trick(o):
     """TRICK THEM: from behind the stage. Only we see what the others don't"""
-    F = 52; cam = camera((0.1, -10.4, 5.4), (0.1, 3, 5.0), F, (0, -0.5, 4.6), 0.6)
+    F = 52; cam = camera((0.1, -11.0, 5.6), (0.1, 3, 5.4), F, (0, -0.5, 4.6), 0.6)
     sky((24, 30, 92), (70, 52, 150), 0.7); sun((-0.4, -0.9, -0.9), 1.1, (255, 226, 180), 6); lamp((-5, -7, 9), (-1, 0, 4), 700, 4, (255, 236, 214)); lamp((6, -6, 7), (2, 0, 4), 420, 4, (255, 236, 220))
     lamp((0, 3, 13), (0, 7, 3), 1800, 5, (255, 214, 150)); lamp((-9, 14, 10), (0, 7, 4), 900, 4, (120, 150, 255)); lamp((9, 14, 10), (0, 7, 4), 900, 4, (255, 120, 200))
     box(40, 9, 1, T(0, -1.5, 0.5), mat((112, 62, 206), 0.5, studs=1), 0.1); box(40, 60, 1, T(0, 32, -0.5), mat((52, 60, 140), 0.6, studs=1), 0)
@@ -75,8 +76,8 @@ def trick(o):
     halo(T(1.0, 16, 7.5), 14, (110, 84, 255), 0.75); lamp((3, -5, 8), (2, 0, 5), 260, 2, (255, 226, 170))
     objs, size = item(o.get("item", "Faberjay Egg"), T(1.95, -0.4, 2.77) @ R(0, 0, float(o.get("turn", 180))), high=float(o.get("high", 4.0)), gold=True)
     sticker(T(1.95, -1.9, 4.75) @ R(-3, 8, 0), PRINT(), 2.35, 1.003, 1.7)
-    def sly(H, w): eyes(H, w, look=(0.0, 0.05), lid=(0.34, 0.2)); brows(H, w, tilt=(16, -8), up=(-0.05, 0.1)); mouth("smirk", H, w, 0.32, 1.1)
-    bacon(T(-1.75, -0.3, 1), hands=((-1.6, 0.9, 0.4), (2.2, -0.35, 3.3)), hints=((-1, 0.3, 0), (0.4, 0.6, -1)), turn=40, head=(2, 5, -34), big=1.45, face=sly)
+    def sly(H, w): eyes(H, w, z=0.66, look=(0.5, 0), lid=(0.3, 0.12)); brows(H, w, tilt=(16, -10), up=(-0.08, 0.02), color=BROW); mouth("smirk", H, w, 0.32, 1.15)
+    dibs(T(-1.75, -0.3, 1), hands=((-1.6, 0.9, 0.4), (2.2, -0.35, 3.3)), hints=((-1, 0.3, 0), (0.4, 0.6, -1)), turn=40, head=(2, 5, -34), big=1.45, face=sly)
     for i, (x, y, k, c, h) in enumerate(((-6.6, 6.4, "bear", (240, 80, 70), 0), (0.1, 7.0, "cat", (60, 150, 230), 0.2), (6.7, 6.4, "dog", (70, 190, 110), 0), (3.4, 9.8, "panda", (250, 190, 50), 2.6), (-3.2, 9.8, "fox", (240, 130, 200), 2.6), (9.8, 9.8, "bear", (90, 200, 220), 2.6))):
         s = -1 if x < 0 else 1
         hs = animal(k, T(x, y, 0.1 + h), hands=((-1.7, -0.5, 5.9), (1.7, -0.5, 2.6)) if i % 2 == 0 else ((-1.6, -0.5, 2.6), (1.8, -0.5, 5.9)), hints=((-1, 0, 0), (1, 0, 0)), face=happy((-0.35 * s, -0.1)), head=(0, 4 * s, -6 * s), shirt=c)
@@ -124,15 +125,15 @@ def flip(o):
 def slam(o):
     """STAMP, the other idea: the stamp comes straight at you"""
     icon = o.get("icon") == "1"; F = 60 if not icon else 38
-    cam = camera((0, -7.2, 4.9), (0, 0, 4.75), F, (-0.4, -1.8, 4.6), 1.1) if not icon else camera((-0.1, -7.8, 4.75), (-0.1, 0, 4.85), F, (0, -1.8, 4.6), 1.1)
+    cam = camera((0, -7.75, 5.1), (0, 0, 5.05), F, (-0.4, -1.8, 4.6), 1.1) if not icon else camera((-0.1, -8.5, 5.0), (-0.1, 0, 5.12), F, (0, -1.8, 4.6), 1.1)
     daylight(); lamp((-4, -8, 7), (-0.5, 0, 5), 420 if not icon else 640, 4, (255, 236, 214)); lawn(); cloud(T(-22, 60, 16), 3.2, 1); cloud(T(24, 66, 17), 3.0, 2); cloud(T(2, 90, 26), 3.0, 3)
     if not icon: stall(T(12.5, 15, 0) @ R(0, 0, -16), (236, 62, 54)); stall(T(-13, 17, 0) @ R(0, 0, 16), (40, 150, 220))
     B = T(-1.7, 1.1, 0.4) if not icon else T(-0.75, 0.6, 0.85); k = 0.88
     M, face = held((1.0, -2.6, 3.9) if not icon else (0.25, -2.4, 3.62), (0.06, 0.72, 0.68), 9)
     g = stamp(M, 2.85, 1.45, k).translation; sticker(face @ T(0, -0.02, 0), PRINT(), 2.85 * k, 2.85 * k * 0.4267, glow=0.8)
-    def wild(H, w): eyes(H, w, look=(0.28, -0.25), lid=(0.1, 0.1)); brows(H, w, tilt=(20, 20), up=(-0.03, -0.03)); mouth("grin", H, w, 0.36, 1.2)
+    def wild(H, w): eyes(H, w, z=0.66, rx=0.16, rz=0.22); brows(H, w, tilt=(22, 22), up=(-0.02, -0.02), color=BROW); mouth("grin", H, w, 0.35, 1.22)
     q = B.inverted() @ g
-    bacon(B, hands=((-1.9, 0.9, 0.4), (q.x + 0.1, q.y - 0.35, q.z)), hints=((-1, 0.6, 0), (1, 0, 0.4)), reach=(2.0, 3.2), turn=-10, lean=8, head=(-4, 5, 10), big=1.5, face=wild)
+    dibs(B, hands=((-1.9, 0.9, 0.4), (q.x + 0.1, q.y - 0.35, q.z)), hints=((-1, 0.6, 0), (1, 0, 0.4)), reach=(2.0, 3.2), turn=-10, lean=8, head=(-4, 5, 10), big=1.5, face=wild)
     c = cam @ Vector((0.35, -0.28, -6.5)) if not icon else cam @ Vector((0.1, -0.3, -6.5))
     rays(T(*c), 26, *((3.0, 5.2) if not icon else (2.5, 4.2)), wide=0.13, glow=1.4)
     return {} if not icon else {"size": (1024, 1024)}
@@ -140,9 +141,9 @@ def slam(o):
 @scene
 def people(o):
     """only to look at the figures"""
-    camera((0, -16, 4.2), (0, 0, 3.6), 44); daylight(); lawn()
-    def glad(H, w): eyes(H, w, look=(0.4, 0)); brows(H, w, tilt=(14, 14)); mouth("grin", H, w, 0.36, 1.1)
-    def sly(H, w): eyes(H, w, lid=(0.38, 0.3)); brows(H, w, tilt=(16, -6), up=(-0.07, 0.09)); mouth("smirk", H, w, 0.33, 1.15)
-    fear = scared((-0.5, -0.2))
-    bacon(T(-4, 0, 0), face=glad, big=1.4, hands=((-2.6, -0.6, 3.2), (1.7, -0.8, 5.2))); bacon(T(-0.6, 0, 0), face=sly, big=1.4, turn=30, head=(0, 0, -20)); animal("cat", T(3.4, 0, 0), face=fear, hands=((-1.7, -0.7, 4.6), (1.8, -0.7, 4.6)))
+    camera((0, -16, 4.4), (0, 0, 3.8), 50); daylight(); lawn()
+    def calm(H, w): eyes(H, w); mouth("smile", H, w, 0.3, 1.0)
+    def glad(H, w): eyes(H, w, z=0.66); brows(H, w, tilt=(18, 18), up=(-0.02, -0.02), color=BROW); mouth("grin", H, w, 0.35, 1.15)
+    def old(H, w): eyes(H, w, z=0.64, look=(0.4, 0)); brows(H, w, tilt=(14, 14), color=BROW); mouth("grin", H, w, 0.33, 1.1)
+    dibs(T(-4.3, 0, 0), face=calm, big=1.4); dibs(T(0, 0, 0), face=glad, big=1.4, hands=((-2.2, -0.6, 3.0), (1.9, -0.8, 5.0))); dibs(T(4.3, 0, 0), face=old, big=1.4, turn=20)
     return {}
