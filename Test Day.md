@@ -17,7 +17,7 @@ The game stays private the whole time, as long as you never press **Continue** i
    - **Server size 8.** To change it later: [create.roblox.com](https://create.roblox.com), the game, Configure, Places. Studio does not have it any more. A Studio window that was open before still shows 60 and writes a warning, that goes away when you open the place again
    - **Avatars on R15 only** (File, Avatar Settings, the three dots)
    - **Roblox's new chat** (*TextChatService*, *ChatVersion*)
-2. ✅ **File, Publish, done 2026-12-28** (version 60). **Once more please:** the saved game is version 66 since 2026-12-29, with 94 collectibles and the new effects. Do it again after every repair: friends and phones always play the last *published* version, not the last saved one
+2. ✅ **File, Publish, done 2026-12-29** (version 67, with 94 collectibles and the new effects). Do it again after every repair: friends and phones always play the last *published* version, not the last saved one
    - 🛑 A window offers **Invite** and **Continue**. Press **Done**, at the bottom right. Never press Continue: it asks about age-restricted content, and the button Publish after that question opens the game for everybody aged 16+
    - Did I repair something between the tests? After every new Publish **everybody leaves the game once**. A server that is still running keeps the old version
 3. **Play it on your own phone,** until your first auction is over (10 minutes)

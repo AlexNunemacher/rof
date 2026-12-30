@@ -8,7 +8,11 @@ Back to [[Game Plan]] · [[Map]] · [[Style Guide]] · [[Monetization Plan]]
 
 _Newest first. One entry per session. "Left to do" at the bottom is always the current list._
 
-> **Where it stands (2026-12-29):** the game has 94 collectibles in 20 families (61 in 13 families at the launch, 33 more as seven weekly drops), all effects are rebuilt, and the Roblox page has six new pictures, an icon and a film. All 1,190 checks passed. The private Roblox game has everything (version 66), but your phone still shows version 60 from 2026-12-28: for that it needs *File, Publish, Done* once more ([[Test Day]], step 2). The plan for the launch is written, down to the day and the button: [[Launch Plan]]. The game is not public and nothing is on sale. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. **Next: people.** The two tests with real players decide if it is fun, and nobody but you can find them.
+> **Where it stands (2026-12-29):** the game has 94 collectibles in 20 families (61 in 13 families at the launch, 33 more as seven weekly drops), all effects are rebuilt, and the Roblox page has six new pictures, an icon and a film. All 1,190 checks passed. Everything is published for you alone since the evening of 2026-12-29 (version 67), so your phone gets it too. The plan for the launch is written, down to the day and the button: [[Launch Plan]]. The game is not public and nothing is on sale. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. **Next: people.** The two tests with real players decide if it is fun, and nobody but you can find them.
+
+## 2026-12-29, evening: published again, only for you
+- [x] **Version 67 is published:** 94 collectibles, softer fakes for the weekly drops, new effects. Before, your phone still got version 60 from 2026-12-28. Afterwards I asked Roblox: the game is still private, and a server holds 8 people. Nobody was invited
+- [x] **"Left to do" is up to date again**
 
 ## 2026-12-29, afternoon: new effects, new pictures for the Roblox page
 From the two videos you sent, and from what we found about both topics.
@@ -493,19 +497,20 @@ Roblox version 7. The game is private: only you can open it.
 ---
 
 # Left to do
-Rewritten 2026-12-26. "Step" is the number in the [[Game Plan]], section 12.
+Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [[Game Plan]], section 12.
 
 ## Only you can do these
 **For the first test, in this order.** Every step with its buttons: [[Test Day]]
 - [x] **Is the auction allowed?** Yes, Roblox told you so (2026-12-28). Save the answer in this folder, and look what it says about the *gambling* question of the questionnaire → [[Roblox Page]]
 - [ ] **Ask 7 people aged 16+ if they want to test,** so that 5 come. This is the most important step of all. At least 4 of them should be online at the same time for Test 2. They need the Roblox app and a finished age check
 - [x] **Three settings:** server size 8, avatars on R15 only, the new chat. Done 2026-12-28
-- [ ] **Look at the game on your phone.** It is published, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], step 3
+- [ ] **Look at the game on your phone.** Today's version (67) is published, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], step 3
 - [ ] **Listen to the game for 15 minutes,** with and without headphones. I can measure loudness, but only you can hear if it sounds good
 - [ ] **Let the testers in** and do both tests. Then give me the two tables
 
 **Before the launch.** The whole list, with days and buttons: [[Launch Plan]]
 - [ ] **Choose the second half of the name.** Two public games already use the first half: a pawn shop from November (23,000 visits, nobody plays it any more) and, since 2026-12-24, one with ducks and fakes (150 visits). Whoever types our name finds them too. My proposal: **Real or Fake? Auction Night** → [[Roblox Page]]
+- [ ] **Upload the icon, the six pictures and the film,** at least 3 days before the launch, because Roblox looks at every picture first. They are in `Art/Roblox Page`, what goes where: [[Roblox Page]]
 - [ ] **Decide if the GitHub page stays public.** Everybody can read the plans and scripts there, also how the fakes are made
 - [ ] **Say yes to the 8 passes and 8 products** of the Robux shop. Roblox never lets anybody delete them, so I don't create them without you
 - [ ] **Make the five badges** (free, 5 minutes). Pictures, names and texts are ready → [[Roblox Page]]. Give me their numbers, then they work
@@ -556,6 +561,7 @@ Rewritten 2026-12-26. "Step" is the number in the [[Game Plan]], section 12.
 - [ ] **One kind of notification,** only for players who say yes: "Your fake fooled somebody!" Roblox allows it from 100 visits on
 - [ ] **Month 2:** gifts, private markets
 - [ ] **Weekly drops:** 33 items in seven drops are built and waiting → [[Item List]]
+- [ ] **Even more collectibles** need a second page for the list of shapes first. The first one is nearly full (197,759 of 200,000 letters)
 - [ ] **Later:** Fake Files (a book with every kind of fake you have caught), the cat who keeps his word (you promise a customer something for tomorrow), restoring items, seasons. All of them are reasons to come back, and all of them wait for the two tests
 
 ## The map, later
