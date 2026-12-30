@@ -13,7 +13,7 @@ return function(t)
 	local finger = false
 	function Ui.touch() return finger end
 	Hud.start()
-	for _, name in { "stock", "book", "extras", "auction", "shop", "gear" } do Hud.parts[name].gui.Visible = true end
+	for _, name in { "stock", "book", "extras", "auction", "jobs", "shop", "gear" } do Hud.parts[name].gui.Visible = true end
 
 	---------------------------------------------------------------- where our big buttons stand
 	local function list(wide, players) return { wide - 8 - LIST.wide, LIST.top, wide - 8, LIST.top + LIST.head + players * LIST.line + LIST.edge } end
@@ -25,7 +25,7 @@ return function(t)
 		t.test("nothing of Roblox lies on the big buttons: " .. note, function()
 			walls.screen({ q[1], q[2] })
 			task.wait(); task.wait()
-			for _, name in { "stock", "book", "extras", "auction", "shop", "gear" } do
+			for _, name in { "stock", "book", "extras", "auction", "jobs", "shop", "gear" } do
 				local a = area(name)
 				t.no(walls.touch(a, CHAT, 0), name .. " is under the chat: " .. a[2])
 				t.no(walls.touch(a, list(q[1], q[3]), 0), name .. " is under the list: " .. a[2])
@@ -40,7 +40,7 @@ return function(t)
 		task.wait(); task.wait()
 		for _, size in { Walls.PHONE, { 705, 338 }, { 844, 390 } } do -- the stick and the jump button of Roblox: 70 and 74 pixels wide, 20 from the lower edge
 			walls.screen(size); task.wait(); task.wait()
-			for _, name in { "stock", "book", "extras", "auction", "shop", "gear" } do
+			for _, name in { "stock", "book", "extras", "auction", "jobs", "shop", "gear" } do
 				local a = area(name)
 				t.ok(a[2] >= 58 and a[4] <= size[2] - 94, name .. " ends at " .. a[4] .. ", the thumbs begin at " .. size[2] - 94)
 			end

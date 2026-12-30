@@ -57,7 +57,7 @@ An auction with 4 real people is the heart of this game, and strangers come one 
 - **Saturday, 19:00 UTC** (2 pm in New York, 8 pm in Berlin). Around that hour the most people are on Roblox
 - Make an **event** on the page of the game: "Auction evening" (Creator Hub, the game, *Engagement*, *Events & Updates*, *Create Event or Update*, *public*). Make it some days before: visitors press *Notify Me* and get a message when it starts. Give it a picture of its own, that works better
 - Ask every tester to bring two friends aged 16+. Aim: 10 to 15 people at once. Fewer than 6? Ask people yourself for the next Saturday, don't buy ads for it
-- **The same hour every week,** each time with a reason to come: seven weekly drops with 33 new collectibles are built and waiting → [[Item List]]
+- **The same hour every week,** each time with a reason to come: seven weekly drops with 33 new collectibles are built and waiting → [[Item List]]. Which one comes in which week, and what else: [[Update Plan]], part 4
 
 ## 4. Videos (from day 3 on, 15 minutes a day)
 **One film for the page,** on the first day. It is ready: `Art/Roblox Page/Page video.mp4`, 26 seconds of the real game. Creator Hub, the game, **Configurations**, **Places**, the place, **Videos**. It also plays on Home. In Roblox's own test two known games got 30% and 41% more plays there, which is no promise for a new one.
@@ -105,6 +105,7 @@ The best tenth of the simulation games reaches 15 of 100. With so few players a 
 | 18 | pay for ads by card |
 
 ## 8. After every update
+What to update when: [[Update Plan]]
 1. File, Publish
 2. Creator Hub, **Restart Servers**, only the outdated ones, 10 minutes delay. That is one full market day
 3. Don't go back to an old version without asking me: when the saves have changed, the old game would send players away

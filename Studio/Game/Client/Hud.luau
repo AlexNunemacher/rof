@@ -3,7 +3,7 @@
 	Coins, stars and clock lie in the bar of the Roblox buttons, so a phone keeps its whole picture.
 
 	WHAT IS THERE   A beginner does not get everything at once. During the lesson there are only his coins. After it: ITEMS, SHOP (for Robux, also with the plus at his coins), gear, the goal, and HOME whenever he is
-	                far away from his shop. AUCTION and BOOK come after his first two customers (AUCTION earlier when the auction can be reached now).
+	                far away from his shop. AUCTION and BOOK come after his first two customers, JOBS after his first real auction (Server/Jobs) (AUCTION earlier when the auction can be reached now).
 	                A button that is there stays for this visit. One that comes later jumps in, and never behind a window: he shall see it.
 	THE CORNERS     with fingers the big buttons stand in the upper half, the thumbs are at the bottom. With a mouse or a controller they stand in the lower corners, because Roblox puts the chat and the list
 	                of all players into the upper ones, over everything of ours. With one player the list ends just above AUCTION, with three it lies on it.
@@ -14,7 +14,7 @@
 	                Only on a phone it goes away while he looks at an item: there the corner belongs to the buttons.
 
 	Hud.start()
-	Hud.parts          coins, stars, clock, level, stock, book, extras = SHOP, shop = HOME, auction, gear, goal: for the hand of the Coach and for flying coins
+	Hud.parts          coins, stars, clock, level, stock, book, extras = SHOP, jobs, shop = HOME, auction, gear, goal: for the hand of the Coach and for flying coins
 	Hud.hush(bool)     true: the goal is away, a sentence of the Coach stands in its place
 	Hud.corners()      puts the big buttons where they belong now
 	Hud.auction()      what AUCTION does
@@ -82,6 +82,7 @@ local NEEDS = {
 	gear = function() return true end,
 	auction = function() return guests() >= GUESTS or State.stage() end,
 	book = function() return guests() >= GUESTS end,
+	jobs = function() return State.me.jobs ~= nil end, -- the server says when
 	extras = function() return true end,
 }
 local there = {} -- the buttons that he has got on this visit
@@ -102,7 +103,7 @@ local function look()
 	end
 	if new then Ui.sound("pop") end
 	begun = begun or State.ready
-	parts.shop.gui.Visible = not lesson and Hud.far()
+	parts.shop.gui.Visible = not lesson and Hud.far() and not (nights() == 0 and Hud.waits()) -- he waits for his first auction. There he stays
 	local plus = there.extras == true and Hud.sells()
 	parts.plus.Visible, parts.buy.Visible = plus, plus
 	parts.coins.Size = UDim2.fromOffset(COINS[plus and 2 or 1], 46)
@@ -233,16 +234,20 @@ local function buildLevel() -- the upper right corner
 	local need = Ui.text(bar.gui, { name = "Need", text = "", size = 21, fit = true, at = { 4, 0 }, box = UDim2.new(1, -8, 1, 0), z = 6 })
 	local could
 	local function show()
-		local level, coins = State.me.shop or 1, (State.me.coins or 0) + (State.me.build or 0)
+		local level = State.me.shop or 1
 		local new = Config.SHOP[level + 1]
+		local coins = (State.me.coins or 0) + (new and State.me.build or 0) -- a crown costs coins he has earned
+		local price = new and new.price or Config.CROWNS.price[(State.me.crowns or 0) + 1] -- after the last level: the Grand Reopening
 		word.Text = "LV " .. level
-		local can = new ~= nil and coins >= new.price
-		bar:set(new and math.clamp(coins / new.price, 0, 1) or 1, (can or not new) and "green" or "yellow")
-		need.Text = not new and "MAX!" or can and "LEVEL UP!" or Rules.short(coins) .. " / " .. Rules.short(new.price)
+		local medals, least = Rules.medalCount(State.me), new and new.medals or 0
+		local rich = price ~= nil and coins >= price
+		local can = rich and medals >= least
+		bar:set(price and math.clamp(rich and least > 0 and medals / least or coins / price, 0, 1) or 1, (can or not price) and "green" or "yellow")
+		need.Text = not price and "MAX!" or can and (new and "LEVEL UP!" or "REOPEN!") or rich and medals .. "/" .. least .. " MEDALS" or Rules.short(coins) .. " / " .. Rules.short(price)
 		if can and could == false then Ui.pop(b.gui, 1.15) end
 		could = can
 	end
-	for _, key in { "coins", "build", "shop" } do State.on(key, show) end
+	for _, key in { "coins", "build", "shop", "crowns", "medals", "found" } do State.on(key, show) end
 	show()
 	local function fit() -- between the clock and the edge
 		local free = root.AbsoluteSize.X / Ui.scale - TOPROW
@@ -263,24 +268,31 @@ end
 local function buildSides() -- the big buttons left and right
 	local gui
 	side, gui = Ui.layer("HudSide", 2)
-	left = Ui.box(side, { name = "Left", box = { WIDE, 280 } }) -- three big ones
+	left = Ui.box(side, { name = "Left", box = { WIDE, 271 } }) -- three big ones
 	Ui.list(left, { gap = 14 })
-	right = Ui.box(side, { name = "Right", box = { WIDE, 262 } }) -- two big ones and the gear
-	Ui.list(right, { gap = 14 })
+	right = Ui.box(side, { name = "Right", box = { WIDE, 271 } }) -- three big ones, and the gear beside the last one: four in one column would reach into the list of all players
+	Ui.list(right, { gap = 14 }) -- the light around AUCTION needs this distance
 	Hud.corners()
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(Hud.corners)
 	Ui.resized(Hud.corners)
 	local function big(parent, name, o)
-		parts[name] = Ui.button(parent, { name = name, icon = o.icon, isize = 56, small = o.word, color = o.color, box = { WIDE, 84 }, order = o.order, key = o.key, click = o.click, hide = true })
+		parts[name] = Ui.button(parent, { name = name, icon = o.icon, isize = 56, small = o.word, color = o.color, box = { WIDE, 81 }, order = o.order, key = o.key, click = o.click, hide = true })
 		return parts[name]
 	end
 	big(left, "stock", { icon = "box", word = "ITEMS", color = "orange", order = 1, key = Enum.KeyCode.Q, click = function() Screens.toggle("Stock") end })
 	big(left, "book", { icon = "guide", word = "BOOK", color = "teal", order = 2, key = Enum.KeyCode.G, click = function() Screens.toggle("Book") end })
 	big(left, "extras", { icon = "cart", word = "SHOP", color = "pink", order = 3, key = Enum.KeyCode.B, click = function() Screens.toggle("Offers") end })
 	big(right, "auction", { icon = "hammer", word = "AUCTION", color = "royal", order = 1, key = Enum.KeyCode.T, click = function() Hud.auction() end })
-	big(right, "shop", { icon = "shop", word = "HOME", color = "blue", order = 2, key = Enum.KeyCode.H, click = home })
-	big(right, "gear", { icon = "gear", word = "", color = "gray", order = 3, click = function() Screens.toggle("Settings") end })
-	parts.gear.gui.Size = UDim2.fromOffset(66, 66)
+	big(right, "jobs", { icon = "check", word = "JOBS", color = "green", order = 2, key = Enum.KeyCode.J, click = function() Screens.toggle("Jobs") end })
+	local low = Ui.box(right, { name = "Low", order = 3, box = { WIDE, 81 } })
+	big(low, "shop", { icon = "shop", word = "HOME", color = "blue", key = Enum.KeyCode.H, click = home })
+	big(low, "gear", { icon = "gear", word = "", color = "gray", click = function() Screens.toggle("Settings") end })
+	parts.gear.gui.Size, parts.gear.gui.AnchorPoint, parts.gear.gui.Position = UDim2.fromOffset(66, 66), Vector2.new(1, 1), UDim2.new(0, -14, 1, 0)
+	State.on("jobs", function(j) -- so many of the three jobs of today are done
+		local n = 0
+		for _, q in j and j.list or {} do if q.done then n += 1 end end
+		parts.jobs:set({ small = j and j.list and "JOBS " .. n .. "/" .. #j.list or "JOBS" })
+	end)
 	State.on("phase", function(phase)
 		local now = phase == "Bell" or phase == "Auction"
 		parts.clock.BackgroundColor3 = now and Ui.C.royal or Ui.C.navy

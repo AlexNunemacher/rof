@@ -90,8 +90,8 @@ return function(t)
 	local was = {}; for level, x in HOUSES do was[level] = colors(x) end
 	t.test("the building wears it, a new building too, and the old one gets its colors back", function()
 		t.equal(#HOUSES, 4); t.ok(ServerStorage:FindFirstChild("ShopThemes"), "build the piece ShopThemes first")
-		Models.off = false
-		local cat = new("Cat"); local plot = Shops.plot(cat); Models.off = false
+		now = HOUSES[2]; local cat = new("Cat"); local plot = Shops.plot(cat); now = HOUSES[1] -- he comes while the map is safe: otherwise Shops would change the real building of his plot, and nobody would put it back
+		Models.off = false; Style.show(plot)
 		local function painted(level) local c = 0; for x, old in was[level] do if x.Color ~= old then c += 1 end end return c end
 		t.equal(painted(1), 0, "a new shop has its own colors")
 		wish(cat, "use", "mint"); t.ok(painted(1) > 10); local many = painted(1)
@@ -108,12 +108,15 @@ return function(t)
 		Models.off = true; Profiles.leave(cat); Models.off = false; Style.show(plot); t.equal(#themes:GetChildren(), 0, "nobody lives here"); t.ok(same(HOUSES[4], was[4])); Models.off = true
 	end)
 	t.test("trying ends by itself when his window says nothing any more, and a shop does not change its things ten times a second", function()
-		Models.off = false; now = HOUSES[1]; local dan = new("Dan"); Style.step(100)
+		now = HOUSES[2]; local dan = new("Dan"); now = HOUSES[1]; Models.off = false; Style.step(100)
 		local function thing() local x = themes:GetChildren()[1] return x and string.sub(x.Name, 1, 5) end
 		wish(dan, "try", "plain", { theme = "space" }); t.equal(thing(), "space"); wish(dan, "try", "plain", { theme = "candy" }); t.equal(thing(), "space", "too fast"); Style.step(100.2); t.equal(thing(), "space")
 		wish(dan, "try", "mint", { theme = "candy" }); Style.step(100.6); t.equal(thing(), "candy", "a moment later"); t.equal(Style.of(dan).paint, "mint")
 		Style.step(270); wish(dan, "try", "mint", { theme = "candy" }); Style.step(440); t.equal(thing(), "candy", "his window is still open"); Style.step(460); t.equal(thing(), nil); t.equal(Style.of(dan).paint, "plain"); t.ok(same(HOUSES[1], was[1]))
-		Models.off = true; Profiles.leave(dan); Style.step(461)
+		Models.off = true; now = HOUSES[2]; Profiles.leave(dan); Style.step(461)
+	end)
+	t.test("the real street is as it was", function()
+		for _, x in workspace.Map.Shops:GetChildren() do t.equal(x:GetAttribute("Level"), 2, x.Name) end
 	end)
 	t.test("the things of a theme do no harm: nobody bumps into them, and they have no script", function()
 		for _, m in ServerStorage.ShopThemes:GetChildren() do

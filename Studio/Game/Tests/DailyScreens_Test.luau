@@ -510,7 +510,7 @@ return function(t)
 		low("Buy more things\nfor your shelf!", "nothing sells while he is away")
 		Results.nights = 4; for i = 1, 4 do all[i] = give(i) end
 		low("Full! It sells\nwhile you are away."); tidy("Results", "full shelf")
-		for eye, text in { [0] = "SPOTTER: 25 to go", [24] = "SPOTTER: 1 to go", [25] = "APPRAISER: 225 to go", [800] = "MASTER: 1,200 to go", [2000] = "MASTER!", [99999] = "MASTER!" } do
+		for eye, text in { [0] = "SPOTTER: 25 to go", [24] = "SPOTTER: 1 to go", [25] = "APPRAISER: 225 to go", [800] = "MASTER: 1,200 to go", [2000] = "DETECTIVE: 3,000 to go", [99999] = "GOLDEN EYE!" } do
 			Profiles.tell(me, { eye = eye })
 			t.ok(reads("Results", text), text)
 			local _, _, _, far = Rules.rank(eye); t.near(body.Rank.Bar.Fill.Frame.Size.X.Scale, far, 0.001)

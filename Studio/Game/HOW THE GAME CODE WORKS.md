@@ -106,10 +106,15 @@ Bus.helloFor(player) -> table
 | `stage` | player, item, sold | the stamp came down on his thing at the big auction. sold = somebody has paid for it. Only for counting (Notes) |
 | `step1` | player, name | a step of the first visit is reached for the first time (Stats). Only for counting (Notes) |
 | `builder` | player, by, why | his Builder Coins have changed. Only Stock fires it |
-| `barred` | player | Roblox does not let him trade with others (Offers). Only for the log of the test day (Notes) |
+| `barred` | player | Roblox does not let him trade with others (Offers). Jobs then gives him another job for "Send something to the auction!", and the log of the test day hears it (Notes) |
 | `offer` | player, id, what | something about an offer for Robux. what: `asked` (he wants to buy it), `bought`, `trial` (a free trial of a pass begins), `used` (his show has begun), `card` (he has seen its card), `try` (he tries a paint or a theme on), `need` (the window YOU NEED MORE COINS showed him this one), and `list, "open"`: he has opened the window. Only for counting (Stats), nothing is given because of it |
 | `dressed` | player | something he wears has changed, so his shop may look different (Offers fires it, Style hears it) |
 | `wanted` | player, item, truth | he has handed something in at the Wanted board (Wanted) |
+| `job` | player, id, big | a job is done and paid (Jobs). big = the one of the week |
+| `jobs` | player, days | all three jobs of today are done. days = his job days |
+| `special` | player, item, n | he talks to his special guest number n (Guests) |
+| `medal` | player, id, n | one more medal for this thing, he has n of 3 now (Medals) |
+| `crown` | player, n | Grand Reopening: his n-th crown, his shop is a stall again (Crowns). `level` with 1 comes right before it |
 | `drop` | family | a weekly drop has come right now, while people play (Drops) |
 | `closing` | | the server closes. Right after it `leaving` comes for everybody who is still here |
 
@@ -134,8 +139,11 @@ s:update(key, fn, userIds) -> ok, value    -- one after another per key, 5 tries
 s:read(key) -> ok, value                   -- past the 4 second cache (UseCache = false)
 Store.ordered("Eyes_v1") -> { set = function(self, key, n) -> ok, top = function(self, count) -> ok, { { key, n } } }     -- one try, no repeat
 Store.flush(seconds) -> bool               -- waits until everything is written (server closes)
-Store.real -> bool                         -- false only in Studio without Config.SAVE.studio, in Edit and in tests: then everything lies in memory.
+Store.real -> bool                         -- false in Edit and in tests, and in Studio when it may not save: then everything lies in memory.
                                            -- On a real server always true, also when the first requests fail. In Studio every name gets "Test_" in front
+Store.alone -> bool                        -- a playtest in Studio: nobody else can have these saved games open, so the lock of the last test does not count
+Store.off -> text or nil                   -- Studio has refused (Experience Settings, Security, Enable Studio Access to API Services is off). The first request finds it out,
+                                           -- this one and all others go into memory, and the player reads "This test is not saved!". On a real server never
 Store.memory()                             -- tests: use memory, start empty. Every value is kept as JSON text (so a saved table is a copy), no pauses,
                                            -- names and keys over 50 letters are refused as Roblox does
 Store.trouble = fn(what, key) -> text, written       -- tests: text = this request fails with it. written = true: it was written, only the answer got lost. fn may wait
@@ -150,6 +158,7 @@ Profiles.tell(player, { coins = 5 }) -- small news for the player's screens (mes
 Profiles.safe(player) -> bool        -- false: loading failed or no good save for a while. He may not send, stand or bid
 Profiles.new() -> data               Profiles.learned(data) -> data      -- he counts as somebody who knows the game: lesson, first guests, all hints
 Profiles.enter(player) , Profiles.leave(player)       -- the game calls them by itself, tests call them by hand. Both wait
+Profiles.fresh(player)               -- only in Studio (button NEW GAME in the settings): his next saves write a new game
 Profiles.crash()                     -- only tests: forgets everybody without saving, as a dying server does
 Profiles.time = os.time              Profiles.kick = function(player, text) player:Kick(text) end      -- a test can replace both
 ```
@@ -182,10 +191,10 @@ Progress.start()                     Progress.step(now)
 Progress.eye(player, points)         Progress.rep(player, by)
 Progress.lose(player, points)                         -- takes Eye Points away, but never a rank that somebody has reached
 Progress.found(player, id)           -- this item is now in the player's book. Tells him so: "New in your Guidebook: Boltbot!", or "All Robots found! They sell for 5% more!"
-Progress.fair(player, id) -> 1 or 1.05                -- family bonus
+Progress.fair(player, id) -> 1, 1.05 or 1.1           -- family bonus: complete, or all its medals (Medals)
 Progress.pull(player) -> 0.8 .. 1.25                  -- how fast people come
 Progress.rich(player) -> 0.7 .. 1.5                   -- how much more often customers bring something Rare or better
-Progress.rank(player) -> 1 .. 5
+Progress.rank(player) -> 1 .. 10
 Progress.stat(player, name, by)
 Progress.goal(player) -> { text, icon, have, need, go }
 Progress.trades = fn                                  -- Offers sets it: may he trade with others? false = no, then nobody asks him to send something
@@ -257,7 +266,7 @@ Desk gives the player the full model (`Models.give`) while the talk is open and 
 ### People and trade
 ```lua
 Counter.start()   Counter.step(now)
-Counter.bring(player, item, { look =, ask =, low =, hearts =, book =, only =, patient = true, short = true, soft = true, hide =, tip = })    -- tutorial: this customer comes next. What these mean stands in the head of Deal
+Counter.bring(player, item, { look =, ask =, low =, hearts =, book =, only =, patient = true, short = true, soft = true, hide =, tip =, special = true })    -- tutorial and special guest: this customer comes next. special = he goes before everybody who only waits, and has a sign over his head. What these mean stands in the head of Deal
 Counter.pause(player, bool)                                                                         -- no normal customers
 Counter.clear(player)                -- tutorial was skipped: his talk at the counter ends without anything happening, and everybody in the line goes away
 Shoppers.start()  Shoppers.step(now)     Shoppers.comeNow(player, uid)                              -- tutorial: one comes and surely buys this
@@ -294,6 +303,23 @@ Wanted.start()   Wanted.step()   Wanted.of(day) -> { { id, pays, week }, ... }  
 - **Trying costs nothing and everybody sees it.** What he tries out is never saved, and it is gone when he closes the window or leaves. His window repeats the wish once a minute: when the server hears nothing for 3 minutes (`HOLD`), it ends too. So nobody wears for ever what he only tries.
 - **The Color Wheel is no wheel of luck:** nobody spins it, he picks one of 305 colors.
 - **The Wanted board** is the same for every player in the world and changes at midnight UTC. A customer brings a wanted thing a bit more often, but it never changes how rare a thing is or if it is real. A real one is paid and gone. A fake comes back, costs reputation, and the poster waits for a better one.
+### Jobs, Guests, Medals, Crowns: reasons to come back
+```lua
+Jobs.start()    Jobs.step()    Jobs.of(day, level, trades, guessed) -> { { id, need }, x3 }, { id, need }     -- the jobs of a day, the big one of its week
+Guests.start()  Guests.step(now)   Guests.level(n) -> "Epic"                                         -- what the guest after n others brings
+Medals.start()  Rules.medals(data, id) -> 0 .. 3, found, caught, sold, n, need     Rules.medalCount(data) -> has, all     Rules.familyGold(data, family)
+Crowns.start()  Crowns.price(crowns) -> coins or nil     Rules.fame(shop, crowns)     Rules.crownPrice(price, crowns)
+Prizes.give(player, { coins, paint }, { title, icon, text })   Prizes.due(list, n, given) -> number of the last prize he has reached
+```
+- **None of the four changes coins or things by itself:** they listen to `Bus`, and what they pay goes through `Stock.earn` (why: `job`, `prize`). Numbers and words: `Config.JOBS, GUESTS, MEDALS, CROWNS`.
+- **Nothing is ever lost by staying away.** Job days, the row of the guests and the medals only grow. There is no streak that breaks. Whoever adds something here keeps that rule.
+- **Jobs** begin after the first real auction or on the third market day. What he has to do is frozen in the morning (`need`, `pay`), so it does not grow when he builds. He is paid in the moment a job is done, there is no button to collect.
+- **The special guest** comes after 6 seconds in his own shop, in the shop time, once a day, and waits without end. The day counts as soon as they talk. If the player leaves before, he comes again. He stands right behind the one at the counter and has the sign SPECIAL GUEST (attribute Guest of his figure, Client/Folk).
+- **Nobody gets a job that he cannot do today:** not the Fake of the Day when he has guessed already, nothing with trading when Roblox does not allow it.
+- **With a crown** the small stall counts as a better shop (Rules.fame) for what customers bring AND for how long precious things stand on the shelf (Shoppers), and the back room stays as big as it gets (Rules.back, server and both windows).
+- **Medals** hold only what `found` does not know: `fakes` (seen through) and `sold` (counts up to `Config.MEDALS.sell` and stops). A Mythic is extra for a golden family. From shop level 6 on `Shops` asks for medals too (`Config.SHOP.medals`).
+- **The Grand Reopening** (`reopen`) puts `data.shop` back to 1 and everything from the shelves into the back room, which keeps the size of the biggest shop (`Stock.free`). Each crown: +5% on everything a shopper pays, and customers as if the shop were 2 levels bigger. Paints with `prize` cannot be bought (`Style`).
+- **How long it takes** says `Economy_Test`, last test: a whole year with 20 minutes a day.
 ### Day and auction
 ```lua
 Clock.start(now)  Clock.step(now)        Clock.phase, Clock.ends, Clock.day
@@ -350,6 +376,8 @@ All go through `Net` and through one RemoteEvent, the answers too. So everything
 | `shelve` | `uid: word, slot: int?, price: int?` | onto a shelf (no slot: the first free one) or onto a stand (101 to 104, no price) | Stock |
 | `unshelve` | `uid: word` | into the back room | Stock |
 | `price` | `uid: word, price: int` | new price | Stock |
+| `reopen` | | Grand Reopening. Only with the biggest shop and enough coins he has earned (no Builder Coins) | Crowns |
+| `fresh` | | only in Studio: begin a new game. He is sent home and has to press Play again | Door |
 | `sticker` | `uid: word, mark: word` | my own note: only `REAL`, `FAKE` or an empty text, everything else is `false` | Stock |
 | `scrap` | `uid: word` | throw away for 5% | Stock |
 | `claim` | `uid: word, what: word` | "This is a Factory Error!" with the visible mistake he means. Once per item. Answer `odd` (right: `state = "odd"`), `fake` (the mistake is there, but it is a fake: `state = "fake"`) or `fine` (nothing is wrong there). A wrong claim (`fake` or `fine`) costs `Config.ODD.fee` of V: `Stock.fine(player, n, "expert")`, it never fails because of too few coins. The button says so before | Stock |

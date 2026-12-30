@@ -30,13 +30,14 @@ Can you spot the fake?
 🤖 Find 61 collectibles: robots, cards, sneakers, cars, phones, consoles, fossils, treasures and more. Can you find all six Mythics?
 🔨 Every 6 minutes the bell rings. Everybody meets at the stage, calls REAL or FAKE in secret and bids. Then the big stamp comes down!
 🤫 Got a good fake? Send it in and try to fool the whole market.
-📅 Fake of the Day: one item, one guess, the same for every player in the world. Seven guesses fill your stamp card!
+📅 New every day: three jobs, a special guest and the Fake of the Day. Miss a day? You lose nothing!
+👑 Earn 183 medals, reopen your shop and collect crowns for your sign.
 
 Good eyes win here. The coins you bid with are earned, never sold. Robux never tell you what is real.
 
 For parents: this is a guessing game about looking closely. Everybody knows that some things are fake, and nobody can lose anything real.
 ```
-About 890 characters. If the page says it is too long, take out the line about the Fake of the Day first.
+About 980 characters. If the page says it is too long, take out the line about the crowns first.
 
 ## Pictures
 New since 2026-12-29, all modeled and rendered in Blender with the real collectibles of the game. They lie in `Art/Roblox Page`, 1920 x 1080, ready to upload. The first ones, with words on them, are in the folder `First pictures`.

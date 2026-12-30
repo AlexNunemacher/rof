@@ -612,6 +612,13 @@ return function(t)
 		phase("Bell")
 		refuse(ninth, "stand", {}, "loading")
 	end)
+	scene("his first real auction: he stays until the end, from the moment he stands there. After it he may go whenever he wants", function()
+		local ann, ben = come("Ann", nil, { extra = { nights = 0 } }), come("Ben")
+		phase("Bell"); yes(ann, "stand"); yes(ben, "stand")
+		local function no() local ok, why = Net.call("leave", ann, {}); t.no(ok); t.ok(string.find(why, "first auction")) end
+		no(); phase("Auction"); stage("inspect", 1); no(); yes(ben, "leave")
+		Auction.out(ann); Profiles.get(ann).extra.nights = 1; yes(ann, "stand"); yes(ann, "leave")
+	end)
 	scene("leave and stand again: the same purse, tests, call and row", function()
 		local ann, ben = come("Ann", 1001), come("Ben", 5000)
 		houses = { thing(), thing(), thing() }

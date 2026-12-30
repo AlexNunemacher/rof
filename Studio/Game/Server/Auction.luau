@@ -443,6 +443,14 @@ function Auction.passes(player, text) -- the sentences are our own, but Roblox w
 	return TextService:FilterStringAsync(text, player.UserId):GetNonChatStringForBroadcastAsync() == text
 end
 
+function Auction.out(player) -- home from the stage, whatever runs there
+	crowd[player] = nil
+	if big then
+		big.run:leave(player.UserId)
+		tell(big)
+	end
+	Shops.go(player, "shop")
+end
 function Auction.start(now)
 	clock = now or 0
 	Clock.busy = Auction.busy
@@ -509,12 +517,8 @@ function Auction.start(now)
 	Net.handle("leave", {}, function(player)
 		if not Profiles.get(player) then return false, "loading" end
 		if small[player] then return false, "Finish your first day first!" end
-		crowd[player] = nil
-		if big then
-			big.run:leave(player.UserId)
-			tell(big)
-		end
-		Shops.go(player, "shop")
+		if Profiles.get(player).extra.nights == 0 and (crowd[player] or big and big.here[player.UserId] == player and big.run.stage ~= "over") then return false, "Stay until the end! It is your first auction." end -- half an auction teaches nothing, and what is best about it comes last
+		Auction.out(player)
 		return true
 	end)
 	Net.handle("call", { fake = "bool" }, playing(function(run, player, data) return run:call(player.UserId, data.fake) end))

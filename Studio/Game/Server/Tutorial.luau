@@ -307,7 +307,7 @@ function Tutorial.again(player, n)
 	if not data then return end
 	students[player], guests[player] = nil, nil
 	if q then halt(player, q) end
-	Net.call("leave", player) -- he may stand at the big auction
+	Auction.out(player) -- he may stand at the big auction
 	Counter.clear(player)
 	n = math.clamp(n, 1, #STEPS)
 	data.tut, data.first = n - 1, Profiles.new().first

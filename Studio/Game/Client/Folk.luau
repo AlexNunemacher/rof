@@ -97,6 +97,21 @@ local function bubble(f)
 	g.Parent = home
 	return { gui = g, box = box, text = t }
 end
+local function sign(f) -- over the special guest of the day: everybody sees who it is
+	local g = Ui.make("BillboardGui", nil, {
+		Name = "Guest", Adornee = f.head, Size = UDim2.new(5.5, 40, 0.85, 14), SizeOffset = Vector2.new(0, 0.5), StudsOffsetWorldSpace = Vector3.new(0, 1.7, 0),
+		AlwaysOnTop = true, LightInfluence = 0, MaxDistance = 90, DistanceLowerLimit = CLOSE, ResetOnSpawn = false,
+	})
+	local box = Ui.make("Frame", g, { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.C.yellow })
+	Ui.make("UICorner", box, { CornerRadius = UDim.new(0.3, 0) })
+	Ui.make("UIStroke", box, { Color = Ui.C.ink, StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize, Thickness = 0.08 })
+	Ui.make("TextLabel", box, {
+		BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.92, 0.8),
+		FontFace = Ui.FONT.ui, TextColor3 = Ui.C.ink, TextScaled = true, Text = "SPECIAL GUEST",
+	})
+	g.Parent = home
+	return g
+end
 local function feeling(f, icon)
 	local g = Ui.make("BillboardGui", nil, { Name = "Feeling", Adornee = f.head, Size = UDim2.new(1.6, 26, 1.6, 26), StudsOffsetWorldSpace = Vector3.new(0, 2.4, 0), AlwaysOnTop = true, LightInfluence = 0, MaxDistance = 70, DistanceLowerLimit = CLOSE, ResetOnSpawn = false })
 	local i = Ui.icon(g, icon, { box = UDim2.fromScale(1, 1) })
@@ -176,6 +191,7 @@ end
 local function remove(f)
 	for _, c in f.stop or {} do c:Disconnect() end
 	if f.talk then f.talk.gui:Destroy() end
+	if f.sign then f.sign:Destroy() end
 	if f.icon then f.icon:Destroy(); f.icon = nil end
 	f.model:Destroy()
 	figures[f.folder] = nil
@@ -259,11 +275,16 @@ local function move(f, t, dt)
 end
 
 local function words(f, now) -- the bubble
+	if f.folder:GetAttribute("Guest") then
+		f.sign = f.sign or sign(f)
+		f.sign.Enabled = not Screens.busy()
+	end
 	local text, at = f.folder:GetAttribute("Say"), f.folder:GetAttribute("SayAt") or 0
 	local on = text ~= nil and text ~= "" and now - at < SAY and not Screens.busy() -- a window over the whole screen: there a bubble would only shine through
 	if on and f.say ~= at then
 		f.say = at
 		f.talk = f.talk or bubble(f)
+		if f.sign then f.talk.gui.StudsOffsetWorldSpace = Vector3.new(0, 3.7, 0) end -- above his sign
 		f.talk.text.Text = text
 		f.talk.gui.Enabled = true
 		Ui.pop(f.talk.box, 0.3)

@@ -256,7 +256,7 @@ local function buildPaints(page)
 		Ui.text(b.face, { name = "Title", text = q.name, size = 23, fit = true, at = { 8, 6 }, box = UDim2.new(1, -16, 0, 30), z = 4 })
 		if q.colors then for n, c in q.colors do Ui.plate(b.face, { name = "Color" .. n, color = Color3.fromRGB(table.unpack(c)), round = 6, ink = 2, shine = false, at = UDim2.new(0, 9 + (n - 1) * 23, 1, -10), pin = { 0, 1 }, box = { 21, 40 }, z = 4 }) end
 		else Ui.icon(b.face, "shop", { at = UDim2.new(0, 12, 1, -6), pin = { 0, 1 }, box = { 50, 50 }, z = 4 }) end
-		b.price = Ui.text(b.face, { name = "Price", text = "", size = 23, color = "yellow", fit = true, at = UDim2.new(1, -8, 1, -10), pin = { 1, 1 }, box = { 78, 40 }, z = 4 })
+		b.price = Ui.text(b.face, { name = "Price", text = "", size = q.prize and 21 or 23, color = "yellow", fit = true, wrap = q.prize ~= nil, line = 0.85, at = UDim2.new(1, -8, 1, -10), pin = { 1, 1 }, box = { 78, 40 }, z = 4 })
 		b.check = Ui.icon(b.face, "check", { at = UDim2.new(1, -24, 1, -8), pin = { 1, 1 }, box = { 44, 44 }, z = 4, hide = true })
 	end
 end
@@ -313,12 +313,14 @@ local function drawPaints()
 		b:set({ glow = pick.id == id, color = on and "real" or "navylight" })
 		b.check.Visible = on
 		b.price.Visible = not on
-		b.price.Text = mine and (q.price == 0 and "FREE" or "YOURS") or Rules.short(q.price)
+		b.price.Text = mine and (q.price == 0 and "FREE" or "YOURS") or q.prize or Rules.short(q.price)
+		b.price.TextColor3 = Ui.color(not mine and q.prize and "pink" or "yellow")
 	end
 	local q = list[pick.id]
 	if not q then main({ text = "PICK A PAINT!", color = "teal" })
 	elseif worn() == q.id then main({ text = "YOU HAVE IT ON!", color = "teal" })
 	elseif has(q.id) then main({ text = "PUT IT ON", color = "green", glow = true }, put)
+	elseif q.prize then main({ text = "A PRIZE!", small = "you get it for " .. q.prize, icon = "lock", color = "purple" }) -- nobody can buy it
 	elseif coins() < q.price then main({ text = Rules.money(q.price), small = "you need " .. Rules.money(q.price - coins()) .. " more", icon = "coin", color = "orange" }, function() buy(q) end)
 	else main({ text = "BUY " .. Rules.money(q.price), icon = "coin", color = "green", glow = true }, function() buy(q) end) end
 end

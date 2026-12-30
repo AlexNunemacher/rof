@@ -1,5 +1,7 @@
 --[[
 	REAL OR FAKE - the GUIDEBOOK: every thing of the game, family by family. What I have found is in color, the rest is dark. A tap on one opens its page: how a real one looks.
+	Every thing has three medals: found, seen through a fake of it, sold so many real ones (Server/Medals). The three dots on its card are the medals, on its page stands what is missing.
+	A family that is complete shows its medals instead of what I have found. With all of them it is gold.
 	The page says the same as the paper beside a customer (Guide) and as the card of a tool (Bench). It never says how a fake looks.
 
 	Screens.open("Book")      Screens.open("Book", { id = "boltbot" })      right to this page
@@ -20,7 +22,8 @@ local HEAD = 34 -- the name of a family, over its cards
 local NEAR = 90 -- a controller can only go to a card that is there already, so for him the next row comes this much earlier
 local WIDE, LOW = 250, 76 -- a page: the picture, the button under it
 local GIFT = 98 -- what the next rank brings: so much room has the picture of the stamp, right of it are the coins
-local BONUS = math.floor(Config.FAMILY_BONUS * 100 + 0.5) .. "%" -- so much more people pay for a family that is complete
+local BONUS, GOLD = math.floor(Config.FAMILY_BONUS * 100 + 0.5) .. "%", math.floor(Config.MEDALS.family * 100 + 0.5) .. "%" -- so much more people pay for a family that is complete, and for one with all its medals
+local DOT = 14 -- a medal on a card
 local BROWN = Ui.shade(Ui.C.brown, -0.35) -- the brown of the kit is too light for small letters on dark paper
 local gui = { rows = {}, facts = {} }
 local spare = {} -- [id] = a card that nobody needs now. It still shows this thing
@@ -51,6 +54,8 @@ local function newCard()
 	Ui.make("UIAspectRatioConstraint", c.thumb.gui, {}) -- a square, or long things lose their ends
 	c.light = c.thumb.gui.Ambient
 	c.sign = Ui.icon(c.gui, "check", { at = UDim2.new(1, 4, 1, -2), pin = { 1, 1 }, box = { 34, 34 }, z = 5 })
+	c.dots = {}
+	for n = 1, 3 do c.dots[n] = Ui.plate(c.gui, { name = "Medal" .. n, color = "gold", round = DOT // 2, ink = 2.5, shine = false, at = UDim2.new(0, 6 + (n - 1) * (DOT + 4), 1, -6), pin = { 0, 1 }, box = { DOT, DOT }, z = 5 }) end
 	return c
 end
 local function take(id) -- a card that nobody needs, best the one that shows this thing already
@@ -74,6 +79,10 @@ local function dress(c, id, dark) -- from now on this card shows this thing
 	c.thumb:set(id, dark)
 	c.id, c.dark = id, dark
 end
+local function shine(c) -- its medals
+	local n = Rules.medals(State.me, c.id)
+	for i, dot in c.dots do dot.BackgroundColor3 = i <= n and Ui.C.gold or Ui.C.navydark end
+end
 local function fill() -- gives a card to everything that is on the screen now
 	if Screens.now ~= "Book" or page then return end
 	local top, high = gui.scroll.AbsolutePosition.Y, gui.scroll.AbsoluteWindowSize.Y
@@ -89,12 +98,13 @@ local function fill() -- gives a card to everything that is on the screen now
 		for i, id in row.ids do
 			local c, dark = cards[id] or spare[id], not found(id)
 			local right = c ~= nil and c.dark == dark -- a card shows it already. Dark before and found now: it needs a new picture
-			if cards[id] and right then continue end
+			if cards[id] and right then shine(c) continue end
 			if not right and left == 0 then missing = true continue end
 			c = cards[id] or take(id)
 			cards[id] = c
 			c.gui.Parent, c.gui.Position, c.gui.Size = row.cards, UDim2.fromScale((i - 1) / gui.most, 0), UDim2.new(1 / gui.most, -8, 1, 0)
 			if not right then dress(c, id, dark); left -= 1 end
+			shine(c)
 		end
 	end
 	if cards[want] then Ui.choose(cards[want]); want = nil end
@@ -159,7 +169,8 @@ local function buildRows(list) -- a name and a row of cards for every family
 		Ui.text(f, { text = string.upper(q[1]), size = 28, align = "left", box = { 270, 28 } })
 		row.done = Ui.plate(f, { name = "Done", color = "green", round = 8, studs = 0.4, stud = 14, ink = 2.5, at = UDim2.new(1, -112, 0, 0), pin = { 1, 0 }, box = { 158, 28 } })
 		Ui.icon(row.done, "check", { at = { 4, -2 }, box = { 30, 30 }, z = 2 })
-		Ui.text(row.done, { text = "+" .. BONUS .. " PRICE", size = 23, at = { 34, 0 }, box = UDim2.new(1, -38, 1, 0), z = 2 })
+		row.bonus = Ui.text(row.done, { text = "", size = 23, fit = true, at = { 34, 0 }, box = UDim2.new(1, -38, 1, 0), z = 2 })
+		row.cup = Ui.icon(f, "trophy", { name = "Cup", at = UDim2.new(1, -82, 0, -2), pin = { 1, 0 }, box = { 30, 30 }, hide = true })
 		row.count = Ui.text(f, { name = "Count", size = 26, color = "yellow", align = "right", at = UDim2.new(1, -8, 0, 1), pin = { 1, 0 }, box = { 100, 26 } })
 		new[n] = row
 	end
@@ -190,13 +201,21 @@ local function drawAll()
 	for _, row in gui.rows do
 		local n = 0
 		for _, id in row.ids do if found(id) then n += 1 end end
-		row.count.Text = n .. " OF " .. #row.ids
-		row.done.Visible = Rules.familyDone(State.me.found or {}, row.family)
+		local done, gold = Rules.familyDone(State.me.found or {}, row.family), Rules.familyGold(State.me, row.family)
+		local got, most = 0, 0
+		for _, id in row.ids do if Catalog.items[id].level ~= "Mythic" then got += Rules.medals(State.me, id); most += 3 end end -- a Mythic is extra
+		row.count.Text = done and got .. "/" .. most or n .. " OF " .. #row.ids
+		row.count.Size = UDim2.fromOffset(done and 72 or 100, 26)
+		row.cup.Visible, row.done.Visible = done, done
+		row.bonus.Text = "+" .. (gold and GOLD or BONUS) .. " PRICE"
+		row.done.BackgroundColor3 = gold and Ui.C.gold or Ui.C.green
 		all, have = all + #row.ids, have + n
 	end
 	gui.count.Text = have .. " OF " .. all
 	gui.have:set(have / math.max(all, 1), have == all and "gold" or "green")
-	gui.hint.Text = have == all and "You found them all!" or have == 0 and "Sell or win real ones!" or "A whole family sells for " .. BONUS .. " more!"
+	local medals, most = Rules.medalCount(State.me)
+	local prize = Config.MEDALS.prizes[((State.me.medals or {}).prize or 0) + 1]
+	gui.hint.Text = medals == 0 and "Sell or win real ones!" or medals .. " of " .. most .. " medals\n" .. (prize and prize.at <= most and "Next prize at " .. prize.at .. "!" or "You have every prize!")
 	fill()
 end
 
@@ -208,14 +227,15 @@ local function buildPage(body)
 	gui.pic = pic
 	local rays = Ui.make("ImageLabel", pic, { Name = "Rays", BackgroundTransparency = 1, Image = Ui.PICTURES.rays, ImageTransparency = 0.72, ScaleType = Enum.ScaleType.Crop, Size = UDim2.fromScale(1, 1) })
 	Ui.round(rays, 14)
-	gui.thumb = Ui.thumb(pic, nil, { spin = true, z = 2, at = UDim2.new(0.5, 0, 0.5, -24), pin = { 0.5, 0.5 }, box = UDim2.new(1, -16, 1, -60) })
+	gui.thumb = Ui.thumb(pic, nil, { spin = true, z = 2, at = UDim2.new(0.5, 0, 0.5, -50), pin = { 0.5, 0.5 }, box = UDim2.new(1, -16, 1, -112) })
 	Ui.make("UIAspectRatioConstraint", gui.thumb.gui, {})
-	-- found, or how to find it
-	gui.sign = Ui.plate(pic, { name = "Sign", color = "navydark", clear = 0.12, round = 10, ink = 3, shine = false, at = UDim2.new(0.5, 0, 1, -8), pin = { 0.5, 1 }, box = UDim2.new(1, -16, 0, 54), z = 4 })
-	gui.yes = Ui.box(gui.sign, { name = "Yes", z = 2 })
-	Ui.icon(gui.yes, "check", { at = UDim2.new(0, 22, 0.5, 0), pin = { 0, 0.5 }, box = { 48, 48 } })
-	Ui.text(gui.yes, { text = "FOUND!", size = 32, align = "left", at = { 80, 0 }, box = UDim2.new(1, -84, 1, 0) })
-	gui.no = Ui.text(gui.sign, { name = "No", text = "NOT FOUND YET\nSell it or win it!", size = 23, wrap = true, z = 2 })
+	-- its three medals
+	gui.sign = Ui.plate(pic, { name = "Sign", color = "navydark", clear = 0.12, round = 10, ink = 3, shine = false, at = UDim2.new(0.5, 0, 1, -8), pin = { 0.5, 1 }, box = UDim2.new(1, -16, 0, 104), z = 4 })
+	gui.medals = {}
+	for i = 1, 3 do
+		local row = Ui.box(gui.sign, { name = "Medal" .. i, at = { 0, 4 + (i - 1) * 32 }, box = UDim2.new(1, 0, 0, 32), z = 2 })
+		gui.medals[i] = { icon = Ui.icon(row, "trophy", { at = UDim2.new(0, 6, 0.5, 0), pin = { 0, 0.5 }, box = { 34, 34 } }), text = Ui.text(row, { name = "Words", text = "", size = 24, align = "left", fit = true, at = { 46, 0 }, box = UDim2.new(1, -52, 1, 0) }) }
+	end
 	-- what the lamp shows
 	gui.lamp = Ui.plate(pic, { name = "Mark", color = Ui.shade(Ui.C.purple, -0.72), round = 10, ink = 3, inkcolor = "purple", shine = false, at = UDim2.new(1, -8, 0, 8), pin = { 1, 0 }, box = { 78, 78 }, z = 4 })
 	gui.mark = Ui.box(gui.lamp, { name = "Grid", at = { 10, 10 }, box = UDim2.new(1, -20, 1, -20), z = 2 })
@@ -261,8 +281,12 @@ local function drawPage()
 		gui.about.Text = item.about
 		drawMark(item.uv.mark)
 	end
-	local have = found(page)
-	gui.yes.Visible, gui.no.Visible = have, not have
+	local _, a, b, c, sold, need = Rules.medals(State.me, page)
+	for i, q in { { a, a and "FOUND!" or "NOT FOUND YET" }, { b, b and "FAKE CAUGHT!" or "CATCH A FAKE" }, { c, c and "SOLD " .. need .. "!" or "SOLD " .. sold .. " OF " .. need } } do
+		local x = gui.medals[i]
+		x.icon.ImageTransparency, x.icon.ImageColor3 = q[1] and 0 or 0.45, q[1] and Ui.C.white or Color3.fromRGB(110, 116, 150)
+		x.text.Text, x.text.TextColor3 = q[2], q[1] and Ui.C.yellow or Ui.C.cream
+	end
 	gui.lamp.Visible = tools.lamp == true
 	for _, q in FACTS do
 		local row, tool = gui.facts[q[1]], Config.TOOL_OF[q[1]]
@@ -305,7 +329,7 @@ function Book.build(root)
 	gui.leveltext = Ui.text(gui.level, { size = 26, z = 2 })
 	buildAll(panel.body)
 	buildPage(panel.body)
-	for _, key in { "found", "eye", "tools" } do State.on(key, function() render() end) end
+	for _, key in { "found", "eye", "tools", "medals" } do State.on(key, function() render() end) end
 	Ui.resized(function() render() end)
 end
 

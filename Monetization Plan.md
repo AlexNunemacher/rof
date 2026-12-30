@@ -2,7 +2,7 @@
 tags: [design, monetization]
 game: "Real or Fake"
 date: 2026-12-25
-status: the shop is built and tested, nothing is on sale yet
+status: the shop is built and tested, all 21 offers exist at Roblox, the game is still private
 ---
 # Real or Fake: Monetization Plan
 Back to [[Game Plan]] · [[Inbox]] · Market → [[2026-12-23 Market Research - New Game]]
@@ -14,7 +14,7 @@ Back to [[Game Plan]] · [[Inbox]] · Market → [[2026-12-23 Market Research - 
 - **Plan on about 0.3 Robux per visit, roughly $1,140 per million visits.** That is my estimate, not a promise.
 - **Why not plain coins?** Then a player could pay Robux to bid on things that may be fake. That is very close to gambling, and Roblox can take a game down for it. At least 13 of the 14 games I checked sell their in-game money, but none of them has an auction like ours. The estimate above is from before Builder Coins, so it is probably too low.
 - **The auction with hidden fakes is allowed:** Roblox told the owner so, 2026-12-28 (section 6). Keep the answer in writing.
-- **Where it stands (2026-12-29):** all 21 offers are in the game, with their windows, pictures, sounds and effects. They say SOON! until they exist at Roblox (section 9).
+- **Where it stands (2026-12-30):** all 21 offers are in the game, with their windows, pictures, sounds and effects, and all 21 exist at Roblox (section 9). The game is private, so only the owner can buy.
 
 ---
 
@@ -191,7 +191,9 @@ The first visit and coming back have their own page: [[Numbers to Watch]].
 - [x] Trials and refunds are handled: the game checks who owns a pass right now (2026-12-25)
 - [x] Calm wording. No countdowns, no fake discounts (2026-12-25)
 - [x] Nobody pays twice for the same thing without getting something for it: whoever has a pass from a pack and buys it again on Roblox's own page gets a show to host (2026-12-29)
-- [ ] **The offers exist at Roblox:** 11 passes (2x Coins, Big Back Room, Speed Shoes, Color Wheel, Candy Theme, Space Theme, Rainbow Trail, Star Shower, Thunder Slam, Fireworks, Gold Card) and 10 products (Starter Pack, Shop Boss Pack, Collector Bundle, four packs of Builder Coins, Grand Opening Kit, Market Party, Host a Show). They can never be deleted, only taken off sale. Then their numbers go into `Config.OFFERS`. Names and prices stand in section 2, and all 21 pictures are ready in `Art/Roblox Page/Offers`
+- [x] **The offers exist at Roblox** (created 2026-12-30, with the owner's yes): 11 passes (2x Coins, Big Back Room, Speed Shoes, Color Wheel, Candy Theme, Space Theme, Rainbow Trail, Star Shower, Thunder Slam, Fireworks, Gold Card) and 10 products (Starter Pack, Shop Boss Pack, Collector Bundle, four packs of Builder Coins, Grand Opening Kit, Market Party, Host a Show). They can never be deleted, only taken off sale. Their numbers stand in `Config.OFFERS`, 0 there would mean SOON!. At Roblox the coin packs are called "2,000 Builder Coins" and so on
+- [ ] **Their pictures at Roblox:** all 21 are ready in `Art/Roblox Page/Offers`, there they still have a grey standard picture. In the game everything has its own icon already. Either the owner allows that folder in Studio (Assistant settings, MCP Permissions, Local file access), or uploads them by hand in the Creator Hub
+- [ ] **You, if you like: cheaper prices in poorer countries** (*Managed Pricing*, Creator Hub, Monetization). Roblox wants the owner to accept it there first, so all offers were created without it. The game always shows the price Roblox really takes, so nothing has to be changed for it
 - [ ] **You:** switch on the free trial of the Gold Card (Creator Hub, page of the pass). The game can handle it already. Only its card does not mention the trial yet
 - [ ] The 10 products stay **unlisted** in the Creator Hub, so only our own window sells them. Roblox's own shop would sell the Kit or a pack a second time (if that ever happens, it brings a show to host instead)
 - [ ] **You:** keep private servers switched off (Creator Hub) until private markets are built (section 5)

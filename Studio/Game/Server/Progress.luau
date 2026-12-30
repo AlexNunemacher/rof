@@ -8,7 +8,7 @@
 	Progress.rep(player, -6)                         reputation. It stays between 0 and 100
 	Progress.found(player, "boltbot")                this one is in his Guidebook now, and a small message says so. Real things that he sells get in by themselves, and the ones that he wins at the auction
 	Progress.stat(player, "sold", 1)                 counts something in data.stats. Without a number: 1
-	Progress.fair(player, "boltbot") -> 1 or 1.05    he has found the whole family: people think 5% more is still fair
+	Progress.fair(player, "boltbot") -> 1, 1.05 or 1.1    he has found the whole family, or has all its medals: people think so much more is still fair
 	Progress.pull(player) -> 0.8 .. 1.25             how fast people come to his shop
 	Progress.rich(player) -> 0.7 .. 1.5              how much more often they bring something Rare or better
 	Progress.rank(player) -> 1 .. 5
@@ -96,7 +96,7 @@ function Progress.found(player, id)
 end
 function Progress.fair(player, id)
 	local data = Profiles.get(player)
-	return data and Rules.familyDone(data.found, Catalog.items[id].family) and 1 + Config.FAMILY_BONUS or 1
+	return data and 1 + Rules.familyBonus(data, Catalog.items[id].family) or 1
 end
 function Progress.stat(player, name, by)
 	local data = Profiles.get(player)
@@ -157,12 +157,17 @@ function Progress.goal(player)
 	local all = Stock.all(player)
 	-- saving for the next shop takes many days. In between the special thing of tonight is the goal, but only when he can really have so much until then. Somebody who is new here has enough to do
 	if data.stats.days > FIRST and data.shop > 1 and all < need and (not shop or all >= need / 2) then return save(player, need, "Tonight: " .. (level == "Epic" and "an " or "a ") .. level .. "! Bring " .. Rules.money(need), "hammer", "tonight") end
+	local medals, most = Rules.medalCount(data)
+	if shop and all + Stock.builder(player) >= shop.price and medals < (shop.medals or 0) then return { text = "Get " .. shop.medals .. " medals!", icon = "trophy", have = medals, need = shop.medals, go = "book" } end -- he has the coins, only the medals are missing
 	if shop then return save(player, shop.price, "Build the " .. shop.name .. "!", "shop", "upgrade") end
+	local crown = Config.CROWNS.price[data.crowns + 1]
+	if crown then return { text = "Grand Reopening: a crown!", icon = "crown", have = math.min(all, crown), need = crown, go = "upgrade" } end -- Builder Coins do not count for it
 	local _, _, rank = Rules.rank(data.eye)
 	if rank then return { text = "Next Eye Rank: " .. rank.name, icon = "eye", have = data.eye, need = rank.at, go = "book" } end
 	local n = 0
 	for _, id in Catalog.launch do if data.found[id] then n += 1 end end
-	return n < #Catalog.launch and { text = "Find all collectibles!", icon = "guide", have = n, need = #Catalog.launch, go = "book" } or nil -- a weekly drop brings the goal back
+	if n < #Catalog.launch then return { text = "Find all collectibles!", icon = "guide", have = n, need = #Catalog.launch, go = "book" } end -- a weekly drop brings the goal back
+	return medals < most and { text = "Get all the medals!", icon = "trophy", have = medals, need = most, go = "book" } or nil
 end
 local function words(goal) return goal and goal.text .. " " .. tostring(goal.have) .. "/" .. tostring(goal.need) or "" end -- two goals with the same words look the same
 

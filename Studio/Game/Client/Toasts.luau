@@ -131,6 +131,19 @@ function Toasts.start()
 		told = now
 		Toasts.show(now and { text = "Saving works again!", kind = "good", icon = "check" } or { text = "Roblox can't save your game right now. We keep trying!", kind = "bad", icon = "lock", long = true })
 	end)
+	local paints = {}
+	for _, q in Config.PAINTS do paints[q.id] = q.name end
+	State.on("alljobs", function(v) -- all three jobs of today
+		if not Line.turn("rank") then return end
+		Toasts.big({ title = "ALL JOBS DONE!", text = "You get " .. Rules.money(v.coins) .. "!\nThat is job day " .. v.days .. "!", icon = "check", color = "green" })
+		Toasts.fly(10)
+	end)
+	State.on("prize", function(v) -- job days, medals, a complete family, a crown
+		if not Line.turn("rank") then return end
+		local words = v.paint and "A new paint for your shop:\n" .. paints[v.paint] .. "!" or v.coins and "You get " .. Rules.money(v.coins) .. "!" or v.text or ""
+		Toasts.big({ title = v.title, text = words, icon = v.icon, color = "gold" })
+		if v.coins then Toasts.fly(12) end
+	end)
 	State.on("rank", function(v)
 		local r, gets = Config.RANKS[v.n], {}
 		if v.gift and v.gift > 0 then table.insert(gets, Rules.money(v.gift)) end

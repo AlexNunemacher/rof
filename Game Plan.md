@@ -200,15 +200,19 @@ Each lot, 39 seconds:
 ## 7. Growing and coming back
 | Goal | What it is |
 |---|---|
-| **Eye Rank** | Rookie → Spotter → Appraiser → Expert → Master. Comes only from being right: fakes you catch, right calls, Factory Errors. Every new rank brings coins (200, 800, 3,000, 10,000) and a free color for the frame of your stamp (teal, blue, purple, pink) |
+| **Eye Rank** | Rookie → Spotter → Appraiser → Expert → Master → Detective → Professor → Mastermind → Grand Master → Golden Eye. Comes nearly only from being right: fakes you catch, right calls, Factory Errors. Every new rank brings coins (200, 800, 3,000, 10,000, later up to 100,000) and a free color for the frame of your stamp (teal, blue, purple, pink) |
 | **Shop level** | 10 levels in four buildings: Stall → Corner Shop (1,200 coins) → Boutique (5,000) → Gallery (17,000) → Legend Gallery (90,000), all of them in the table of section 8. 4 to 16 places on the shelves, 0 to 4 show stands, a bigger back room, more buyers, rarer items. **Precious things stand longer** on the shelf (from the Corner Shop on): not everybody can pay for them, and the auction is the fast way. So a big shop fills up |
 | **Collection** | A family is complete when you have found a real one of every item in it: sold (in your shop or at the auction) or won at the auction. Mythics are extra. Bonus: shoppers accept 5% higher prices for this family |
 | **Fake Files** (later) | A second book, one page for every kind of fake you have caught |
 | **Fake of the Day** | One item, the same for every player in the world, one guess. 150 coins when you are right, 40 when you are wrong. The sign shows real numbers of all servers together: "62% of 240 players were fooled". As long as only a few have guessed it says "3 of 5" |
 | **Stamp card** | Every guess of the Fake of the Day, right or wrong, is one stamp. A card has 7 places. When it is full you get a golden eye on your shop sign, and $1,000. **A missed day costs nothing,** the card simply waits |
 | **Weekly drop** | A new family of items on its date |
+| **Jobs** (since 2026-12-30) | Three small ones every day and a big one every week. All three done is one *job day*. Job days only grow, and bring coins and three paints that nobody can buy |
+| **Special guest** (since 2026-12-30) | Once a day somebody brings something better than usual at a fair price |
+| **Medals** (since 2026-12-30) | Three for every collectible: found, seen through a fake, sold often enough. From shop level 6 on every bigger shop needs some. A family with all medals sells for 10% more |
+| **Grand Reopening** (since 2026-12-30) | After the biggest shop: start again with the Stall and get a crown on your sign. Your things, tools, medals, rank and paints stay. Five crowns |
 
-When you have all tools, the biggest shop and the best rank, the next goal on the screen is: Find all collectibles! A weekly drop brings this goal back.
+When you have all tools and the biggest shop, the next goals on the screen are: the crowns, the next Eye Rank, find all collectibles, all medals. A weekly drop brings the last two back. How long all that takes, and what comes next: [[Update Plan]].
 
 **Small rules that came while building:**
 - **Snacks** last two market days, this one and the next. Lemonade (40 coins): every customer has one more heart, and a false accusation costs only half. Popcorn (60): one more test for every auction item, and 20% more for the real things you sell there. Ice Cream (25): you run faster, and people buy from your shelves 50% faster.
@@ -242,7 +246,7 @@ When you have all tools, the biggest shop and the best rank, the next goal on th
 
 **For coins:** 12 finished paints for your shop in the Paint Shop, $0 to $10,000. The first one is a gift.
 
-**Never sold:** coins, 2x coins, answers, X-ray, luck, faster customers, stall restocks, extra shelves, a shop helper.
+**Never sold:** jobs, medals, crowns, a better guest, coins, 2x coins, answers, X-ray, luck, faster customers, stall restocks, extra shelves, a shop helper.
 
 **The auction is allowed:** Roblox told the owner so (2026-12-28) → [[Monetization Plan]], section 6.
 
@@ -266,13 +270,15 @@ So on paper a sharp player earns about 4 times more per customer than a guesser.
 | 3 | Big Corner Shop | 2,500 | day 2 | day 2 |
 | 4 | Boutique | 6,000 | day 2 | day 4 |
 | 5 | Grand Boutique | 10,000 | day 3 | day 5 |
-| 6 | Gallery | 22,000 | day 5 | day 8 |
-| 7 | Grand Gallery | 40,000 | day 7 | day 12 |
-| 8 | Star Gallery | 75,000 | day 12 | day 19 |
-| 9 | Royal Gallery | 125,000 | day 17 | day 28 |
-| 10 | Legend Gallery | 200,000 | day 24 | day 40 |
+| 6 | Gallery | 22,000 and 30 medals | day 5 | day 8 |
+| 7 | Grand Gallery | 40,000 and 45 medals | day 7 | day 12 |
+| 8 | Star Gallery | 75,000 and 55 medals | day 12 | day 19 |
+| 9 | Royal Gallery | 125,000 and 65 medals | day 17 | day 28 |
+| 10 | Legend Gallery | 200,000 and 75 medals | day 24 | day 40 |
 
 Before, there were three steps: day 4, 9 and 22. Now the biggest building stands on day 5, there is something new to build every few days, and after it four more levels wait for the best players. All prices are in `Config.SHOP`, one line per level.
+
+**Since 2026-12-30** jobs, prizes and the special guest bring more coins, so the biggest shop stands earlier: about day 18 for somebody who looks closely, day 30 for a careless player. After it come the crowns, the first one a week later. The medals never stop somebody who plays, they are there long before the coins. They only stop somebody who buys the way up with Robux. The whole year: [[Update Plan]], part 2.
 
 ---
 

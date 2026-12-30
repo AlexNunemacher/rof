@@ -3,7 +3,7 @@
 	Here they only come, wait, speak and go. The rules of a talk are in Deal, coins and things change hands in Desk.
 
 	Counter.start()   Counter.step(now)
-	Counter.bring(player, item, { look =, ask =, low =, hearts =, book =, only =, patient = true, short = true, soft = true, hide =, tip = })
+	Counter.bring(player, item, { look =, ask =, low =, hearts =, book =, only =, patient = true, short = true, soft = true, hide =, tip =, special = true })
 	                                  this customer is the next one who comes, as soon as there is room (Tutorial). What all that means: see Deal
 	Counter.pause(player, true)       nobody comes by himself any more
 	Counter.clear(player)             everybody goes away, the talk at the counter ends without anything happening
@@ -58,15 +58,15 @@ local function away(line, c, mood, carries) -- he walks off, the others move up
 end
 local function come(player, line, item, o)
 	local c = { item = item, o = o, waited = 0, hum = clock + Rules.between(Counter.rng, HUM) }
-	c.figure = Live.figure(Shops.plot(player), { role = "seller", look = o.look, item = item.id })
-	table.insert(line.people, c)
-	go(c, #line.people)
+	c.figure = Live.figure(Shops.plot(player), { role = "seller", look = o.look, item = item.id, guest = o.special })
+	table.insert(line.people, o.special and math.min(2, #line.people + 1) or #line.people + 1, c) -- a special guest is the next one, behind the one at the counter
+	for i, other in line.people do go(other, i) end
 	line.last = item.id
 end
 local function fresh(player, line) -- what a normal customer brings
 	local data, item = Profiles.get(player), nil
 	for _ = 1, LOOKS do
-		item = Forge.customer(Counter.rng, { level = data.shop, tools = data.tools, rich = Progress.rich(player), rank = Progress.rank(player), last = line.last, wanted = Wanted.sought(player) })
+		item = Forge.customer(Counter.rng, { level = Rules.fame(data.shop, data.crowns), tools = data.tools, rich = Progress.rich(player), rank = Progress.rank(player), last = line.last, wanted = Wanted.sought(player) })
 		if Models.ready(item.id) then break end
 	end
 	return item
@@ -82,7 +82,7 @@ end
 ---------------------------------------------------------------- the one at the counter
 local function atCounter(player, line, c, here, dt)
 	if not c.model then lay(player, c) end
-	if not c.hello then c.hello = true; say(c, Lines.say(Counter.rng, "hello", { name = Catalog.items[c.item.id].name }, c.o.short), "normal") end
+	if not c.hello then c.hello = true; say(c, Lines.say(Counter.rng, c.o.special and "guest" or "hello", { name = Catalog.items[c.item.id].name }, c.o.short), "normal") end
 	if not c.deal then
 		if here and not c.o.patient then c.waited += dt end -- while the owner is away he waits without end
 		if c.waited > Config.CUSTOMERS.wait then

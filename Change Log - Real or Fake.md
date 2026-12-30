@@ -10,6 +10,33 @@ _Newest first. One entry per session. "Left to do" at the bottom is always the c
 
 > **Where it stands (2026-12-30):** the first big update is built and tested: Paint Shop with Color Wheel and Themes, Wanted board, and a shop for Robux with 21 offers. The game has 94 collectibles in 20 families. All 1,267 checks passed. It is saved on this PC and on GitHub. **Your phone still gets the older version 67**, because the new one is not published yet, and the offers do not exist at Roblox yet, so they all say SOON!. The game is not public and nothing is on sale. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]]. **Next: people.** The two tests with real players decide if it is fun, and nobody but you can find them.
 
+## 2026-12-30: saving between tests, reasons to come back, months of goals
+You said: progress is not saved between tests, nobody should leave the first auction, and people should come back every day for a long time.
+
+**Repaired**
+- [x] **Saving between your tests.** In Studio the game kept everything only in memory, on purpose, and forgot it when you pressed Stop. Now a test saves like the real game, in its own place (*Test_*), so it never touches real saves. **It needs one switch from you:** Studio, File, Experience Settings, Security, *Enable Studio Access to API Services*. As long as it is off, the game says so on the screen: "This test is not saved!"
+- [x] **NEW GAME** in the settings, only in Studio: you begin again from the start. Tap twice
+- [x] **Nobody can leave the first real auction any more.** The exit and HOME are gone until it is over. Before, a beginner could walk away in the middle and never see the best part. The small practice auction had no exit before either
+
+**New: a reason for every day**
+- [x] **Three JOBS a day and a big one for the week.** A button JOBS on the right, or key J. Paid at once, nothing to collect. They begin after the first real auction, so the first minutes stay calm
+- [x] **Job days** only grow. Prizes at 3, 7, 14, 30 ... 365 of them. A missed day costs nothing
+- [x] **A special guest** once a day with something better than usual, every seventh one brings a Legendary
+
+**New: goals for months**
+- [x] **Medals:** three for each of the 61 collectibles: found it, saw through a fake of it, sold enough of it. That makes 183. The Guidebook shows them on every card, and what the next prize is
+- [x] **Golden families:** all medals of a family, and it sells for 10% more
+- [x] **From shop level 6 on you need medals too,** not only coins. Who plays has them long before the coins
+- [x] **Grand Reopening:** after the biggest shop you start again with the Stall and get a crown on your sign. You keep everything else. Five crowns. They cost coins you have earned, nobody can buy one with Robux
+- [x] **Five more Eye Ranks,** up to Golden Eye, and **nine shop paints that nobody can buy,** only earn
+- [x] **How long it lasts,** calculated for a whole year with 20 minutes a day: biggest shop after 18 to 30 days, all crowns after 4 to 6 months, the last rank after a year
+
+**Research and plan**
+- [x] Pages of Roblox and data firms, 17 games that people play for months, 20 videos (what is written about them, I can't watch videos). What we learned, our goals, and an update for every Saturday after the launch: [[Update Plan]]
+- [x] The game now counts jobs, medals and crowns, so we will see what really brings people back → [[Numbers to Watch]]
+- [x] **A second pair of eyes** read all the new code. No coins or items can get lost, but it found seven smaller mistakes, all repaired. Two examples: a daily job could ask for something that was not possible any more that day, and the special guest stood at the end of the line where nobody knew who it was. Now this guest comes next and has a sign over the head
+- [x] **1,320 checks passed,** in 69 test files
+
 ## 2026-12-29, night: Paint Shop, themes, Wanted board, and the shop for Robux
 The first update from the plan, moved forward because you wanted it now.
 
@@ -534,9 +561,9 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 - [ ] **Choose the second half of the name.** Two public games already use the first half: a pawn shop from November (23,000 visits, nobody plays it any more) and, since 2026-12-24, one with ducks and fakes (150 visits). Whoever types our name finds them too. My proposal: **Real or Fake? Auction Night** → [[Roblox Page]]
 - [ ] **Upload the icon, the six pictures and the film,** at least 3 days before the launch, because Roblox looks at every picture first. They are in `Art/Roblox Page`, what goes where: [[Roblox Page]]
 - [ ] **Decide if the GitHub page stays public.** Everybody can read the plans and scripts there, also how the fakes are made
-- [ ] **Create the 11 passes and 10 products** of the Robux shop at Roblox and write their numbers into the game. You have allowed it in Studio (2026-12-30). Roblox never lets anybody delete them, they can only be switched off
+- [x] **The 11 passes and 10 products** of the Robux shop exist at Roblox. Done 2026-12-30, after you had allowed it in Studio
 - [ ] **Bring the update into the private Roblox version and publish it,** still only for you
-- [ ] **Their 21 pictures** lie in `Art/Roblox Page/Offers`. Studio only lets me upload from folders you have allowed: allow this one (Assistant settings, MCP Permissions, Local file access), or upload them by hand in the Creator Hub
+- [ ] **Their 21 pictures** at Roblox. They lie in `Art/Roblox Page/Offers`. Studio only lets me upload from folders you have allowed: allow this one (Assistant settings, MCP Permissions, Local file access), or upload them by hand in the Creator Hub
 - [ ] **Make the five badges** (free, 5 minutes). Pictures, names and texts are ready → [[Roblox Page]]. Give me their numbers, then they work
 - [ ] **Two switches in the Creator Hub,** on the launch day. *Analytics:* press Activate Analytics ([[Numbers to Watch]]). It needs a confirmed email and 2-step login. *Leaderboard:* create one with the store `Eyes_v1`. Then Roblox's own list of players shows everybody who of their friends has the best eyes, and we don't have to build anything
 - [ ] **Dates for the first weekly drops,** when you know the launch day
@@ -552,7 +579,7 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 | Reasons to come back: welcome window, stamp card, real numbers | 10 | new since 2026-12-26: works, tested, played |
 | Ten shop levels in four buildings per player | 4b, 10 | works, tested, played |
 | All windows | 8 | work, tested, played |
-| Robux shop with 21 offers: Builder Coins, 2x Coins, packs, themes, looks | 14 | works, tested. Nothing is on sale yet: the 11 passes and 10 products have to be made at Roblox first |
+| Robux shop with 21 offers: Builder Coins, 2x Coins, packs, themes, looks | 14 | works, tested. All 11 passes and 10 products exist at Roblox since 2026-12-30. No real purchase was tried yet |
 | Weekly drops | 12, 15 | ready, no date yet |
 | Sounds | 13 | all measured and mixed, but no human has heard them yet |
 

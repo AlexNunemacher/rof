@@ -288,6 +288,7 @@ return function(t)
 		for nights = 0, 1 do
 			has("nights", nights)
 			local all, note = nights > 0, nights .. " auctions until the end"; t.equal(Auction.simple(), not all)
+			new("inspect", false); t.equal(Ui.seen(parts.exit.gui), all, "nobody leaves his first auction in the middle")
 			new("inspect", false, HOST); t.equal({ reads("came by ship"), sees("Middle", "Bubble"), Auction.bench.top }, { all, all, all and 138 or 84 }, note)
 			t.equal({ Ui.seen(parts.tools.scale.gui), reads("2 tests left") }, { all, all }, note); t.ok(reads("ITEM " .. n .. " OF 999")); t.ok(bar()); t.ok(Ui.seen(parts.real.gui)); t.ok(Ui.seen(parts.fake.gui))
 			new("inspect", false, { line = "My cat likes it!" }); t.ok(reads("Ben: My cat likes it!"), "a player is always heard")

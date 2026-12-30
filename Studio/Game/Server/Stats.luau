@@ -18,8 +18,14 @@
 	    Offer       what costs Robux. Fields: gold, kit, host ... / card (he saw the card), need (the window YOU NEED MORE COINS showed it), open (he looked at the list), try (he sees it on his own shop), asked (the window of Roblox opened), bought, used
 	    Wanted      he has handed something in at the Wanted board. 1 = right, 0 = it was a fake. Fields: real, fake, odd / level / day or week
 	    Left        somebody goes home. The number = his minutes. Fields: fooled or fine (has he lost coins with a fake in the last 5 minutes?) / the last step of the funnel that he has reached
+	                / so many jobs of today are done (0 to 3, none = he has no jobs yet)
 	    Back        somebody has come back. The number = hours he was away. Field: his shelf as he had left it (empty, some, full)
 	    Card        a guess at the Fake of the Day. The number = so many marks are on his card now
+	    Job         a job is done. The number = the level of his shop. Fields: caught, sold, night ... / day or week
+	    JobDay      all three jobs of a day are done. The number = so many job days he has now
+	    Special     he talks to his special guest. The number = so many he has had
+	    Medal       a new medal. The number = so many he has now. Fields: family / level
+	    Crown       a Grand Reopening. The number = so many crowns he has now. Field: market days he has played in all
 	    Hint        he does not need this hint any more. Field: its id (Config.HINTS)
 	Stats.step1(player, name)      a step of the funnel is reached (Tutorial)        Stats.skip(player, step)        Stats.hint(player, id)
 	Stats.joined(player)   Stats.gone(player)      he is on this server now, his saved game is still on its way. In the game this happens by itself, a test does it
@@ -28,7 +34,7 @@
 ]]
 local AnalyticsService, Players, RunService = game:GetService("AnalyticsService"), game:GetService("Players"), game:GetService("RunService")
 local Game = game:GetService("ReplicatedStorage").Game
-local Config, Catalog = require(Game.Config), require(Game.Catalog)
+local Config, Catalog, Rules = require(Game.Config), require(Game.Catalog), require(Game.Rules)
 local S = script.Parent
 local Bus, Profiles, Stock = require(S.Bus), require(S.Profiles), require(S.Stock)
 local Stats = {}
@@ -49,6 +55,12 @@ local function event(player, name, value, ...)
 	local fields = {}
 	for i, v in { ... } do fields[FIELD[i]] = tostring(v) end
 	Stats.send("LogCustomEvent", player, name, value, fields)
+end
+local function done(data) -- how many jobs of today
+	local list, n = data and data.jobs and data.jobs.list, 0
+	if not list then return "none" end
+	for _, q in list do if q.done then n += 1 end end
+	return n
 end
 local function kind(item) return item.fake and item.fake.tier or item.odd and "Factory Error" or "real" end
 
@@ -114,6 +126,13 @@ function Stats.start()
 	Bus.on("card", function(player, _, n) event(player, "Card", n) end)
 	Bus.on("wanted", function(player, item, truth, week) event(player, "Wanted", truth == "fake" and 0 or 1, truth, Catalog.items[item.id].level, week and "week" or "day") end)
 
+	-- reasons to come back
+	Bus.on("job", function(player, id, big) event(player, "Job", Profiles.get(player).shop, id, big and "week" or "day") end)
+	Bus.on("jobs", function(player, days) event(player, "JobDay", days) end)
+	Bus.on("special", function(player, _, n) event(player, "Special", n) end)
+	Bus.on("medal", function(player, id) event(player, "Medal", (Rules.medalCount(Profiles.get(player))), Catalog.items[id].family, Catalog.items[id].level) end)
+	Bus.on("crown", function(player, n) event(player, "Crown", n, Profiles.get(player).stats.days) end)
+
 	Bus.on("called", function(player, right)
 		local q, limit = calls[player], Config.NEVER_WRONG
 		if not q then return end
@@ -124,9 +143,9 @@ function Stats.start()
 	end)
 	Bus.on("bought", function(player, item, _, from) if from == "auction" and item.fake then fooled[player] = os.clock() end end)
 	for _, name in { "returned", "laughed" } do Bus.on(name, function(player) fooled[player] = os.clock() end) end -- what he has bought from a customer was a fake
-	Bus.on("leaving", function(player)
+	Bus.on("leaving", function(player, data)
 		local now = os.clock()
-		if came[player] then event(player, "Left", math.floor((now - came[player]) / 60), fooled[player] and now - fooled[player] < SOFT and "fooled" or "fine", FUNNEL[last[player]]) end
+		if came[player] then event(player, "Left", math.floor((now - came[player]) / 60), fooled[player] and now - fooled[player] < SOFT and "fooled" or "fine", FUNNEL[last[player]] or "none", done(data)) end
 		came[player], fooled[player], calls[player], last[player] = nil, nil, nil, nil
 	end)
 

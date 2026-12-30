@@ -50,8 +50,8 @@ return function(t)
 		for i, q in shelf do w[i] = level < Config.SHOPPERS.patient and 1 or Config.SHOPPERS.wanted[q.level]; all += w[i] end
 		return w, all
 	end
-	local function pace(shelf, level, rep) -- how fast the shoppers come, the same sum as in Shoppers
-		local _, n = crowd(shelf, level)
+	local function pace(shelf, level, rep, fame) -- how fast the shoppers come, the same sum as in Shoppers
+		local _, n = crowd(shelf, fame or level)
 		return pull(rep) * Config.SHOP[level].buyers * (n <= 1 and n or 1 + N.more * (n - 1))
 	end
 
@@ -158,16 +158,28 @@ return function(t)
 	local VISIT, LESSON = 1200, 240 -- seconds: so long he plays every day, and so long the lesson and his first two customers take
 
 	-- how = World.KID or World.GUESS: how well he looks.  start = what he has after the lesson: { coins, eye, things, clock = second of the market day, easy = all computer bidders believe his first own fake }
+	-- long = a table: he goes on after the biggest shop, with jobs, guests, medals and crowns. It gets { medals = { [day] = n }, found = { [day] = n }, crown = { day, ... }, rank = { [n] = day }, coins = { [day] = n }, jobs = { [day] = n } }
 	-- -> his coins and his tools at the end of the first day, { [shop level] = the day on which he builds it }
-	local function career(how, start, days, seed)
+	local function career(how, start, days, seed, long)
 		local rng, built, easy, first, owns = Random.new(seed), {}, start.easy, 0, 0
 		local coins, eye, rank, rep, level, tools = start.coins, start.eye, 1, Config.REP.start, 1, {}
 		local shelf, back, fakes, angry = {}, {}, {}, {} -- fakes = proven ones.  angry = { { at, q } }: buyers who come back
 		local clock, line, come, wait, paid, repaid = 0, 1, 0, 30, 0, 0 -- line = customers at his counter.  come, wait = until the next customer, the next shopper.  paid, repaid = so many fakes the market has paid, at the shelf and at the auction
 		for _, q in start.things do table.insert(q.proven and fakes or back, table.clone(q)) end
+		local today, crowns, prize, jobdays, jobprize, guests = 1, 0, 0, 0, 0, 0
+		local book = { found = {}, medals = { fakes = {}, sold = {} } } -- his Guidebook, as in a saved game
+		local function fame() return Rules.fame(level, crowns) end
+		local function room() return Config.SHOP[crowns > 0 and #Config.SHOP or level].back end
+		local function prizes()
+			local n = Rules.medalCount(book)
+			while Config.MEDALS.prizes[prize + 1] and n >= Config.MEDALS.prizes[prize + 1].at do prize += 1; coins += Config.MEDALS.prizes[prize].coins or 0 end
+		end
+		local function saw(q) if q.id then book.found[q.id] = true end end
+		local function sold(q) if q.id then saw(q); book.medals.sold[q.id] = (book.medals.sold[q.id] or 0) + 1 end end
+		local function catch(q) if q.id then book.medals.fakes[q.id] = true end end
 		local function reputation(k) rep = math.clamp(rep + Config.REP[k], 0, Config.REP.most) end
 		local function eyes(n)
-			for _, r in Config.RANKS do if eye < r.at and eye + n >= r.at then coins += r.gift end end
+			for _, r in Config.RANKS do if eye < r.at and eye + n >= r.at then coins += r.gift; if long then long.rank[r.name] = today end end end
 			eye += n; rank = Rules.rank(eye)
 		end
 		local function sees(q) -- one of the visible mistakes
@@ -176,13 +188,13 @@ return function(t)
 		end
 
 		local function shopper(away) -- one of them looks at the shelves
-			local each, all = crowd(shelf, level)
+			local each, all = crowd(shelf, fame())
 			if not shelf[1] or away and rng:NextNumber() >= all then return end
 			local i = Rules.pick(rng, each)
 			local q = shelf[i]
 			if rng:NextNumber() >= chance(q.price / q.worth) then return end
 			table.remove(shelf, i)
-			if not q.fake then coins += q.price; reputation("sold")
+			if not q.fake then coins += Rules.crownPrice(q.price, crowns); reputation("sold"); sold(q)
 			elseif away then table.insert(fakes, q)
 			elseif rng:NextNumber() < Config.SHOPPERS.notice[q.fake] then reputation("laugh"); table.insert(fakes, q)
 			else table.insert(angry, { at = clock + Rules.between(rng, Config.SHOPPERS.back), q = q }) end
@@ -191,7 +203,7 @@ return function(t)
 			local at = clock % Config.DAY.LENGTH
 			local show = at >= Config.DAY.SHOP and at < Config.DAY.LENGTH - Config.DAY.RESULTS
 			clock += seconds
-			wait -= seconds * pace(shelf, level, rep)
+			wait -= seconds * pace(shelf, level, rep, fame())
 			while wait <= 0 do wait += Rules.between(rng, Config.SHOPPERS.every); shopper() end
 			while angry[1] and clock >= angry[1].at do
 				local q = table.remove(angry, 1).q
@@ -202,13 +214,13 @@ return function(t)
 			while come <= 0 do come += Rules.between(rng, Config.CUSTOMERS.every); line = math.min(line + 1, Config.CUSTOMERS.line) end
 		end
 		local function serve() -- one customer -> seconds
-			local q = make(rng, Rules.pick(rng, brings(level, rep)), tools, rank, true)
+			local q = make(rng, Rules.pick(rng, brings(fame(), rep)), tools, rank, true)
 			local seconds, found, k = Config.CUSTOMERS.walk + (5 * how.look + how.rest) * HANDS, sees(q), q.k < 1 and rng:NextNumber() < how.see and q.k or 1
 			for _ = 2, Config.HAGGLE.hearts do if rng:NextNumber() < how.wrong * 2 then k *= Config.HAGGLE.miss; coins -= math.min(math.max(Rules.round(q.V * Config.HAGGLE.fine), Config.HAGGLE.fineLeast), math.max(coins, 0)); reputation("accuse") end end -- he points at something that is fine, but never with his last heart
 			for what, tool in TOOL do if tools[tool] then seconds += 2; found = found or q.hid[what] and rng:NextNumber() < 0.95 end end
 			if found then
 				coins += math.max(Rules.round(q.V * Config.HAGGLE.bounty), Config.HAGGLE.bountyLeast)
-				eyes(Config.EYE[q.fake]); reputation("sent")
+				eyes(Config.EYE[q.fake]); reputation("sent"); catch(q)
 				return seconds + 3
 			end
 			local ask, low = q.V * Rules.between(rng, Config.HAGGLE.ask) * k, q.V * Rules.between(rng, Config.HAGGLE.low) * k
@@ -219,12 +231,13 @@ return function(t)
 				ask -= (ask - low) * Rules.between(rng, Config.HAGGLE.step)
 			end
 			ask = Rules.round(ask)
-			if ask <= coins and ask <= q.V * how.pay and #back + #fakes < Config.SHOP[level].back then coins -= ask; table.insert(back, q) end
+			if ask <= coins and ask <= q.V * how.pay and #back + #fakes < room() then coins -= ask; table.insert(back, q) end
 			return seconds + 1.5
 		end
 		local function sell(q) -- his own thing at the stage. Best a proven fake
 			local small = q.level == "Common" or q.level == "Rare"
 			local part = Rules.one(rng, gets[q.fake and (easy and small and "easy" or q.fake) or "real"])
+			if not q.fake and part > 0 then sold(q) end
 			if q.fake then coins += Rules.round(q.V * Config.FAKE_WORTH); easy = easy and not small -- one day the trophy goes into the bin
 			elseif part == 0 then table.insert(back, q)
 			elseif not q.won then part = math.max(part, math.min(part * (1 + Config.AUCTION.bonus), Config.AUCTION.bonusMost)) end
@@ -236,6 +249,7 @@ return function(t)
 			for _, what in { "weight", "serial" } do fake = fake or q.hid[what] and rng:NextNumber() < 0.9 or false end -- his two tests
 			if rng:NextNumber() < how.wrong * 2 then fake = not fake end
 			local right = fake == (q.fake ~= nil)
+			if right and q.fake then catch(q) end
 			if right then eyes(special and Config.EYE.special or Config.EYE.call) elseif fake then reputation("accuse") end
 			if fake then return right, 0, right and Rules.round(math.min(q.V * Config.AUCTION.catch, Config.AUCTION.catchMost)) or 0 end -- he is alone with computer bidders, so nobody shares it with him
 			local best, says = 0, 0
@@ -248,6 +262,7 @@ return function(t)
 			if price > math.min(purse, q.V * 0.9) or q.fake and says > Config.AUCTION.bidders - says then return right, 0, 0 end
 			coins -= price; q.won = true
 			if q.fake and repaid < Config.AUCTION.refunds then repaid += 1; coins += math.min(price, Config.AUCTION.refundMost) end
+			if not q.fake then saw(q) end
 			table.insert(q.fake and fakes or back, q)
 			return right, price, 0
 		end
@@ -268,26 +283,36 @@ return function(t)
 				q.price = Rules.round(q.worth * Rules.one(rng, Config.PRICE.choices))
 				table.insert(shelf, q); pass(1.5 * HANDS)
 			end
-			while #back + #fakes > Config.SHOP[level].back - 2 and fakes[2] do coins += Rules.round(table.remove(fakes).V * Config.FAKE_WORTH) end
+			while #back + #fakes > room() - 2 and fakes[2] do coins += Rules.round(table.remove(fakes).V * Config.FAKE_WORTH) end
 			for _, tool in Config.TOOLS do
 				if tools[tool.id] then continue end
 				if coins >= tool.price + 300 then coins -= tool.price; tools[tool.id] = true end -- he always keeps some coins for his customers
 				return false
 			end
+			prizes()
 			local shop = Config.SHOP[level + 1]
+			local crown = long and not shop and Config.CROWNS.price[crowns + 1]
+			if crown and coins >= crown + 5000 then
+				coins -= crown; crowns += 1; level = 1; table.insert(long.crown, today)
+				for _, q in shelf do table.insert(back, q) end
+				table.clear(shelf)
+				return false
+			end
 			if not shop or coins < shop.price + 400 then return false end
+			if Rules.medalCount(book) < (shop.medals or 0) then if long then long.wait[level + 1] = long.wait[level + 1] or today end return false end
 			coins -= shop.price; level += 1
 			return true
 		end
 
 		for day = 1, days do
+			today = day
 			clock = day == 1 and start.clock or rng:NextNumber() * Config.DAY.LENGTH -- he comes in the middle of some market day
 			local stop, seen = clock + VISIT - (day == 1 and LESSON or 0), nil
 			line, come = 1, 0
 			local x = make(rng, "Common", ALL, 1, true) -- the Fake of the Day
-			if sees(x) == (x.fake ~= nil) and rng:NextNumber() >= how.wrong * 2 then coins += Config.DAILY.right; eyes(Config.EYE.daily) else coins += Config.DAILY.wrong end
+			if sees(x) == (x.fake ~= nil) and rng:NextNumber() >= how.wrong * 2 then coins += Config.DAILY.right; eyes(Config.EYE.daily); if x.fake then catch(x) end else coins += Config.DAILY.wrong end
 			while clock < stop do
-				if home() then built[level] = day end
+				if home() then built[level] = built[level] or day end
 				if coins < Config.RESCUE.below and not shelf[1] and not back[1] then coins += Config.RESCUE.gift end
 				local at, today = clock % Config.DAY.LENGTH, clock // Config.DAY.LENGTH
 				if at >= Config.DAY.SHOP and at < Config.DAY.SHOP + Config.DAY.BELL and seen ~= today then -- the bell rings and his hands are free
@@ -297,7 +322,20 @@ return function(t)
 				if line > 0 then line -= 1; pass(serve()) else pass(5) end
 			end
 			if day == 1 then first = coins; for _ in tools do owns += 1 end end
-			if level == #Config.SHOP then break end
+			if long then
+				-- the special guest, and the jobs: on two of three days he does all three, otherwise two. The big one of the week he does three times of four
+				if day > 1 then
+					local q = make(rng, Config.GUESTS.steps[guests % #Config.GUESTS.steps + 1], tools, rank, true); guests += 1
+					if sees(q) then catch(q); eyes(Config.EYE[q.fake or "Lazy"]); coins += Rules.round(q.V * Config.HAGGLE.bounty) elseif coins > q.V * 0.45 + 300 then coins -= Rules.round(q.V * 0.45); table.insert(q.fake and fakes or back, q) end
+				end
+				local pay, all = Config.JOBS.pay[level], rng:NextNumber() < 2 / 3
+				coins += pay * (all and #Config.JOBS.groups + Config.JOBS.all or 2); eyes(Config.JOBS.eye * (all and 3 or 2))
+				if day % 7 == 0 and rng:NextNumber() < 0.75 then coins += pay * Config.JOBS.week; eyes(Config.JOBS.eye * 3) end
+				if all then jobdays += 1 end
+				while Config.JOBS.prizes[jobprize + 1] and jobdays >= Config.JOBS.prizes[jobprize + 1].at do jobprize += 1; coins += Config.JOBS.prizes[jobprize].coins or 0 end
+				local n = 0; for _ in book.found do n += 1 end
+				long.found[day], long.medals[day], long.jobs[day], long.coins[day] = n, (Rules.medalCount(book)), jobdays, coins
+			elseif level == #Config.SHOP then break end
 			for _, a in angry do table.insert(fakes, a.q) end
 			table.clear(angry)
 			for _ = 1, Config.SHOPPERS.awayMost do shopper(true) end -- the night
@@ -414,6 +452,30 @@ return function(t)
 			if who == "careful" then -- wanted: something new every 1 to 5 days, the first Gallery (level 6) within the first week, the last level after about four weeks (2026-12-28, the owner wants it faster). The calculator can be wrong by a day
 				t.ok(days[2] <= 2, "Corner Shop on day " .. days[2]); t.ok(days[6] >= 4 and days[6] <= 8, "Gallery on day " .. days[6]); t.ok(days[10] >= 20 and days[10] <= 35, "the last one on day " .. days[10])
 			end
+		end
+	end)
+
+	t.test("a whole year: when he has the shops, the medals, the ranks and the crowns", function()
+		local MANY, DAYS = 4, 365
+		for _, who in { "careful", "careless" } do
+			local runs = {}
+			for i = 1, MANY do
+				local long = { medals = {}, found = {}, crown = {}, rank = {}, coins = {}, jobs = {}, wait = {} }
+				long.built = select(3, career(who == "careful" and World.KID or World.GUESS, now, DAYS, 900 + i, long))
+				runs[i] = long; t.breathe()
+			end
+			local function mid(get) local list = {}; for i, r in runs do list[i] = get(r) or DAYS + 1 end; table.sort(list) return list[MANY // 2] end
+			local out = who .. ":  shops"
+			for s = 2, #Config.SHOP do out ..= string.format(" %d=day %d%s", s, mid(function(r) return r.built[s] end), mid(function(r) return r.wait[s] end) <= DAYS and "(waited for medals)" or "") end
+			t.log(out)
+			out = who .. ":  after days 1, 3, 7, 14, 30, 60, 90, 180, 365: "
+			for _, day in { 1, 3, 7, 14, 30, 60, 90, 180, 365 } do out ..= string.format(" found %d, medals %d, job days %d, coins %d |", mid(function(r) return r.found[day] end), mid(function(r) return r.medals[day] end), mid(function(r) return r.jobs[day] end), mid(function(r) return r.coins[day] end)) end
+			t.log(out)
+			out = who .. ":  crowns"
+			for n = 1, #Config.CROWNS.price do out ..= " day " .. mid(function(r) return r.crown[n] end) end
+			out ..= "   ranks"
+			for n = 2, #Config.RANKS do local name = Config.RANKS[n].name; out ..= " " .. name .. " " .. mid(function(r) return r.rank[name] end) end
+			t.log(out)
 		end
 	end)
 end

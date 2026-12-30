@@ -15,17 +15,23 @@
 	away 8                 the same as if everybody had been away for so many hours: WELCOME BACK
 	daily 6                the card of the Fake of the Day has so many marks, and everybody may guess once more
 	wanted                 everybody gets a real one of all four things on the Wanted board.   wanted Good      ... fake ones
+	jobs                   new jobs for today and for this week
+	guest 3                the special guest comes once more, as if so many had been here before
+	medals                 everybody has two medals of everything
+	crown                  the biggest shop, and the coins for the Grand Reopening
 	offer party            the same as if everybody had bought it (Config.OFFERS). For passes only until he leaves
 	wish serve             the same as if the player had pressed it. With fields:  wish deal {"act":"buy"}
 	Player2: coins 5000    only the player with this name
 	The answer stands in the attribute Done.
+	Settings has a button NEW GAME, also only in Studio: his saved game begins anew (wish "fresh")
 ]]
 local HttpService, RunService = game:GetService("HttpService"), game:GetService("RunService")
 local Game = game:GetService("ReplicatedStorage").Game
-local Config, Catalog, Net = require(Game.Config), require(Game.Catalog), require(Game.Net)
+local Config, Catalog, Net, Rules = require(Game.Config), require(Game.Catalog), require(Game.Net), require(Game.Rules)
 local S = script.Parent
 local Bus, Forge, Clock, Profiles, Stock = require(S.Bus), require(S.Forge), require(S.Clock), require(S.Profiles), require(S.Stock)
 local Offers, Shoppers, Daily, Tutorial, Wanted = require(S.Offers), require(S.Shoppers), require(S.Daily), require(S.Tutorial), require(S.Wanted)
+local Crowns, Guests, Jobs = require(S.Crowns), require(S.Guests), require(S.Jobs)
 local Door = {}
 local rng = Random.new()
 
@@ -54,9 +60,25 @@ function ORDERS.wish(player, name, fields)
 	local ok, answer = Net.call(name, player, data)
 	return tostring(ok) .. " " .. (type(answer) == "table" and "(table)" or tostring(answer))
 end
+function ORDERS.jobs(player) Jobs.again(player) end
+function ORDERS.guest(player, n)
+	Profiles.get(player).guest.n = whole(n, 0, 0, 1e6)
+	Guests.again(player)
+end
+function ORDERS.medals(player)
+	local data = Profiles.get(player)
+	for _, id in Catalog.launch do data.found[id], data.medals.fakes[id] = true, true end
+	Profiles.tell(player, { found = data.found, medals = data.medals })
+end
+function ORDERS.crown(player)
+	ORDERS.medals(player)
+	for _ = Profiles.get(player).shop + 1, #Config.SHOP do ORDERS.shop(player) end
+	Stock.earn(player, Crowns.price(Profiles.get(player).crowns) or 0, "gift")
+end
 function ORDERS.shop(player)
 	local nxt = Config.SHOP[Profiles.get(player).shop + 1]
 	if not nxt then return "it is the biggest already" end
+	if Rules.medalCount(Profiles.get(player)) < (nxt.medals or 0) then ORDERS.medals(player) end
 	Stock.earn(player, nxt.price, "gift")
 	return ORDERS.wish(player, "upgrade")
 end
@@ -96,6 +118,11 @@ end
 
 function Door.start()
 	if not RunService:IsStudio() or not RunService:IsRunning() then return end
+	Net.handle("fresh", {}, function(player)
+		if not Profiles.fresh(player) then return false, "Try again!" end
+		task.delay(0.5, Profiles.kick, player, "Your new game is ready. Press Stop, then Play!")
+		return true
+	end)
 	workspace:GetAttributeChangedSignal("Do"):Connect(function()
 		local text = workspace:GetAttribute("Do")
 		if type(text) ~= "string" or text == "" then return end

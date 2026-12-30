@@ -3,8 +3,10 @@
 	The server hears it once, all values together, when the player has stopped pressing, or right away when the window closes. Afterwards only counts what the server says.
 	TIPS AGAIN: all the small hints come once more, as if he was new. On their plates stands TIP, so the button is called the same.
 
+	NEW GAME is only there while you test in Studio (State.me.test): the saved game of your tests begins anew.
+
 	Screens.open("Settings")     shows State.me.settings = { music, sound, voice, buzz, offers }
-	SettingsScreen.parts         musicless, musicmore, soundless, soundmore, voiceless, voicemore, buzz, offers, done, hints
+	SettingsScreen.parts         musicless, musicmore, soundless, soundmore, voiceless, voicemore, buzz, offers, done, hints, fresh
 ]]
 local Ui, State, Screens = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens)
 local USUAL = require(game:GetService("ReplicatedStorage").Game.Config).SETTINGS
@@ -124,6 +126,14 @@ function Settings.build(root)
 	low("offers", 2, { text = "OFFERS: OFF", size = 25, color = "pink", click = switch("offers") })
 	low("hints", 3, { text = "TIPS AGAIN", size = 25, color = "blue", click = again })
 	low("done", 4, { text = "DONE", size = 36, color = "green", key = Enum.KeyCode.E, click = function() if not early() then Screens.close("Settings") end end })
+	local sure = 0 -- the first tap only asks
+	parts.fresh = Ui.button(panel.head, { name = "Fresh", text = "NEW GAME", size = 24, color = "red", at = UDim2.new(1, -62, 0, -10), pin = { 1, 0 }, box = { 190, 66 }, z = 5, hide = true, click = function(me)
+		if os.clock() > sure then
+			sure = os.clock() + 3
+			me:set({ text = "SURE?" })
+			task.delay(3, function() me:set({ text = "NEW GAME" }) end)
+		else State.ask("fresh") end
+	end })
 	State.on("settings", function() -- the server has answered
 		if quiet then return end
 		if mine then task.defer(function() if mine then hear(mine) end end) end -- maybe the answer to an older wish. He hears what he sees
@@ -145,6 +155,7 @@ function render()
 	parts.buzz:set({ text = s.buzz and "SHAKE: ON" or "SHAKE: OFF", color = s.buzz and "orange" or "navylight" })
 	parts.offers:set({ text = s.offers and "OFFERS: ON" or "OFFERS: OFF", color = s.offers and "pink" or "navylight" })
 	parts.hints:set({ on = not asked })
+	parts.fresh.gui.Visible = State.me.test == true
 end
 function Settings.open()
 	since = os.clock()

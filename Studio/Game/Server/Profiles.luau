@@ -22,7 +22,7 @@
 
 	THE LOCK   Only one server may have a saved game open, or two would overwrite each other. So the saved table carries
 	           lock = { id = this visit, at = time of the last save }. Whoever comes and finds the young lock of another visit waits.
-	           A lock older than Config.SAVE.lock belongs to a server that died. Every save looks first whether the lock is still its own.
+	           A lock older than Config.SAVE.lock belongs to a server that died (in Studio every other lock, there is only one test at a time). Every save looks first whether the lock is still its own.
 ]]
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -79,6 +79,8 @@ function Profiles.new()
 		tut = 0, first = { lot = 0, gift = false, open = false, guests = 0, believed = false }, hints = {}, -- the first day, one thing after the other (Tutorial)
 		card = { marks = {}, full = 0 }, -- Fake of the Day (Daily)
 		style = { paint = "plain", paints = {}, own = {} }, -- the colors of his shop (Style)
+		jobs = { days = 0, prize = 0 }, guest = { n = 0 }, -- the jobs of today and of the week (Jobs), the special guest (Guests)
+		medals = { fakes = {}, sold = {}, families = {}, prize = 0 }, crowns = 0, -- Medals, Crowns
 		wanted = { done = {} }, -- the Wanted board: what he has brought today and this week (Wanted)
 		buys = {}, news = {}, lost = {}, joined = Profiles.time(),
 		extra = { build = 0, parties = 0, partied = 0, hosts = 0, visits = 0, nights = 0, sales = 0, look = {}, seen = {}, paid = {}, both = {} }, -- what costs Robux, and when he may see it (Offers)
@@ -110,7 +112,7 @@ local function repair(data)
 	local new = Profiles.new()
 	local function fill(part, from) for k, x in from do if part[k] == nil then part[k] = x end end end
 	fill(data, new)
-	for _, part in { "stats", "settings", "extra", "first", "card", "style", "wanted" } do fill(data[part], new[part]) end
+	for _, part in { "stats", "settings", "extra", "first", "card", "style", "wanted", "jobs", "guest", "medals" } do fill(data[part], new[part]) end
 	for uid, item in data.lost do -- an older server did not know this thing, but we do
 		if Catalog.items[item.id] then
 			data.lost[uid] = nil
@@ -139,7 +141,7 @@ local function open(me)
 		local ok, saved = games:update(me.key, function(old)
 			local now = Profiles.time()
 			if old and old.v > Config.VERSION then return nil end
-			if old and old.lock and old.lock.id ~= me.id and now - old.lock.at < Config.SAVE.lock then return nil end
+			if old and old.lock and old.lock.id ~= me.id and now - old.lock.at < Config.SAVE.lock and not Store.alone then return nil end
 			local data = old or Profiles.new()
 			data.lock = { id = me.id, at = now }
 			return data
@@ -220,7 +222,7 @@ local function write(me)
 	local ok, saved = games:update(me.key, function(old)
 		still = ours(me, old) -- the last call counts
 		if not still then return nil end
-		local new = table.clone(me.data)
+		local new = if me.fresh then Profiles.new() else table.clone(me.data)
 		new.lock = not me.last and { id = me.id, at = Profiles.time() } or nil
 		return new
 	end, { me.player.UserId })
@@ -304,6 +306,12 @@ function Profiles.leave(player)
 	finish(me.leaving)
 end
 
+function Profiles.fresh(player) -- only for testing (Door): his game begins anew. What he does until he leaves does not count any more
+	local me = visits[player]
+	if not me or not me.data then return false end
+	me.fresh = true
+	return save(me)
+end
 function Profiles.crash()
 	for _, me in visits do me.dead = true end
 	all, visits = {}, {}
@@ -341,7 +349,7 @@ end
 function Profiles.start()
 	Bus.hello("me", function(player) -- coins come from Stock
 		local d = all[player]
-		return d and { rep = d.rep, eye = d.eye, shop = d.shop, tools = d.tools, found = d.found, stats = d.stats, settings = d.settings, tut = d.tut, first = d.first, hints = d.hints, snacks = d.snacks, build = d.extra.build, safe = Profiles.safe(player) }
+		return d and { rep = d.rep, eye = d.eye, shop = d.shop, crowns = d.crowns, tools = d.tools, found = d.found, medals = d.medals, stats = d.stats, settings = d.settings, test = Store.alone or nil, tut = d.tut, first = d.first, hints = d.hints, snacks = d.snacks, build = d.extra.build, safe = Profiles.safe(player) }
 	end)
 	Bus.hello("news", function(player)
 		local d = all[player]
@@ -349,6 +357,7 @@ function Profiles.start()
 		local list = d.news
 		d.news = {}
 		while #list > NEWS do table.remove(list, 1) end
+		if Store.off then table.insert(list, { text = "This test is not saved! Studio is not allowed to.", kind = "bad", icon = "lock" }) end
 		return list
 	end)
 	if not RunService:IsRunning() then return end -- in a test nobody comes by himself, and a connection would keep the whole run in Studio's memory

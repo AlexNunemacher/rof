@@ -254,7 +254,7 @@ return function(t)
 			-- the winners. Under them his shelf and his next Eye Rank
 			local Results, all = Screens.get("Results"), {}
 			State.results = { eyes = { name = "Patrick_Grandmaster7", by = 7, n = 5 }, bluff = { name = "Ann", by = me.UserId, id = "patrickgrandmaster", n = 12 }, bargain = { name = "Cat", by = 8, id = "machinoman", price = 1234500, worth = 2345600 } }
-			for i, q in { { 0, 0, 24, "for your shelf!", "SPOTTER: 1 to go" }, { 4, 0, 25, "4 of 4 are empty", "APPRAISER: 225 to go" }, { 0, 3, 800, "Good time for a break!", "MASTER: 1,200 to go" }, { 0, 4, 2000, "Full! It sells", "MASTER!" } } do -- so many things in the back room, on the shelf, Eye Points, the words
+			for i, q in { { 0, 0, 24, "for your shelf!", "SPOTTER: 1 to go" }, { 4, 0, 25, "4 of 4 are empty", "APPRAISER: 225 to go" }, { 0, 3, 800, "Good time for a break!", "MASTER: 1,200 to go" }, { 0, 4, Config.RANKS[#Config.RANKS].at, "Full! It sells", string.upper(Config.RANKS[#Config.RANKS].name) .. "!" } } do -- so many things in the back room, on the shelf, Eye Points, the words
 				clean(1)
 				for _ = 1, q[1] do give() end
 				for k = 1, q[2] do give(k) end
@@ -269,7 +269,7 @@ return function(t)
 			-- the settings, everything as loud as it can be, and off
 			for _, loud in { true, false } do
 				local v = loud and Config.SETTINGS.most or 0
-				Profiles.tell(me, { settings = { music = v, sound = v, voice = v, buzz = loud } })
+				Profiles.tell(me, { settings = { music = v, sound = v, voice = v, buzz = loud }, test = loud }) -- test: in Studio there is a button for a new game too
 				Screens.open("Settings"); look("Settings", loud and "loud" or "off")
 			end
 			-- tonight's auction with nothing to send, and for somebody whom Roblox does not let trade

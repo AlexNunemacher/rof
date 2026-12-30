@@ -5,6 +5,7 @@ local Server, Game = game:GetService("ServerScriptService").Game, game:GetServic
 return function(t)
 	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Catalog, Rules, Net, Fake = require(Game.Config), require(Game.Catalog), require(Game.Rules), require(Game.Net), require(script.Parent.Fake)
+	for _, shop in Config.SHOP do shop.medals = nil end -- they have a test of their own below
 	local Bus, Live, Store, Forge = require(Server.Bus), require(Server.Live), require(Server.Store), require(Server.Forge)
 	local Profiles, Stock, Models, Shops = require(Server.Profiles), require(Server.Stock), require(Server.Models), require(Server.Shops)
 	local STREET, SPARE, STAND, FULL = workspace.Map.Shops, ServerStorage.ShopLevels, Config.STAND, "This market is full. Please join another one!"
@@ -252,6 +253,11 @@ return function(t)
 		end
 		Stock.earn(ann, 1e9, "gift"); t.equal({ Net.call("upgrade", ann) }, { false, "You have the biggest shop already!" }); t.equal(Stock.coins(ann), 1e9)
 		stop(); stop2(); away(ann); t.equal(Shops.level(new("Ann")), 1, "somebody new")
+	end)
+	test("a bigger shop needs medals too, from some level on", function()
+		Config.SHOP[2].medals = 2; local eve = new("Eve", { coins = BIG }); local data = Profiles.get(eve)
+		t.equal({ Net.call("upgrade", eve) }, { false, "You need 2 medals for this shop!" }); data.found[Catalog.launch[1]] = true; t.equal((Net.call("upgrade", eve)), false); t.equal(Stock.coins(eve), BIG)
+		data.medals.fakes[Catalog.launch[1]] = true; t.equal({ Net.call("upgrade", eve) }, { true }); t.equal(Shops.level(eve), 2); Config.SHOP[2].medals = nil; away(eve)
 	end)
 
 	---------------------------------------------------------------- walking around

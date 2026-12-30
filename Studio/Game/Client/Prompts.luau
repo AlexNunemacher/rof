@@ -61,7 +61,10 @@ local function points_()
 		local s = myShop()
 		local x = s and s:FindFirstChild("Blueprint", true)
 		return x and (x:IsA("Model") and x:GetPivot().Position or x:IsA("BasePart") and x.Position)
-	end, function() if (State.me.shop or 1) < #Config.SHOP then return "BIGGER SHOP", nil, "arrow", "blue" end end, open("Upgrade"), { range = 9, up = 3, moving = true })
+	end, function()
+		if (State.me.shop or 1) < #Config.SHOP then return "BIGGER SHOP", nil, "arrow", "blue" end
+		if Config.CROWNS.price[(State.me.crowns or 0) + 1] then return "REOPEN", "for a crown", "crown", "gold" end
+	end, open("Upgrade"), { range = 9, up = 3, moving = true })
 	-- the stalls
 	for _, name in { "Toys", "Lost", "Antiques", "Gadgets" } do
 		for i = 1, 6 do

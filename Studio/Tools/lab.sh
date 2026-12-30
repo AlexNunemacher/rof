@@ -23,7 +23,7 @@ if [ -z "$COPY" ]; then
   find Game -name '*.luau' -not -path "Game/Tests/*" | sort > "$LAB/files.now"
   cmp -s "$LAB/files.now" Game/files.txt || cp "$LAB/files.now" Game/files.txt # the list for GameCode.luau
 fi
-echo "$id" >> "$LAB/queue.txt"
+until echo "$id" >> "$LAB/queue.txt"; do sleep 0.2; done 2>/dev/null # the file server may read it in this moment
 for i in $(seq 1 900); do
   if [ -s "$LAB/$id.out.txt" ]; then
     if [ "$what" = check ] && [ -n "$1" ]; then

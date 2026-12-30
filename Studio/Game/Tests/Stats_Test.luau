@@ -93,7 +93,7 @@ return function(t)
 		t.equal(events(), { step("ready"), custom("Loaded", 0) }); hello(ann); Stats.gone(ann); t.equal(events(), {}, "once")
 		ann = Fake.player("Ann"); Stats.joined(ann); events(); Stats.gone(ann); t.equal(events(), { custom("Gone", 0) }, "his saved game was not there yet"); Stats.gone(ann); t.equal(events(), {})
 		ann = Fake.player("Ann"); Stats.joined(ann); tell("ready", ann, Profiles.new()); events()
-		Stats.gone(ann); tell("leaving", ann); t.equal(events(), { custom("Gone", 0), custom("Left", 0, "fine", "joined") }, "his game was there, but not his device")
+		Stats.gone(ann); tell("leaving", ann); t.equal(events(), { custom("Gone", 0), custom("Left", 0, "fine", "joined", "none") }, "his game was there, but not his device")
 	end)
 	t.test("skip, hint, card", function()
 		local ann = come()
@@ -137,13 +137,21 @@ return function(t)
 		local ann = come()
 		tell("offer", ann, "kit", "asked"); t.equal(events(), { custom("Offer", 1, "kit", "asked") })
 		tell("night", ann, 5); t.equal(events(), { step("night"), custom("Night", 5) }); tell("night", ann, 2); t.equal(events(), { custom("Night", 2) })
-		tell("leaving", ann); t.equal(events(), { custom("Left", 0, "fine", "night") }); tell("leaving", ann); t.equal(events(), {}, "nobody leaves twice")
+		tell("leaving", ann); t.equal(events(), { custom("Left", 0, "fine", "night", "none") }); tell("leaving", ann); t.equal(events(), {}, "nobody leaves twice")
 		local fake = { id = "winklo", fake = { tier = "Good" } }
 		for _, how in { "returned", "laughed", "auction", "customer" } do
 			ann = come(function(data) data.tut = 1 end)
 			if how == "returned" or how == "laughed" then tell(how, ann, fake) else tell("bought", ann, fake, 60, how) end
-			tell("leaving", ann); t.equal(events(), { custom("Left", 0, how == "customer" and "fine" or "fooled", "robot") }, how) -- from a customer he does not know it yet
+			tell("leaving", ann); t.equal(events(), { custom("Left", 0, how == "customer" and "fine" or "fooled", "robot", "none") }, how) -- from a customer he does not know it yet
 		end
+	end)
+	t.test("reasons to come back: jobs, the special guest, medals, crowns", function()
+		local ann = Fake.player("Ann"); Profiles.enter(ann); local data = Profiles.get(ann); data.shop, data.stats.days = 4, 70; data.found = { boltbot = true, winklo = true }; events()
+		tell("job", ann, "caught", false); tell("job", ann, "calls", true); t.equal(events(), { custom("Job", 4, "caught", "day"), custom("Job", 4, "calls", "week") })
+		tell("jobs", ann, 12); tell("special", ann, { id = "winklo" }, 5); t.equal(events(), { custom("JobDay", 12), custom("Special", 5) })
+		tell("medal", ann, "winklo", 1); t.equal(events(), { custom("Medal", 2, "Cards", "Common") }); tell("crown", ann, 1); t.equal(events(), { custom("Crown", 1, "70") })
+		local all = {}; data.jobs.list = { { done = true }, {}, { done = true } }; Profiles.leave(ann); for _, q in events() do if q[3] == "Left" then table.insert(all, q[5]) end end
+		t.equal(all[1] and all[1].CustomField03, "2", "how many jobs of today")
 	end)
 	t.test("coins, with the reason", function()
 		local ann = Fake.player("Ann")

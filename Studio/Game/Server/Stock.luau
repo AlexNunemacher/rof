@@ -123,6 +123,7 @@ function Stock.why(player, n) return Stock.all(player) >= n and "Some of your co
 ---------------------------------------------------------------- places
 local function onShelf(at) return type(at) == "number" and at < Config.STAND end -- only what stands there is for sale
 local function shop(player) return Config.SHOP[Profiles.get(player).shop] end
+local function back(player) return Rules.back(Profiles.get(player).shop, Profiles.get(player).crowns) end
 local function standing(player, slot) -- what stands there now
 	for _, item in Stock.items(player) do
 		if item.at == slot then return item end
@@ -137,7 +138,7 @@ end
 function Stock.get(player, uid) return Stock.items(player)[uid] end
 function Stock.free(player)
 	if not Profiles.get(player) then return 0 end
-	local n = shop(player).back + Stock.perks.places(player)
+	local n = back(player) + Stock.perks.places(player)
 	for _, item in Stock.items(player) do
 		if item.at == "back" or item.at == "auction" then n -= 1 end -- what waits for the auction may come back and needs its place
 	end

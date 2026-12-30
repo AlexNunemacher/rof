@@ -98,8 +98,8 @@ return function(t)
 				t.equal({ data.coins, p:GetAttribute("Rank") }, { 300 + gifts, to }); t.equal(Fake.sent(Net, p, "rank"), { { n = to, gift = gifts } }); t.equal(#events, 2)
 			end
 		end
-		local p, data = comes("Top", { eye = 5000 })
-		Progress.eye(p, 1e6); t.equal({ Progress.rank(p), data.coins }, { 5, 300 }, "there is nothing above the last one")
+		local p, data = comes("Top", { eye = Config.RANKS[#Config.RANKS].at + 3000 })
+		Progress.eye(p, 1e6); t.equal({ Progress.rank(p), data.coins }, { #Config.RANKS, 300 }, "there is nothing above the last one")
 	end)
 	t.test("reputation stays between 0 and 100, and makes people come", function()
 		local p, data = comes("Rep")
@@ -317,6 +317,9 @@ return function(t)
 		never("something is on its way already", function() t.ok(Stock.move(p, give(p, {}, { uid = "sent" }).uid, "auction")) end, function() Stock.remove(p, "sent") end)
 		t.ok(Stock.move(p, fake.uid, "auction")); t.equal(goal(p), "Put your Boltbot on the shelf!", "sent"); t.ok(other)
 	end)
+	local function medals(data) -- he has all of them
+		for _, id in Catalog.launch do data.medals.fakes[id], data.medals.sold[id] = true, Config.MEDALS.sell[Catalog.items[id].level] end
+	end
 	t.test("goal: from the first minute to the very end", function()
 		workspace:SetAttribute("Special", nil)
 		local p, data = comes("Goal")
@@ -339,20 +342,24 @@ return function(t)
 			t.ok(#Progress.goal(p).text <= 34, "it has to fit on the screen")
 		end
 		data.shop = #Config.SHOP
+		workspace:SetAttribute("Special", nil)
+		for n, price in Config.CROWNS.price do data.crowns = n - 1; t.equal(Progress.goal(p), { text = "Grand Reopening: a crown!", icon = "crown", have = 50, need = price, go = "upgrade" }) end
+		data.crowns = #Config.CROWNS.price; workspace:SetAttribute("Special", "Mythic")
 		t.equal(Progress.goal(p), { text = "Tonight: a Mythic! Bring $40,000", icon = "hammer", have = 50, need = 40000, go = "tonight" })
 		workspace:SetAttribute("Special", nil); t.equal(Progress.goal(p), { text = "Next Eye Rank: Spotter", icon = "eye", have = 0, need = Config.RANKS[2].at, go = "book" })
 		Progress.eye(p, 61); t.equal(Progress.goal(p), { text = "Next Eye Rank: Appraiser", icon = "eye", have = 61, need = 250, go = "book" })
 		Progress.eye(p, 189); t.equal(goal(p), "Next Eye Rank: Expert"); Progress.eye(p, 550); t.equal(goal(p), "Next Eye Rank: Master")
 		for id, q in Catalog.items do data.found[id] = not q.launch or nil end -- what is not in the game now does not count
-		Progress.eye(p, 1200); t.equal(Progress.goal(p), { text = "Find all collectibles!", icon = "guide", have = 0, need = #Catalog.launch, go = "book" })
+		Progress.eye(p, Config.RANKS[#Config.RANKS].at - 800); t.equal(Progress.goal(p), { text = "Find all collectibles!", icon = "guide", have = 0, need = #Catalog.launch, go = "book" })
 		for i, id in Catalog.launch do t.equal({ goal(p), Progress.goal(p).have }, { "Find all collectibles!", i - 1 }); data.found[id] = true end
-		t.equal(goal(p), nil, "he has reached everything")
+		t.equal(Progress.goal(p), { text = "Get all the medals!", icon = "trophy", have = #Catalog.launch, need = #Catalog.launch * 3, go = "book" })
+		medals(data); t.equal(goal(p), nil, "he has reached everything")
 		time += 86400; t.equal(goal(p), "New Fake of the Day!", "tomorrow there is a new one")
 		time -= 2 * 86400; t.equal(goal(p), nil, "the clock of another server was a little faster: Daily would say no")
 		time += 86400
 	end)
 	t.test("goal: the special thing of tonight, until he has the coins for it", function()
-		local p, mine = comes("Tonight", { daily = { day = TODAY }, tools = ALL, shop = #Config.SHOP, coins = 799 })
+		local p, mine = comes("Tonight", { daily = { day = TODAY }, tools = ALL, shop = #Config.SHOP, crowns = #Config.CROWNS.price, coins = 799 })
 		workspace:SetAttribute("Special", "Mythic")
 		for day = 1, 3 do mine.stats.days = day; t.equal(goal(p), "Next Eye Rank: Spotter", "not in his first days") end
 		mine.stats.days = 4
@@ -425,7 +432,8 @@ return function(t)
 		data.tools.scale = true
 		local hello = Bus.helloFor(p).me.goal
 		t.equal(hello, Progress.goal(p)); t.equal(hello.text, "Buy the Serial Book!"); go(3); t.equal(#Net.log, 0, "hello has told it already")
-		data.tools, data.shop, data.eye = ALL, #Config.SHOP, 5000
+		data.tools, data.shop, data.eye, data.crowns = ALL, #Config.SHOP, 1e6, #Config.CROWNS.price
+		medals(data)
 		for _, id in Catalog.launch do data.found[id] = true end
 		go(4); t.equal(Fake.sent(Net, p, "me"), { { goal = false } }, "nothing left, told once"); t.equal(Bus.helloFor(p).me.goal, nil)
 	end)

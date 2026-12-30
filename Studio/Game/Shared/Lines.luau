@@ -11,7 +11,7 @@
 	Lines.all[key]                                                   all sentences of a key
 	Lines.seen                                                       why a thing cannot go on the same stage twice: the server and both windows say the same
 
-	KEYS  customer:     hello (stands at the counter), wait (in the line), tool (you use a tool), nervous (you found a mistake), fine (nothing is wrong there, now it costs more),
+	KEYS  customer:     hello (stands at the counter), guest (the special guest of the day stands there), wait (in the line), tool (you use a tool), nervous (you found a mistake), fine (nothing is wrong there, now it costs more),
 	                    worn (you saw that it is scratched or dirty), low (offer refused), rude (offer far too low), deal (you bought it), cheapdeal (you keep the fake for a few coins),
 	                    panic (stamped FAKE), sent (sent away), offended (it was a Factory Error), bye (no thanks), gone (no hearts left), time (took too long), later (the talk is put aside)
 	      stall keeper: stall (hello), stallfine (nothing is wrong there), stallgone (no hearts left), stallfake (you caught a fake), stallsold (somebody else was faster)
@@ -32,6 +32,7 @@ Lines.all = {
 		"Psst! Want to see something cool?", "I have two of these. Want one?", "I need money for a birthday present!", "Everybody wants a {name}, right?",
 		"Careful! This is my treasure.", "I walked all the way here with this!",
 	},
+	guest = { "I am your special guest! A {name}!", "Surprise! Look at my {name}!", "I came only for you. Look, a {name}!" },
 	wait = { "Is it my turn?", "I can wait.", "Ooh, nice shop!", "Hm hm hmmm ...", "La la laaa ...", "What a long line!", "I hope I still get some coins.", "My arms are getting tired." },
 	tool = { "Wow, you have real tools!", "What is that thing?", "Careful with it, please!", "Ooh, science!", "Will that tickle it?", "You are very thorough ..." },
 	nervous = { "Uh ... really?", "Oh! I never saw that.", "Hm. Isn't that normal?", "My brother did that!", "Oops. Okay, cheaper!", "Is it hot in here?", "Oops! My face is all red!", "Ehm ... it is a very special one?" },
@@ -69,7 +70,7 @@ Lines.all = {
 	special = { "And now: the special item of the day!", "The big one! Look very closely!", "Things like this come only once a day!" },
 }
 Lines.short = { -- the talk in one or two words: in the lesson and for the two arranged guests. There our own plate speaks at the same time, and nobody can read two things at once
-	hello = "Hi!", wait = "My turn?", tool = "Ooh!", nervous = "Uh-oh!", fine = "It's fine!", worn = "Oh well!", low = "Hmm!", rude = "Hey!", deal = "Yay!", cheapdeal = "Oops!", panic = "Oh no!",
+	hello = "Hi!", guest = "Surprise!", wait = "My turn?", tool = "Ooh!", nervous = "Uh-oh!", fine = "It's fine!", worn = "Oh well!", low = "Hmm!", rude = "Hey!", deal = "Yay!", cheapdeal = "Oops!", panic = "Oh no!",
 	sent = "Bye!", offended = "Hmpf!", bye = "Bye!", gone = "Bye!", time = "Bye!", later = "Okay!",
 }
 Lines.lesson = { -- the first three steps (Client/Tutorial)

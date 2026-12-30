@@ -45,6 +45,7 @@ return function(t)
 		local data = Profiles.get(player)
 		local new = Config.SHOP[data.shop + 1]
 		if not new then return false, "unknown" end
+		if Rules.medalCount(data) < (new.medals or 0) then return false, "medals" end
 		if not Stock.pay(player, new.price, "upgrade") then return false, Stock.why(player, new.price) end
 		data.shop += 1
 		Profiles.tell(player, { shop = data.shop })
@@ -656,6 +657,12 @@ return function(t)
 	end)
 
 	---------------------------------------------------------------- BIGGER SHOP
+	local function medals(n) -- he has so many: found, then caught
+		local data = Profiles.get(me); data.found, data.medals.fakes = {}, {}
+		for i = 1, n do local id = Catalog.launch[(i - 1) % #Catalog.launch + 1]; if i <= #Catalog.launch then data.found[id] = true else data.medals.fakes[id] = true end end
+		Profiles.tell(me, { found = data.found, medals = data.medals })
+	end
+	Net.handle("reopen", {}, function() return true end)
 	t.test("upgrade: too few coins, enough coins, and nothing bigger", function()
 		fresh(1, 0)
 		local p = open("Upgrade")
@@ -681,12 +688,24 @@ return function(t)
 			local now, new = Config.SHOP[level], Config.SHOP[level + 1]
 			p = open("Upgrade")
 			t.ok(reads("Upgrade", "$0 of " .. Rules.money(new.price)))
+			if new.medals then -- the coins alone are not enough
+				quiet(); press(p.build); t.ok(said("more medal")); t.equal({ #asked, Screens.now }, { 0, "Upgrade" }, "nobody offers him coins for a shop that he may not build yet")
+				Stock.earn(me, new.price, "test"); quiet(); t.no(p.build.on); press(p.build); t.equal(#asked, 0); t.ok(said("You need "))
+				t.ok(reads("Upgrade", "You also need " .. new.medals .. " medals")); medals(new.medals); soon(function() return p.build.on end); t.ok(reads("Upgrade", "You have the " .. new.medals .. " medals")); Stock.pay(me, new.price, "test")
+				soon(function() return reads("Upgrade", "$0 of ") end)
+			end
 			for _, n in { now.slots, now.stands, now.back, new.slots, new.stands, new.back } do t.ok(reads("Upgrade", tostring(n)), n) end
 			Stock.earn(me, new.price, "test"); quiet(); press(p.build)
 			soon(function() return #big == 1 end); t.equal({ Profiles.get(me).shop, Stock.all(me), Screens.now }, { level + 1, 0, nil }); quiet()
 		end
+		-- the Grand Reopening
 		p = open("Upgrade")
-		t.ok(reads("Upgrade", "You have the biggest shop!")); t.no(Ui.seen(p.build.gui))
+		t.ok(reads("Upgrade", "GRAND REOPENING")); t.no(Ui.seen(p.build.gui)); t.ok(reads("Upgrade", "$0 of " .. Rules.money(Config.CROWNS.price[1])))
+		quiet(); press(p.reopen); t.equal(#asked, 0); t.ok(said("You need "))
+		Stock.earn(me, Config.CROWNS.price[1], "test"); soon(function() return p.reopen.on end); task.wait(0.35)
+		quiet(); press(p.reopen); t.equal(#asked, 0, "the first tap only asks"); t.ok(reads("Upgrade", "SURE? TAP AGAIN!")); press(p.reopen); t.equal(#asked, 1); soon(function() return Screens.now == nil end)
+		local data = Profiles.get(me); data.crowns = #Config.CROWNS.price; Profiles.tell(me, { crowns = data.crowns }); p = open("Upgrade")
+		t.ok(reads("Upgrade", "The biggest shop and all crowns!")); t.no(Ui.seen(p.reopen.gui)); data.crowns = 0; Profiles.tell(me, { crowns = 0 }); Screens.close()
 		fresh(1, 1e12)
 		open("Upgrade")
 		t.ok(reads("Upgrade", "You have enough coins!"))

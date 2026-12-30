@@ -1,7 +1,7 @@
 --[[
 	REAL OR FAKE - what this device knows. The server's messages fill it, every screen reads it and listens for changes.
 
-	State.me        coins, rep, eye, shop, plot, tools, found, stats, settings, tut, first, hints, send, snacks, safe, goal, extra, build (Builder Coins)      (HOW THE GAME CODE WORKS.md, section 7)
+	State.me        coins, rep, eye, shop, plot, tools, found, stats, settings, tut, first, hints, send, snacks, safe, goal, extra, build (Builder Coins), jobs, guest, medals, crowns      (HOW THE GAME CODE WORKS.md, section 7)
 	State.items     [uid] = view of one of my items
 	State.deal      the running talk (deal:view()) or nil       State.lot, State.lotMe    the auction      State.results    after the auction
 	State.daily     Fake of the Day                                 State.wanted    the four posters of the Wanted board: { day, list = { { id, pays, week, done } } }
@@ -12,7 +12,7 @@
 
 	local stop = State.on("me", fn)         fn(value) runs at once when there is something already, and after every change.
 	                                        Keys: me, items, deal, lot, lotMe, results, daily, wanted, phase, and every field of me ("coins", "rep", "tools" ...)
-	                                        Things that happen once: toast, sold, back, rank, tut, open (the lesson is over), away (what was sold while you were offline)
+	                                        Things that happen once: toast, sold, back, rank, alljobs, prize, tut, open (the lesson is over), away (what was sold while you were offline)
 	State.ask("deal", { act = "buy" })      -> ok, answer. Waits. A sentence as reason of a "no" appears as a small message by itself
 	State.start()                           waits for the first answer of the server
 	State.set(key, value)                   for tests and previews without a server
@@ -94,7 +94,7 @@ function State.start()
 		fire("daily", State.daily)
 	end)
 	Net.on("wanted", function(v) State.wanted = v; fire("wanted", v) end)
-	for _, name in { "toast", "sold", "back", "rank", "tut", "open", "away" } do Net.on(name, function(v) fire(name, v) end) end -- these happen once, nobody has to remember them
+	for _, name in { "toast", "sold", "back", "rank", "alljobs", "prize", "tut", "open", "away" } do Net.on(name, function(v) fire(name, v) end) end -- these happen once, nobody has to remember them
 	local function phase()
 		State.phase, State.ends, State.day = workspace:GetAttribute("Phase"), workspace:GetAttribute("PhaseEnds"), workspace:GetAttribute("Day")
 		if State.phase then fire("phase", State.phase) end

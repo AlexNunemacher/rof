@@ -249,6 +249,7 @@ function Shops.start()
 		local level = data.shop + 1
 		local shop = Config.SHOP[level]
 		if not shop then return false, "You have the biggest shop already!" end
+		if Rules.medalCount(data) < (shop.medals or 0) then return false, "You need " .. shop.medals .. " medals for this shop!" end
 		local house = plots[player] and building(plots[player])
 		if not Models.off and house and house:GetAttribute("Level") ~= shop.house and not waiting(plots[player], shop.house) then return false, "This shop is not ready yet!" end -- nobody pays for a building that this version of the market does not have
 		if not Stock.spend(player, shop.price, "upgrade") then return false, Stock.why(player, shop.price - Stock.builder(player)) end

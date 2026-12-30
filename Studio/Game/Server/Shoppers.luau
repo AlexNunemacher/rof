@@ -43,8 +43,9 @@ local function onSale(player, not_)
 end
 local function wishes(player, list) -- how many people want these things and can pay for them: { for each }, together
 	local out, sum = {}, 0
+	local fame = Rules.fame(Shops.level(player), (Profiles.get(player) or {}).crowns) -- as for what his customers bring: with a crown precious things stand longer in the small stall too
 	for i, item in list do
-		out[i] = Shops.level(player) < Config.SHOPPERS.patient and 1 or Config.SHOPPERS.wanted[Catalog.items[item.id].level]
+		out[i] = fame < Config.SHOPPERS.patient and 1 or Config.SHOPPERS.wanted[Catalog.items[item.id].level]
 		sum += out[i]
 	end
 	return out, sum
@@ -57,6 +58,7 @@ end
 
 ---------------------------------------------------------------- what he does at the shelf -> answer
 -- "gone", "no" (does not like it), "expensive", "laugh", or "takes": then the thing and the money have changed hands
+local function gives(player, item) return Rules.crownPrice(item.price, Profiles.get(player).crowns) end -- with a crown over his shop everybody pays a little more than the price tag says
 local function decide(player, uid, sure)
 	local item = Stock.get(player, uid)
 	if not item or not item.price then return "gone" end
@@ -64,7 +66,7 @@ local function decide(player, uid, sure)
 	if not sure and r >= likely(item.price / (Rules.worth(item) * Progress.fair(player, item.id))) then return r < WANTS and "expensive" or "no", item end
 	if item.fake and not sure and Shoppers.rng:NextNumber() < Config.SHOPPERS.notice[item.fake.tier] then return "laugh", item end
 	Stock.remove(player, uid)
-	Stock.earn(player, item.price, "shopper", item.fake ~= nil)
+	Stock.earn(player, gives(player, item), "shopper", item.fake ~= nil)
 	return "takes", item
 end
 local function refund(player, q) -- the fake is back, and his money goes. The first ones the market pays -> how much it has paid
@@ -100,7 +102,7 @@ end
 local function atShelf(player, shop, q)
 	local answer, item = decide(player, q.uid, q.sure)
 	if answer == "takes" then
-		local price, slot = item.price, item.at
+		local price, slot = gives(player, item), item.at
 		if item.fake then
 			Stock.hold(player, "back " .. item.uid, price) -- he cannot spend it before the angry buyer is back
 			table.insert(shop.angry, { item = item, price = price, slot = slot, look = q.figure.look, at = clock + Rules.between(Shoppers.rng, Config.SHOPPERS.back) })
@@ -183,12 +185,12 @@ local function offline(player, data) -- -> what hello.away says, or nil
 		if Shoppers.rng:NextNumber() >= all then continue end -- only precious things: today nobody came who can pay for them
 		local answer, item = decide(player, list[Rules.pick(Shoppers.rng, each)].uid)
 		if answer == "takes" and not item.fake then
-			local known = data.found[item.id]
-			news.coins += item.price
-			Bus.fire("sold", player, item, item.price, "shopper")
-			table.insert(news.sold, { id = item.id, price = item.price, new = not known and data.found[item.id] or nil })
+			local known, price = data.found[item.id], gives(player, item)
+			news.coins += price
+			Bus.fire("sold", player, item, price, "shopper")
+			table.insert(news.sold, { id = item.id, price = price, new = not known and data.found[item.id] or nil })
 		elseif answer == "takes" or answer == "laugh" then
-			local price = item.price
+			local price = answer == "takes" and gives(player, item) or item.price
 			if answer == "takes" then Stock.pay(player, price, "refund") end -- he was angry and has his money already
 			proven(player, item)
 			table.insert(news.back, item.id)

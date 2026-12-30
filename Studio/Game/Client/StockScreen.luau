@@ -96,7 +96,7 @@ local function shop() return Config.SHOP[State.me.shop or 1] end
 local function roomy() -- in the back room, with the pass Big Back Room
 	local extra, more = State.me.extra, 0
 	for _, q in Config.OFFERS do if q.places and extra and extra.owns and extra.owns[q.id] then more += q.places end end
-	return shop().back + more
+	return Rules.back(State.me.shop or 1, State.me.crowns) + more
 end
 local function normal(v) return Rules.round(v.worth * Config.PRICE.choices[2]) end
 local function sort() -- [slot] = view, and what lies in the back room, the most valuable first

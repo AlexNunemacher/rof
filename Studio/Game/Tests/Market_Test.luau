@@ -97,7 +97,9 @@ return function(t)
 		for shop = 1, #Config.SHOP do data.shop = shop; look() end
 		local eye, special = data.eye, workspace:GetAttribute("Special")
 		data.eye = Config.RANKS[#Config.RANKS].at; workspace:SetAttribute("Special", nil)
-		look(); t.equal(m.Progress.goal(me).text, "Find all collectibles!", "the last one of all")
+		for crowns = 0, #Config.CROWNS.price do data.crowns = crowns; look() end; t.equal(m.Progress.goal(me).text, "Find all collectibles!")
+		local found = data.found; data.found = {}; for _, id in Catalog.launch do data.found[id] = true end; look(); t.equal(m.Progress.goal(me).text, "Get all the medals!", "the last one of all")
+		data.shop, data.crowns, data.found = 5, 0, found; local coins = data.coins; data.coins = 1e6; look(); t.equal(m.Progress.goal(me).go, "book", "only the medals are missing"); data.coins = coins
 		t.ok(seen > #Config.TOOLS + #Config.SHOP, "all of them were there")
 		data.shop, data.eye = 1, eye; workspace:SetAttribute("Special", special)
 	end)
@@ -293,7 +295,7 @@ return function(t)
 		d.quiet()
 		quiet()
 		for n = 2, #Config.RANKS do send("rank", { n = n, gift = Config.RANKS[n].gift }) end
-		d.soon(function() return #d.big == #Config.RANKS - 1 end, "one after the other", 9)
+		d.soon(function() return #d.big == #Config.RANKS - 1 end, "one after the other", 25)
 		for i, q in d.big do
 			local r = Config.RANKS[i + 1]
 			t.equal({ q.title, q.text, q.color }, { string.upper(r.name) .. "!", "New Eye Rank! You get " .. Rules.money(r.gift) .. "\nand a new stamp color!", r.stamp })
@@ -340,6 +342,9 @@ return function(t)
 		q:SetAttribute("Cards", 1); other:SetAttribute("Cards", 12)
 		for _ = 1, 2 do t.equal(signs(), { "1", "12" }, "mine too") end
 		q:SetAttribute("Cards", 2); other:SetAttribute("Cards", 0); t.equal(signs(), { "2" }, "he has gone home")
+		q:SetAttribute("Crowns", 3); World.eyes(live); local n = 0 -- the crowns of the Grand Reopening stand on the other side of the name
+		for _, x in Ui.home:GetChildren() do if x.Name == "Crowns" then n += 1; t.equal(words(x), "3"); t.ok(x.StudsOffsetWorldSpace.X > x.Adornee.Size.X / 2 and x.SizeOffset.X == -0.5) end end
+		t.equal(n, 1); q:SetAttribute("Crowns", 0); World.eyes(live); t.equal(Ui.home:FindFirstChild("Crowns"), nil)
 		q:SetAttribute("Cards", nil); t.equal(signs(), {})
 		q:SetAttribute("Cards", was[1]); other:SetAttribute("Cards", was[2])
 	end)

@@ -76,7 +76,7 @@ function Live.figure(plot, o)
 	local f = Instance.new("Folder")
 	f.Name = "f" .. count
 	local me = setmetatable({ folder = f, plot = plot, id = f.Name, look = o.look or Live.looks[Live.rng:NextInteger(1, #Live.looks)] }, Figure)
-	Live.set(f, { Look = me.look, Role = o.role or "seller", Item = o.item, Mood = "normal", Spot = "out", At = now })
+	Live.set(f, { Look = me.look, Role = o.role or "seller", Item = o.item, Mood = "normal", Spot = "out", At = now, Guest = o.guest or nil })
 	f.Parent = Live.shop(plot).Folk
 	return me
 end

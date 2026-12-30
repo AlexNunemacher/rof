@@ -52,13 +52,19 @@ Always repair the **first big drop** before anything else. Every later step gets
 | One visit | 7 to 10 minutes | 13 minutes |
 
 - "Big games" have over a million players a month. In the middle of the **simulation games** 8 in 100 come back the next day, in the best tenth 15 (December 2026, from another developer's page). With enough players Roblox shows you by itself how games like yours do
-- 🛑 **Fewer than a third of the visits last 10 minutes?** Then repair the first visit. New reasons to come back don't help a game that people leave early
+- 🛑 **Fewer than a third of the visits last 10 minutes?** Then repair the first visit. New reasons to come back don't help a game that people leave early. What to build when: [[Update Plan]], part 4
 
 ## 3. The game's own numbers (Explore)
 | Name | What it says | Watch out when |
 |---|---|---|
 | `Call` | share of right calls: 1 = always right | under 0.5: too hard. Over 0.85: too easy, or cheats (`NeverWrong`) |
-| `Left` | minutes of a visit, the last step they reached, and if a fake had just cost them coins | many leave right after buying a fake: losing hurts too much |
+| `Left` | minutes of a visit, the last step they reached, if a fake had just cost them coins, and how many jobs of today were done | many leave right after buying a fake: losing hurts too much |
+| `Job` | a job is done: the level of the shop, which job, of the day or of the week | one job is hardly ever done: too hard or too boring, take another one |
+| `JobDay` | all three jobs of a day are done, and on how many days so far | far fewer than `Job`: the third one takes too long |
+| `Special` | somebody talked to their special guest, and how often so far | |
+| `Medal` | a new medal, how many so far, which family | nobody gets past 60: the numbers for *sold* are too high |
+| `Crown` | a Grand Reopening, how many so far, after how many market days | fewer than a third of those who could do it within 3 days: a crown is not worth enough |
+| `Wanted` | something was handed in at the Wanted board. 1 = real | under 0.7: they don't look closely before they hand it in |
 | `Back` | hours away, and how full the shelf was | most shelves were empty: they leave without filling them |
 | `Card` | stamps on the Fake of the Day card, one for each day with a guess | hardly any at all: they don't find the tent. Nobody gets past 2: they don't come back for it |
 | `Hint` | which small tip somebody does not need any more: they have done it themselves, or they have seen the tip three times | one tip is missing for most: they never get to that moment |

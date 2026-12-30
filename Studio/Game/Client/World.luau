@@ -6,7 +6,7 @@
 
 	World.start()
 	World.fooled(Live)            the signs over the show stands: PedestalSlot_1 .. 4 of a shop and Fooled1 .. Fooled4 of its folder in Live.Shops
-	World.eyes(Live)              the golden eyes: OwnerName of a shop and Cards of its folder
+	World.eyes(Live)              the golden eyes: OwnerName of a shop and Cards of its folder. Left of the name the crowns of the Grand Reopening: Crowns of its folder
 	World.score(sign, fooled)     the sign at the tent of the Fake of the Day: how many were wrong today (State.daily.fooled)
 	World.home(seconds) -> bool   waits until his own shop is there and all its shapes are loaded, but not longer than that. In the lesson the first picture of the game stays until then
 	World.mythics({ part, ... })  the name plates in the show windows of the auction hall: parts with the tag MythicName, their attribute Item is the short name of the thing
@@ -224,20 +224,20 @@ end
 	The golden eyes: right of the name, where the number of the shop stands a second time. Above the name are the big letters of the roof and the crown of the Gold Card, below it hangs the awning.
 	They are as big as a thing of the world. A plate that always keeps its size on the screen would be bigger than the shop from far away.
 ]]
-local WIDE, HIGH, eyes = 4.4, 2.1, {} -- studs
-local function eye(spot, text)
+local WIDE, HIGH, eyes, crowns = 4.4, 2.1, {}, {} -- studs
+local function eye(eyes, spot, text, icon, side) -- side: -1 = right of the name, 1 = left of it
 	local had = eyes[spot]
 	if not had or not had.gui.Parent then
 		local gui = Ui.make("BillboardGui", nil, {
-			Name = "Eyes", Adornee = spot, Size = UDim2.new(WIDE, 14, HIGH, 7), SizeOffset = Vector2.new(0.5, 0), LightInfluence = 0, MaxDistance = 140, ResetOnSpawn = false,
-			StudsOffsetWorldSpace = Vector3.new(-spot.Size.X / 2 - 0.1, 0, -0.9), -- whatever its name says: it counts along the edges of its thing. People see the front of the plate, that is -Z, so their right side is -X
+			Name = side < 0 and "Eyes" or "Crowns", Adornee = spot, Size = UDim2.new(WIDE, 14, HIGH, 7), SizeOffset = Vector2.new(-side / 2, 0), LightInfluence = 0, MaxDistance = 140, ResetOnSpawn = false,
+			StudsOffsetWorldSpace = Vector3.new(side * (spot.Size.X / 2 + 0.1), 0, -0.9), -- whatever its name says: it counts along the edges of its thing. People see the front of the plate, that is -Z, so their right side is -X
 		})
 		local f = Ui.make("Frame", gui, { Name = "Plate", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.C.gold })
 		Ui.make("UICorner", f, { CornerRadius = UDim.new(0.25, 0) })
 		Ui.make("UIStroke", f, { Color = Ui.C.ink, StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize, Thickness = 0.06 })
 		local studs = Ui.make("ImageLabel", f, { Name = "Studs", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Image = Ui.PICTURES.stud, ScaleType = Enum.ScaleType.Tile, TileSize = UDim2.fromScale(0.25, 0.5), ImageTransparency = 0.5, ZIndex = 0 })
 		Ui.make("UICorner", studs, { CornerRadius = UDim.new(0.25, 0) })
-		Ui.icon(f, "eye", { at = UDim2.fromScale(0.04, 0.5), pin = { 0, 0.5 }, box = UDim2.fromScale(0.44, 0.92), z = 3 })
+		Ui.icon(f, icon, { at = UDim2.fromScale(0.04, 0.5), pin = { 0, 0.5 }, box = UDim2.fromScale(0.44, 0.92), z = 3 })
 		local label = Ui.make("TextLabel", f, { Name = "Text", BackgroundTransparency = 1, Position = UDim2.fromScale(0.49, 0.1), Size = UDim2.fromScale(0.46, 0.8), FontFace = Ui.FONT.ui, TextScaled = true, TextColor3 = Ui.C.white, Text = "", ZIndex = 3 })
 		Ui.make("UIStroke", label, { Color = Ui.C.ink, StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize, Thickness = 0.07 })
 		gui.Parent = Ui.home or Players.LocalPlayer:WaitForChild("PlayerGui")
@@ -247,16 +247,18 @@ local function eye(spot, text)
 	put(had.label, text)
 end
 function World.eyes(live)
-	local seen = {}
-	for i = 1, Config.PLOTS do
-		local s, q = at("Shops", "Shop " .. i), live.Shops:FindFirstChild(tostring(i))
-		local n, spot = q and q:GetAttribute("Cards") or 0, s and s:FindFirstChild("OwnerName", true)
-		if n > 0 and spot then
-			seen[spot] = true
-			eye(spot, Rules.commas(n))
+	for _, q in { { eyes, "Cards", "eye", -1 }, { crowns, "Crowns", "crown", 1 } } do
+		local seen = {}
+		for i = 1, Config.PLOTS do
+			local s, folder = at("Shops", "Shop " .. i), live.Shops:FindFirstChild(tostring(i))
+			local n, spot = folder and folder:GetAttribute(q[2]) or 0, s and s:FindFirstChild("OwnerName", true)
+			if n > 0 and spot then
+				seen[spot] = true
+				eye(q[1], spot, Rules.commas(n), q[3], q[4])
+			end
 		end
+		sweep(q[1], seen)
 	end
-	sweep(eyes, seen)
 end
 
 ---------------------------------------------------------------- the first moment

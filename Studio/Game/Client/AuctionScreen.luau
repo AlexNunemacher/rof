@@ -6,7 +6,7 @@
 
 	AuctionScreen.start()
 	AuctionScreen.parts      real, fake, bid, more, skip, next, exit, tools, guide, line1 .. line3, other (more sentences), low (the plate with the calls or the highest bid): for the hand of the lesson
-	AuctionScreen.simple() -> bool             the small auction of the lesson, or his first real one: no tests, no purse, no BIG BID, no row, and the host says nothing
+	AuctionScreen.simple() -> bool             the small auction of the lesson, or his first real one: no way out in the middle, no tests, no purse, no BIG BID, no row, and the host says nothing
 	AuctionScreen.wait({ "skip" } or nil)      lesson: these buttons are not there yet, nil = all of them again. real, fake, skip
 	AuctionScreen.low(bool)                    lesson and hints: false = the plate at the bottom is away, a sentence stands there
 	AuctionScreen.missed(input)                a finger that came down beside all buttons, on the glass of the item
@@ -434,7 +434,7 @@ function Auction.render()
 	gui.lefttext.Text = mine.left == 0 and "No tests left" or mine.left == 1 and "1 test left" or mine.left .. " tests left"
 	-- head, sentence, bids
 	gui.mid.Visible = looking or practice() and not lot.truth
-	parts.exit.gui.Visible = not practice()
+	parts.exit.gui.Visible = not Auction.simple() -- nobody leaves the lesson or his first real auction in the middle. After that he may go whenever he wants
 	gui.title.Text = practice() and "PRACTICE " .. SMALL - lot.of + lot.n .. " OF " .. SMALL or lot.special and "SPECIAL: " .. string.upper(lot.level) .. "!" or "ITEM " .. lot.n .. " OF " .. lot.of
 	gui.title.Size = UDim2.new(1, -28, 0, practice() and 60 or 36)
 	gui.time.gui.Visible = not practice() -- there everything waits for him

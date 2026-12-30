@@ -275,6 +275,17 @@ return function(t)
 		t.equal(live.saved, { Players_v1 = { User_5 = 1 }, ["ordered Eyes_v1"] = { User_5 = 3 } })
 		t.equal(try.saved, { Test_Players_v1 = { User_5 = 1 }, ["ordered Test_Eyes_v1"] = { User_5 = 3 } }, "Studio never touches the players")
 	end)
+	t.test("Studio may not save: the first request finds it out, everything goes on in memory, and nothing is lost on the way", function()
+		for _, why in { "403: Access Forbidden", "StudioAccessToApisNotAllowed", "file" } do
+			local w = server(true, true, true); t.equal({ w.Store.real, w.Store.alone, w.Store.off }, { true, true, nil })
+			if why == "file" then w.closed = true else w.fail = function() return true end end
+			local s = w.Store.open("Players_v1")
+			if why == "file" then t.equal({ s:update("User_5", add, { 5 }) }, { true, 1 }); t.equal({ s:update("User_5", add, { 5 }) }, { true, 2 }); t.equal({ s:read("User_5") }, { true, 2 }); t.equal({ w.Store.real, w.warned, w.pauses }, { false, 1, {} }); t.ok(string.find(w.Store.off, "publish")) end
+		end
+		local w = server(true, true, true); w.fail = function(n) return n == 1 end -- only a bad moment: it tries again, and it really saves
+		t.equal({ w.Store.open("Players_v1"):update("User_5", add, { 5 }) }, { true, 1 }); t.equal({ w.Store.real, w.Store.off, w.pauses }, { true, nil, { 1 } })
+		w = server(false, true, false); w.closed = true; w.Store.open("Players_v1"):update("User_5", add, { 5 }); t.equal({ w.Store.real, w.Store.off, w.Store.alone }, { true, nil, false }, "a real server never falls back to memory")
+	end)
 	t.test("real requests", function()
 		local w = server(false, true, false)
 		local s = w.Store.open("Players_v1")

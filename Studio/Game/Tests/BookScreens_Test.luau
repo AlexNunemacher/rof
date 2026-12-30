@@ -191,16 +191,28 @@ return function(t)
 			if Catalog.items[id].level == "Mythic" then continue end
 			t.no(reads("Book", tag))
 			Progress.found(me, id)
-			t.equal(list().Robots.Count.Text, i .. " OF 5", id)
+			t.equal(list().Robots.Count.Text, i == 4 and "4/12" or i .. " OF 5", id) -- complete: from now on its medals
 		end
 		t.ok(reads("Book", tag))
 		settled()
 		t.equal({ made - before, dark(Book.cards.boltbot.gui), dark(Book.cards.machinoman.gui) }, { 4, false, true }, "only what is new gets a new picture")
-		t.ok(reads("Book", "A whole family sells for")); t.no(reads("Book", "You found them all!"))
+		t.ok(reads("Book", "4 of " .. #Catalog.launch * 3 .. " medals\nNext prize at " .. Config.MEDALS.prizes[1].at .. "!"))
 		for _, id in Catalog.launch do Progress.found(me, id) end
-		t.ok(reads("Book", #Catalog.launch .. " OF " .. #Catalog.launch)); t.ok(reads("Book", "You found them all!"))
+		t.ok(reads("Book", #Catalog.launch .. " OF " .. #Catalog.launch)); t.ok(reads("Book", #Catalog.launch .. " of " .. #Catalog.launch * 3 .. " medals"))
 		Progress.eye(me, Config.RANKS[2].at) -- a new rank
 		t.ok(reads("Book", "EYE RANK\n" .. upper(Config.RANKS[2].name)))
+	end)
+
+	t.test("the book: medals on the cards, on the page and for a whole family", function()
+		fresh(); show("Book"); settled()
+		local data, id = Profiles.get(me), Catalog.families.Robots[1]
+		local function dots() local n = 0; for i = 1, 3 do if Book.cards[id].gui["Medal" .. i].BackgroundColor3 == Ui.C.gold then n += 1 end end return n end
+		local function tell() Profiles.tell(me, { medals = data.medals, found = data.found }); settled() end
+		local need = Config.MEDALS.sell[Catalog.items[id].level]
+		t.equal(dots(), 0); data.medals.fakes[id] = true; tell(); t.equal(dots(), 1); data.found[id], data.medals.sold[id] = true, need - 1; tell(); t.equal(dots(), 2)
+		show("Book", { id = id }); t.ok(reads("Book", "FOUND!")); t.ok(reads("Book", "FAKE CAUGHT!")); t.ok(reads("Book", "SOLD " .. need - 1 .. " OF " .. need)); data.medals.sold[id] = need; tell(); t.ok(reads("Book", "SOLD " .. need .. "!"))
+		for _, x in Catalog.families.Robots do if Catalog.items[x].level ~= "Mythic" then data.found[x], data.medals.fakes[x], data.medals.sold[x] = true, true, 99 end end
+		show("Book"); tell(); t.equal(list().Robots.Count.Text, "12/12"); t.ok(reads("Book", "+" .. math.floor(Config.MEDALS.family * 100 + 0.5) .. "% PRICE")); t.equal(dots(), 3)
 	end)
 
 	local function mark() -- the picture of the hidden mark, read back from its blocks

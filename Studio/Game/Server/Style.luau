@@ -135,6 +135,7 @@ function acts.buy(player, style, wish)
 	local q = paints[wish.id]
 	if not q then return false, "unknown" end
 	if has(style, q.id) then return false, "You have it already!" end
+	if q.prize then return false, "This one is a prize for " .. q.prize .. "!" end
 	if not Stock.spend(player, q.price, "paint") then return false, Stock.why(player, q.price - Stock.builder(player)) end
 	style.paints[q.id], style.paint = true, q.id
 	if tries[player] then tries[player].paint = q.id end

@@ -116,6 +116,29 @@ function Rules.familyDone(found, family) -- found = { [id] = true }. A Mythic is
 	return true
 end
 
+---------------------------------------------------------------- medals and crowns. me = his saved game on the server, State.me on his device
+function Rules.medals(me, id) -- how many of the three, and which: found, caught, sold, so many he has sold, so many he needs
+	local m, need = me.medals or {}, Config.MEDALS.sell[Catalog.items[id].level]
+	local n = (m.sold or {})[id] or 0
+	local a, b, c = (me.found or {})[id] == true, (m.fakes or {})[id] == true, n >= need
+	return (a and 1 or 0) + (b and 1 or 0) + (c and 1 or 0), a, b, c, math.min(n, need), need
+end
+function Rules.medalCount(me) -- so many he has, and so many there are
+	local n, all = 0, 0
+	for _, id in Catalog.launch do n += Rules.medals(me, id); all += 3 end
+	return n, all
+end
+function Rules.familyGold(me, family) -- all medals of a family. A Mythic is extra
+	for _, id in Catalog.families[family] do
+		if Catalog.items[id].level ~= "Mythic" and Catalog.items[id].launch and Rules.medals(me, id) < 3 then return false end
+	end
+	return true
+end
+function Rules.familyBonus(me, family) return Rules.familyGold(me, family) and Config.MEDALS.family or Rules.familyDone(me.found or {}, family) and Config.FAMILY_BONUS or 0 end -- people find so much more fair for it
+function Rules.fame(shop, crowns) return math.min(shop + (crowns or 0) * Config.CROWNS.lift, #Config.SHOP) end -- as if his shop had this level: what his customers bring
+function Rules.back(shop, crowns) return Config.SHOP[(crowns or 0) > 0 and #Config.SHOP or shop].back end -- places in his back room. Who has a crown keeps the biggest one
+function Rules.crownPrice(price, crowns) return (crowns or 0) > 0 and price + Rules.round(price * Config.CROWNS.sells * crowns) or price end -- what a shopper really gives him for a thing with this price
+
 ---------------------------------------------------------------- weekly drops. day = number of the UTC day
 function Rules.dropDay(date) return date and DateTime.fromIsoDate(date .. "T00:00:00Z").UnixTimestamp // 86400 or nil end -- "2027-01-15"
 function Rules.drops(day) -- everything that has come by this day is in the game afterwards. -> the newest family and how many days it is here, or nil: there was no drop yet

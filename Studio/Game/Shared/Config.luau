@@ -11,7 +11,7 @@ Config.SAVE = {
 	every = 30, -- everybody is saved this often
 	lock = 90, -- a lock that is older belongs to a dead server. Must be at least 3 x every
 	boards = 120, daily = 60, -- how often the boards and the number of the day ask the store
-	studio = false, -- true: also save while playing in Studio (needs access to the store, all names get "Test_" in front)
+	studio = true, -- playing in Studio saves too, in stores of its own ("Test_" in front of every name). It needs the switch "Enable Studio Access to API Services" (File, Experience Settings, Security). Without it everything is gone after Stop, and the game says so
 }
 
 ---------------------------------------------------------------- the market day
@@ -53,7 +53,7 @@ Config.TIERS = { -- seen = how many visible mistakes, hidden = chance that weigh
 	Good = { seen = { 1, 1 }, hidden = 0.2 }, -- Common and Rare: the UV mark is always wrong, or it would look like a Factory Error (Forge, the fair rule)
 	Perfect = { seen = { 0, 0 }, hidden = 0.34 }, -- at least one hidden mistake, always one that the player's own tools find
 }
-Config.HARDER = { 0, 0.4, 0.7, 0.85, 1 } -- by Eye Rank: this part of the Lazy fakes a customer would bring comes as Good ones
+Config.HARDER = { 0, 0.4, 0.7, 0.85, 1, 1, 1, 1, 1, 1 } -- by Eye Rank: this part of the Lazy fakes a customer would bring comes as Good ones
 Config.FAKE_WORTH = 0.05 -- a fake is worth 5% of V
 Config.WEAR = { -- worn is not fake, only cheaper. k = what is left of the price
 	chance = 0.2,
@@ -116,11 +116,12 @@ Config.SHOP = {
 	[3] = { name = "Big Corner Shop", house = 2, slots = 8, stands = 2, back = 16, buyers = 1, price = 2500, news = { "Music", "Treasures" } },
 	[4] = { name = "Boutique", house = 3, slots = 10, stands = 2, back = 20, buyers = 1.05, price = 6000, news = { "Consoles", "Space" } },
 	[5] = { name = "Grand Boutique", house = 3, slots = 12, stands = 3, back = 24, buyers = 1.1, price = 10000, news = { "Fossils" } },
-	[6] = { name = "Gallery", house = 4, slots = 14, stands = 3, back = 28, buyers = 1.15, price = 22000 },
-	[7] = { name = "Grand Gallery", house = 4, slots = 16, stands = 4, back = 32, buyers = 1.2, price = 40000 },
-	[8] = { name = "Star Gallery", house = 4, slots = 16, stands = 4, back = 40, buyers = 1.4, price = 75000 },
-	[9] = { name = "Royal Gallery", house = 4, slots = 16, stands = 4, back = 48, buyers = 1.6, price = 125000 },
-	[10] = { name = "Legend Gallery", house = 4, slots = 16, stands = 4, back = 60, buyers = 1.8, price = 200000 },
+	-- medals = coins alone are not enough from here on: so many medals he needs too (Config.MEDALS). Who plays has them long before he has the coins, so they only stop somebody who buys his way up without looking at anything
+	[6] = { name = "Gallery", house = 4, slots = 14, stands = 3, back = 28, buyers = 1.15, price = 22000, medals = 30 },
+	[7] = { name = "Grand Gallery", house = 4, slots = 16, stands = 4, back = 32, buyers = 1.2, price = 40000, medals = 45 },
+	[8] = { name = "Star Gallery", house = 4, slots = 16, stands = 4, back = 40, buyers = 1.4, price = 75000, medals = 55 },
+	[9] = { name = "Royal Gallery", house = 4, slots = 16, stands = 4, back = 48, buyers = 1.6, price = 125000, medals = 65 },
+	[10] = { name = "Legend Gallery", house = 4, slots = 16, stands = 4, back = 60, buyers = 1.8, price = 200000, medals = 75 },
 }
 Config.STAND = 100 -- the show stands are the slots 101, 102 ... up to 104 in the biggest shop. What stands there is never for sale
 Config.SHOPPERS = { -- people who buy from the shelves
@@ -188,6 +189,8 @@ Config.EYE = { Lazy = 2, Decent = 3, Good = 5, Perfect = 8, odd = 25, call = 5, 
 Config.RANKS = { -- gift = coins on reaching it. stamp = the frame of his stamp gets this color, for free. Every rank but the first has one
 	{ name = "Rookie", at = 0, gift = 0 }, { name = "Spotter", at = 25, gift = 200, stamp = "teal" }, { name = "Appraiser", at = 250, gift = 800, stamp = "blue" },
 	{ name = "Expert", at = 800, gift = 3000, stamp = "purple" }, { name = "Master", at = 2000, gift = 10000, stamp = "pink" },
+	{ name = "Detective", at = 5000, gift = 15000, stamp = "orange" }, { name = "Professor", at = 10000, gift = 25000, stamp = "red" }, -- from here on it is about months
+	{ name = "Mastermind", at = 20000, gift = 40000, stamp = "green" }, { name = "Grand Master", at = 40000, gift = 60000, stamp = "royal" }, { name = "Golden Eye", at = 75000, gift = 100000, stamp = "gold" },
 }
 Config.NEVER_WRONG = { calls = 40, wrong = 1 } -- who has called REAL or FAKE so often on one visit and was wrong at most once: the owner hears of it once (Stats), there may be cheats. Nobody is punished
 Config.FAMILY_BONUS = 0.05 -- a complete family (a Mythic is extra): shoppers find 5% more fair for it
@@ -208,27 +211,78 @@ Config.OFFERS = {
 	-- row = offers with the same word stand side by side in one row, as cards: the same thing, only more of it.   run = so much faster he walks.   party = so many parties for the whole market
 	-- build = so many Builder Coins.  guard = only for players whom Roblox allows paid random items: a bigger shop brings rarer things (the odds stand in the window BIGGER SHOP)
 	-- gives = a bundle: these offers become his for ever, his saved game remembers it. Nobody sees a bundle when the parts he does not have yet cost less.   place = its button leads into the Paint Shop, where he can try it on his own shop for free
-	{ id = "starter", kind = "product", asset = 0, robux = 99, page = "deals", icon = "gift", guard = true, once = true, build = 8000, gives = { "kit" }, again = 1, name = "Starter Pack", text = "$8,000 Builder Coins and the Grand Opening Kit! Only once." },
-	{ id = "collector", kind = "product", asset = 0, robux = 599, page = "deals", icon = "chest", after = "auction", once = true, gives = { "wheel", "candy", "space", "stars", "thunder", "fireworks" }, again = 4, name = "Collector Bundle", text = "The Color Wheel, both shop themes and all three show effects!" },
-	{ id = "boss", kind = "product", asset = 0, robux = 349, page = "deals", icon = "case", after = "auction", guard = true, once = true, gives = { "double", "bigback", "shoes" }, again = 3, name = "Shop Boss Pack", text = "2x Coins, the Big Back Room and the Speed Shoes together!" },
-	{ id = "coins1", kind = "product", asset = 0, robux = 49, page = "coins", row = "coins", icon = "coin", guard = true, build = 2000, name = "$2,000", text = "Builder Coins for shop levels, tools and paint." },
-	{ id = "coins2", kind = "product", asset = 0, robux = 149, page = "coins", row = "coins", icon = "bag", guard = true, build = 8000, name = "$8,000", text = "Builder Coins for shop levels, tools and paint." },
-	{ id = "coins3", kind = "product", asset = 0, robux = 399, page = "coins", row = "coins", icon = "trophy", guard = true, build = 30000, name = "$30,000", text = "Builder Coins for shop levels, tools and paint." },
-	{ id = "coins4", kind = "product", asset = 0, robux = 999, page = "coins", row = "coins", icon = "crown", guard = true, build = 100000, name = "$100,000", text = "Builder Coins for shop levels, tools and paint." },
-	{ id = "double", kind = "pass", asset = 0, robux = 249, page = "coins", icon = "up", guard = true, name = "2x Coins", text = "Your shelves and caught fakes also bring the same in Builder Coins!" },
-	{ id = "bigback", kind = "pass", asset = 0, robux = 99, page = "coins", icon = "box", places = 20, name = "Big Back Room", text = "20 more places in your back room!" },
-	{ id = "shoes", kind = "pass", asset = 0, robux = 149, page = "coins", icon = "shoe", run = 1.35, name = "Speed Shoes", text = "You always run as fast as with ice cream!" },
-	{ id = "wheel", kind = "pass", asset = 0, robux = 149, page = "looks", icon = "wheel", place = "wheel", name = "Color Wheel", text = "Paint every part of your shop, with 305 colors to pick from!" },
-	{ id = "candy", kind = "pass", asset = 0, robux = 249, page = "looks", icon = "candy", place = "themes", wear = "theme", name = "Candy Theme", text = "Your shop turns into a candy store with giant lollipops!" },
-	{ id = "space", kind = "pass", asset = 0, robux = 349, page = "looks", icon = "rocket", place = "themes", wear = "theme", name = "Space Theme", text = "Your shop flies to the stars, with a rocket on the roof!" },
-	{ id = "kit", kind = "product", asset = 0, robux = 49, page = "looks", icon = "shop", once = true, again = 1, wear = "stamp", name = "Grand Opening Kit", text = "A glowing OPEN sign for your shop, and a star stamp!" },
-	{ id = "trail", kind = "pass", asset = 0, robux = 79, page = "looks", icon = "rainbow", wear = "trail", name = "Rainbow Trail", text = "A rainbow flies behind you wherever you run!" },
-	{ id = "party", kind = "product", asset = 0, robux = 49, page = "show", icon = "balloon", after = "auction", party = 1, name = "Market Party", text = "Balloons and fireworks over the market. Everybody sees your name!" },
-	{ id = "host", kind = "product", asset = 0, robux = 59, page = "show", icon = "mic", after = "auction", name = "Host a Show", text = "Your name over the stage! You pick the music and the lights." },
-	{ id = "stars", kind = "pass", asset = 0, robux = 49, page = "looks", icon = "star", after = "sale", wear = "fx", name = "Star Shower", text = "Stars rain down when your item is revealed!" },
-	{ id = "thunder", kind = "pass", asset = 0, robux = 79, page = "looks", icon = "bolt", after = "sale", wear = "fx", name = "Thunder Slam", text = "Lightning strikes when your item is revealed!" },
-	{ id = "fireworks", kind = "pass", asset = 0, robux = 99, page = "looks", icon = "spark", after = "sale", wear = "fx", name = "Fireworks", text = "Rockets fly when your item is revealed!" },
-	{ id = "gold", kind = "pass", asset = 0, robux = 299, page = "looks", icon = "goldcard", after = "auction", wear = "stamp", name = "Gold Card", text = "Gold sign, gold stamp, gold bids, and one free show to host every week!" },
+	{ id = "starter", kind = "product", asset = 3755946418, robux = 99, page = "deals", icon = "gift", guard = true, once = true, build = 8000, gives = { "kit" }, again = 1, name = "Starter Pack", text = "$8,000 Builder Coins and the Grand Opening Kit! Only once." },
+	{ id = "collector", kind = "product", asset = 3755946438, robux = 599, page = "deals", icon = "chest", after = "auction", once = true, gives = { "wheel", "candy", "space", "stars", "thunder", "fireworks" }, again = 4, name = "Collector Bundle", text = "The Color Wheel, both shop themes and all three show effects!" },
+	{ id = "boss", kind = "product", asset = 3755946453, robux = 349, page = "deals", icon = "case", after = "auction", guard = true, once = true, gives = { "double", "bigback", "shoes" }, again = 3, name = "Shop Boss Pack", text = "2x Coins, the Big Back Room and the Speed Shoes together!" },
+	{ id = "coins1", kind = "product", asset = 3755946471, robux = 49, page = "coins", row = "coins", icon = "coin", guard = true, build = 2000, name = "$2,000", text = "Builder Coins for shop levels, tools and paint." },
+	{ id = "coins2", kind = "product", asset = 3755946488, robux = 149, page = "coins", row = "coins", icon = "bag", guard = true, build = 8000, name = "$8,000", text = "Builder Coins for shop levels, tools and paint." },
+	{ id = "coins3", kind = "product", asset = 3755946520, robux = 399, page = "coins", row = "coins", icon = "trophy", guard = true, build = 30000, name = "$30,000", text = "Builder Coins for shop levels, tools and paint." },
+	{ id = "coins4", kind = "product", asset = 3755946538, robux = 999, page = "coins", row = "coins", icon = "crown", guard = true, build = 100000, name = "$100,000", text = "Builder Coins for shop levels, tools and paint." },
+	{ id = "double", kind = "pass", asset = 2135015724, robux = 249, page = "coins", icon = "up", guard = true, name = "2x Coins", text = "Your shelves and caught fakes also bring the same in Builder Coins!" },
+	{ id = "bigback", kind = "pass", asset = 2135562490, robux = 99, page = "coins", icon = "box", places = 20, name = "Big Back Room", text = "20 more places in your back room!" },
+	{ id = "shoes", kind = "pass", asset = 2135364666, robux = 149, page = "coins", icon = "shoe", run = 1.35, name = "Speed Shoes", text = "You always run as fast as with ice cream!" },
+	{ id = "wheel", kind = "pass", asset = 2134880201, robux = 149, page = "looks", icon = "wheel", place = "wheel", name = "Color Wheel", text = "Paint every part of your shop, with 305 colors to pick from!" },
+	{ id = "candy", kind = "pass", asset = 2135181018, robux = 249, page = "looks", icon = "candy", place = "themes", wear = "theme", name = "Candy Theme", text = "Your shop turns into a candy store with giant lollipops!" },
+	{ id = "space", kind = "pass", asset = 2135258867, robux = 349, page = "looks", icon = "rocket", place = "themes", wear = "theme", name = "Space Theme", text = "Your shop flies to the stars, with a rocket on the roof!" },
+	{ id = "kit", kind = "product", asset = 3755946553, robux = 49, page = "looks", icon = "shop", once = true, again = 1, wear = "stamp", name = "Grand Opening Kit", text = "A glowing OPEN sign for your shop, and a star stamp!" },
+	{ id = "trail", kind = "pass", asset = 2135526421, robux = 79, page = "looks", icon = "rainbow", wear = "trail", name = "Rainbow Trail", text = "A rainbow flies behind you wherever you run!" },
+	{ id = "party", kind = "product", asset = 3755946241, robux = 49, page = "show", icon = "balloon", after = "auction", party = 1, name = "Market Party", text = "Balloons and fireworks over the market. Everybody sees your name!" },
+	{ id = "host", kind = "product", asset = 3755946568, robux = 59, page = "show", icon = "mic", after = "auction", name = "Host a Show", text = "Your name over the stage! You pick the music and the lights." },
+	{ id = "stars", kind = "pass", asset = 2135354702, robux = 49, page = "looks", icon = "star", after = "sale", wear = "fx", name = "Star Shower", text = "Stars rain down when your item is revealed!" },
+	{ id = "thunder", kind = "pass", asset = 2135099262, robux = 79, page = "looks", icon = "bolt", after = "sale", wear = "fx", name = "Thunder Slam", text = "Lightning strikes when your item is revealed!" },
+	{ id = "fireworks", kind = "pass", asset = 2135326870, robux = 99, page = "looks", icon = "spark", after = "sale", wear = "fx", name = "Fireworks", text = "Rockets fly when your item is revealed!" },
+	{ id = "gold", kind = "pass", asset = 2134936202, robux = 299, page = "looks", icon = "goldcard", after = "auction", wear = "stamp", name = "Gold Card", text = "Gold sign, gold stamp, gold bids, and one free show to host every week!" },
+}
+Config.JOBS = { -- small jobs for today and a big one for the week (Server/Jobs). One of every group comes each day. The groups are 4, 3 and 4 long, so the same three come together only every 12 days
+	pay = { 60, 100, 150, 200, 300, 450, 600, 800, 1000, 1300 }, -- coins for one job, by the level of his shop in the morning
+	all = 3, week = 12, -- all three done: so many times that on top. The big job of the week: so many times
+	from = 3, -- they begin after his first real auction, or on his third market day. The first minutes are full enough
+	eye = 5, -- Eye Points for a job, three times as many for the big one
+	-- n = so many of it with a stall, and with the biggest shop. one, many = the words. trade = only for players whom Roblox lets trade with others
+	groups = {
+		{ -- in his shop
+			{ id = "caught", n = { 2, 5 }, icon = "stamp", one = "Catch a fake!", many = "Catch %d fakes!" },
+			{ id = "sold", n = { 4, 10 }, icon = "tag", one = "Sell a thing in your shop!", many = "Sell %d things in your shop!" },
+			{ id = "bought", n = { 4, 8 }, icon = "hand", one = "Buy from a customer!", many = "Buy %d things from customers!" },
+			{ id = "pointed", n = { 4, 10 }, icon = "glass", one = "Find a mistake!", many = "Find %d mistakes!" },
+		},
+		{ -- at the auction
+			{ id = "night", n = { 1, 1 }, icon = "hammer", one = "Stay at an auction until the end!", many = "Stay at %d auctions until the end!" },
+			{ id = "calls", n = { 3, 6 }, icon = "eye", one = "Be right at the auction!", many = "Be right %d times at the auction!" },
+			{ id = "send", n = { 1, 1 }, icon = "up", trade = true, one = "Send something to the auction!", many = "Send %d things to the auction!" },
+		},
+		{ -- in the market
+			{ id = "daily", n = { 1, 1 }, icon = "question", one = "Guess the Fake of the Day!", many = "Guess %d times!" },
+			{ id = "stall", n = { 1, 3 }, icon = "cart", one = "Buy something at a stall!", many = "Buy %d things at the stalls!" },
+			{ id = "caught", n = { 3, 6 }, icon = "stamp", one = "Catch a fake!", many = "Catch %d fakes!" }, -- two places after the one in his shop, so it never comes two days in a row
+			{ id = "snack", n = { 1, 1 }, icon = "icecream", one = "Eat a snack!", many = "Eat %d snacks!" },
+		},
+	},
+	big = { -- for a whole week: about four days of normal play
+		{ id = "caught", n = { 15, 40 }, icon = "stamp", one = "Catch a fake!", many = "Catch %d fakes!" },
+		{ id = "calls", n = { 15, 30 }, icon = "eye", one = "Be right at the auction!", many = "Be right %d times at the auction!" },
+		{ id = "sold", n = { 25, 60 }, icon = "tag", one = "Sell a thing in your shop!", many = "Sell %d things in your shop!" },
+		{ id = "night", n = { 5, 8 }, icon = "hammer", one = "Stay at an auction until the end!", many = "Stay at %d auctions until the end!" },
+		{ id = "wanted", n = { 2, 4 }, icon = "wanted", one = "Bring something to the WANTED board!", many = "Bring %d things to the WANTED board!" },
+	},
+	prizes = { { at = 3, coins = 500 }, { at = 7, paint = "cherry" }, { at = 14, coins = 5000 }, { at = 30, paint = "steel" }, { at = 50, coins = 40000 }, { at = 75, coins = 75000 }, { at = 100, paint = "aurora" }, { at = 150, coins = 150000 }, { at = 200, coins = 250000 }, { at = 365, coins = 500000 } }, -- at = so many job days: days on which all three were done. They never go back
+}
+Config.GUESTS = { -- once a day a special guest comes with a better thing than all others (Server/Guests)
+	steps = { "Rare", "Rare", "Epic", "Rare", "Epic", "Epic", "Legendary" }, -- one guest after the other, then from the start. Who misses a day misses nothing
+	ask = 0.5, low = 0.4, -- parts of V: less than others ask (HAGGLE.ask, low), so also a small shop can pay for it
+	after = 6, -- seconds in his shop before the guest comes
+}
+Config.MEDALS = { -- three for every collectible: found, seen through a fake of it, sold so many real ones (Server/Medals)
+	sell = { Common = 20, Rare = 15, Epic = 8, Legendary = 4, Mythic = 1 }, -- this is what takes months
+	family = 0.1, -- all medals of a family: people pay so much more for it, instead of FAMILY_BONUS
+	found = 1000, -- coins for a family that is complete for the first time
+	prizes = { { at = 10, coins = 500 }, { at = 25, coins = 2000 }, { at = 50, paint = "bronze" }, { at = 80, coins = 15000 }, { at = 110, paint = "silver" }, { at = 140, coins = 50000 }, { at = 170, paint = "golden" }, { at = 200, coins = 100000 }, { at = 240, coins = 200000 }, { at = 280, coins = 300000 } }, -- 61 collectibles are open: 183 medals. The last three prizes come into reach with the weekly drops (all 94: 282)
+}
+Config.CROWNS = { -- the Grand Reopening: from the biggest shop back to the stall, and a crown for it (Server/Crowns)
+	price = { 250000, 350000, 500000, 700000, 1000000 },
+	sells = 0.05, -- everything on his shelves brings so much more, for each crown
+	lift = 2, -- his customers bring things as if his shop were so many levels bigger, for each crown
+	paints = { [1] = "ruby", [3] = "emerald", [5] = "diamond" },
 }
 Config.BADGES = { -- the badges of Roblox stand on his profile. asset = its number at Roblox, 0 = not made yet, then nothing happens. goal = so much of it (Server/Badges counts it out of his saved game). A new one needs a line there
 	{ id = "open", asset = 0, goal = 1, icon = "shop", name = "My Own Shop", text = "Open your own shop." },
@@ -276,6 +330,16 @@ Config.PAINTS = { -- finished paints for coins: walls, roof, details, letters, f
 	{ id = "arcade", name = "Night Arcade", price = 5000, colors = { { 56, 46, 108 }, { 255, 72, 170 }, { 40, 216, 236 }, { 130, 255, 240 }, { 76, 66, 128 } } },
 	{ id = "snow", name = "Snow Palace", price = 7500, colors = { { 246, 250, 255 }, { 186, 220, 250 }, { 136, 188, 236 }, { 88, 158, 230 }, { 232, 242, 252 } } },
 	{ id = "midnight", name = "Black and Gold", price = 10000, colors = { { 46, 44, 62 }, { 246, 184, 50 }, { 210, 146, 36 }, { 255, 214, 90 }, { 74, 70, 92 } } },
+	-- prize = nobody can buy it, neither for coins nor for Robux: this is how he gets it (JOBS.prizes, MEDALS.prizes, CROWNS.paints)
+	{ id = "cherry", name = "Cherry Pop", prize = "7 job days", colors = { { 255, 176, 190 }, { 226, 40, 66 }, { 120, 28, 52 }, { 255, 252, 246 }, { 255, 230, 232 } } },
+	{ id = "steel", name = "Robot Steel", prize = "30 job days", colors = { { 176, 190, 208 }, { 72, 88, 116 }, { 255, 138, 44 }, { 186, 246, 255 }, { 206, 214, 226 } } },
+	{ id = "aurora", name = "Northern Lights", prize = "100 job days", colors = { { 40, 52, 112 }, { 60, 226, 170 }, { 146, 90, 242 }, { 190, 255, 226 }, { 66, 84, 150 } } },
+	{ id = "bronze", name = "Bronze Medal", prize = "50 medals", colors = { { 232, 178, 134 }, { 176, 104, 56 }, { 122, 70, 42 }, { 255, 232, 204 }, { 244, 214, 184 } } },
+	{ id = "silver", name = "Silver Medal", prize = "110 medals", colors = { { 220, 228, 238 }, { 150, 166, 188 }, { 98, 114, 142 }, { 255, 255, 255 }, { 236, 240, 246 } } },
+	{ id = "golden", name = "Golden Medal", prize = "170 medals", colors = { { 255, 222, 120 }, { 236, 164, 30 }, { 186, 112, 20 }, { 255, 250, 214 }, { 255, 238, 180 } } },
+	{ id = "ruby", name = "Royal Ruby", prize = "crown 1", colors = { { 176, 30, 58 }, { 104, 14, 40 }, { 250, 196, 66 }, { 255, 226, 130 }, { 226, 150, 150 } } },
+	{ id = "emerald", name = "Emerald City", prize = "crown 3", colors = { { 24, 146, 104 }, { 8, 88, 72 }, { 250, 196, 66 }, { 206, 255, 226 }, { 150, 220, 190 } } },
+	{ id = "diamond", name = "Pure Diamond", prize = "crown 5", colors = { { 206, 244, 255 }, { 92, 206, 246 }, { 255, 255, 255 }, { 46, 128, 220 }, { 226, 248, 255 } } },
 }
 Config.THEMES = { -- the colors a theme brings along, in the same order. Its things are built by MapBuilder.ShopThemes. id = the offer
 	candy = { { 255, 194, 222 }, { 255, 92, 160 }, { 108, 220, 194 }, { 255, 250, 244 }, { 255, 232, 240 } },

@@ -4,6 +4,7 @@
 
 	Forge.customer(rng, { level = 1, tools = { scale = true }, rich = 1, rank = 1, last = "boltbot" })
 	                                    what a customer brings. level = of the shop (a small one does not get everything yet: Config.SHOP news), tools = of the player, last = what the customer before him had
+	                                    only = "Epic": nothing but this level (the special guest)
 	Forge.stall(rng, special, taken)    something for the stalls. special = true: the better thing of the day
 	Forge.special(rng, taken)           the last thing of an auction
 	Forge.house(rng, taken)             what the game puts into the auction when the players send in too little
@@ -119,7 +120,7 @@ end
 
 function Forge.customer(rng, o)
 	local weights, tools = {}, o.tools or {}
-	for level, q in Config.LEVELS do weights[level] = q.bring[o.level] * (level == "Common" and 1 or o.rich or 1) end
+	for level, q in Config.LEVELS do weights[level] = o.only and (level == o.only and 1 or 0) or q.bring[o.level] * (level == "Common" and 1 or o.rich or 1) end
 	local without = Rules.later(o.level)
 	if o.last then without[o.last] = true end
 	local id = choose(rng, weights, without)

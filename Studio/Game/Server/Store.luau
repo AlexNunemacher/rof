@@ -14,6 +14,8 @@
 	             o:set(key, n) -> ok         o:top(8) -> ok, { { key, n }, ... }      the highest first
 	Store.flush(25) -> bool                  the server closes: waits until everything is written, but not longer than 25 seconds
 	Store.real                               false = everything lies in memory and is gone afterwards: in Edit, in tests, and when you play in Studio without Config.SAVE.studio
+	Store.alone                              true = this is a playtest in Studio. Nobody else can have these saved games open
+	Store.off                                a playtest in Studio that may not save: why. The first request finds that out, and from then on everything lies in memory
 
 	TESTS    Store.memory()                  use memory and start empty. No pauses. Whatever Roblox would refuse stops the test with an error
 	         Store.trouble = function(what, key) return "no answer", written end
@@ -29,7 +31,7 @@ local STUDIO = RunService:IsStudio()
 local PAUSES = { 1, 2, 4, 8 } -- seconds before the second, third, fourth and fifth try
 local LETTERS = 50 -- Roblox refuses longer names and keys
 
-local Store = { real = not STUDIO or RunService:IsRunning() and Config.SAVE.studio, trouble = nil }
+local Store = { real = not STUDIO or RunService:IsRunning() and Config.SAVE.studio, alone = STUDIO and RunService:IsRunning(), trouble = nil }
 local lines = {} -- [store/key] = threads that wait for their turn. Never two requests for one key at the same time: a late try could overwrite something newer
 local unsure = {} -- [store/key] = true: the last update got no answer. Whoever wanted it asks again soon, so flush waits for him
 
@@ -109,8 +111,18 @@ function memory.top(name, _, count)
 end
 
 ---------------------------------------------------------------- one request -> ok, answer or reason
+local SHUT = { "403", "Forbidden", "StudioAccessToApis", "must publish", "not published" } -- what Roblox says when Studio may not save: the switch is off, or this place is only a file on a PC
+local function shut(why)
+	for _, word in SHUT do if string.find(tostring(why), word, 1, true) then return true end end
+	return false
+end
 local function ask(what, name, key, x)
-	if Store.real then return pcall(roblox[what], name, key, x) end
+	if Store.real then
+		local ok, answer = pcall(roblox[what], name, key, x)
+		if ok or not STUDIO or not shut(answer) then return ok, answer end
+		if Store.real then warn("[Real or Fake] This test is not saved: " .. tostring(answer) .. "  To save tests: open the game from Roblox, then File, Experience Settings, Security, Enable Studio Access to API Services") end
+		Store.real, Store.off = false, tostring(answer)
+	end
 	local text, written
 	if Store.trouble then text, written = Store.trouble(what, key) end
 	if text and not written then return false, text end

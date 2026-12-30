@@ -2,7 +2,7 @@
 	REAL OR FAKE - the four leaderboards on the terrace and the newspaper at the gate.
 
 	Boards.start()   Boards.step(now)
-	    Richest = coins      Bluff = people fooled      Collectors = different things found      Eyes = Eye Points
+	    Richest = coins      Bluff = people fooled      Collectors = medals in the Guidebook      Eyes = Eye Points
 	    The best 8 of all servers come from the store. Who is here right now stands there with his number of this moment, so a board is never empty.
 	Boards.names = function({ "5", "8" }) return { ["5"] = "Mia" } end      waits. A test can replace it
 	The newspaper: the biggest news of this server. It stays until something bigger happens, or two market days later. No name ever stands beside something that was lost.
@@ -20,7 +20,7 @@ local LETTERS, NAME = 30, 14 -- so long is a headline, and a name in it
 local LIST = {
 	{ name = "Richest", of = function(player) return Stock.all(player) end },
 	{ name = "Bluff", of = function(_, data) return data.stats.fooled or 0 end },
-	{ name = "Collectors", of = function(_, data) local n = 0; for _ in data.found do n += 1 end return n end },
+	{ name = "Collectors", of = function(_, data) return (Rules.medalCount(data)) end },
 	{ name = "Eyes", of = function(_, data) return data.eye end },
 }
 local names = {} -- [UserId as text] = name

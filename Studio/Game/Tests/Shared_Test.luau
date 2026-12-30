@@ -117,7 +117,7 @@ return function(t)
 				t.ok(words <= 2, key); t.equal(Lines.say(Random.new(1), key, {}, true), Lines.short[key])
 			end
 		end
-		for _, key in { "hello", "wait", "tool", "nervous", "fine", "worn", "low", "rude", "deal", "cheapdeal", "panic", "sent", "offended", "bye", "gone", "time", "later" } do t.ok(Lines.short[key], key) end
+		for _, key in { "hello", "guest", "wait", "tool", "nervous", "fine", "worn", "low", "rude", "deal", "cheapdeal", "panic", "sent", "offended", "bye", "gone", "time", "later" } do t.ok(Lines.short[key], key) end
 		for _, id in Config.HINTS do t.ok(id == "bell" or Lines.hints[id], id) end
 	end)
 	t.test("the Fake of the Day: no number that nobody has counted", function()
