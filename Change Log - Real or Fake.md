@@ -8,7 +8,42 @@ Back to [[Game Plan]] · [[Map]] · [[Style Guide]] · [[Monetization Plan]]
 
 _Newest first. One entry per session. "Left to do" at the bottom is always the current list._
 
-> **Where it stands (2026-12-28):** money comes twice as fast, a caught fake pays half its value, snacks last two days, Builder Coins for Robux are built, and the tutorial ends with your first tool. All 1,172 checks passed. **Version 60 is published in your private Roblox game, so you can play it on your phone:** servers for 8 people, R15 avatars, the new chat. The icon and the five page pictures are ready. The plan for the launch is written, down to the day and the button: [[Launch Plan]]. The game is not public and nothing is on sale. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. **Next: people.** The two tests with real players decide if it is fun, and nobody but you can find them.
+> **Where it stands (2026-12-29):** the game has 94 collectibles in 20 families (61 in 13 families at the launch, 33 more as seven weekly drops), all effects are rebuilt, and the Roblox page has six new pictures, an icon and a film. All 1,190 checks passed. The private Roblox game has everything (version 66), but your phone still shows version 60 from 2026-12-28: for that it needs *File, Publish, Done* once more ([[Test Day]], step 2). The plan for the launch is written, down to the day and the button: [[Launch Plan]]. The game is not public and nothing is on sale. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. **Next: people.** The two tests with real players decide if it is fun, and nobody but you can find them.
+
+## 2026-12-29, afternoon: new effects, new pictures for the Roblox page
+From the two videos you sent, and from what we found about both topics.
+
+**Effects.** Every effect of the game is rebuilt: stamp, real, fake, coins, sales, tomatoes, eggs, pies, stars, thunder, fireworks, a new shop, a new level, the stamps on the daily card. New is a quiet light around Legendary things and Mythics at the auction.
+- [x] **Many layers, one job each,** up to twelve: a dark splash behind (so you see it in daylight), flash, jagged star, ring, wave on the ground, sparks, little stud bricks, dust, late smoke. Before it was one or two pictures at a time
+- [x] **Nothing ends at the same time:** first the flash, then sparks, then the bricks fall, the smoke goes last
+- [x] **Everything has a weight.** The stamp is iron: a hard hit, cracks in the ground, a short shake. A tomato is wet, an egg cracks and the yolk follows slowly, a pie is soft
+- [x] **Better on red things:** FAKE lies on a piece of cream paper now, before it was red on a red shoe
+- [x] **Kind to eyes and phones:** never more than two flashes in one second and never over the whole screen. A phone gets about half of the bits. With everything at once this PC still shows 60 pictures a second
+- [x] **Watched, not only tested:** at the counter, at the auction and on the simulated phone. The rules stand in the [[Style Guide]], *Effects*
+
+![[38 The stamp comes down.jpg]]
+
+**Six new pictures and an icon for the Roblox page,** modeled and rendered in Blender with our real collectibles. The old ones were collages with words on them. Now each picture acts out what you do: stamp, catch, trick, look, sell. No text on top, one big thing, clear faces, simple background.
+- [x] **Looked at by somebody who did not know the game,** as small as on a phone. After that I changed what they found, for example: a sneaker that looked like a famous brand is gone, round coin signs that looked like casino chips are square now, and the hand on the stamp is easy to see
+- [x] **What they are for and how to test them** → [[Roblox Page]]. Which one brings the most clicks, only real players can tell. Nothing is uploaded
+
+![[2 Caught.jpg]]
+
+## 2026-12-29: 94 collectibles, ten new families
+- [x] **Twice as many collectibles: 94 instead of 47.** For each new one I looked up the real thing first (year, sizes, how you spot a copy), measured photos of it and then modeled it in Blender. It gets the same studs, colors and light as the old ones, so nobody sees which ones are new. All of them, with their mistakes: [[Item List]]
+- [x] **Seven new families from the first day:** Phones, Figures, Music, Treasures, Consoles, Space, Fossils. Three more wait as weekly drops: Instruments, Coins, Trains. Seven old families got one more thing each, for example the Swarduckski, a duck of cut crystal
+- [x] **Launch: 61 things in 13 families.** The other 33 come as seven weekly drops
+- [x] **Every bigger shop brings something new.** A beginner meets the six old families first. Phones and Figures come to your counter with shop level 2, Music and Treasures with level 3, Consoles and Space with 4, Fossils with 5. The window BIGGER SHOP says it: "NEW: customers bring Phones and Figures!" Stalls, auction and Fake of the Day have everything from the start
+- [x] **Six Mythics at the launch:** Stanley Rex (the skull of a dinosaur) and King Toot's Mask are new. They stand in the show windows at the auction
+- [x] **Every new thing can do everything:** four mistakes to see, a wrong weight, a wrong mark under the lamp, a wrong serial number, a small movement, a page in the Guidebook. One of my tests looks at every clue on all 94: does the ring in the game really lie on it, and can you see it?
+- [x] **Softer wrong colors for the weekly drops** too (cameras, watches, crowns, teddies). Their fakes hide as well as the others now
+- [x] **The Market Party is brighter:** more light in the fireworks
+- [x] **Customers are on time on slow devices.** On a phone that draws only a few pictures a second they walked too slowly and came late to the counter. A test found it
+- [x] **New pictures in all notes and a new film for the page:** 26 seconds with today's prices, without sound
+- [x] **1,298 new shapes uploaded** to your Roblox account, private. The map is built again with the new things on shelves and stalls: the same in the file on this PC and in the private Roblox game. Good to know: the list of shapes is nearly full (197,759 of 200,000 letters). For even more collectibles it needs a second page first
+- [x] **All 1,190 checks of the game passed,** in 59 test files. On the first run three failed, and none was a mistake in the game: one test counted old sparks as coins (repaired), another needed more time than it got
+
+![[Items Fossils.jpg]]
 
 ## 2026-12-28, night: ready for your phone
 - [x] **Published, but only for you** (version 60). Afterwards I asked Roblox: the game is still private. Nobody was invited
@@ -465,7 +500,7 @@ Rewritten 2026-12-26. "Step" is the number in the [[Game Plan]], section 12.
 - [x] **Is the auction allowed?** Yes, Roblox told you so (2026-12-28). Save the answer in this folder, and look what it says about the *gambling* question of the questionnaire → [[Roblox Page]]
 - [ ] **Ask 7 people aged 16+ if they want to test,** so that 5 come. This is the most important step of all. At least 4 of them should be online at the same time for Test 2. They need the Roblox app and a finished age check
 - [x] **Three settings:** server size 8, avatars on R15 only, the new chat. Done 2026-12-28
-- [ ] **Look at the game on your phone.** It is published since 2026-12-28, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], step 3
+- [ ] **Look at the game on your phone.** It is published, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], step 3
 - [ ] **Listen to the game for 15 minutes,** with and without headphones. I can measure loudness, but only you can hear if it sounds good
 - [ ] **Let the testers in** and do both tests. Then give me the two tables
 
@@ -494,19 +529,19 @@ Rewritten 2026-12-26. "Step" is the number in the [[Game Plan]], section 12.
 
 ## The plan, in this order
 **Half done:**
-- [ ] **New pictures for these notes.** Many still show the look of 2026-12-24. The film for the page is from 2026-12-26, before the new prices
+- [x] **New pictures for these notes** and a new film for the page. Done 2026-12-29
 
 **Next: is it fun?** Tutorial, reasons to come back and sound are built. Nothing big is added before both tests with real people → [[Test Day]].
 - [ ] 🚦 **Test 1: spotting fakes.** 5 people. First they play the first visit: watch and say nothing. Where do they stop and look around? Do they catch the robot within 60 seconds? Then customers, stalls and the auction until 20 minutes are over. Goal: all together catch clearly more fakes in the last half than in the first, and 4 of 5 want more. If not, change items and tools once and test again. Still not fun? Then stop
 - [ ] 🚦 **Test 2: fooling people.** 4 or more people. Goal: they laugh, argue or accuse each other, and most want another round. If not, don't build the plain shop version
 - [ ] Prices and fake rates, with the numbers from the tests (step 5)
-- [ ] Softer wrong colors for the families of the weekly drops (cameras, watches, crowns, teddies): there the fakes are still easy to see
+- [x] Softer wrong colors for the families of the weekly drops. Done 2026-12-29
 - [ ] Look and speed on a real, weak phone (step 7). The heaviest part is eight big shops full of goods. Since 2026-12-26 goods far away have less than half the triangles, and goods too small to see are not drawn at all
 
 **Launch to 16+**
 - [ ] The 7 points in the [[Monetization Plan]], section 9 (step 14)
 - [x] **Item names and shapes stay as they are.** Your decision of 2026-12-28. If a brand ever complains, reserve names are ready
-- [x] **Icon and five pictures** for the page → [[Roblox Page]]. Ready since 2026-12-28. **You:** look at them and upload them
+- [x] **Icon and six new pictures** for the page → [[Roblox Page]]. Ready since 2026-12-29. **You:** look at them and upload them
 - [ ] **You:** all switches, five templates that delete a player's data when they ask for it, genre and second half of the name → [[Launch Plan]], part 1
 - [ ] **You:** Roblox's content questionnaire, and the final yes to go public. On the launch day it is only one question. The long form for younger players comes later, and there the question about gambling needs the exact words of Roblox. The answers are ready in [[Roblox Page]]
 
@@ -520,7 +555,7 @@ Rewritten 2026-12-26. "Step" is the number in the [[Game Plan]], section 12.
 - [ ] **Play with friends:** a small button SHOW A FRIEND in the winners' window. Roblox says visits with friends last almost twice as long
 - [ ] **One kind of notification,** only for players who say yes: "Your fake fooled somebody!" Roblox allows it from 100 visits on
 - [ ] **Month 2:** gifts, private markets
-- [ ] **Weekly drops:** 17 items are built and waiting → [[Item List]]
+- [ ] **Weekly drops:** 33 items in seven drops are built and waiting → [[Item List]]
 - [ ] **Later:** Fake Files (a book with every kind of fake you have caught), the cat who keeps his word (you promise a customer something for tomorrow), restoring items, seasons. All of them are reasons to come back, and all of them wait for the two tests
 
 ## The map, later
