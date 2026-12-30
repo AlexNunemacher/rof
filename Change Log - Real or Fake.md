@@ -8,7 +8,7 @@ Back to [[Game Plan]] · [[Map]] · [[Style Guide]] · [[Monetization Plan]]
 
 _Newest first. One entry per session. "Left to do" at the bottom is always the current list._
 
-> **Where it stands (2026-12-30):** the first big update is built and tested: Paint Shop with Color Wheel and Themes, Wanted board, and a shop for Robux with 21 offers. The game has 94 collectibles in 20 families. All 1,267 checks passed. It is saved on this PC and on GitHub. **Your phone still gets the older version 67**, because the new one is not published yet, and the offers do not exist at Roblox yet, so they all say SOON!. The game is not public and nothing is on sale. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]]. **Next: people.** The two tests with real players decide if it is fun, and nobody but you can find them.
+> **Where it stands (2026-12-30, evening):** two big updates are finished. First the Paint Shop with Color Wheel and Themes, the Wanted board and a shop for Robux with 21 offers. Then saving between tests, daily jobs, a special guest, medals, crowns and goals for months. All 1,320 checks passed. They are saved on this PC, on GitHub and in the private game at Roblox. **They are not published yet, so your phone still gets the older version 67.** Publishing needs the mouse, and you were away. Nobody else can see the game. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]], for the time after it: [[Update Plan]]. **Next: publish, then people.** The two tests with real players decide what comes after that → [[Test Day]]
 
 ## 2026-12-30: saving between tests, reasons to come back, months of goals
 You said: progress is not saved between tests, nobody should leave the first auction, and people should come back every day for a long time.
@@ -551,9 +551,10 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 ## Only you can do these
 **For the first test, in this order.** Every step with its buttons: [[Test Day]]
 - [x] **Is the auction allowed?** Yes, Roblox told you so (2026-12-28). Save the answer in this folder, and look what it says about the *gambling* question of the questionnaire → [[Roblox Page]]
+- [ ] **Switch on that tests are saved.** Studio, File, Experience Settings, Security, *Enable Studio Access to API Services*, Save. Checked on 2026-12-30: it is off, that is why your progress was gone every time. Tests save in their own place, never over real players
 - [ ] **Ask 7 people aged 16+ if they want to test,** so that 5 come. This is the most important step of all. At least 4 of them should be online at the same time for Test 2. They need the Roblox app and a finished age check
 - [x] **Three settings:** server size 8, avatars on R15 only, the new chat. Done 2026-12-28
-- [ ] **Look at the game on your phone.** Today's version (67) is published, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], step 3
+- [ ] **Look at the game on your phone,** after the new version is published, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], step 3
 - [ ] **Listen to the game for 15 minutes,** with and without headphones. I can measure loudness, but only you can hear if it sounds good
 - [ ] **Let the testers in** and do both tests. Then give me the two tables
 
@@ -562,7 +563,8 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 - [ ] **Upload the icon, the six pictures and the film,** at least 3 days before the launch, because Roblox looks at every picture first. They are in `Art/Roblox Page`, what goes where: [[Roblox Page]]
 - [ ] **Decide if the GitHub page stays public.** Everybody can read the plans and scripts there, also how the fakes are made
 - [x] **The 11 passes and 10 products** of the Robux shop exist at Roblox. Done 2026-12-30, after you had allowed it in Studio
-- [ ] **Bring the update into the private Roblox version and publish it,** still only for you
+- [x] **Both updates are in the private Roblox version.** Done 2026-12-30
+- [ ] **Publish them, still only for you:** Studio, File, Publish to Roblox, then **Done**. Never *Continue*, that one releases the game. I can do it as soon as I may use the mouse
 - [ ] **Their 21 pictures** at Roblox. They lie in `Art/Roblox Page/Offers`. Studio only lets me upload from folders you have allowed: allow this one (Assistant settings, MCP Permissions, Local file access), or upload them by hand in the Creator Hub
 - [ ] **Make the five badges** (free, 5 minutes). Pictures, names and texts are ready → [[Roblox Page]]. Give me their numbers, then they work
 - [ ] **Two switches in the Creator Hub,** on the launch day. *Analytics:* press Activate Analytics ([[Numbers to Watch]]). It needs a confirmed email and 2-step login. *Leaderboard:* create one with the store `Eyes_v1`. Then Roblox's own list of players shows everybody who of their friends has the best eyes, and we don't have to build anything
@@ -577,6 +579,8 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 | Eye Rank, Fake of the Day, leaderboards | 10 | works, tested, played |
 | First visit: lesson, two arranged customers, seven tips | 9 | new since 2026-12-26: works, tested, played |
 | Reasons to come back: welcome window, stamp card, real numbers | 10 | new since 2026-12-26: works, tested, played |
+| Jobs of the day and the week, special guest | 10 | new since 2026-12-30: works, tested, played |
+| Goals for months: 183 medals, golden families, Grand Reopening with five crowns, ten Eye Ranks | 10 | new since 2026-12-30: works, tested, played. How long it lasts is calculated, not measured with people |
 | Ten shop levels in four buildings per player | 4b, 10 | works, tested, played |
 | All windows | 8 | work, tested, played |
 | Robux shop with 21 offers: Builder Coins, 2x Coins, packs, themes, looks | 14 | works, tested. All 11 passes and 10 products exist at Roblox since 2026-12-30. No real purchase was tried yet |
@@ -608,12 +612,13 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 - [ ] **Open the game for players under 16.** That is the bigger launch. It needs 100 very active players from 16 on within 60 days, 1,000 Robux once and a check by Roblox → [[Launch Plan]], part 7
 - [ ] **You: other languages.** Roblox translates all words for free. Creator Hub → your game → Audience → Localization → Settings: look if "Capture text from experience UI while users play" and "Use Translated Content" are on. Then look in the tab *Languages* if the languages are on. In Yoink all of that was on already. The names on the items stay as they are, because they are clues
 - [x] **First update:** Color Wheel, Shop Themes, Collector Bundle, Wanted board. Done 2026-12-29
+- [ ] **An update every Saturday,** 16 weeks are planned → [[Update Plan]]. Which one comes first depends on the numbers
 - [ ] **Play with friends:** a small button SHOW A FRIEND in the winners' window. Roblox says visits with friends last almost twice as long
 - [ ] **One kind of notification,** only for players who say yes: "Your fake fooled somebody!" Roblox allows it from 100 visits on
 - [ ] **Month 2:** gifts, private markets
 - [ ] **Weekly drops:** 33 items in seven drops are built and waiting → [[Item List]]
 - [ ] **Even more collectibles** need a second page for the list of shapes first. The first one is nearly full (197,759 of 200,000 letters)
-- [ ] **Later:** Fake Files (a book with every kind of fake you have caught), the cat who keeps his word (you promise a customer something for tomorrow), restoring items, seasons. All of them are reasons to come back, and all of them wait for the two tests
+- [ ] **Later:** Book of Fakes, a museum, restoring items, seasons. They stand in the [[Update Plan]], and all of them wait for the two tests
 
 ## The map, later
 - [ ] Try SLIM: weak phones then see far buildings in a simple version
