@@ -8,13 +8,13 @@ Back to [[Game Plan]] · [[Map]] · [[Style Guide]] · [[Monetization Plan]]
 
 _Newest first. One entry per session. "Left to do" at the bottom is always the current list._
 
-> **Where it stands (2026-12-30, evening):** two big updates are finished. First the Paint Shop with Color Wheel and Themes, the Wanted board and a shop for Robux with 21 offers. Then saving between tests, daily jobs, a special guest, medals, crowns and goals for months. All 1,320 checks passed. They are saved on this PC, on GitHub and in the private game at Roblox. **They are not published yet, so your phone still gets the older version 67.** Publishing needs the mouse, and you were away. Nobody else can see the game. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]], for the time after it: [[Update Plan]]. **Next: publish, then people.** The two tests with real players decide what comes after that → [[Test Day]]
+> **Where it stands (2026-12-30, evening):** two big updates are finished. First the Paint Shop with Color Wheel and Themes, the Wanted board and a shop for Robux with 21 offers. Then saving between tests, daily jobs, a special guest, medals, crowns and goals for months. All 1,320 checks passed. They are saved on this PC, on GitHub and in the private game at Roblox. **Your phone gets them too: version 75 is published, only for you.** Nobody else can see the game. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]], for the time after it: [[Update Plan]]. **Next: people.** The two tests with real players decide what comes after that → [[Test Day]]
 
 ## 2026-12-30: saving between tests, reasons to come back, months of goals
 You said: progress is not saved between tests, nobody should leave the first auction, and people should come back every day for a long time.
 
 **Repaired**
-- [x] **Saving between your tests.** In Studio the game kept everything only in memory, on purpose, and forgot it when you pressed Stop. Now a test saves like the real game, in its own place (*Test_*), so it never touches real saves. **It needs one switch from you:** Studio, File, Experience Settings, Security, *Enable Studio Access to API Services*. As long as it is off, the game says so on the screen: "This test is not saved!"
+- [x] **Saving between your tests.** In Studio the game kept everything only in memory, on purpose, and forgot it when you pressed Stop. Now a test saves like the real game, in its own place (*Test_*), so it never touches real saves. **It needed one switch,** on since the same evening: Studio, File, Experience Settings, Security, *Enable Studio Access to API Services*. When it is off, the game says so on the screen: "This test is not saved!"
 - [x] **NEW GAME** in the settings, only in Studio: you begin again from the start. Tap twice
 - [x] **Nobody can leave the first real auction any more.** The exit and HOME are gone until it is over. Before, a beginner could walk away in the middle and never see the best part. The small practice auction had no exit before either
 
@@ -551,10 +551,10 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 ## Only you can do these
 **For the first test, in this order.** Every step with its buttons: [[Test Day]]
 - [x] **Is the auction allowed?** Yes, Roblox told you so (2026-12-28). Save the answer in this folder, and look what it says about the *gambling* question of the questionnaire → [[Roblox Page]]
-- [ ] **Switch on that tests are saved.** Studio, File, Experience Settings, Security, *Enable Studio Access to API Services*, Save. Checked on 2026-12-30: it is off, that is why your progress was gone every time. Tests save in their own place, never over real players
+- [x] **Tests in Studio are saved.** The switch *Enable Studio Access to API Services* is on since 2026-12-30, you allowed it. Tried with Roblox's real store: play, stop, play again, and coins, shop level and lesson were still there. NEW GAME in the settings begins from the start. **Always open the game from Roblox** (Studio, File, Open from Roblox): the file on this PC never saves
 - [ ] **Ask 7 people aged 16+ if they want to test,** so that 5 come. This is the most important step of all. At least 4 of them should be online at the same time for Test 2. They need the Roblox app and a finished age check
 - [x] **Three settings:** server size 8, avatars on R15 only, the new chat. Done 2026-12-28
-- [ ] **Look at the game on your phone,** after the new version is published, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], step 3
+- [ ] **Look at the game on your phone,** version 75 of 2026-12-30 is published, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], step 3
 - [ ] **Listen to the game for 15 minutes,** with and without headphones. I can measure loudness, but only you can hear if it sounds good
 - [ ] **Let the testers in** and do both tests. Then give me the two tables
 
@@ -564,7 +564,7 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 - [ ] **Decide if the GitHub page stays public.** Everybody can read the plans and scripts there, also how the fakes are made
 - [x] **The 11 passes and 10 products** of the Robux shop exist at Roblox. Done 2026-12-30, after you had allowed it in Studio
 - [x] **Both updates are in the private Roblox version.** Done 2026-12-30
-- [ ] **Publish them, still only for you:** Studio, File, Publish to Roblox, then **Done**. Never *Continue*, that one releases the game. I can do it as soon as I may use the mouse
+- [x] **Published, still only for you.** Done 2026-12-30, version 75
 - [ ] **Their 21 pictures** at Roblox. They lie in `Art/Roblox Page/Offers`. Studio only lets me upload from folders you have allowed: allow this one (Assistant settings, MCP Permissions, Local file access), or upload them by hand in the Creator Hub
 - [ ] **Make the five badges** (free, 5 minutes). Pictures, names and texts are ready → [[Roblox Page]]. Give me their numbers, then they work
 - [ ] **Two switches in the Creator Hub,** on the launch day. *Analytics:* press Activate Analytics ([[Numbers to Watch]]). It needs a confirmed email and 2-step login. *Leaderboard:* create one with the store `Eyes_v1`. Then Roblox's own list of players shows everybody who of their friends has the best eyes, and we don't have to build anything
@@ -574,7 +574,7 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 | Part | Step | State |
 |---|---|---|
 | Items and fakes, haggling, customers, shelves, stalls | 1, 4, 4b | works, tested, played |
-| Saving, coins, no lost or copied items | 11 | works, tested with a stand-in for Roblox's store. Not tried with the real one yet: [[Test Day]], step 3 |
+| Saving, coins, no lost or copied items | 11 | works, tested. Since 2026-12-30 also tried with Roblox's real store, in Studio. On a phone: [[Test Day]], step 3 |
 | Auction with computer bidders and players | 3 | works, tested. Played alone against computer bidders, and on one server with three players that I steered. With real people in Test 2 |
 | Eye Rank, Fake of the Day, leaderboards | 10 | works, tested, played |
 | First visit: lesson, two arranged customers, seven tips | 9 | new since 2026-12-26: works, tested, played |
