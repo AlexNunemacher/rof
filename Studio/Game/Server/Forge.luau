@@ -124,6 +124,8 @@ function Forge.customer(rng, o)
 	if o.last then without[o.last] = true end
 	local id = choose(rng, weights, without)
 	local level = Catalog.items[id].level
+	local hunt = o.wanted and o.wanted[level] -- { id, chance }: what the Wanted board looks for. It takes the place of another thing of the same level
+	if hunt and not without[hunt[1]] and rng:NextNumber() < hunt[2] then id = hunt[1] end
 	if tools.lamp and ODD[level] and rng:NextNumber() < Config.ODD.chance then return Forge.make(rng, { id = id, odd = Rules.one(rng, Config.SEEN) }) end
 	local tier = Rules.pick(rng, Config.LEVELS[level].tiers)
 	if tier == "Lazy" and rng:NextNumber() < Config.HARDER[o.rank or 1] then tier = "Good" end

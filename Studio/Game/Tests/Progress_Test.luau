@@ -263,14 +263,14 @@ return function(t)
 	t.test("settings: 0 to 10", function()
 		local p, data = comes("Loud")
 		quiet()
-		t.ok(Net.call("settings", p, { music = 0, sound = 10 })); t.equal(data.settings, { music = 0, sound = 10, voice = 8, buzz = true }, "what he does not say stays"); t.equal(#Fake.sent(Net, p, "me"), 1)
-		t.ok(Net.call("settings", p, { music = 3, sound = 4, voice = 0, buzz = false })); t.equal(data.settings, { music = 3, sound = 4, voice = 0, buzz = false })
-		t.ok(Net.call("settings", p, { music = 11, sound = 1e12, voice = 99, other = 5 })); t.equal(data.settings, { music = 10, sound = 10, voice = 10, buzz = false })
-		for _, wish in { {}, { music = 5 }, { sound = 5 }, { music = -1, sound = 5 }, { music = 0.5, sound = 5 }, { music = "5", sound = 5 }, { music = 0 / 0, sound = 5 }, { music = 5, sound = 5, voice = 0.5 }, { music = 5, sound = 5, buzz = 1 } } do
+		t.ok(Net.call("settings", p, { music = 0, sound = 10 })); t.equal(data.settings, { music = 0, sound = 10, voice = 8, buzz = true, offers = true }, "what he does not say stays"); t.equal(#Fake.sent(Net, p, "me"), 1)
+		t.ok(Net.call("settings", p, { music = 3, sound = 4, voice = 0, buzz = false, offers = false })); t.equal(data.settings, { music = 3, sound = 4, voice = 0, buzz = false, offers = false })
+		t.ok(Net.call("settings", p, { music = 11, sound = 1e12, voice = 99, other = 5 })); t.equal(data.settings, { music = 10, sound = 10, voice = 10, buzz = false, offers = false })
+		for _, wish in { {}, { music = 5 }, { sound = 5 }, { music = -1, sound = 5 }, { music = 0.5, sound = 5 }, { music = "5", sound = 5 }, { music = 0 / 0, sound = 5 }, { music = 5, sound = 5, voice = 0.5 }, { music = 5, sound = 5, buzz = 1 }, { music = 5, sound = 5, offers = "no" } } do
 			t.equal({ Net.call("settings", p, wish) }, { false, "bad data" })
 		end
 		t.equal({ Net.call("settings", Fake.player("Nobody"), { music = 5, sound = 5 }) }, { false, "loading" })
-		t.equal(data.settings, { music = 10, sound = 10, voice = 10, buzz = false })
+		t.equal(data.settings, { music = 10, sound = 10, voice = 10, buzz = false, offers = false })
 	end)
 
 	---------------------------------------------------------------- the goal

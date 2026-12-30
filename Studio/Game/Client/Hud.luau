@@ -2,8 +2,8 @@
 	REAL OR FAKE - what is always on the screen while you walk around: coins, reputation, the clock of the market day, the big buttons and the goal.
 	Coins, stars and clock lie in the bar of the Roblox buttons, so a phone keeps its whole picture.
 
-	WHAT IS THERE   A beginner does not get everything at once. During the lesson there are only his coins. After it: ITEMS, gear, the goal, and MY SHOP whenever he is far away from it.
-	                AUCTION and BOOK come after his first two customers (AUCTION earlier when the auction can be reached now), EXTRAS after his first real auction.
+	WHAT IS THERE   A beginner does not get everything at once. During the lesson there are only his coins. After it: ITEMS, SHOP (for Robux, also with the plus at his coins), gear, the goal, and HOME whenever he is
+	                far away from his shop. AUCTION and BOOK come after his first two customers (AUCTION earlier when the auction can be reached now).
 	                A button that is there stays for this visit. One that comes later jumps in, and never behind a window: he shall see it.
 	THE CORNERS     with fingers the big buttons stand in the upper half, the thumbs are at the bottom. With a mouse or a controller they stand in the lower corners, because Roblox puts the chat and the list
 	                of all players into the upper ones, over everything of ours. With one player the list ends just above AUCTION, with three it lies on it.
@@ -14,13 +14,14 @@
 	                Only on a phone it goes away while he looks at an item: there the corner belongs to the buttons.
 
 	Hud.start()
-	Hud.parts          coins, stars, clock, level, stock, book, extras, shop, auction, gear, goal: for the hand of the Coach and for flying coins
+	Hud.parts          coins, stars, clock, level, stock, book, extras = SHOP, shop = HOME, auction, gear, goal: for the hand of the Coach and for flying coins
 	Hud.hush(bool)     true: the goal is away, a sentence of the Coach stands in its place
 	Hud.corners()      puts the big buttons where they belong now
 	Hud.auction()      what AUCTION does
 	Hud.left()         seconds until the next auction begins. 0 when it is on
 	Hud.soon()         only beginners are here, so the shop time stands still (Server/Clock). Nobody can say when the auction comes: write SOON! instead of a time
 	Hud.where()        where he stands, nil = nowhere yet
+	Hud.sells()        may he see the packs of coins?
 	Hud.far()          is he far away from his shop?          Hud.home(plot) -> the middle of a shop
 	Hud.stand()        the wish: bring me to my place at the auction -> bool, why not
 	Hud.waits()        he has got his place, and the bell still rings. Only the answer to that wish says so: whoever just walks there has none
@@ -32,11 +33,12 @@ local Config, Rules = require(Game:WaitForChild("Config")), require(Game:WaitFor
 local Ui, State, Screens, Folk = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens), require(script.Parent.Folk)
 local Hud = { parts = {} }
 local parts = Hud.parts
-local GUESTS, NIGHTS = 2, 1 -- so many of his first customers have to be over for AUCTION and BOOK, so many real auctions for EXTRAS
-local FAR = 60 -- studs: further away from his shop MY SHOP is there
+local GUESTS, NIGHTS = 2, 1 -- so many of his first customers have to be over for AUCTION and BOOK. When nobody has told us how many real auctions he has seen, it was so many
+local FAR = 60 -- studs: further away from his shop HOME is there
 local EVERY = 0.5 -- seconds between two looks where he is
-local WIDE = 100 -- the big buttons at the edge: the longest word (MY SHOP) has room without shrinking
-local LEVEL, TOPROW = { 190, 290 }, 616 -- how wide the shop level may be, and what coins, stars and clock take beside it
+local WIDE = 100 -- the big buttons at the edge: the longest word (AUCTION) has room without shrinking
+local COINS = { 176, 214 } -- how wide his coins are, without and with the plus
+local LEVEL, TOPROW = { 190, 290 }, 440 + COINS[2] -- how wide the shop level may be, and what coins, stars and clock take beside it
 local WORDS = { Shop = "AUCTION IN", Bell = "BELL!", Auction = "AUCTION", Results = "RESULTS" }
 local FIRST = { text = "Go to the auction!", icon = "hammer", go = "stand" } -- his first real auction
 local top, side, left, right
@@ -80,7 +82,7 @@ local NEEDS = {
 	gear = function() return true end,
 	auction = function() return guests() >= GUESTS or State.stage() end,
 	book = function() return guests() >= GUESTS end,
-	extras = function() return nights() >= NIGHTS end,
+	extras = function() return true end,
 }
 local there = {} -- the buttons that he has got on this visit
 local begun = false -- what is there from the start does not jump in
@@ -101,6 +103,9 @@ local function look()
 	if new then Ui.sound("pop") end
 	begun = begun or State.ready
 	parts.shop.gui.Visible = not lesson and Hud.far()
+	local plus = there.extras == true and Hud.sells()
+	parts.plus.Visible, parts.buy.Visible = plus, plus
+	parts.coins.Size = UDim2.fromOffset(COINS[plus and 2 or 1], 46)
 	-- the goal
 	local goal, g = parts.goal, aim()
 	goal.gui.Visible = g ~= nil and not lesson and not hushed
@@ -137,6 +142,11 @@ function Hud.auction() -- from the bell on: go there. Before that, or when nothi
 	for _, item in State.items do something = something or Rules.sendable(item) end
 	if State.stage() and (first() or State.phase ~= "Bell" or State.me.send or not something) then Hud.stand() else Screens.toggle("Tonight") end
 end
+function Hud.sells() -- can he buy coins? Not everybody may, and not before the packs have a number at Roblox
+	local show = State.me.extra and State.me.extra.show or {}
+	for _, q in Config.OFFERS do if q.page == "coins" and q.asset ~= 0 and table.find(show, q.id) then return true end end
+	return false
+end
 local WAYS = { -- the goals
 	shop = function() if away("InspectSpot") < Config.CUSTOMERS.near and Folk.waiting(State.me.plot) then State.ask("serve") else home() end end, -- the server measures it in the same way
 	daily = function() State.ask("go", { to = "daily" }) end,
@@ -160,9 +170,17 @@ local function buildTop() -- the bar
 	local row = Ui.box(top, { name = "Bar", at = { 8, 0 }, box = UDim2.new(1, -16, 1, 0) })
 	Ui.make("UISizeConstraint", row, { MaxSize = Vector2.new(5000, 96) })
 	Ui.list(row, { side = "x", gap = 16, align = "left" })
-	local coins = pill(row, { name = "Coins", icon = "coin", box = { 176, 46 }, order = 1 })
+	local coins = pill(row, { name = "Coins", icon = "coin", box = { COINS[1], 46 }, order = 1 })
 	parts.coins = coins
-	local money = Ui.text(coins, { text = "...", size = 28, align = "center", at = { 42, 0 }, box = UDim2.new(1, -50, 1, 0), fit = true, z = 3 })
+	local money = Ui.text(coins, { text = "...", size = 28, align = "center", at = { 42, 0 }, box = UDim2.new(0, COINS[1] - 50, 1, 0), fit = true, z = 3 })
+	parts.plus = Ui.plate(coins, { name = "Plus", color = "green", round = 11, ink = 3, studs = 0.4, stud = 19, at = UDim2.new(1, -4, 0.5, 0), pin = { 1, 0.5 }, box = { 38, 38 }, z = 3, hide = true })
+	Ui.icon(parts.plus, "plus", { at = UDim2.fromScale(0.5, 0.5), pin = { 0.5, 0.5 }, box = { 28, 28 }, z = 4 })
+	parts.buy = Ui.make("TextButton", coins, { Name = "Glass", Text = "", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 6, AutoButtonColor = false, Selectable = false, Visible = false }) -- all of it can be tapped, the plus alone is small for a thumb
+	parts.buy.Activated:Connect(function()
+		if Screens.busy() then return end
+		Ui.sound("tap")
+		Screens.toggle("Offers", "coins")
+	end)
 	local last
 	State.on("coins", function(n)
 		if last and n ~= last then
@@ -257,9 +275,9 @@ local function buildSides() -- the big buttons left and right
 	end
 	big(left, "stock", { icon = "box", word = "ITEMS", color = "orange", order = 1, key = Enum.KeyCode.Q, click = function() Screens.toggle("Stock") end })
 	big(left, "book", { icon = "guide", word = "BOOK", color = "teal", order = 2, key = Enum.KeyCode.G, click = function() Screens.toggle("Book") end })
-	big(left, "extras", { icon = "gift", word = "EXTRAS", color = "pink", order = 3, key = Enum.KeyCode.B, click = function() Screens.toggle("Offers", "coins") end })
+	big(left, "extras", { icon = "cart", word = "SHOP", color = "pink", order = 3, key = Enum.KeyCode.B, click = function() Screens.toggle("Offers") end })
 	big(right, "auction", { icon = "hammer", word = "AUCTION", color = "royal", order = 1, key = Enum.KeyCode.T, click = function() Hud.auction() end })
-	big(right, "shop", { icon = "shop", word = "MY SHOP", color = "blue", order = 2, key = Enum.KeyCode.H, click = home })
+	big(right, "shop", { icon = "shop", word = "HOME", color = "blue", order = 2, key = Enum.KeyCode.H, click = home })
 	big(right, "gear", { icon = "gear", word = "", color = "gray", order = 3, click = function() Screens.toggle("Settings") end })
 	parts.gear.gui.Size = UDim2.fromOffset(66, 66)
 	State.on("phase", function(phase)

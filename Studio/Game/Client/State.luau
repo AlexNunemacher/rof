@@ -4,14 +4,14 @@
 	State.me        coins, rep, eye, shop, plot, tools, found, stats, settings, tut, first, hints, send, snacks, safe, goal, extra, build (Builder Coins)      (HOW THE GAME CODE WORKS.md, section 7)
 	State.items     [uid] = view of one of my items
 	State.deal      the running talk (deal:view()) or nil       State.lot, State.lotMe    the auction      State.results    after the auction
-	State.daily     Fake of the Day
+	State.daily     Fake of the Day                                 State.wanted    the four posters of the Wanted board: { day, list = { { id, pays, week, done } } }
 	State.phase, State.ends, State.day                          the market day, State.left() = seconds until the phase ends, State.now() = server time
 	State.stage()                                               -> bool: may I go to the auction now? From the bell on until the last item comes
 	State.due                                                   true: WELCOME BACK is about to open. Until then no hand points at the auction
 	State.learning()                                            -> bool: is my first lesson running? (the attribute Learning of my player, the server writes it)
 
 	local stop = State.on("me", fn)         fn(value) runs at once when there is something already, and after every change.
-	                                        Keys: me, items, deal, lot, lotMe, results, daily, phase, and every field of me ("coins", "rep", "tools" ...)
+	                                        Keys: me, items, deal, lot, lotMe, results, daily, wanted, phase, and every field of me ("coins", "rep", "tools" ...)
 	                                        Things that happen once: toast, sold, back, rank, tut, open (the lesson is over), away (what was sold while you were offline)
 	State.ask("deal", { act = "buy" })      -> ok, answer. Waits. A sentence as reason of a "no" appears as a small message by itself
 	State.start()                           waits for the first answer of the server
@@ -93,6 +93,7 @@ function State.start()
 		for k, x in v do State.daily[k] = x end
 		fire("daily", State.daily)
 	end)
+	Net.on("wanted", function(v) State.wanted = v; fire("wanted", v) end)
 	for _, name in { "toast", "sold", "back", "rank", "tut", "open", "away" } do Net.on(name, function(v) fire(name, v) end) end -- these happen once, nobody has to remember them
 	local function phase()
 		State.phase, State.ends, State.day = workspace:GetAttribute("Phase"), workspace:GetAttribute("PhaseEnds"), workspace:GetAttribute("Day")
@@ -111,11 +112,11 @@ function State.start()
 			task.wait(1)
 		end
 	until ok
-	State.me, State.items, State.deal, State.lot, State.lotMe, State.daily = all.me, all.items, all.deal, all.lot or nil, all.lotMe or nil, all.daily
+	State.me, State.items, State.deal, State.lot, State.lotMe, State.daily, State.wanted = all.me, all.items, all.deal, all.lot or nil, all.lotMe or nil, all.daily, all.wanted
 	State.due = all.away ~= nil or nil -- the window comes as soon as the first picture is gone (BackScreen)
 	State.ready = true
 	for k, v in State.me do fire(k, v) end
-	for _, k in { "me", "items", "deal", "lot", "lotMe", "daily" } do if State[k] ~= nil then fire(k, State[k]) end end
+	for _, k in { "me", "items", "deal", "lot", "lotMe", "daily", "wanted" } do if State[k] ~= nil then fire(k, State[k]) end end
 	if all.tut then fire("tut", all.tut) end
 	task.spawn(function() -- what he has to know from the time when he was away. Behind the first picture (Scripts/Loading) nobody could read it. One after the other: Line takes care of that
 		local player = Players.LocalPlayer -- nobody in a test

@@ -381,7 +381,7 @@ return function(t)
 	end)
 
 	---------------------------------------------------------------- the map
-	local PLACES = { "shop", "auction", "stalls", "tools", "daily" }
+	local PLACES = { "shop", "auction", "stalls", "tools", "daily", "paint" }
 	t.test("the map: every place sends one wish, and the server knows them all", function()
 		fresh()
 		show("Travel")
@@ -391,7 +391,7 @@ return function(t)
 		Shops.go = function() return false end -- so the window stays open
 		for i, name in PLACES do
 			d.slow = true
-			press(p[name]); press(p[name]); press(p[PLACES[i % 5 + 1]])
+			press(p[name]); press(p[name]); press(p[PLACES[i % #PLACES + 1]])
 			t.equal({ d.asked, p[name].on }, { { { "go", { to = name } } }, false })
 			d.slow = false
 			soon(function() return p[name].on end, name)

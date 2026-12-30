@@ -75,11 +75,13 @@ function Profiles.new()
 	return {
 		v = Config.VERSION, coins = Config.START.coins, rep = Config.REP.start, eye = 0, shop = 1, tools = {}, items = {}, found = {}, refunds = 0, saved = 0, waited = 0,
 		stats = { days = 0, sold = 0, caught = 0, fooled = 0, calls = 0, right = 0, best = 0 },
-		settings = { music = Config.SETTINGS.music, sound = Config.SETTINGS.sound, voice = Config.SETTINGS.voice, buzz = Config.SETTINGS.buzz },
+		settings = { music = Config.SETTINGS.music, sound = Config.SETTINGS.sound, voice = Config.SETTINGS.voice, buzz = Config.SETTINGS.buzz, offers = Config.SETTINGS.offers },
 		tut = 0, first = { lot = 0, gift = false, open = false, guests = 0, believed = false }, hints = {}, -- the first day, one thing after the other (Tutorial)
 		card = { marks = {}, full = 0 }, -- Fake of the Day (Daily)
+		style = { paint = "plain", paints = {}, own = {} }, -- the colors of his shop (Style)
+		wanted = { done = {} }, -- the Wanted board: what he has brought today and this week (Wanted)
 		buys = {}, news = {}, lost = {}, joined = Profiles.time(),
-		extra = { build = 0, parties = 0, partied = 0, hosts = 0, visits = 0, nights = 0, sales = 0, look = {}, seen = {}, paid = {} }, -- what costs Robux, and when he may see it (Offers)
+		extra = { build = 0, parties = 0, partied = 0, hosts = 0, visits = 0, nights = 0, sales = 0, look = {}, seen = {}, paid = {}, both = {} }, -- what costs Robux, and when he may see it (Offers)
 	}
 end
 
@@ -108,7 +110,7 @@ local function repair(data)
 	local new = Profiles.new()
 	local function fill(part, from) for k, x in from do if part[k] == nil then part[k] = x end end end
 	fill(data, new)
-	for _, part in { "stats", "settings", "extra", "first", "card" } do fill(data[part], new[part]) end
+	for _, part in { "stats", "settings", "extra", "first", "card", "style", "wanted" } do fill(data[part], new[part]) end
 	for uid, item in data.lost do -- an older server did not know this thing, but we do
 		if Catalog.items[item.id] then
 			data.lost[uid] = nil

@@ -10,4 +10,6 @@ return {
 	angry = "rbxassetid://123063482050459", happy = "rbxassetid://132763914970379", spark = "rbxassetid://117931308505752", trash = "rbxassetid://126126133295733", gift = "rbxassetid://114440757875353",
 	pin = "rbxassetid://133309251235833", bolt = "rbxassetid://117590178953820", snail = "rbxassetid://110830053818900", sweat = "rbxassetid://139086303599988",
 	egg = "rbxassetid://88399098813444", pie = "rbxassetid://113512731825589", balloon = "rbxassetid://105504820058280", shoe = "rbxassetid://116861015915953", rainbow = "rbxassetid://130237430206119", mic = "rbxassetid://87063232420310", goldcard = "rbxassetid://76199031540348", tomato = "rbxassetid://99168122685569", speech = "rbxassetid://77435392833647",
+	cart = "rbxassetid://91303945811353", paint = "rbxassetid://136622531743447", wheel = "rbxassetid://109152016413788", candy = "rbxassetid://105354410882031", rocket = "rbxassetid://128683984654007",
+	wanted = "rbxassetid://126731254210785", chest = "rbxassetid://120950866705246", case = "rbxassetid://88248852834347", plus = "rbxassetid://86789474666201",
 }

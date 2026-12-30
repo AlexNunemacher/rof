@@ -10,6 +10,23 @@ _Newest first. One entry per session. "Left to do" at the bottom is always the c
 
 > **Where it stands (2026-12-29):** the game has 94 collectibles in 20 families (61 in 13 families at the launch, 33 more as seven weekly drops), all effects are rebuilt, and the Roblox page has six new pictures, an icon and a film. All 1,190 checks passed. Everything is published for you alone since the evening of 2026-12-29 (version 67), so your phone gets it too. The plan for the launch is written, down to the day and the button: [[Launch Plan]]. The game is not public and nothing is on sale. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. **Next: people.** The two tests with real players decide if it is fun, and nobody but you can find them.
 
+## 2026-12-29, night: Paint Shop, themes, Wanted board, and the shop for Robux
+The first update from the plan, moved forward because you wanted it now.
+
+**New in the market.** Both signs SOON! are gone.
+- [x] **The Paint Shop is open.** 12 finished paints for coins ($0 to $10,000). The first one, Fresh Mint, is a gift. You see every paint on your own shop at once, before you pay, and so does everybody else
+- [x] **Color Wheel:** walls, roof, details, letters and floor, each in one of 305 colors. You pick, nothing spins
+- [x] **Two themes:** Candy (lollipops, icing, candy canes) and Space (rocket, planet, a small ufo). They fit all four sizes of building, and something always moves softly
+- [x] **Wanted board at the gate:** four things that collectors look for, the same for the whole world. Three new ones every day (1.5 to 1.75 times the price), one MOST WANTED for a week (twice the price). It only pays for real ones. A fake comes back and costs reputation
+
+**The shop for Robux.**
+- [x] **A button SHOP on the left** and a small + beside the coins. Four pages: DEALS, COINS, LOOKS, SHOW
+- [x] **Three packs that are worth it:** Starter Pack 99 (would be 198 one by one), Shop Boss Pack 349 (497), Collector Bundle 599 (974). A pack disappears when the parts you don't have yet cost less
+- [x] **YOU NEED $400 MORE!** comes when a tool, a bigger shop or a paint is too dear. Two ways, both the same size: first a free one, for example "Put it on your shelf!", then the smallest pack that is enough. Afterwards you are back where you were
+- [x] **Cards for offers,** for example the Starter Pack after your first real auction. One per visit at most, each only once, and only after an auction that went well. OFFERS in the settings switches them off
+- [x] **What I left out on purpose:** countdowns, "only 2 left", sales that never end, and coins for Robux when you want to bid. The last one would be paying for luck. Why and where it comes from: [[Monetization Plan]], section 4
+- [x] **Read once more by somebody else:** an agent that had not written it went through all of the new code. No way to lose coins or things, but eight mistakes, all repaired. The worst one: whoever had taken off his first theme and then bought the second one would have lost it again at once
+
 ## 2026-12-29, evening: published again, only for you
 - [x] **Version 67 is published:** 94 collectibles, softer fakes for the weekly drops, new effects. Before, your phone still got version 60 from 2026-12-28. Afterwards I asked Roblox: the game is still private, and a server holds 8 people. Nobody was invited
 - [x] **"Left to do" is up to date again**
@@ -556,7 +573,7 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 - [ ] **Auction evening every Saturday,** then the short videos, one a day → [[Launch Plan]], [[Short Videos]]
 - [ ] **Open the game for players under 16.** That is the bigger launch. It needs 100 very active players from 16 on within 60 days, 1,000 Robux once and a check by Roblox → [[Launch Plan]], part 7
 - [ ] **You: other languages.** Roblox translates all words for free. Creator Hub → your game → Audience → Localization → Settings: look if "Capture text from experience UI while users play" and "Use Translated Content" are on. Then look in the tab *Languages* if the languages are on. In Yoink all of that was on already. The names on the items stay as they are, because they are clues
-- [ ] **First update:** Color Wheel, Shop Themes, Collector Bundle (the paint shop gets its job), Wanted board
+- [x] **First update:** Color Wheel, Shop Themes, Collector Bundle, Wanted board. Done 2026-12-29
 - [ ] **Play with friends:** a small button SHOW A FRIEND in the winners' window. Roblox says visits with friends last almost twice as long
 - [ ] **One kind of notification,** only for players who say yes: "Your fake fooled somebody!" Roblox allows it from 100 visits on
 - [ ] **Month 2:** gifts, private markets

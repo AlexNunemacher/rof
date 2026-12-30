@@ -1,4 +1,4 @@
--- Builder Coins: they come from Robux and pay for shop levels and tools, for nothing else. Also what the other two passes do, who may not buy them, the reward for a fake at the auction, and what the snacks bring
+-- Builder Coins: they come from Robux and pay for shop levels, tools and paint, for nothing else. Also what the other two passes do, who may not buy them, the reward for a fake at the auction, and what the snacks bring
 local Server, Game = game:GetService("ServerScriptService").Game, game:GetService("ReplicatedStorage").Game
 return function(t)
 	local Config, Net, Rules, Fake = require(Game.Config), require(Game.Net), require(Game.Rules), require(script.Parent.Fake)
@@ -26,7 +26,7 @@ return function(t)
 		local ann = new("Ann", 50)
 		t.ok(pay(ann, "coins1")); t.equal({ Stock.coins(ann), Stock.builder(ann), me(ann).build }, { 50, list.coins1.build, list.coins1.build })
 		bills -= 1; t.ok(pay(ann, "coins1"), "the same receipt again"); t.equal(Stock.builder(ann), list.coins1.build)
-		t.ok(pay(ann, "starter")); t.equal({ Stock.builder(ann), me(ann).extra.hosts, me(ann).extra.owns.starter }, { list.coins1.build + list.starter.build, 0, true })
+		t.ok(pay(ann, "starter")); t.ok(me(ann).extra.owns.kit, "the kit is in it"); t.equal({ Stock.builder(ann), me(ann).extra.hosts, me(ann).extra.owns.starter }, { list.coins1.build + list.starter.build, 0, true })
 		t.equal({ Net.call("offer", ann, { act = "buy", id = "starter" }) }, { false, "You have it already!" })
 		local was = Stock.builder(ann); Profiles.leave(ann); Profiles.enter(ann); t.equal(Stock.builder(ann), was, "saved"); Profiles.leave(ann)
 	end)
@@ -44,14 +44,22 @@ return function(t)
 		for _, why in { "auction", "gift", "row", "daily", "rank" } do Stock.earn(cat, 10, why) end; Stock.earn(cat, 10, "shopper", true); t.equal(Stock.builder(cat), 100)
 		local dan = new("Dan"); Stock.earn(dan, 70, "shopper"); t.equal(Stock.builder(dan), 0); Profiles.leave(cat); Profiles.leave(dan)
 	end)
+	t.test("the Shop Boss Pack: three passes that work at once", function()
+		local joe = new("Joe"); t.ok(pay(joe, "boss")); Stock.earn(joe, 70, "shopper"); t.equal({ Stock.coins(joe), Stock.builder(joe), Stock.free(joe) }, { 70, 70, Config.SHOP[1].back + 20 }); t.ok(Offers.has(joe, "shoes")); Profiles.leave(joe)
+	end)
+	t.test("SHOW.packs = false: nobody sees or buys anything that brings Builder Coins", function()
+		Config.SHOW.packs = false; local lil = new("Lil"); Bus.fire("night", lil, 1)
+		for _, q in Config.OFFERS do t.equal(table.find(me(lil).extra.show, q.id) ~= nil, not q.guard and q.after ~= "sale", q.id) end
+		t.equal({ Net.call("offer", lil, { act = "buy", id = "coins1" }) }, { false, "unknown" }); Config.SHOW.packs = true; Profiles.leave(lil)
+	end)
 	t.test("the Big Back Room has 20 more places", function()
 		local eva = new("Eva"); t.equal(Stock.free(eva), Config.SHOP[1].back); Profiles.leave(eva)
 		owns.Fay = list.bigback.asset; local fay = new("Fay"); t.equal(Stock.free(fay), Config.SHOP[1].back + 20); Profiles.leave(fay)
 	end)
 	t.test("whom Roblox does not allow paid random items: no Builder Coins on his screen, and none to buy", function()
-		barred.Gus = true; local gus = new("Gus"); t.equal(me(gus).extra.show, { "bigback", "shoes", "kit", "trail" })
-		for _, id in { "coins1", "coins4", "double", "starter" } do t.equal({ Net.call("offer", gus, { act = "buy", id = id }) }, { false, "unknown" }, id) end
-		local hal = new("Hal"); t.equal(#me(hal).extra.show, 10); t.ok((Net.call("offer", hal, { act = "buy", id = "coins1" }))); Profiles.leave(gus); Profiles.leave(hal)
+		barred.Gus = true; local gus = new("Gus"); t.equal(me(gus).extra.show, { "bigback", "shoes", "wheel", "candy", "space", "kit", "trail" })
+		for _, id in { "coins1", "coins4", "double", "starter", "boss" } do t.equal({ Net.call("offer", gus, { act = "buy", id = id }) }, { false, "unknown" }, id) end
+		local hal = new("Hal"); t.equal(#me(hal).extra.show, 13); t.ok((Net.call("offer", hal, { act = "buy", id = "coins1" }))); Profiles.leave(gus); Profiles.leave(hal)
 	end)
 	t.test("the odds of every shop level make 100%", function()
 		for level = 1, #Config.SHOP do for _, rep in { 0, 40, 100 } do

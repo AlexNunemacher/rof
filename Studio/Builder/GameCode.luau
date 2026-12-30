@@ -3,7 +3,7 @@
 	local GameCode = require(ServerStorage.MapBuilder.GameCode)
 	GameCode.assets()     ReplicatedStorage.GameAssets: Figures (24 customers), Items (a light copy of every collectible for the pictures in the menus)
 	                      and Show (what people throw at the auction, the OPEN sign and the golden frame for a shop: ShowThings).
-	                      Needs ServerStorage.Collectibles (Items.library, part of every full build)
+	                      Needs ServerStorage.Collectibles (Items.library, part of every full build). And ServerStorage.ShopThemes: the candy store and the space station
 	GameCode.files()      the list of all scripts from Studio/Game/files.txt (without the tests), empty without the file server
 	GameCode.scripts()    puts all of them in place. The Roblox version may not read the file server: there they come from the folder
 	                      MapBuilder.Code, where Reload keeps a copy of each text
@@ -53,7 +53,7 @@ function GameCode.assets()
 	local old = ReplicatedStorage:FindFirstChild("GameAssets")
 	if old then old:Destroy() end
 	root.Parent = ReplicatedStorage
-	return string.format("game assets: %d figures, %d items", #figures:GetChildren(), n)
+	return string.format("game assets: %d figures, %d items", #figures:GetChildren(), n) .. "\n" .. require(dir.ShopThemes).all()
 end
 
 function GameCode.files()

@@ -563,6 +563,7 @@ function Check.same()
 	end
 	pieces("Map/", workspace.Map)
 	pieces("ShopLevels/", game.ServerStorage.ShopLevels)
+	pieces("ShopThemes/", game.ServerStorage.ShopThemes)
 	pieces("Collectibles/", game.ServerStorage.Collectibles)
 	piece("MapBuilder", game.ServerStorage.MapBuilder)
 	for _, s in { "ServerScriptService", "ReplicatedStorage", "StarterPlayer", "Lighting", "MaterialService" } do piece(s, game:GetService(s)) end

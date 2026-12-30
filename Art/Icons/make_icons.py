@@ -50,7 +50,8 @@ COLORS = {
 
 ORDER = ("coin star starempty heart heartempty eye glass scale lamp book guide stamp hammer shop box trophy lock "
          "check cross question crown cup popcorn icecream gear clock bell tag bag arrow up market sound note hand "
-         "angry happy spark trash gift pin bolt snail sweat tomato egg pie balloon shoe rainbow mic speech goldcard").split()
+         "angry happy spark trash gift pin bolt snail sweat tomato egg pie balloon shoe rainbow mic speech goldcard "
+         "cart paint wheel candy rocket wanted chest case plus").split()
 
 
 # ------------------------------------------------------------------ colors
@@ -1686,6 +1687,290 @@ def goldcard():
             slab(poly([(-0.42, -0.34), (0.42, -0.34), (0.52, 0.28), (0.21, 0.02, 0.03), (0, 0.42), (-0.21, 0.02, 0.03), (-0.52, 0.28)], 0.05), 0.08, 0.26, "purple", b=0.05)
             for x, z in ((-0.52, 0.34), (0, 0.48), (0.52, 0.34)):
                 slab(circle(0.09, x, z), 0.08, 0.28, "purple", b=0.04)
+
+
+def wedge(r0, r1, a0, a1, r=0.07):
+    """A slice of a pie without its tip, from angle a0 to a1, with round corners."""
+    far_end = np.radians(np.linspace(a0, a1, 4))
+    pts = [(r1 * math.cos(a), r1 * math.sin(a), r if i in (0, 3) else 9) for i, a in enumerate(far_end)]
+    return poly(pts + [(r0 * math.cos(a), r0 * math.sin(a), r) for a in far_end[[3, 0]]])
+
+
+@contextmanager
+def wrapped(r, slope=0):
+    """Bends the flat plates built inside around an upright wall. r = the wall at height 0, x runs along the wall.
+    slope = how much wider the wall gets for each step up."""
+    first = len(PARTS)
+    STACK.append(Matrix.Identity(4))
+    yield
+    STACK.pop()
+    flat = PARTS[first:]
+    del PARTS[first:]
+    for V, N, F, color, g in flat:
+        s, c = np.sin(V[:, 0] / r), np.cos(V[:, 0] / r)
+        far_out = r - V[:, 1] + slope * V[:, 2]
+        emit(np.c_[far_out * s, -far_out * c, V[:, 2]],
+             np.c_[N[:, 0] * c - N[:, 1] * s, N[:, 0] * s + N[:, 1] * c, N[:, 2]], F, color, g)
+
+
+@icon("cart")
+def cart():
+    with group("coin"), at(0.22, 0.72, -0.02, turn=-8, s=0.66):
+        coin()
+    with group("frame"):
+        path = track(line((-1.1, 0.8), (-0.96, 0.8)), bez((-0.96, 0.8), (-0.82, 0.8), (-0.8, 0.7), (-0.76, 0.5)),
+                     line((-0.76, 0.5), (-0.56, -0.56)), bez((-0.56, -0.56), (-0.53, -0.7), (-0.46, -0.74), (-0.3, -0.74)),
+                     line((-0.3, -0.74), (0.96, -0.74)))
+        for t in (-0.46, 0.46):
+            slab(thick(path, 0.2, 0.07), t - 0.09, t + 0.09, "white", b=0.05)
+        with at(0.2, -0.72):
+            box(1.3, 0.2, 0.9, "white", 0.05)
+    with group("grip"), at(-1.1, 0.8):
+        box(0.32, 0.32, 1.3, "yellow", 0.1)
+    with group("basket"):
+        slab(poly([(-0.58, -0.58), (0.98, -0.58), (1.26, 0.44), (-0.8, 0.44)], 0.1), -0.58, 0.58, "pink", b=0.08)
+        studs(3, 2, 0.46, "pink", 0.21, -0.07, 0.58, fill=0.58)
+    with group("mouth"), top(0.44):
+        slab(rect(1.76, 0.9, 0.08, 0.22), -0.02, 0.01, dark("pink", 0.5), b=0.0)
+    for s in (-1, 1):
+        for x in (-0.24, 0.86):
+            if (s, x) != (-1, -0.24):
+                with group("wheel%d" % (x > 0)):
+                    slab(circle(0.27, x, -1.0), 0.46 * s - 0.12, 0.46 * s + 0.16, "yellow", b=0.06)
+                    slab(circle(0.1, x, -1.0), 0.46 * s, 0.46 * s + 0.21, "white", b=0.03)
+
+
+@icon("paint", (-14, 28))
+def paint():
+    r, high, low = 0.8, 0.42, -0.86
+    slope = (r - 0.64) / (high - low)
+    with at(-0.1, 0, turn=9):
+        with group("bucket"), at(0, high - 0.12, -0.05, lean=-32):
+            slab(thick(bow(0, 0, 0.94, -4, 184, 60) * (1, 0.9), 0.13, 0.05), -0.06, 0.06, STEEL, b=0.04)
+        with group("bucket"):
+            spun([(0, low), (0.64, low), (r, high), (0, high)], STEEL, 0.05)
+            spun([(0, low - 0.04), (0.7, low - 0.04), (0.71, low + 0.12), (0, low + 0.12)], STEEL, 0.05)
+            with top(high):
+                slab(ring(r + 0.08, 0.22), -0.12, 0.1, STEEL, b=0.06)
+            for w in (-42, -14, 14, 42):
+                round_stud(w, -0.52, 0.69, 0.2, STEEL, -6)
+        # the paint: three wavy stripes on top, too much of it, so each one runs down over the front of the rim
+        wall, front, back = 0.84 - slope * high, 0.98, 0.62
+
+        def wave(x, a, b):
+            y = np.linspace(a, b, 40)
+            for i in range(6):          # the ends lie exactly on the round edges
+                ends = [s * math.sqrt(q * q - (x + 0.1 * math.sin(3.3 * v)) ** 2)
+                        for s, q, v in ((-1, front, y[0]), (1, back, y[-1]))]
+                y = np.linspace(*ends, 9)
+            return [(x + 0.1 * math.sin(3.3 * v), v) for v in y]
+
+        def round_edge(q, a, b):
+            n = max(2, round(abs(b - a) / 14))
+            return [(q * math.cos(v), q * math.sin(v)) for v in np.radians(np.linspace(a, b, n + 1))]
+
+        def angle(p):
+            return math.degrees(math.atan2(p[1], p[0])) % 360
+
+        def corners_at(*pieces):
+            return [(*p, 0.05 if i in (0, len(q) - 1) else 9) for q in pieces for i, p in enumerate(q)]
+
+        A, B = wave(-0.28, -0.9, 0.7), wave(0.3, -0.9, 0.7)
+        tops = {"red": corners_at(A, round_edge(back, angle(A[-1]) + 8, 166) + round_edge(0.8, 180, 181)[:1]
+                                  + round_edge(front, 197, angle(A[0]) - 8)),
+                "yellow": corners_at(B, round_edge(back, angle(B[-1]) + 8, angle(A[-1]) - 8), A[::-1],
+                                     round_edge(front, angle(A[0]) + 8, angle(B[0]) - 8)),
+                "blue": corners_at(B[::-1], round_edge(front, angle(B[0]) + 8, 343) + round_edge(0.8, 0, 1)[:1]
+                                   + round_edge(back, 374, 360 + angle(B[-1]) - 8))}
+        ends = [math.radians(v) * wall for v in (-68, angle(A[0]) - 270, angle(B[0]) - 270, 68)]
+        drips = {"red": ((0.27, -0.06), (0.28, -0.36)), "yellow": ((0.25, -0.5), (0.17, 0.02)),
+                 "blue": ((0.27, -0.26), (0.28, 0.0))}
+        for i, c in enumerate(tops):
+            with group(c):
+                with top(high):
+                    slab(poly(tops[c]), -0.04, 0.17, c, b=0.05)
+                a, b = ends[i], ends[i + 1]
+                (w1, z1), (w2, z2) = drips[c]
+                with wrapped(wall, slope):
+                    slab(poly([(a, high + 0.16, 0.08), (a, z1), (a + w1, z1), (a + w1, 0.17), (b - w2, 0.17), (b - w2, z2), (b, z2),
+                               (b, high + 0.16, 0.08)], 9), -0.06, 0.17, c, b=0.07)
+    with at(1.0, -0.02, 0.62, turn=14, lean=-8):
+        with group("stick"):
+            slab(poly([(-0.1, -0.95), (0.1, -0.95), (0.15, 0.2), (-0.15, 0.2)], 0.08), -0.1, 0.1, WOOD, b=0.06)
+        with group("metal"):
+            slab(rect(0.46, 0.26, 0.05, 0, 0.26), -0.14, 0.14, "gold", b=0.05)
+        with group("hair"):
+            slab(poly([(-0.21, 0.36), (0.21, 0.36), (0.28, 0.72, 0.2), (0.04, 1.08, 0.08), (-0.28, 0.72, 0.2)], 0.08), -0.13, 0.13,
+                 "red", b=0.06)
+
+
+@icon("wheel", "front")
+def wheel():
+    for i, c in enumerate(("red", "orange", "yellow", "green", "teal", "blue", "purple", "pink")):
+        a = 90 - 45 * i
+        with group("slice%d" % i):
+            slab(wedge(0.25, 1.1, a - 22.5, a + 22.5, 0.05), -0.3, 0, dark(c, 0.8), b=0.05)
+            slab(wedge(0.25, 1.0, a - 21, a + 21, 0.08), -0.1, 0.12, c, b=0.06)
+            w = math.radians(a)
+            stud(0.72 * math.cos(w), 0.72 * math.sin(w), 0.3, c, 0.12, a)
+    with group("hub"):
+        slab(circle(0.42), -0.1, 0.16, dark("white", 0.8), b=0.06)
+        slab(circle(0.36), 0.0, 0.26, "white", b=0.06)
+        studs(2, 2, 0.26, "white", 0, 0, 0.26, fill=0.64)
+
+
+@icon("candy")
+def candy():
+    with at(turn=-14):
+        with group("stick"):
+            slab(rect(0.22, 1.2, 0.08, 0, -1.14), -0.11, 0.11, "white", b=0.06)
+        with group("disc"):
+            slab(circle(0.95, 0, 0.2), -0.24, 0.2, "white", b=0.14)
+        with group("swirl"):
+            a = np.radians(np.linspace(-80, 460, 120))
+            r = np.linspace(0.78, 0.19, 120)
+            path = np.c_[r * np.cos(a), 0.2 + r * np.sin(a)][::-1]
+            slab(thick(path, 0.27, 0.1), 0.1, 0.28, "pink", b=0.06)
+            along(path, 11, 0.16, "pink", 0.28, 0.6, 0.6)
+        for s in (-1, 1):
+            with group("loop%d" % s):
+                slab(soft([(0.05 * s, -0.8), (0.54 * s, -0.46), (0.62 * s, -0.82), (0.54 * s, -1.18)][::s]), 0.0, 0.32,
+                     "teal", b=0.08)
+                stud(0.38 * s, -0.82, 0.2, "teal", 0.32)
+        with group("knot"):
+            slab(rect(0.3, 0.34, 0.1, 0, -0.82), 0.0, 0.42, "teal", b=0.07)
+
+
+@icon("rocket", (-14, 10))
+def rocket():
+    with at(turn=-30):
+        with group("flame"):
+            slab(poly([(0.0, -2.08, 0.1), (0.24, -1.6, 0.1), (0.48, -1.76, 0.1), (0.5, -1.0), (-0.5, -1.0), (-0.48, -1.76, 0.1),
+                       (-0.24, -1.6, 0.1)], 0.2), -0.24, 0.24, "orange", b=0.07)
+        with group("core"):
+            slab(poly([(0.0, -1.6, 0.08), (0.26, -1.0), (-0.26, -1.0)], 0.1), 0.0, 0.34, "yellow", b=0.06)
+        for s in (-1, 1):
+            with group("fin%d" % s):
+                slab(poly([(0.4, -0.86), (1.08, -1.1), (1.08, -0.62, 0.24), (0.5, 0.06)] if s > 0 else
+                          [(-0.5, 0.06), (-1.08, -0.62, 0.24), (-1.08, -1.1), (-0.4, -0.86)], 0.1), -0.15, 0.15, "red", b=0.08)
+        with group("jet"):
+            spun([(0, -1.08), (0.46, -1.08), (0.54, -0.8), (0, -0.8)], STEEL, 0.06)
+        with group("body"):
+            spun([(0, -0.88), (0.56, -0.88, 0.1), (0.74, -0.2, 0.9), (0.6, 0.56), (0, 0.56)], "white", 0.02)
+            for w in (-38, 0, 38):
+                round_stud(w, -0.6, 0.625, 0.22, "white", -10)
+        with group("nose"):
+            spun([(0, 0.5), (0.64, 0.5, 0.05), (0.6, 0.84, 0.8), (0.34, 1.26, 0.5), (0, 1.46, 0.2)], "red", 0.12)
+            for w in (-30, 30):
+                round_stud(w, 0.76, 0.59, 0.2, "red", 12)
+        with group("window"), at(0, 0.08, 0.66):
+            slab(ring(0.37, 0.13), -0.16, 0.16, "yellow", b=0.05)
+        with group("glass"), at(0, 0.08, 0.66):
+            slab(circle(0.25), -0.12, 0.1, "blue", b=0.02)
+            slab(moved(rect(0.07, 0.2, 0.034), -0.09, 0.06, -35), 0.05, 0.13, PANE, b=0.02)
+
+
+@icon("wanted", (-20, 14))
+def wanted():
+    with at(turn=7):
+        with group("paper"):
+            slab(poly([(-0.88, -1.16), (0.88, -1.16), (0.88, -0.2), (0.79, -0.1, 0.05), (0.88, 0.0), (0.88, 1.0), (-0.88, 1.0),
+                       (-0.88, 0.5), (-0.79, 0.4, 0.05), (-0.88, 0.3)], 0.08), -0.12, 0.06, "cream", b=0.05)
+            for s in (-1, 1):
+                stud(0.62 * s, 0.76, 0.22, "cream", 0.06)
+        with group("band"):
+            slab(rect(1.92, 0.38, 0.08, 0, -0.8), -0.16, 0.16, "yellow", b=0.05)
+            studs(4, 1, 0.42, "yellow", 0, -0.8, 0.16)
+        with group("sign"), at(0.0, 0.12, 0, s=(0.58, 0.62, 0.53)):
+            r, r2, z = 0.5, 0.46, 0.44                       # the same shape as the question icon
+            a = math.degrees(math.acos(r2 / (r + r2)))
+            z2 = z - (r + r2) * math.sin(math.radians(a))
+            path = track(bow(0, z, r, 184, -a), bow(r2, z2, r2, 180 - a, 180), line((0, z2), (0, z2 - 0.1)))
+            slab(thick(path, 0.44, 0.14), 0.0, 0.26, "navy", b=0.08)
+            slab(rect(0.46, 0.42, 0.14, 0, z2 - 0.58), 0.0, 0.26, "navy", b=0.08)
+        with group("pin"):
+            rod(0.1, (0, 1.02, 0.05), (0, 1.04, 0.2), "red", 0.02)
+            ball(0.19, "red", z=1.05, t=0.26)
+
+
+@icon("chest", (-18, 20))
+def chest():
+    w, d = 1.9, 1.16
+    with at(0, 0.08, -d / 2 + 0.06, lean=-12):
+        with group("lid"):
+            slab(poly([(-w / 2, -0.04), (w / 2, -0.04), (w / 2, 1.06, 0.34), (-w / 2, 1.06, 0.34)], 0.12), -0.6, 0.0, "purple", b=0.1)
+        with group("lidband"):
+            slab([poly([(-1.0, -0.1), (1.0, -0.1), (1.0, 1.14, 0.38), (-1.0, 1.14, 0.38)], 0.08),
+                  hole(poly([(-0.8, 0.1), (0.8, 0.1), (0.8, 0.94, 0.2), (-0.8, 0.94, 0.2)], 0.05))], -0.16, 0.08, "yellow", b=0.05)
+        with group("light"):
+            slab(rect(1.66, 0.94, 0.1, 0, 0.5), -0.05, 0.02, glow(dark("purple", 0.55), 1), b=0.0)
+            for i in range(7):                       # rays, each one as long as the lid allows
+                q = math.radians(-72 + 24 * i)
+                long = min(0.86 / max(abs(math.sin(q)), 0.01), 1.0 / math.cos(q))
+                with at(0, 0.0, 0.04, turn=-math.degrees(q)):
+                    slab(poly([(-0.02, 0.04), (0.02, 0.04), (0.11 * long, long), (-0.11 * long, long)], 0.005), -0.02, 0.0,
+                         glow(mix("yellow", "white", 0.3), 1), b=0.0)
+    with group("light"), top(0.06):
+        for i, k in enumerate((0.0, 0.4, 0.85)):
+            slab(rect(1.72 - 0.34 * i, 0.98 - 0.26 * i, 0.05 + 0.1 * i), 0, 0.02 + 0.01 * i, glow(mix("yellow", "white", k), 1), b=0.0)
+    for i, (x, z, r, turn, c) in enumerate(((0.0, 0.78, 0.54, 8, "yellow"), (-0.68, 0.46, 0.36, -14, "pink"),
+                                            (0.68, 0.48, 0.36, 16, "teal"))):
+        with group("star%d" % i), at(x, z, 0.14, turn=turn):
+            slab(star_shape(r, 0.54, 0.06, 0.04), -0.08, 0.12, c, b=0.05)
+            stud(0, 0, r * 0.42, c, 0.12)
+    with group("body"), at(0, -0.44):
+        box(w - 0.06, 0.96, d, "purple", 0.08)
+        for x in (-0.48, 0.48):
+            for z in (0.02, -0.3):
+                stud(x, z, 0.24, "purple", d / 2)
+    with group("bands"):
+        for s in (-1, 1):
+            for t in (-1, 1):
+                with at(0.86 * s, -0.45, (d / 2 - 0.08) * t):
+                    box(0.24, 0.98, 0.28, "yellow", 0.06)
+        with at(0, 0.0, d / 2):
+            box(w + 0.08, 0.2, 0.18, "yellow", 0.06)
+        for s in (-1, 1):
+            with at(0.92 * s, 0.0, 0):
+                box(0.18, 0.2, d + 0.12, "yellow", 0.06)
+    with group("lock"):
+        slab(rect(0.42, 0.46, 0.12, 0, -0.12), 0.6, 0.8, "yellow", b=0.05)
+        slab(circle(0.1, 0, -0.12), 0.7, 0.82, "navy", b=0.01)
+
+
+@icon("case")
+def briefcase():
+    with group("handle"):
+        path = track(line((-0.38, 0.5), (-0.38, 0.72)), bow(-0.2, 0.72, 0.18, 180, 90), line((-0.2, 0.9), (0.2, 0.9)),
+                     bow(0.2, 0.72, 0.18, 90, 0), line((0.38, 0.72), (0.38, 0.5)))
+        slab(thick(path, 0.22, 0.08), -0.13, 0.13, "yellow", b=0.06)
+    with group("body"), at(0, -0.2):
+        box(2.0, 1.44, 0.72, "brown", 0.14)
+        for x in (-0.72, 0.72):
+            for z in (-0.16, 0.16):
+                stud(x, z, 0.24, "brown", 0.36)
+        with at(0, 0, -0.02):
+            box(2.04, 1.48, 0.12, dark("brown", 0.6), 0.03)
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            with group("corner"), at(0.86 * sx, -0.2 + 0.58 * sz):
+                box(0.4, 0.4, 0.84, "yellow", 0.12)
+    with group("star"), at(0, -0.2, 0.36):
+        slab(star_shape(0.62, 0.54, 0.07, 0.04), -0.05, 0.16, "yellow", b=0.06)
+        stud(0, 0, 0.26, "yellow", 0.16)
+
+
+@icon("plus", "front")
+def plus_sign():
+    a, h = 0.4, 1.0
+    shape = poly([(h, -a), (h, a), (a, a, 0.24), (a, h), (-a, h), (-a, a, 0.24), (-h, a), (-h, -a), (-a, -a, 0.24), (-a, -h),
+                  (a, -h), (a, -a, 0.24)], 0.17)
+    with group("rim"):
+        slab(inset(shape, -0.16), -0.3, 0, "white", b=0.07)
+    with group("plus"):
+        slab(shape, -0.1, 0.14, "green", b=0.07)
+        for x, z in ((0, 0), (0.64, 0), (-0.64, 0), (0, 0.64), (0, -0.64)):
+            stud(x, z, 0.4, "green", 0.14)
 
 
 # ------------------------------------------------------------------ run

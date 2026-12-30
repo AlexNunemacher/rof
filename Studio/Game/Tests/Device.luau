@@ -21,7 +21,7 @@ local Server = game:GetService("ServerScriptService").Game
 local Client = game:GetService("StarterPlayer").StarterPlayerScripts.Game
 local Game = game:GetService("ReplicatedStorage").Game
 local Device = {}
-local ORDER = { "Live", "Drops", "Stock", "Boards", "Stats", "Progress", "Models", "Shops", "Desk", "Extras", "Offers", "Counter", "Shoppers", "Stalls", "Auction", "Daily", "Tutorial", "Clock" } -- as in Main. Profiles is the last one
+local ORDER = { "Live", "Drops", "Stock", "Boards", "Stats", "Progress", "Models", "Shops", "Desk", "Extras", "Offers", "Style", "Wanted", "Counter", "Shoppers", "Stalls", "Auction", "Daily", "Tutorial", "Clock" } -- as in Main. Profiles is the last one
 
 local function copy(v) -- a message is never the same table on both sides
 	if type(v) ~= "table" then return v end

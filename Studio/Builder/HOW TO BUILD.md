@@ -26,6 +26,7 @@ Read first: `../../Style Guide.md`, then `Kit.luau` (the header explains the API
 | `ShowThings` | What the game code brings along: tomatoes, eggs and pies to throw and what is left of them, the balloon of a party, the glowing OPEN sign and the golden name frames |
 | `GameCode` | Puts the game code (`Studio/Game`) and the things it copies (figures, light items, `ShowThings`) into the place. `Install` calls it |
 | `StyleShop` | The paint shop. Its first name was Style Shop, in the code it still has it |
+| `ShopThemes` | What Candy and Space put on a shop, one model for each of the four sizes of building. They lie in `ServerStorage.ShopThemes`, `GameCode` builds them too. A picture to look at one: put it on `InspectSpot` of a shop |
 | `Ground`, `Stage`, `Landmark`, `Stall`, `Arrival`, `FakeOfDay`, `Decor`, `Corners`, `Town`, `Nature`, `Moon` | The other pieces |
 | `Light` | The three looks: Day, Bell, Night |
 | `Build` | Puts the pieces into `Workspace.Map` |

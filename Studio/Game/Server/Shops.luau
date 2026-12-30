@@ -6,7 +6,7 @@
 	Shops.spot(plot, "InspectSpot") -> CFrame or nil      a marker of the building that stands there now. Ask every time, a bigger shop is another building
 	Shops.level(player) -> 1 to 10       Shops.info(player) -> Config.SHOP[level]
 	Shops.near(player) -> bool           is he in his own shop? Without a character: Shops.nearInTests
-	Shops.go(player, "stalls") -> bool   brings him to "shop", "auction", "stalls", "tools" or "daily". Everybody gets his own spot there
+	Shops.go(player, "stalls") -> bool   brings him to "shop", "auction", "stalls", "tools", "daily" or "paint". Everybody gets his own spot there
 	Shops.put(player, cf)                brings him exactly there. cf lies on the floor
 	Shops.build(plot, level)             this shop has a new level. When it brings a new building (Config.SHOP[level].house) the devices show how it falls into place
 
@@ -33,6 +33,7 @@ local TRIPS = { -- so many studs in front of this marker he stands and looks at 
 	stalls = { 23, "Landmark", "Wishing fountain", "LandmarkTop" }, -- between the four stalls with collectibles
 	tools = { 6, "Stalls", "Stall Tools", "PickSlot_2" },
 	daily = { 20, "FakeOfDay", "Fake of the Day", "DailyItem" },
+	paint = { 18, "StyleShop", "Style shop", "KeeperSpot" },
 }
 local SIDE, ROW = 5, 4 -- studs between two people there, an avatar is about 4 wide. Two rows of four, everybody has the spot with the number of his shop
 local LIFT = 3.5 -- studs from the floor to the middle of a character, and a little more
@@ -70,6 +71,7 @@ local function map(...) -- a thing of the map
 	return x
 end
 local function building(plot) return map("Shops", "Shop " .. plot) end
+Shops.house = building
 function Shops.spot(plot, name)
 	local marker = map("Shops", "Shop " .. plot, name)
 	return marker and marker.CFrame
@@ -131,7 +133,9 @@ local function settle(plot, level, new) -- everything anew. new = it was just bu
 	swap(plot, Config.SHOP[level].house, new)
 	shelves[plot] = places(plot, level)
 	draw(plot)
+	Shops.dress(plot)
 end
+function Shops.dress(_plot) end -- Style paints it and puts the theme on
 function Shops.build(plot, level) settle(plot, level, true) end
 
 ---------------------------------------------------------------- going somewhere

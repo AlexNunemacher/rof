@@ -1,19 +1,19 @@
 --[[
-	REAL OR FAKE - the MAP of the market: five places, the auction lies in the north as in the real one. One tap and I am there.
+	REAL OR FAKE - the MAP of the market: six places, the auction lies in the north as in the real one. One tap and I am there.
 	From the bell on the big button brings me to my bid stand, as in TonightScreen.
 
-	TravelScreen.parts      auction, shop, stalls, tools, daily: for tests
+	TravelScreen.parts      auction, shop, stalls, tools, daily, paint: for tests
 ]]
 local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local Config, Rules = require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules"))
 local Ui, State, Screens, Hud = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens), require(script.Parent.Hud)
 local Travel = { name = "Travel", mode = false, parts = {} }
 local parts = Travel.parts
-local EDGE, STREET, TOP = 14, 28, 124 -- the grass around the places, the streets between them, the height of the auction
+local EDGE, STREET, TOP = 14, 24, 124 -- the grass around the places, the streets between them, the height of the auction
 local EARLY = 0.3 -- the press that opened this window must not press a button in it too
 local PLACES = { -- the word of the server, what stands on the button, picture, colour, key
 	{ "shop", "MY SHOP", "shop", "blue", Enum.KeyCode.One }, { "stalls", "STALLS", "market", "teal", Enum.KeyCode.Two },
-	{ "tools", "TOOLS", "scale", "orange", Enum.KeyCode.Three }, { "daily", "FAKE OF\nTHE DAY", "eye", "purple", Enum.KeyCode.Four },
+	{ "tools", "TOOLS", "scale", "orange", Enum.KeyCode.Three }, { "daily", "FAKE OF\nTHE DAY", "eye", "purple", Enum.KeyCode.Four }, { "paint", "PAINT\nSHOP", "paint", "pink", Enum.KeyCode.Five },
 }
 local WHEN = { Bell = "THE BELL RINGS!", Auction = "THE AUCTION IS ON!" } -- over the time of the auction
 local gui = {}

@@ -7,7 +7,7 @@ local Device = require(script.Parent.Device)
 return function(t)
 	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Catalog, Rules, Net = require(Game.Config), require(Game.Catalog), require(Game.Rules), require(Game.Net)
-	local d = Device.new(t, { screens = { "Counter", "Stock", "Item", "Settings", "Book", "Tonight", "Upgrade", "Tools", "Offers" }, start = "all" })
+	local d = Device.new(t, { screens = { "Counter", "Stock", "Item", "Settings", "Book", "Tonight", "Upgrade", "Tools", "Offers", "Need", "Paint", "Wanted" }, start = "all" })
 	local me, Ui, State, Screens, Toasts, m = d.me, d.Ui, d.State, d.Screens, d.Toasts, d.m
 	local Hud, Prompts, Folk, Line = require(Client.Hud), require(Client.Prompts), require(Client.Folk), require(Client.Line)
 	local World = require(Client.World)
@@ -154,19 +154,25 @@ return function(t)
 		send("me", { first = false, extra = false }); task.wait(); t.equal(there(), ALL, "nobody has told us anything about him")
 	end)
 	t.test("a beginner gets the buttons one after the other", function()
-		beginner(); t.equal(there(), "coins stars clock stock gear goal"); t.equal(d.sound, "pop"); d.sound = nil
-		send("me", { first = { guests = 1 } }); task.wait(); t.equal(there(), "coins stars clock stock gear goal", "one guest is still missing"); t.equal(d.sound, nil)
-		d.open("Settings"); d.sound = nil; send("me", { first = { guests = 2 } }); task.wait(0.6); t.equal(there(), "coins stars clock stock gear goal", "behind a window he would not see it"); t.equal(d.sound, nil)
-		Screens.close(); task.wait(); t.equal(there(), "coins stars clock stock book auction gear goal"); t.equal(d.sound, "pop")
-		d.sound = nil; send("me", { extra = { nights = 1 } }); task.wait(); t.equal(there(), ALL .. " goal"); t.equal(d.sound, "pop")
+		beginner(); t.equal(there(), "coins stars clock stock extras gear goal"); t.equal(d.sound, "pop"); d.sound = nil
+		send("me", { first = { guests = 1 } }); task.wait(); t.equal(there(), "coins stars clock stock extras gear goal", "one guest is still missing"); t.equal(d.sound, nil)
+		d.open("Settings"); d.sound = nil; send("me", { first = { guests = 2 } }); task.wait(0.6); t.equal(there(), "coins stars clock stock extras gear goal", "behind a window he would not see it"); t.equal(d.sound, nil)
+		Screens.close(); task.wait(); t.equal(there(), ALL .. " goal"); t.equal(d.sound, "pop")
+	end)
+	t.test("the plus at his coins: only for who may buy some, and only when they are for sale", function()
+		local packs = {}; for _, q in Config.OFFERS do if q.page == "coins" and q.build then packs[q] = q.asset end end
+		local function plus(show, asset) for q in packs do q.asset = asset end; send("me", { extra = { nights = 1, show = show } }); task.wait(); return p.plus.Visible and p.buy.Visible, p.coins.Size.X.Offset end
+		t.equal({ plus({ "coins1", "kit" }, 5) }, { true, 214 }); t.equal({ plus({ "kit" }, 5) }, { false, 176 }, "he may not"); t.equal({ plus({ "coins1" }, 0) }, { false, 176 }, "not for sale yet")
+		plus({ "coins1" }, 5); me:SetAttribute("Learning", true); d.soon(function() return not p.plus.Visible end, "not in the lesson"); me:SetAttribute("Learning", nil)
+		for q, asset in packs do q.asset = asset end
 	end)
 	t.test("the auction can be reached earlier than that: AUCTION comes at once, and it stays", function()
-		beginner(); State.set("phase", "Bell"); task.wait(); t.equal(there(), "coins stars clock stock auction gear goal"); t.equal(d.sound, "pop")
-		State.set("phase", "Results"); task.wait(); t.equal(there(), "coins stars clock stock auction gear goal"); State.set("phase", "Shop")
+		beginner(); State.set("phase", "Bell"); task.wait(); t.equal(there(), "coins stars clock stock extras auction gear goal"); t.equal(d.sound, "pop")
+		State.set("phase", "Results"); task.wait(); t.equal(there(), "coins stars clock stock extras auction gear goal"); State.set("phase", "Shop")
 	end)
 	t.test("between the lesson and the window YOUR SHOP IS OPEN there is no goal: nothing else to press before it", function()
-		beginner({ first = { guests = 0, open = false } }); t.equal(there(), "coins stars clock stock gear")
-		send("me", { first = { guests = 0, open = true } }); task.wait(); t.equal(there(), "coins stars clock stock gear goal")
+		beginner({ first = { guests = 0, open = false } }); t.equal(there(), "coins stars clock stock extras gear")
+		send("me", { first = { guests = 0, open = true } }); task.wait(); t.equal(there(), "coins stars clock stock extras gear goal")
 	end)
 	t.test("the lesson ends by itself: nobody has to send news", function()
 		me:SetAttribute("Learning", true); d.soon(function() return there() == "coins" end, "it begins again")
@@ -187,7 +193,7 @@ return function(t)
 		State.set("phase", "Auction"); State.set("lot", { stage = "bid", n = 8, of = 8, ends = d.now + 9 }); task.wait(); t.equal(words(p.goal.gui), GOAL.text, "too late"); State.set("lot", nil)
 		State.set("phase", "Bell"); send("me", { extra = { nights = 1 } }); task.wait(); t.equal(words(p.goal.gui), GOAL.text, "he has seen one"); State.set("phase", "Shop")
 	end)
-	t.test("MY SHOP only when he is far away from it", function()
+	t.test("HOME only when he is far away from it", function()
 		local where, home = Hud.where, Hud.home(State.me.plot)
 		t.ok(home, "his shop is there")
 		function Hud.where() return home + Vector3.new(0, 0, 70) end
@@ -209,7 +215,7 @@ return function(t)
 		function Hud.where() return home + Vector3.new(0, 0, 200) end
 		State.me.plot = 99 -- there is no such shop here
 		function Folk.waiting() return {} end
-		t.ok(Hud.far()); d.soon(function() return p.shop.gui.Visible end, "MY SHOP is there")
+		t.ok(Hud.far()); d.soon(function() return p.shop.gui.Visible end, "HOME is there")
 		d.quiet(); d.press(p.goal); task.wait(0.05); t.equal(d.wishes("go"), { { to = "shop" } }, "the goal brings him home"); t.equal(d.wishes("serve"), {})
 		State.me.plot, Folk.waiting, Hud.where = plot, waiting, where
 	end)
@@ -368,6 +374,20 @@ return function(t)
 		for _, x in plates do t.ok(Catalog.items[x:GetAttribute("Item")], x:GetFullName() .. " has a name that nobody knows") end
 	end)
 
+	t.test("the posters of the Wanted board: the picture, what it pays, and DONE!", function()
+		local posters = {}
+		for i = 1, #Config.WANTED do
+			local x = Instance.new("Model"); local print = Ui.make("SurfaceGui", x, { Name = "Print" }); local photo, bar = Ui.make("Frame", print, { Name = "Photo" }), Ui.make("Frame", print, { Name = "Bar" })
+			Ui.make("TextLabel", bar, { Name = "Reward", Text = "?" }); x.Parent = workspace.GameTest; posters[i] = { model = x, photo = photo, pays = bar.Reward }
+		end
+		t.equal(#State.wanted.list, #posters); local list = table.clone(State.wanted.list); list[2] = table.clone(list[2]); list[2].done = true; State.set("wanted", { day = 1, list = list })
+		for _ = 1, 2 do World.wanted(function(i) return posters[i].model end) end
+		for i, q in list do
+			local x = posters[i]; t.equal(x.pays.Text, i == 2 and "DONE!" or Rules.short(q.pays)); t.equal(#x.photo:GetChildren(), 2, "one picture, one check"); t.ok(x.photo.Thumb:FindFirstChildWhichIsA("Model"), q.id); t.equal(x.photo.Icon.Visible, i == 2)
+			t.ok(x.photo.BackgroundColor3 == Ui.color(Catalog.items[q.id].level))
+		end
+	end)
+
 	---------------------------------------------------------------- the buttons that float over the things
 	local floats = workspace.GamePrompts
 	local function on(name) -- how many of them are switched on, and where the first one is
@@ -375,7 +395,7 @@ return function(t)
 		for _, x in floats:GetChildren() do if x.Name == name and x.ProximityPrompt.Enabled then n += 1; at = at or x.Position end end
 		return n, at
 	end
-	local all = { shelf = 1, tools = 1, snacks = 1, tonight = 1, extras = 1, book = 1, travel = 1, daily = 2 } -- always there
+	local all = { shelf = 1, tools = 1, snacks = 1, tonight = 1, extras = 1, style = 1, wanted = 1, book = 1, travel = 1, daily = 2 } -- always there
 	t.test("every button has found its place on the map", function()
 		d.soon(function() for name, n in all do if on(name) ~= n then return false end end return true end, "all of them", 4)
 		for _, x in floats:GetChildren() do if x.Name ~= "upgrade" then t.ok(x.Position.Magnitude > 1, x.Name .. " has no place on the map") end end

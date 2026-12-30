@@ -14,6 +14,7 @@
 	night                  the same as if everybody had just seen his first real auction to the end
 	away 8                 the same as if everybody had been away for so many hours: WELCOME BACK
 	daily 6                the card of the Fake of the Day has so many marks, and everybody may guess once more
+	wanted                 everybody gets a real one of all four things on the Wanted board.   wanted Good      ... fake ones
 	offer party            the same as if everybody had bought it (Config.OFFERS). For passes only until he leaves
 	wish serve             the same as if the player had pressed it. With fields:  wish deal {"act":"buy"}
 	Player2: coins 5000    only the player with this name
@@ -24,7 +25,7 @@ local Game = game:GetService("ReplicatedStorage").Game
 local Config, Catalog, Net = require(Game.Config), require(Game.Catalog), require(Game.Net)
 local S = script.Parent
 local Bus, Forge, Clock, Profiles, Stock = require(S.Bus), require(S.Forge), require(S.Clock), require(S.Profiles), require(S.Stock)
-local Offers, Shoppers, Daily, Tutorial = require(S.Offers), require(S.Shoppers), require(S.Daily), require(S.Tutorial)
+local Offers, Shoppers, Daily, Tutorial, Wanted = require(S.Offers), require(S.Shoppers), require(S.Daily), require(S.Tutorial), require(S.Wanted)
 local Door = {}
 local rng = Random.new()
 
@@ -60,6 +61,7 @@ function ORDERS.shop(player)
 	return ORDERS.wish(player, "upgrade")
 end
 function ORDERS.offer(player, id) if not Offers.gift(player, id) then return "there is no such offer" end end
+function ORDERS.wanted(player, tier) for _, q in Wanted.of(Profiles.time() // 86400) do ORDERS.item(player, q.id, tier) end end
 function ORDERS.learned(player)
 	ORDERS.wish(player, "tut", '{"act":"skip"}') -- ends what runs. That his two customers are over too Tutorial sees by itself
 	local data = Profiles.learned(Profiles.get(player))

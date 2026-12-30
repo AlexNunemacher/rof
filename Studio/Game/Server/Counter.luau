@@ -15,6 +15,7 @@ local Config, Catalog, Rules, Lines, Net = require(Game.Config), require(Game.Ca
 local S = script.Parent
 local Bus, Live, Forge, Deal, Clock = require(S.Bus), require(S.Live), require(S.Forge), require(S.Deal), require(S.Clock)
 local Profiles, Progress, Models, Shops, Desk, Extras = require(S.Profiles), require(S.Progress), require(S.Models), require(S.Shops), require(S.Desk), require(S.Extras)
+local Wanted = require(S.Wanted)
 local Counter = { rng = Random.new() }
 
 local PLACES = { "counter", "line1", "line2" }
@@ -65,7 +66,7 @@ end
 local function fresh(player, line) -- what a normal customer brings
 	local data, item = Profiles.get(player), nil
 	for _ = 1, LOOKS do
-		item = Forge.customer(Counter.rng, { level = data.shop, tools = data.tools, rich = Progress.rich(player), rank = Progress.rank(player), last = line.last })
+		item = Forge.customer(Counter.rng, { level = data.shop, tools = data.tools, rich = Progress.rich(player), rank = Progress.rank(player), last = line.last, wanted = Wanted.sought(player) })
 		if Models.ready(item.id) then break end
 	end
 	return item

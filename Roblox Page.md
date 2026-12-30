@@ -32,7 +32,7 @@ Can you spot the fake?
 🤫 Got a good fake? Send it in and try to fool the whole market.
 📅 Fake of the Day: one item, one guess, the same for every player in the world. Seven guesses fill your stamp card!
 
-Good eyes win here. Coins are earned, never sold, and nothing for Robux helps you win.
+Good eyes win here. The coins you bid with are earned, never sold. Robux never tell you what is real.
 
 For parents: this is a guessing game about looking closely. Everybody knows that some things are fake, and nobody can lose anything real.
 ```
@@ -107,7 +107,7 @@ _Creator Hub, the game, **Publish settings**, **Content ratings**. Checked again
 | Kind of app | Game | |
 | Violence, blood, scary things, love, bad language, alcohol, crude humor | No | tomatoes only fly at a fake item, never at a person |
 | Gambling themes | 🛑 **Take the words of Roblox's answer** | The auction is allowed, Roblox told the owner so (2026-12-28). Whether it counts as a gambling *theme* is a question of its own: [[Monetization Plan]], section 6. A yes makes the game 13+ |
-| Things for Robux | Yes, as soon as something is on sale | 8 passes, 8 products |
+| Things for Robux | Yes, as soon as something is on sale | 11 passes, 10 products |
 | Random things for Robux | No | every offer says exactly what you get |
 | Can players talk to each other? | Yes | Roblox's own chat |
 | Block, report, moderated chat | Yes, all three | Roblox has them built in |

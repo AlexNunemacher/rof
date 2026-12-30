@@ -133,7 +133,7 @@ Mixing these parts makes many different fakes from one model. This is how we avo
 
 ## 5. Selling
 - **Shelves:** three prices to tap: FAST (90%), NORMAL and SLOW (125%), or your own price with - and +. Too high and it sits there. The more you have for sale, the more shoppers come.
-- **Wanted board** (comes with the first update, until then a sign says SOON!): collectors ask for one exact item and pay extra.
+- **Wanted board** at the gate (since 2026-12-29): collectors look for four things, the same ones for everybody in the world. Three are new every day and bring 1.5 to 1.75 times the normal price, the MOST WANTED one hangs there from Monday to Sunday and brings twice as much. Your customers bring wanted things a little more often. **It only pays for real ones:** hand in a fake, and you get it back and lose reputation. So here you call REAL with your own money, too.
 - **Sold a fake by mistake?** The buyer comes back angry: refund, and you lose reputation.
 
 ---
@@ -223,13 +223,15 @@ When you have all tools, the biggest shop and the best rank, the next goal on th
 ## 8. Money
 **Full plan** (prices, rules, income, the question for Roblox) → [[Monetization Plan]]
 
-- **One currency: coins.** Earned only, **never sold**. Used for buying items and bidding. Since 2026-12-28 Robux also buy **Builder Coins**: they pay for shop levels and tools, for nothing else.
+- **One currency: coins.** Earned only, **never sold**. Used for buying items and bidding. Since 2026-12-28 Robux also buy **Builder Coins**: they pay for shop levels, tools and paint, for nothing else.
 - **Why:** a stranger's fake would cost a player real money, and bought coins would win auctions. Every mystery item would also become a [paid random item](https://create.roblox.com/docs/production/monetization/paid-random-items), with odds rules and limits by country.
 - **Cost of this choice:** at least 13 of the 14 games I checked sell their in-game money. My guess is that skipping it halves what the shop could earn. Plan on about 0.3 Robux per visit, roughly $1,140 per million visits.
 
 | For sale at launch | Robux |
 |---|---|
 | Builder Coins (4 packs), Starter Pack | 49 to 999, 99 |
+| Shop Boss Pack, Collector Bundle | 349, 599 |
+| Color Wheel, Candy Theme, Space Theme | 149, 249, 349 |
 | 2x Coins, Big Back Room, Speed Shoes | 249, 99, 149 |
 | Rainbow Trail | 79 |
 | Market Party (balloons and fireworks for everybody) | 49 |
@@ -238,7 +240,7 @@ When you have all tools, the biggest shop and the best rank, the next goal on th
 | Reveal Effects (3) | 49, 79, 99 |
 | Gold Card (VIP) | 299 |
 
-**First update:** Color Wheel 149, Shop Themes 249 and 349, Collector Bundle 599.
+**For coins:** 12 finished paints for your shop in the Paint Shop, $0 to $10,000. The first one is a gift.
 
 **Never sold:** coins, 2x coins, answers, X-ray, luck, faster customers, stall restocks, extra shelves, a shop helper.
 
@@ -354,9 +356,9 @@ Who knows the game already can press SKIP, from step 2 on. Who leaves in the mid
 - 61 items in 13 families and 5 levels, Common to Mythic ([[Item List]]). 3 tools, all 7 checks
 - Haggling, shelves, 10 shop levels in 4 buildings, Eye Rank, Collection
 - Fake of the Day
-- Launch shop: Builder Coins, 2x Coins, Speed Shoes, Rainbow Trail, Market Party, Grand Opening Kit, Host a Show, 3 Reveal Effects, Gold Card
+- Paint Shop with 12 paints, the Wanted board
+- Launch shop: Builder Coins, 3 packs, Color Wheel, 2 themes, 2x Coins, Big Back Room, Speed Shoes, Rainbow Trail, Market Party, Grand Opening Kit, Host a Show, 3 Reveal Effects, Gold Card
 
-**First update:** Color Wheel, Shop Themes and Collector Bundle (then the paint shop gets its job), Wanted board. Until then both places have a sign SOON!
 **Later:** Fake Files, restoring items, seasons, private markets.
 
 ## 14. Risks

@@ -9,12 +9,12 @@ Back to [[Game Plan]] · [[Inbox]] · Market → [[2026-12-23 Market Research - 
 
 ## 1. The short version
 - **We sell looks, show moments and Builder Coins** (your decision on 2026-12-28). Never answers or luck, and nothing that can be used for a bid.
-- Free to play. **Builder Coins** come from Robux and pay only for shop levels and tools. Bids, customers, stalls and snacks take only earned coins.
-- 16 things to buy at launch, from 49 to 999 Robux. Shop themes and a bundle follow in the first update.
+- Free to play. **Builder Coins** come from Robux and pay only for shop levels, tools and paint. Bids, customers, stalls and snacks take only earned coins.
+- 21 things to buy, from 49 to 999 Robux. Since 2026-12-29 the Color Wheel, two shop themes and three packs are in it too.
 - **Plan on about 0.3 Robux per visit, roughly $1,140 per million visits.** That is my estimate, not a promise.
 - **Why not plain coins?** Then a player could pay Robux to bid on things that may be fake. That is very close to gambling, and Roblox can take a game down for it. At least 13 of the 14 games I checked sell their in-game money, but none of them has an auction like ours. The estimate above is from before Builder Coins, so it is probably too low.
 - **The auction with hidden fakes is allowed:** Roblox told the owner so, 2026-12-28 (section 6). Keep the answer in writing.
-- **Where it stands (2026-12-26):** all offers are in the game code, with their windows, icons, sounds and effects. They say SOON! until they exist at Roblox (section 9).
+- **Where it stands (2026-12-29):** all 21 offers are in the game, with their windows, pictures, sounds and effects. They say SOON! until they exist at Roblox (section 9).
 
 ---
 
@@ -23,8 +23,13 @@ I compared about 900 items from 14 games.
 
 | Offer | Robux | Bought | What it does | Similar games charge |
 |---|---|---|---|---|
-| **Builder Coins** | 49, 149, 399, 999 | again and again | $2,000, $8,000, $30,000 or $100,000 for shop levels and tools | nearly all sell coins |
-| **Starter Pack** | 99 | once | $8,000 Builder Coins | |
+| **Starter Pack** | 99 | once | $8,000 Builder Coins and the Grand Opening Kit. One by one that is 198 | 25 to 99 as a first offer (SpongeBob Tower Defense, told on a stage of Roblox) |
+| **Shop Boss Pack** | 349 | once | 2x Coins, Big Back Room and Speed Shoes. One by one 497 | |
+| **Collector Bundle** | 599 | once | Color Wheel, both themes and all three Reveal Effects. One by one 974 | |
+| **Builder Coins** | 49, 149, 399, 999 | again and again | $2,000, $8,000, $30,000 or $100,000 for shop levels, tools and paint | nearly all sell coins |
+| **Color Wheel** | 149 | once | Walls, roof, details, letters and floor of your shop, each in one of 305 colors | |
+| **Candy Theme** | 249 | once | Your shop turns into a candy store: lollipops on the roof, icing, candy canes | |
+| **Space Theme** | 349 | once | A rocket and a planet on the roof, a small ufo, lights around the pillars | |
 | **2x Coins** | 249 | once | What customers pay at your shelves, and the reward for a fake caught at the counter or a stall, also comes a second time as Builder Coins. Not auction sales, or two friends could make coins out of nothing | 119-499 in 7 games |
 | **Big Back Room** | 99 | once | 20 more places in the back room | |
 | **Speed Shoes** | 149 | once | You always run as fast as with ice cream (35% faster). Both together are not faster | |
@@ -38,6 +43,10 @@ I compared about 900 items from 14 games.
 **Taken out on 2026-12-28: Crowd Throws** (your wish). Roses and confetti are gone. Tomatoes, eggs and pies fly only at fakes, for everybody and for free.
 
 **Taken out on 2026-12-26: Seller Lines** (49 Robux for 10 more sentences to say about your item). Roblox allows at most 12 ready-made sentences in a whole game, and we had 28 → [its rules](https://create.roblox.com/docs/chat/preset-system-guidelines). So now every seller has the same 12, for free.
+
+**For coins, not for Robux: 12 finished paints** ($0 to $10,000) in the Paint Shop. The first one, Fresh Mint, is a gift, so everybody paints his shop once and sees how it works. Builder Coins pay for paint too.
+
+**Try before you buy.** Every paint, every color and both themes can be seen on your own shop first, for free and as long as you like. Everybody in the market sees it too.
 
 **Never for Robux:** items, snacks and every auction. Every new Eye Rank brings coins and a free color for the frame of your stamp.
 
@@ -62,23 +71,29 @@ I compared about 900 items from 14 games.
 ---
 
 ## 4. When each offer shows up
+**Three ways into the shop:** the button **SHOP** at the left, the small **+** beside your coins, and the stand **SHOW TIME!** beside the yard (see [[Map]]). The window has four pages: DEALS, COINS, LOOKS, SHOW.
+
 | Moment | What appears |
 |---|---|
-| First visit | Nothing pops up, and the button **EXTRAS** is not there yet. Only the stand **SHOW TIME!** beside the yard opens the window (see [[Map]]). The Grand Opening Kit, Speed Shoes and Rainbow Trail are already in it |
-| After the first auction | The button **EXTRAS** appears. Market Party, Host a Show and the Gold Card join the window. The stand **SHOW TIME!** leads straight to its page SHOW |
-| After your first auction sale | The three Reveal Effects join the window |
-| From the second visit on | Grand Opening Kit card, shown once |
-| From the third visit on | Gold Card, shown once. Its free one-visit trial works as soon as you switch it on at Roblox (section 9) |
+| First visit, before the first auction | Nothing pops up, and SHOP is not on the screen yet |
+| After the first auction | SHOP and the + appear |
+| After an auction that went well for you | **One card, never two on one visit, every card only once.** First visit: Starter Pack. Then Color Wheel, 2x Coins, Candy Theme, Collector Bundle, Shop Boss Pack, Gold Card, Grand Opening Kit, Space Theme |
+| Your back room is full for the first time | The card of the Big Back Room, once |
+| You press a tool, a shop level or a paint that is too dear | **YOU NEED $400 MORE!** with two ways, both the same size. Above the free one ("One thing waits in your back room. Put it on your shelf!"), below the smallest pack that is enough. When it is paid you are back in the window you came from |
 
-- Cards only appear after an auction that you saw to the end and that went well for you, and only when no other window is open. **Never** during a lot, or right after someone got fooled.
+- **Helpful, not pushy.** After KEEP PLAYING twice, only the small line "Not enough coins!" comes on this visit. The cards can be switched off: OFFERS in the settings.
+- **Never** during a lot, right after somebody got fooled, over another window, in the lesson, or before the first auction.
+- **Never for a bid, a customer, a stall or a snack.** There the window does not come at all: nobody shall buy coins for something that may be a fake (section 6).
+- A pack with several things is only there as long as it is cheaper than the parts you don't have yet.
 - Host a Show is only on sale with 4 or more real players in the server. One host per auction, and you see your turn before you pay.
+
+**Where this comes from (2026-12-29):** Roblox's own guides, and videos and talks of developers about shops that work. They agree on five things: a small first offer, show the thing before the price, offer help in the moment when something is missing, few popups, and no tricks. So there are no countdowns, no "only 2 left" and no sale that never ends. Roblox does not allow those tricks either.
 
 ---
 
 ## 5. After launch
 | When | Add | Good to know |
 |---|---|---|
-| First update | **Color Wheel (149), Shop Themes (249 and 349), Collector Bundle (599)** | With the Color Wheel you pick your shop's colors yourself. The bundle holds it, both themes and all 3 effects, and saves 38%. Hide it from players who own so much that the rest costs less |
 | Month 2 | **Gifts** | 9 of the 14 games sell them. Switch off regional prices for gifts, or people buy cheaply in one country and resell in another |
 | Month 2 | **Private markets, 149 a month** | The auction there is practice only: say so before people pay. Roblox Plus members get them free, and Roblox pays you up to 100 Robux a month for each one who plays 60+ minutes in their own market. Never change the price: that cancels every subscription. **The game does not know private markets yet, so private servers stay switched off until this is built** |
 | Month 3 | **Season Pass, 299** | Looks and effects, with a free track. Only if people still play after 30 days |
@@ -98,7 +113,7 @@ Add one new look a month, so fans always have something left to buy.
 ## 6. Keeping the auction safe
 Roblox bans "betting, wagering, or casino-style mechanics", and simulated gambling too. **So play money is no defence.** The problem is paying for luck, so the auction has to stay a game of skill. That is our argument, not a written exception. If Roblox disagrees, it can take the game down and refuse to pay out what it earned.
 
-1. **Bought coins can't be bid.** Builder Coins pay only for shop levels and tools. Nothing bought with Robux can be auctioned or traded.
+1. **Bought coins can't be bid.** Builder Coins pay only for shop levels, tools and paint. Nothing bought with Robux can be auctioned or traded.
 2. **Calling REAL or FAKE is always free.** Eye Points can't be bought or bid.
 3. **Two tool tests before bidding, with any tool** (not yet in the practice auction and in the first real auction of a new player. A third one with popcorn, only for earned coins), and plain white light on the item. With one test, finding a Perfect fake would be mostly luck.
 4. **A busted fake goes back to its owner as a trophy.** It can't be auctioned or sold again. If they lost it, it would look like a stake.
@@ -155,13 +170,14 @@ Your share after Roblox's cut, at $38 per 10,000 Robux. Players online: with vis
 ## 8. What to measure
 | Number | Aim for | Act when |
 |---|---|---|
+| YOU NEED MORE COINS | Of 100 who see it: 3 buy, and most go on playing | Many leave the game right after it: show it less often (`Config.SHOW.needs`) |
 | Like rating | 90%+ | It drops 3 points after a shop change: undo the change |
 | Visits of 10+ minutes | Over half | Under a third: fix the game before the shop |
 | Auctions with 4+ real players | Over half | Under a third: bring in players before adding offers |
 | Real items among the lots | About half | Under a third: raise the bonus for selling a real one ([[Game Plan]], section 6) |
 | Players who quit after buying a fake | Same as everyone else | Clearly higher: make losing softer |
 | Robux per visit | 0.3 | Under 0.15 after 10,000 visits: change the offers |
-| Buys per offer | Of 100 who open the window EXTRAS: 3 buy a party or a show, 1 buys something else | No buys after it was opened 500 times: replace it |
+| Buys per offer | Of 100 who open the SHOP: 3 buy a party or a show, 1 buys something else | No buys after it was opened 500 times: replace it |
 
 The first visit and coming back have their own page: [[Numbers to Watch]].
 
@@ -192,6 +208,7 @@ The first visit and coming back have their own page: [[Numbers to Watch]].
 ## Sources
 - Roblox, rules: [paid random items](https://create.roblox.com/docs/production/monetization/paid-random-items) · [content ratings and gambling](https://create.roblox.com/docs/production/promotion/content-ratings) · [2023 gambling change](https://devforum.roblox.com/t/create-experiences-for-people-17-and-older-on-roblox/2432184) · [Community Standards](https://about.roblox.com/community-standards) · [PolicyService](https://create.roblox.com/docs/reference/engine/classes/PolicyService) · [who can play a new game](https://create.roblox.com/docs/production/publishing/kids-and-select)
 - Roblox, money: [cashing out](https://create.roblox.com/docs/production/monetization/developer-exchange) · [18+ rate](https://create.roblox.com/docs/production/monetization/18-plus-devex-rate) · [subscriptions](https://create.roblox.com/docs/production/monetization/subscriptions) · [private servers](https://create.roblox.com/docs/production/monetization/private-servers) · [Roblox Plus](https://create.roblox.com/docs/production/monetization/roblox-plus) · [rewarded video](https://create.roblox.com/docs/production/promotion/rewarded-video-ads) and its [expected share](https://devforum.roblox.com/t/more-creators-can-now-use-rewarded-video-ads/3838678) · [Creator Rewards](https://create.roblox.com/docs/creator-rewards) · [managed pricing](https://create.roblox.com/docs/production/monetization/managed-pricing) · [passes and free trials](https://create.roblox.com/docs/production/monetization/passes)
+- How others sell (videos and talks, read 2026-12-29): [RDC 2026, lessons from top creators](https://www.youtube.com/watch?v=hoMbv_R8AMU) · [RDC 2025, turning creativity into revenue](https://www.youtube.com/watch?v=MJ-zYfL10Ew) · [RDC 2025, how top studios test](https://www.youtube.com/watch?v=j6OPA95-1O0) · [Zyonic](https://www.youtube.com/watch?v=EhshrLa__h4) · [CCU Dev](https://www.youtube.com/watch?v=Zgm-jHWXydQ) · Roblox: [offers in the right moment](https://create.roblox.com/docs/production/game-design/contextual-purchases), [rules for selling](https://create.roblox.com/docs/production/monetization)
 - Robux per visit: [Statroblox](https://statroblox.com/tools/roblox-revenue-calculator)
 - Betting rules, player opinions: [forum thread](https://devforum.roblox.com/t/rules-regarding-a-betting-mechanic/4644510)
 - Prices and player counts: Roblox's public shop data for 14 games, 2026-12-23

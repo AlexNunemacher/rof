@@ -10,6 +10,7 @@
 	World.score(sign, fooled)     the sign at the tent of the Fake of the Day: how many were wrong today (State.daily.fooled)
 	World.home(seconds) -> bool   waits until his own shop is there and all its shapes are loaded, but not longer than that. In the lesson the first picture of the game stays until then
 	World.mythics({ part, ... })  the name plates in the show windows of the auction hall: parts with the tag MythicName, their attribute Item is the short name of the thing
+	World.wanted()                the four posters of the Wanted board. A test can bring its own: World.wanted(fn(i) -> poster)
 	Looks once a second. So it does not matter when a sign arrives, or when a shop is built anew.
 ]]
 local CollectionService, ContentProvider = game:GetService("CollectionService"), game:GetService("ContentProvider")
@@ -110,6 +111,25 @@ function World.score(sign, fooled) -- a big word, and a small one under it: that
 		if x.Name == "FooledText" then write(x, big) elseif x:FindFirstChildWhichIsA("SurfaceGui") then write(x, (string.gsub(string.upper(small), " WERE", "\nWERE"))) end
 	end
 end
+local hung = {} -- [frame of a poster] = { its picture, its check mark }
+function World.wanted(find) -- what the collectors look for today, and what I have brought already
+	for i, q in State.wanted and State.wanted.list or {} do
+		local poster = if find then find(i) else at("Boards", "Wanted board", "Poster" .. i)
+		local print = poster and poster:FindFirstChild("Print", true)
+		local photo = print and print:FindFirstChild("Photo")
+		if not photo then continue end
+		local h = hung[photo]
+		if not h then
+			for x in hung do if not x:IsDescendantOf(workspace) then hung[x] = nil end end -- the board was away for a while
+			h = { thumb = Ui.thumb(photo, nil, { box = UDim2.fromScale(0.96, 0.96), at = UDim2.fromScale(0.5, 0.5), pin = { 0.5, 0.5 } }), check = Ui.icon(photo, "check", { at = UDim2.fromScale(0.5, 0.5), pin = { 0.5, 0.5 }, box = UDim2.fromScale(0.8, 0.8), z = 5, hide = true }) }
+			hung[photo] = h
+		end
+		local item = Catalog.items[q.id]
+		if h.thumb.id ~= q.id and item then h.thumb:set(q.id); photo.BackgroundColor3 = Ui.color(item.level) end
+		h.check.Visible, h.thumb.gui.ImageTransparency = q.done, q.done and 0.6 or 0
+		put(print:FindFirstChild("Reward", true), q.done and "DONE!" or Rules.short(q.pays))
+	end
+end
 local function boards(live)
 	for name, show in SHOW do
 		local b, q = at("Boards", "Leaderboard " .. name, "ListPlate", "List"), live.Boards:FindFirstChild(name)
@@ -146,6 +166,7 @@ local function boards(live)
 	if news then write(at("Arrival", "Arrival gate", "The Daily Fake", "Headline"), news) end
 	World.score(at("FakeOfDay", "Fake of the Day", "Score"), State.daily and State.daily.fooled)
 	extras(live)
+	World.wanted()
 end
 
 ---------------------------------------------------------------- signs that float over a thing: only from near, and never in front of something that stands before them

@@ -4,12 +4,13 @@
 
 	Offers.start()   Offers.step(now)
 	Offers.has(player, "gold") -> bool            does he have it now? A pass can be a free trial or be paid back, so nobody else may save this answer
-	Offers.look(player, "stamp") -> id or nil     what he wears: "stamp" -> "kit" (a star) or "gold", "fx" -> the effect when his item is revealed, "trail" -> what flies behind him
+	Offers.look(player, "stamp") -> id or nil     what he wears: "stamp" -> "kit" (a star) or "gold", "fx" -> the effect when his item is revealed, "trail" -> what flies behind him, "theme" -> of his shop (Style)
+	Offers.count(player, "wheel", "try")          for the statistics: he tries it out, or sees it in a window. The same thing counts only once a minute
 	Offers.first(player) -> bool                  he hosts the next auction
 	Offers.begin(here) -> { player, music, lights } or nil      an auction begins, here = { [player] = true } stands at the stage: who is the host? His show is used up now
 	Offers.trades(player) -> true, false or nil   false: Roblox does not let him trade paid things. He looks and calls, but he does not bid and sends nothing in. nil: Roblox has not answered yet, so not now
 	Wish     offer { act, id, music, lights }
-	         open: he looks at the offers    seen: he has seen the card    wear: puts it on or takes it off (id)
+	         open: he looks at the offers    seen: he has seen the card    need: the window YOU NEED MORE COINS shows him this one (id)    wear: puts it on or takes it off (id). on = true or false says which, without it the other way round
 	         buy: may he buy it now? (id) Then the device opens the window of Roblox. "host" also keeps his turn for a while, with the music and the lights he wants
 	         stop: he has closed that window without buying      host: he has a show already, now he takes his turn with it
 	It writes Open and Gold (signs at his shop) into Live.Shops, Host (who is next) into Live.Boards, and Host, HostMusic, HostLights (who is on now) onto workspace.
@@ -17,6 +18,7 @@
 
 	EXACTLY ONCE   Roblox tells us what was paid with Offers.receipt, again and again until we say "Processed": with every purchase, and when he joins. The gift and the number
 	               of the receipt go into his saved game in one piece, and only when that is saved we say yes. So nothing is lost when a server dies, and nothing comes twice.
+	A BUNDLE       (gives = other offers) writes those into his saved game too, also passes: Roblox does not know that he has them, so only his saved game does
 	A SHOW THAT WAS BROKEN OFF   While he hosts, his saved game says so (extra.on). When the server closes or dies in the middle of it, he gets the show back on his next visit
 	TESTS          Offers.owns(player, asset), Offers.paid(player, asset), Offers.policy(player), Offers.find(id) and Offers.wait(seconds) ask Roblox and can be replaced
 ]]
@@ -62,7 +64,7 @@ local function extra(player) local data = Profiles.get(player) return data and d
 function Offers.has(player, id)
 	local q, me, mine = list[id], here[player], extra(player)
 	if not q or not me or not mine then return false end
-	if q.kind == "pass" then return me.owns[id] == true end
+	if q.kind == "pass" then return me.owns[id] == true or mine[id] == true end -- bought at Roblox, or it was in a bundle
 	return q.once == true and mine[id] == true
 end
 function Offers.look(player, what)
@@ -77,8 +79,15 @@ local function free(player) -- the Gold Card: one show every week
 	return Offers.has(player, "gold") and extra(player).week ~= Profiles.time() // WEEK
 end
 local function turn(player) for i, q in line do if q.player == player then return i, q end end return nil end
-local function visible(mine, q, me) -- nobody sees everything on his first day
-	if q.guard and not me.sells then return false end
+local function worth(player, q, me) -- a bundle is there as long as the parts that he does not have yet cost more
+	if not q.gives or q.build then return true end
+	local rest = 0
+	for _, id in q.gives do if not Offers.has(player, id) or me.trial[id] then rest += list[id].robux end end
+	return rest > q.robux
+end
+local function visible(player, q) -- nobody sees everything on his first day
+	local mine, me = extra(player), here[player]
+	if q.guard and not (me.sells and SHOW.packs) or not worth(player, q, me) then return false end
 	return q.after == nil or q.after == "auction" and mine.nights > 0 or q.after == "sale" and mine.sales > 0
 end
 
@@ -89,24 +98,27 @@ local function view(player)
 	for _, q in Config.OFFERS do
 		local has = Offers.has(player, q.id)
 		if has then owns[q.id] = true end
-		if has or visible(mine, q, me) or q.id == "host" and hosts > 0 then table.insert(show, q.id) end -- he may have bought a show in the shop of Roblox
+		if has or visible(player, q) or q.id == "host" and hosts > 0 then table.insert(show, q.id) end -- he may have bought a show in the shop of Roblox
 	end
 	local n, place = turn(player)
-	return { parties = mine.parties, nights = mine.nights, trades = if me.trades == false then false else nil, hosts = hosts, owns = owns, trial = me.trial, show = show, look = { stamp = Offers.look(player, "stamp"), fx = Offers.look(player, "fx"), trail = Offers.look(player, "trail") },
-		turn = place and not place.till and n or nil, waits = (n or #line + 1) - 1, card = me.card and not Offers.has(player, me.card) and me.card or nil } -- he may have bought it a moment ago
+	return { parties = mine.parties, nights = mine.nights, trades = if me.trades == false then false else nil, hosts = hosts, owns = owns, trial = me.trial, show = show, look = { stamp = Offers.look(player, "stamp"), fx = Offers.look(player, "fx"), trail = Offers.look(player, "trail"), theme = Offers.look(player, "theme") },
+		room = list.bigback.asset ~= 0 and not mine.seen.bigback and mine.carded ~= mine.visits and not Offers.has(player, "bigback") or nil, -- its card may come when his back room is full
+		turn = place and not place.till and n or nil, waits = (n or #line + 1) - 1, card = me.card and not Offers.has(player, me.card) and visible(player, list[me.card]) and me.card or nil } -- he may have bought it a moment ago
 end
 local function tell(player) if here[player] then Profiles.tell(player, { extra = view(player) }) end end
 local function count(player, id, what) -- for the statistics
 	local me, key = here[player], id .. " " .. what
-	if me.counted[key] and clock - me.counted[key] < COUNT then return end
+	if not me or me.counted[key] and clock - me.counted[key] < COUNT then return end
 	me.counted[key] = clock
 	Bus.fire("offer", player, id, what)
 end
+Offers.count = count
 local function toast(player, text, icon, kind) Net.send(player, "toast", { text = text, kind = kind or "good", icon = icon, long = true }) end
 local function signs(player) -- everybody can see these: at his shop, and how he runs
 	local plot = Shops.plot(player)
 	if plot then Live.set(Live.shop(plot), { Open = Offers.has(player, "kit"), Gold = Offers.has(player, "gold") }) end
 	Extras.legs(player)
+	Bus.fire("dressed", player)
 end
 
 ---------------------------------------------------------------- what Roblox knows about him. All of this waits
@@ -129,7 +141,7 @@ end
 local function tries(player, q) -- has he bought this pass, or does he only try it out until he leaves? No answer: it stays as it was
 	local ok, paid = pcall(Offers.paid, player, q.asset)
 	local me = here[player]
-	if me and ok then me.trial[q.id] = paid == false or nil end
+	if me and ok then me.trial[q.id] = paid == false and not extra(player)[q.id] or nil end
 end
 local function passes(player) -- Roblox remembers its answers for a while, so we may ask often
 	local new = false
@@ -144,6 +156,12 @@ local function passes(player) -- Roblox remembers its answers for a while, so we
 			if yes ~= nil and (had ~= yes or me.trial[q.id] ~= trial) then -- no answer: it stays as it was
 				me.owns[q.id] = yes or nil
 				if not yes then me.trial[q.id] = nil end
+				local mine = extra(player)
+				if yes and mine[q.id] and not mine.both[q.id] then -- he had it in a bundle, and now he has paid for it on Roblox's own page, which does not know that
+					mine.both[q.id] = true
+					mine.hosts += 1
+					toast(player, "You have the " .. q.name .. " already, so you get a show to host!", "mic")
+				end
 				new = true
 				if yes then puton(player, q) end
 			end
@@ -158,6 +176,17 @@ local function again(player) -- has something changed? One question at a time
 	passes(player)
 	me.asks = nil
 end
+local function card(player) -- is there a card for him on this visit? The one whose visit comes first. Never two on one visit
+	local me, mine = here[player], extra(player)
+	if not mine or not me or not me.known or me.sells == nil or me.card or mine.carded == mine.visits then return end -- Roblox has not told us everything yet
+	local first
+	for id, from in SHOW.cards do
+		local q = list[id]
+		if q.asset ~= 0 and mine.visits >= from and not mine.seen[id] and not Offers.has(player, id) and visible(player, q) and (not first or from < SHOW.cards[first]) then first = id end
+	end
+	me.card = first
+	if first then tell(player) end
+end
 local function allowed(player) -- may he trade with others? Until Roblox has said yes he may not
 	while here[player] do
 		local ok, info = pcall(Offers.policy, player)
@@ -167,6 +196,7 @@ local function allowed(player) -- may he trade with others? Until Roblox has sai
 			me.trades = info.IsPaidItemTradingAllowed ~= false
 			me.sells = info.ArePaidRandomItemsRestricted ~= true
 			tell(player)
+			card(player)
 			if not me.trades then Bus.fire("barred", player) end -- his screens leave out what he may not do
 			return
 		end
@@ -175,13 +205,8 @@ local function allowed(player) -- may he trade with others? Until Roblox has sai
 end
 local function arrive(player) -- what is his, and is there a card for him?
 	passes(player)
-	local me, mine = here[player], extra(player)
-	if not me or not mine then return end
-	for _, q in Config.OFFERS do
-		local from = SHOW.cards[q.id]
-		if from and not me.card and q.asset ~= 0 and mine.visits >= from and visible(mine, q, me) and not mine.seen[q.id] and not Offers.has(player, q.id) then me.card = q.id end
-	end
-	if me.card then tell(player) end
+	if here[player] then here[player].known = true end
+	card(player)
 end
 
 ---------------------------------------------------------------- the line of the hosts
@@ -243,6 +268,12 @@ local function give(player, mine, q)
 	local twice = q.once and mine[q.id] -- our window does not sell it again, but the shop of Roblox may
 	if twice then mine.hosts += q.again end
 	if q.build then Stock.build(player, q.build, "pack") end
+	for _, id in not twice and q.gives or {} do
+		if mine[id] and list[id].again then mine.hosts += list[id].again end -- he had this part already
+		if here[player].owns[id] and not here[player].trial[id] then mine.both[id] = true end -- a pass that he has bought before
+		mine[id], here[player].trial[id] = true, nil
+		puton(player, list[id], true)
+	end
 	if q.once then
 		mine[q.id] = true
 		puton(player, q, true)
@@ -261,7 +292,7 @@ local function give(player, mine, q)
 		if not table.find(parties, player) then table.insert(parties, player) end
 		toast(player, open and #parties == 1 and clock >= ends and "Your party begins now!" or "Your party begins soon, when the shops are open!", q.icon)
 	elseif twice then toast(player, "You have the " .. q.name .. " already, so you get a show to host!", "mic")
-	elseif q.build then toast(player, "+" .. Rules.money(q.build) .. " Builder Coins! Use them for shop levels and tools.", q.icon)
+	elseif q.build then toast(player, "+" .. Rules.money(q.build) .. " Builder Coins! Use them for shop levels, tools and paint.", q.icon)
 	else toast(player, "Yours! " .. q.name .. "!", q.icon) end
 	tell(player)
 	Bus.fire("offer", player, q.id, "bought")
@@ -290,6 +321,7 @@ end
 function Offers.bought(player, q) -- Roblox says: he has bought this pass, or a free trial of it begins. Waits
 	passes(player)
 	if not Offers.has(player, q.id) then return end
+	if extra(player)[q.id] then tell(player) return end -- he had it already, in a bundle
 	puton(player, q, true)
 	signs(player)
 	local trial = here[player].trial[q.id]
@@ -317,19 +349,25 @@ function acts.open(player) -- the window with the offers is open: does Roblox kn
 	task.spawn(again, player)
 	return true
 end
-function acts.seen(player, mine, me)
-	if not me.card then return true end
-	Bus.fire("offer", player, me.card, "card")
-	mine.seen[me.card] = true
+function acts.seen(player, mine, me, wish) -- the card of this visit, or the one that comes when his back room is full
+	local id = wish.id or me.card
+	if not id or id ~= me.card and id ~= "bigback" or mine.seen[id] then return true end
+	Bus.fire("offer", player, id, "card")
+	mine.seen[id], mine.carded = true, mine.visits
 	me.card = nil
 	tell(player)
+	return true
+end
+function acts.need(player, _, _, wish)
+	if not list[wish.id] then return false, "unknown" end
+	count(player, wish.id, "need")
 	return true
 end
 function acts.wear(player, mine, me, wish)
 	local q = list[wish.id]
 	if not q or not q.wear then return false, "unknown" end
 	if not Offers.has(player, q.id) then return false, "You do not have this yet!" end
-	local on = Offers.look(player, q.wear) ~= q.id
+	local on = if wish.on ~= nil then wish.on else Offers.look(player, q.wear) ~= q.id
 	if me.trial[q.id] then me.try[q.wear] = on and q.id or nil
 	else
 		mine.look[q.wear] = on and q.id -- false: he wants to wear nothing
@@ -342,7 +380,7 @@ function acts.wear(player, mine, me, wish)
 end
 function acts.buy(player, mine, me, wish)
 	local q = list[wish.id]
-	if not q or not (visible(mine, q, me) or Offers.has(player, q.id)) then return false, "unknown" end
+	if not q or not (visible(player, q) or Offers.has(player, q.id)) then return false, "unknown" end
 	if q.asset == 0 then return false, "This comes soon!" end
 	if not Profiles.safe(player) then return false, "Your saved game is not here right now. Please join again later." end
 	if Offers.has(player, q.id) and not me.trial[q.id] then return false, "You have it already!" end
@@ -418,6 +456,7 @@ function Offers.start(now)
 		if not mine then return end
 		mine.nights += 1
 		tell(player)
+		card(player)
 	end)
 	Bus.on("sold", function(player, _, _, by)
 		local mine = by == "auction" and not player:GetAttribute("Learning") and extra(player) -- the small auction of the lesson does not count
@@ -446,7 +485,7 @@ function Offers.start(now)
 	end)
 	Bus.hello("me.extra", view)
 
-	Net.handle("offer", { act = "word", id = "word?", music = "word?", lights = "word?" }, function(player, wish)
+	Net.handle("offer", { act = "word", id = "word?", on = "bool?", music = "word?", lights = "word?" }, function(player, wish)
 		local mine, me = extra(player), here[player]
 		if not mine or not me then return false, "loading" end
 		if not acts[wish.act] then return false, "unknown" end

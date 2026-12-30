@@ -44,7 +44,7 @@ Numbers are studs. A player is about 5 high. North is the stage, south is the ga
 | **Arrival terrace** | south, 4 studs up | Spawn. The gate has two towers, one is a fake with **5 mistakes** |
 | **Question board, signpost** | left and right of the stairs | "REAL OR FAKE?" with BUY, CHECK, TRICK in three pictures. The signpost shows the time to the next auction and three ways |
 | **Leaderboards** (4) | on the terrace | Richest and Best Bluff face the spawn. Collectors and Sharp Eyes face the paint shop and Fake of the Day |
-| **Newspaper and Wanted board** | left and right of the gate | THE DAILY FAKE: its headline is the biggest news of this server. The Wanted board shows what will pay extra one day. It has a sign SOON!, its job comes with the first update ([[Game Plan]], section 13) |
+| **Newspaper and Wanted board** | left and right of the gate | THE DAILY FAKE: its headline is the biggest news of this server. The Wanted board shows four things that collectors pay extra for ([[Game Plan]], section 5) |
 | **Guidebook and market map** | between the stairs and the first stalls | What a real one looks like, and "you are here". There is something to read on the back of both |
 | **Shops** (8) | 4 on each side | One per player. Each has its own color, giant item and a big prop in front. There are 4 roof shapes and 3 awning shapes |
 | **Gardens** (6) | in the gaps between the shops | Jump on a bench and you sit down. In every garden something is not what it seems |
@@ -57,7 +57,7 @@ Numbers are studs. A player is about 5 high. North is the stage, south is the ga
 | **Auction stage** | north end | Show table, two screens, REAL and FAKE stamps, bell tower with a working clock. **Six show windows** in the two wings hold the Mythics, they can only be won here. All six are in the game from the first day |
 | **Fake moon** | north-east sky, right of the stage | Comes down on ropes at night. Price tag: $5 |
 | **Fake of the Day** | south-east | Round tent with the daily item and two big buttons |
-| **Paint shop** | south-west | Here you will paint your shop. It has a sign SOON!, its job comes with the first update. Paint splashes on the street lead to it |
+| **Paint shop** | south-west | Here you paint your shop and dress it up with a theme ([[Monetization Plan]], section 2). Paint splashes on the street lead to it |
 | **Weekly drop truck, old tree with a cat** | south corners | The truck is only for show: a message and the newspaper tell when new items come. The tree has a round bench around it, only to look at |
 | **Photo spot** | north-west corner | Golden frame, stand inside: "THE REAL YOU" |
 | **"NOT A" Fake Factory** | north-east corner | Three robots on a belt, the last one has an orange eye |

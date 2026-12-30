@@ -15,7 +15,8 @@
 	    NeverWrong  somebody has called very often on this visit and was (nearly) never wrong: are there cheats? The number = his calls. Once per visit, see Config.NEVER_WRONG
 	    Fooled      so many people believed your fake.        Rank      a new Eye Rank
 	    Night       somebody was at an auction. The number = how many real players were there
-	    Offer       what costs Robux. Fields: gold, kit, host ... / card (he saw the card), open (he looked at the list), asked (the window of Roblox opened), bought, used
+	    Offer       what costs Robux. Fields: gold, kit, host ... / card (he saw the card), need (the window YOU NEED MORE COINS showed it), open (he looked at the list), try (he sees it on his own shop), asked (the window of Roblox opened), bought, used
+	    Wanted      he has handed something in at the Wanted board. 1 = right, 0 = it was a fake. Fields: real, fake, odd / level / day or week
 	    Left        somebody goes home. The number = his minutes. Fields: fooled or fine (has he lost coins with a fake in the last 5 minutes?) / the last step of the funnel that he has reached
 	    Back        somebody has come back. The number = hours he was away. Field: his shelf as he had left it (empty, some, full)
 	    Card        a guess at the Fake of the Day. The number = so many marks are on his card now
@@ -111,6 +112,7 @@ function Stats.start()
 	Bus.on("night", function(player, players) event(player, "Night", players) end)
 	Bus.on("offer", function(player, id, what) event(player, "Offer", 1, id, what) end)
 	Bus.on("card", function(player, _, n) event(player, "Card", n) end)
+	Bus.on("wanted", function(player, item, truth, week) event(player, "Wanted", truth == "fake" and 0 or 1, truth, Catalog.items[item.id].level, week and "week" or "day") end)
 
 	Bus.on("called", function(player, right)
 		local q, limit = calls[player], Config.NEVER_WRONG

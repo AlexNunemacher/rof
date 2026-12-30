@@ -3,7 +3,7 @@
 	Boards.leaderboard(parent, cf, { id = "Eyes", title = "SHARP EYES", icon = "coin"|"eye"|"mask"|"star", color = "teal" })
 	Boards.guide(parent, cf)
 	Boards.map(parent, cf)             the market from above
-	Boards.wanted(parent, cf)          what collectors look for. It gets its job with the first update: until then SOON! hangs on it, and it stands beside the gate
+	Boards.wanted(parent, cf)          WANTED: what collectors look for. It stands beside the gate, the game writes the posters
 	Boards.extras(parent, cf)          SHOW TIME!: "be the host", and a party for the whole market
 	Boards.tonight(parent, cf)         NEXT 5 ITEMS: what the next auction sells, four things of the players and the special item of the market
 	Boards.buildAll(parent)            all nine at their places from Layout
@@ -12,8 +12,8 @@
 
 	For game code
 		leaderboard   attribute Board = id. SurfaceGui "List" with Frames Row1..Row8, each with TextLabels Rank, PlayerName, Value
-		wanted        models Poster1..Poster4 (attribute Item), each with a TextLabel "Reward". Marker WantedSpot = where a player stands to read it.
-		              The sign SOON! is the model Soon
+		wanted        models Poster1..Poster4, each with a SurfaceGui "Print": a frame Photo for the picture of the item, and a TextLabel "Reward". The fourth, with the folded corner,
+		              hangs there for a week. Client/World fills them. Marker WantedSpot = where a player stands to read them
 		guide, map    markers GuideSpot and MapSpot = where a player stands to read them
 		extras        models TrayBalloons, TrayStars, TrayRockets on the counter. Texts NextHost, and PartyOffer and
 		              HostState = "SOON!" until the game can sell them. Marker ExtrasSpot
@@ -195,22 +195,6 @@ function Boards.leaderboard(parent, cf, o)
 end
 
 ------------------------------------------------------------------ Wanted board: 13.8 wide, 14 high, on feet 11.5 wide. Its back stands before a wall, so it is empty
--- every picture is a pile of layers, the last one is in front. 9 x 7 blocks
-local PICTURES = {
-	robot = { back = C.yellow, pays = "PAYS 2x", colours = { T = c(26, 186, 208), D = c(16, 118, 146), Y = C.goldDark, N = C.navy, R = C.red, I = c(204, 238, 255) },
-		{ "....Y....", ".TTTTTTT.", ".TTTTTTT.", ".TTTTTTT.", "..TTTTT..", "..TTTTT..", ".DDD.DDD." },
-		{ ".........", ".........", "..NNNNN..", ".........", ".........", ".........", "........." },
-		{ ".........", ".........", "..R...I..", ".........", ".........", ".........", "........." } },
-	sneaker = { back = C.blue, pays = "PAYS 3x", colours = { O = c(255, 104, 48), W = C.white, N = C.navy, Y = C.yellow },
-		{ "....NNNN.", "....OOOO.", "...WOOOO.", "..WOOOOO.", ".OOOOOOOO", ".OOOOOOOO", "WWWWWWWWW" },
-		{ ".........", ".........", ".........", "......YY.", ".....YY..", ".........", "........." } },
-	duck = { back = C.teal, pays = "PAYS 2x", colours = { Y = C.yellow, O = c(255, 122, 30), N = C.navy, W = C.white },
-		{ "...WWWW..", "...YYYY..", ".OOYYYY..", ".OOYYYY.Y", "...YYYYYY", "...YYYYYY", "........." },
-		{ ".........", "....N....", ".........", ".........", ".........", ".........", "........." } },
-	crown = { back = C.pink, pays = "PAYS 5x", colours = { Y = C.gold, D = C.goldDark, S = C.sky },
-		{ ".........", ".Y..Y..Y.", ".Y..Y..Y.", ".YYYYYYY.", ".YYYYYYY.", ".DDDDDDD.", "........." },
-		{ ".........", ".........", ".........", "....S....", ".........", ".........", "........." } },
-}
 function Boards.wanted(parent, cf)
 	local b = Kit.new("Wanted board", parent, cf)
 	local W, L, D = C.wood, C.woodLight, C.woodDark
@@ -235,15 +219,9 @@ function Boards.wanted(parent, cf)
 		for _, x in { -6.6, 6.6 } do r:slope(x, 0.15, 0, 0.5, 2.55, 1.9, 1, yaw, C.cream, "Smooth", DECO) end
 	end
 	r:box(0, -0.35, 0, 13.8, 0.6, 1.1, C.cream, "Smooth", DECO)
-	-- nobody pays here before the first update. The sign stands in front of the roof edge: any lower it would cover the word, or your own figure would hide it
-	for _, x in { -1.3, 1.3 } do b:box(x, 9.9, 1.75, 0.3, 0.3, 1.5, D, "Smooth", DECO) end
-	Kit.soon(b, CF(0, 10.05, 2.54) * rz(6), 2)
-
-	-- posters: item, tilt, lift, x
-	for i, q in { { "robot", 4, 0, -3.63 }, { "sneaker", -3, 0.16, -1.21 }, { "duck", 2.5, -0.12, 1.21 }, { "crown", -4.5, 0.08, 3.63 } } do
-		local p = PICTURES[q[1]]
+	-- posters: color, tilt, lift, x
+	for i, q in { { C.yellow, 4, 0, -3.63 }, { C.blue, -3, 0.16, -1.21 }, { C.teal, 2.5, -0.12, 1.21 }, { C.pink, -4.5, 0.08, 3.63 } } do
 		local s = b:sub("Poster" .. i, CF(q[4], 3.95 + q[3], 1 + i % 2 * 0.05) * rz(q[2]))
-		s.model:SetAttribute("Item", q[1])
 		local w, h, fold = 2.25, 3.9, i == 4 and 0.75 or 0
 		local paper = s:part(CF(0, -fold / 2, 0.06), V(w, h - fold, 0.12), C.cream, "Smooth", { solid = false, keep = true, name = "Paper" })
 		if fold > 0 then
@@ -253,12 +231,9 @@ function Boards.wanted(parent, cf)
 		end
 		local g = gui(paper, "Print", Enum.NormalId.Back, 60, 0.4, 160)
 		local H = h - fold
-		frame(g, "Photo", 0.06, (0.6 - fold * 0.75) / H, 0.88, (2.1 - fold * 0.25) / H, p.back, 0.06)
+		frame(g, "Photo", 0.06, (0.6 - fold * 0.75) / H, 0.88, (2.1 - fold * 0.25) / H, q[1], 0.06)
 		local bar = frame(g, "Bar", 0.05, (H - 1.05) / H, 0.9, 0.86 / H, C.ink, 0.2)
-		label(bar, "Reward", p.pays, 0.07, 0.04, 0.86, 0.92, 42, { font = Kit.SIGN_FONT, color = C.lamp, stroke = 0 })
-		for n, rows in p do
-			if type(n) == "number" then s:pixels(rows, p.colours, CF(0, h / 2 - 1.65, 0.1 + (n - 1) * 0.14), 0.22, 0.18, "Smooth", { shadow = false, name = "Picture" .. n }) end
-		end
+		label(bar, "Reward", "?", 0.07, 0.04, 0.86, 0.92, 42, { font = Kit.SIGN_FONT, color = C.lamp, stroke = 0 })
 		s:ball(0, h / 2 - 0.27, 0.25, 0.5, C.red, "Smooth", { solid = false, shadow = false, name = "Pin" })
 	end
 

@@ -198,23 +198,29 @@ Config.DAILY = { -- Fake of the Day
 }
 
 ---------------------------------------------------------------- what costs Robux: looks, show, and Builder Coins (Monetization Plan.md). Never answers or luck
--- BUILDER COINS pay for shop levels and tools, for nothing else. So nothing that was bought can go into a bid or into a thing that may be a fake: that would be gambling, or a paid random item, and Roblox forbids the one and has strict rules for the other
+-- BUILDER COINS pay for shop levels, tools and the paints of the Paint Shop, for nothing else. So nothing that was bought can go into a bid or into a thing that may be a fake: that would be gambling, or a paid random item, and Roblox forbids the one and has strict rules for the other
 Config.OFFERS = {
 	-- asset = its number at Roblox. 0 = not for sale yet: it is shown, but nobody can buy it.   robux = the planned price. What people see is the live price of Roblox
 	-- kind: a pass is his for ever, Roblox itself knows who has it. A product can be bought again and again, what it gives lies in the saved game (once = only one time)
 	-- Sentences for sellers cannot be sold: Roblox allows only 12 ready-made ones in the whole game (Shared/Lines)
 	-- after = when he sees it first: "auction" = he was at one auction, "sale" = he has sold something there. Nothing = from the first day on
-	-- wear = what he can put on: his stamp, the effect when his item is revealed (fx), or the trail behind him      again = so many shows to host when he buys a "once" a second time (our window does not sell it twice, the shop of Roblox may)
+	-- wear = what he can put on: his stamp, the effect when his item is revealed (fx), the trail behind him, or the theme of his shop      again = so many shows to host when he buys a "once" a second time (our window does not sell it twice, the shop of Roblox may)
 	-- row = offers with the same word stand side by side in one row, as cards: the same thing, only more of it.   run = so much faster he walks.   party = so many parties for the whole market
 	-- build = so many Builder Coins.  guard = only for players whom Roblox allows paid random items: a bigger shop brings rarer things (the odds stand in the window BIGGER SHOP)
-	{ id = "coins1", kind = "product", asset = 0, robux = 49, page = "coins", row = "coins", icon = "coin", guard = true, build = 2000, name = "$2,000", text = "Builder Coins for shop levels and tools." },
-	{ id = "coins2", kind = "product", asset = 0, robux = 149, page = "coins", row = "coins", icon = "bag", guard = true, build = 8000, name = "$8,000", text = "Builder Coins for shop levels and tools." },
-	{ id = "coins3", kind = "product", asset = 0, robux = 399, page = "coins", row = "coins", icon = "trophy", guard = true, build = 30000, name = "$30,000", text = "Builder Coins for shop levels and tools." },
-	{ id = "coins4", kind = "product", asset = 0, robux = 999, page = "coins", row = "coins", icon = "crown", guard = true, build = 100000, name = "$100,000", text = "Builder Coins for shop levels and tools." },
-	{ id = "starter", kind = "product", asset = 0, robux = 99, page = "coins", icon = "gift", guard = true, once = true, build = 8000, again = 1, name = "Starter Pack", text = "$8,000 Builder Coins for a flying start! Only once." },
+	-- gives = a bundle: these offers become his for ever, his saved game remembers it. Nobody sees a bundle when the parts he does not have yet cost less.   place = its button leads into the Paint Shop, where he can try it on his own shop for free
+	{ id = "starter", kind = "product", asset = 0, robux = 99, page = "deals", icon = "gift", guard = true, once = true, build = 8000, gives = { "kit" }, again = 1, name = "Starter Pack", text = "$8,000 Builder Coins and the Grand Opening Kit! Only once." },
+	{ id = "collector", kind = "product", asset = 0, robux = 599, page = "deals", icon = "chest", after = "auction", once = true, gives = { "wheel", "candy", "space", "stars", "thunder", "fireworks" }, again = 4, name = "Collector Bundle", text = "The Color Wheel, both shop themes and all three show effects!" },
+	{ id = "boss", kind = "product", asset = 0, robux = 349, page = "deals", icon = "case", after = "auction", guard = true, once = true, gives = { "double", "bigback", "shoes" }, again = 3, name = "Shop Boss Pack", text = "2x Coins, the Big Back Room and the Speed Shoes together!" },
+	{ id = "coins1", kind = "product", asset = 0, robux = 49, page = "coins", row = "coins", icon = "coin", guard = true, build = 2000, name = "$2,000", text = "Builder Coins for shop levels, tools and paint." },
+	{ id = "coins2", kind = "product", asset = 0, robux = 149, page = "coins", row = "coins", icon = "bag", guard = true, build = 8000, name = "$8,000", text = "Builder Coins for shop levels, tools and paint." },
+	{ id = "coins3", kind = "product", asset = 0, robux = 399, page = "coins", row = "coins", icon = "trophy", guard = true, build = 30000, name = "$30,000", text = "Builder Coins for shop levels, tools and paint." },
+	{ id = "coins4", kind = "product", asset = 0, robux = 999, page = "coins", row = "coins", icon = "crown", guard = true, build = 100000, name = "$100,000", text = "Builder Coins for shop levels, tools and paint." },
 	{ id = "double", kind = "pass", asset = 0, robux = 249, page = "coins", icon = "up", guard = true, name = "2x Coins", text = "Your shelves and caught fakes also bring the same in Builder Coins!" },
 	{ id = "bigback", kind = "pass", asset = 0, robux = 99, page = "coins", icon = "box", places = 20, name = "Big Back Room", text = "20 more places in your back room!" },
 	{ id = "shoes", kind = "pass", asset = 0, robux = 149, page = "coins", icon = "shoe", run = 1.35, name = "Speed Shoes", text = "You always run as fast as with ice cream!" },
+	{ id = "wheel", kind = "pass", asset = 0, robux = 149, page = "looks", icon = "wheel", place = "wheel", name = "Color Wheel", text = "Paint every part of your shop, with 305 colors to pick from!" },
+	{ id = "candy", kind = "pass", asset = 0, robux = 249, page = "looks", icon = "candy", place = "themes", wear = "theme", name = "Candy Theme", text = "Your shop turns into a candy store with giant lollipops!" },
+	{ id = "space", kind = "pass", asset = 0, robux = 349, page = "looks", icon = "rocket", place = "themes", wear = "theme", name = "Space Theme", text = "Your shop flies to the stars, with a rocket on the roof!" },
 	{ id = "kit", kind = "product", asset = 0, robux = 49, page = "looks", icon = "shop", once = true, again = 1, wear = "stamp", name = "Grand Opening Kit", text = "A glowing OPEN sign for your shop, and a star stamp!" },
 	{ id = "trail", kind = "pass", asset = 0, robux = 79, page = "looks", icon = "rainbow", wear = "trail", name = "Rainbow Trail", text = "A rainbow flies behind you wherever you run!" },
 	{ id = "party", kind = "product", asset = 0, robux = 49, page = "show", icon = "balloon", after = "auction", party = 1, name = "Market Party", text = "Balloons and fireworks over the market. Everybody sees your name!" },
@@ -250,12 +256,43 @@ Config.SHOW = { -- the fun around the auction
 		{ id = "party", name = "Party", colors = { { 255, 80, 90 }, { 255, 206, 84 }, { 90, 225, 110 }, { 80, 170, 255 }, { 190, 90, 255 } } },
 	},
 	visit = 3600, -- seconds: who comes back sooner is still on the same visit
-	cards = { kit = 2, gold = 3 }, -- on which visit the card of this offer is shown, once, in a quiet moment
+	cards = { starter = 1, wheel = 2, double = 3, candy = 4, collector = 5, boss = 6, gold = 7, kit = 8, space = 9 }, -- from which visit on the card of this offer is shown: once, after an auction that went well for him, and never two cards on one visit
+	needs = 2, -- so often on one visit the window YOU NEED MORE COINS shows a pack of coins. When he has said KEEP PLAYING so many times, only the small message comes
+	packs = true, -- false: nobody sees anything that brings Builder Coins any more, for example when a new law wants that
+}
+Config.PAINT = { -- the Paint Shop: what can be painted, one after the other
+	{ id = "walls", name = "WALLS" }, { id = "roof", name = "ROOF" }, { id = "trim", name = "DETAILS" }, { id = "letters", name = "LETTERS" }, { id = "floor", name = "FLOOR" },
+}
+Config.PAINTS = { -- finished paints for coins: walls, roof, details, letters, floor. The first one is a gift, so everybody tries it once. The shop's own colors are always free
+	{ id = "mint", name = "Fresh Mint", price = 0, colors = { { 170, 238, 210 }, { 44, 194, 158 }, { 34, 156, 136 }, { 255, 252, 246 }, { 232, 250, 240 } } },
+	{ id = "peach", name = "Sweet Peach", price = 500, colors = { { 255, 212, 184 }, { 255, 138, 108 }, { 238, 106, 94 }, { 255, 252, 246 }, { 255, 238, 220 } } },
+	{ id = "ocean", name = "Big Ocean", price = 500, colors = { { 146, 212, 255 }, { 36, 118, 230 }, { 24, 84, 176 }, { 255, 252, 246 }, { 224, 240, 252 } } },
+	{ id = "lemon", name = "Lemon Pop", price = 1000, colors = { { 255, 238, 146 }, { 255, 202, 48 }, { 116, 198, 88 }, { 255, 252, 246 }, { 255, 250, 226 } } },
+	{ id = "berry", name = "Wild Berry", price = 1000, colors = { { 236, 118, 160 }, { 176, 44, 96 }, { 136, 40, 112 }, { 255, 226, 238 }, { 250, 226, 236 } } },
+	{ id = "forest", name = "Deep Forest", price = 2000, colors = { { 112, 172, 98 }, { 42, 108, 64 }, { 124, 84, 52 }, { 255, 240, 200 }, { 206, 160, 110 } } },
+	{ id = "choco", name = "Hot Chocolate", price = 2000, colors = { { 150, 98, 66 }, { 92, 56, 40 }, { 238, 188, 138 }, { 255, 236, 210 }, { 222, 180, 136 } } },
+	{ id = "sunset", name = "Beach Sunset", price = 3500, colors = { { 255, 150, 92 }, { 248, 82, 110 }, { 140, 70, 170 }, { 255, 232, 150 }, { 255, 214, 180 } } },
+	{ id = "royal", name = "Royal Purple", price = 3500, colors = { { 140, 96, 220 }, { 84, 50, 170 }, { 244, 180, 60 }, { 255, 226, 130 }, { 226, 214, 250 } } },
+	{ id = "arcade", name = "Night Arcade", price = 5000, colors = { { 56, 46, 108 }, { 255, 72, 170 }, { 40, 216, 236 }, { 130, 255, 240 }, { 76, 66, 128 } } },
+	{ id = "snow", name = "Snow Palace", price = 7500, colors = { { 246, 250, 255 }, { 186, 220, 250 }, { 136, 188, 236 }, { 88, 158, 230 }, { 232, 242, 252 } } },
+	{ id = "midnight", name = "Black and Gold", price = 10000, colors = { { 46, 44, 62 }, { 246, 184, 50 }, { 210, 146, 36 }, { 255, 214, 90 }, { 74, 70, 92 } } },
+}
+Config.THEMES = { -- the colors a theme brings along, in the same order. Its things are built by MapBuilder.ShopThemes. id = the offer
+	candy = { { 255, 194, 222 }, { 255, 92, 160 }, { 108, 220, 194 }, { 255, 250, 244 }, { 255, 232, 240 } },
+	space = { { 62, 54, 126 }, { 108, 76, 220 }, { 70, 196, 238 }, { 255, 226, 110 }, { 82, 76, 146 } },
+}
+Config.WANTED = { -- the Wanted board: what collectors look for today, the same for everybody. pays = so much of V, more than any shopper. chance = when a customer brings something of this level, it is so often exactly this one
+	-- shop = only families that customers bring to a shop of this level already. week = it hangs there for a whole week
+	{ level = "Common", pays = 1.5, chance = 0.1, shop = 1 },
+	{ level = "Rare", pays = 1.6, chance = 0.25, shop = 1 },
+	{ level = "Epic", pays = 1.75, chance = 0.5, shop = 3 },
+	{ level = "Legendary", pays = 2, chance = 0.25, week = true },
+	eye = 10, rep = 2, wrong = -3, -- Eye Points and reputation for the right thing. wrong = he has handed in a fake
 }
 
 ---------------------------------------------------------------- beginning and safety net
 Config.START = { coins = 600, gift = 200 } -- gift = from the market when the lesson is over, once
-Config.SETTINGS = { most = 10, music = 5, sound = 8, voice = 8, buzz = true } -- loudness: 0 to 10, and what a new player has. buzz = phones shake
+Config.SETTINGS = { most = 10, music = 5, sound = 8, voice = 8, buzz = true, offers = true } -- loudness: 0 to 10, and what a new player has. buzz = phones shake. offers = the cards of offers may come
 Config.LOUD = 1.4 -- everything together. 1 = as mixed, that is about 7 dB quieter than other games on a phone. 1.4 = 3 dB louder. A limiter keeps the hardest stamp from cracking, but not above 1.8
 Config.LEARNED = 99 -- data.tut of somebody who has finished or skipped the lesson. Less: so many steps are done
 Config.COACH = { -- the lesson and the hints

@@ -40,20 +40,28 @@ return function(t)
 		local ids = {}
 		for _, q in Config.OFFERS do
 			t.no(ids[q.id], "twice: " .. q.id); ids[q.id] = true
-			t.ok(q.kind == "pass" or q.kind == "product", q.id); t.ok(q.robux > 0 and q.robux % 1 == 0, q.id); t.ok(q.page == "looks" or q.page == "show" or q.page == "coins", q.id)
+			t.ok(q.kind == "pass" or q.kind == "product", q.id); t.ok(q.robux > 0 and q.robux % 1 == 0, q.id); t.ok(table.find({ "deals", "coins", "looks", "show" }, q.page), q.id)
 			t.ok(#q.name <= 18, q.name); t.ok(#q.text <= 72, q.text); t.ok(q.after == nil or q.after == "auction" or q.after == "sale", q.id)
 			if q.kind == "pass" then t.no(q.build or q.party, "a free trial of a pass must not leave anything behind") end
+			t.ok(q.place == nil or q.place == "wheel" or Config.THEMES[q.id], q.id); t.equal(q.gives ~= nil, q.page == "deals", q.id)
 		end
+		local all = {}; for _, q in Config.OFFERS do all[q.id] = q end
+		for _, q in Config.OFFERS do if q.gives then -- a bundle is honest: it costs less than its parts, and nothing in it is only for grown-ups while the bundle is for all
+			local sum = 0
+			for _, id in q.gives do sum += all[id].robux; t.ok(all[id].kind == "pass" or all[id].once, id .. " can be kept"); t.ok(q.guard or not all[id].guard, id) end
+			for _, x in q.build and Config.OFFERS or {} do if x.build == q.build and not x.once then sum += x.robux end end
+			t.ok(q.once and q.again and sum >= q.robux * 1.4, q.id .. " costs " .. q.robux .. " instead of " .. sum)
+		end end
 		for id in SHOW.cards do t.ok(ids[id], id) end
 	end)
 	t.test("nobody sees everything on his first day", function()
 		local ann = new("Ann")
-		t.equal(me(ann).show, { "bigback", "shoes", "kit", "trail" }); t.equal(me(ann).nights, 0); t.equal({ wish(ann, "buy", "gold") }, { false, "unknown" })
-		Bus.fire("night", ann, 1); t.equal(me(ann).show, { "bigback", "shoes", "kit", "trail", "party", "host", "gold" })
+		t.equal(me(ann).show, { "bigback", "shoes", "wheel", "candy", "space", "kit", "trail" }); t.equal(me(ann).nights, 0); t.equal({ wish(ann, "buy", "gold") }, { false, "unknown" })
+		Bus.fire("night", ann, 1); t.equal(me(ann).show, { "collector", "bigback", "shoes", "wheel", "candy", "space", "kit", "trail", "party", "host", "gold" })
 		t.equal(me(ann).nights, 1); local v = Fake.sent(Net, ann, "me"); t.equal(v[#v].extra.nights, 1, "his screens hear it at once")
 		Bus.fire("night", ann, 1); t.equal(me(ann).nights, 2)
-		Bus.fire("sold", ann, { id = "boltbot" }, 90, "shopper"); t.equal(#me(ann).show, 7)
-		Bus.fire("sold", ann, { id = "boltbot" }, 90, "auction"); t.equal(#me(ann).show, #Config.OFFERS - 6)
+		Bus.fire("sold", ann, { id = "boltbot" }, 90, "shopper"); t.equal(#me(ann).show, 11)
+		Bus.fire("sold", ann, { id = "boltbot" }, 90, "auction"); t.equal(#me(ann).show, #Config.OFFERS - 7)
 		t.equal({ wish(ann, "buy", "thunder") }, { false, "This comes soon!" }); t.ok((wish(ann, "buy", "gold")))
 		for _, id in { "coins", "", "asset", "look" } do t.equal({ wish(ann, "buy", id) }, { false, "unknown" }); t.equal({ wish(ann, "wear", id) }, { false, "unknown" }) end
 		t.equal({ wish(ann, "fly") }, { false, "unknown" }); t.no((wish(ann, "buy"))); t.equal({ wish(Fake.player("No"), "open") }, { false, "loading" })
@@ -116,8 +124,8 @@ return function(t)
 		t.ok(table.find(me(fay).show, "gold"), "what he has he always sees")
 		pay(fay, "kit"); t.equal(me(fay).look.stamp, "gold", "he wears what he had on"); t.ok((wish(fay, "wear", "kit"))); t.equal(Offers.look(fay, "stamp"), "kit")
 		t.ok((wish(fay, "wear", "kit"))); t.equal(Offers.look(fay, "stamp"), nil); t.ok((wish(fay, "wear", "gold"))); t.equal({ wish(fay, "wear", "fireworks") }, { false, "You do not have this yet!" }); t.equal({ wish(fay, "wear", "party") }, { false, "unknown" })
-		owns.broken = true; Bus.fire("phase", "Shop", 0, 1); for _ = 1, 40 do task.wait() end; t.ok(Offers.has(fay, "gold"), "no answer changes nothing"); owns.broken = nil
-		owns.Fay = {}; Bus.fire("phase", "Shop", 0, 1); for _ = 1, 40 do task.wait() end; t.no(Offers.has(fay, "gold"), "the trial is over"); t.no(folder:GetAttribute("Gold")); t.equal(me(fay).look, {}); t.equal(me(fay).hosts, 0)
+		owns.broken = true; Bus.fire("phase", "Shop", 0, 1); for _ = 1, 90 do task.wait() end; t.ok(Offers.has(fay, "gold"), "no answer changes nothing"); owns.broken = nil
+		owns.Fay = {}; Bus.fire("phase", "Shop", 0, 1); for _ = 1, 90 do task.wait() end; t.no(Offers.has(fay, "gold"), "the trial is over"); t.no(folder:GetAttribute("Gold")); t.equal(me(fay).look, {}); t.equal(me(fay).hosts, 0)
 		local plot = Shops.plot(fay); out(fay); t.no(Live.shop(plot):GetAttribute("Open"), "the next owner has no sign")
 	end)
 	t.test("a free trial of a pass", function()
@@ -169,12 +177,48 @@ return function(t)
 		Offers.step(now + 59); wish(kai, "open"); t.equal(n, 2); Offers.step(now + 60); wish(kai, "open"); t.equal(n, 3); Offers.step(now); frames(20); stop()
 		out(kai)
 	end)
-	t.test("cards", function()
+	t.test("cards: one on a visit, the first ones first", function() -- whoever may not buy Builder Coins never sees those of the Starter Pack, 2x Coins and the Shop Boss Pack
 		local gus = new("Gus"); t.equal(me(gus).card, nil); Bus.fire("night", gus, 1)
 		gus = back(gus, 60); t.equal(me(gus).card, nil, "back after a minute is the same visit")
-		gus = back(gus, SHOW.visit + 1); t.equal(me(gus).card, "kit"); gus = back(gus, SHOW.visit + 1); t.equal(me(gus).card, "kit", "not seen yet")
-		t.ok((wish(gus, "seen"))); t.equal(me(gus).card, nil); gus = back(gus, SHOW.visit + 1); t.equal(me(gus).card, "gold"); wish(gus, "seen"); gus = back(gus, SHOW.visit + 1); t.equal(me(gus).card, nil)
+		gus = back(gus, SHOW.visit + 1); t.equal(me(gus).card, "wheel"); gus = back(gus, SHOW.visit + 1); t.equal(me(gus).card, "wheel", "not seen yet")
+		t.ok((wish(gus, "seen", "wheel"))); t.equal(me(gus).card, nil); t.equal(me(gus).room, nil, "never two on one visit")
+		for _, id in { "candy", "collector", "", "gold", "kit", "space" } do gus = back(gus, SHOW.visit + 1); t.equal(me(gus).card, id ~= "" and id or nil); if id ~= "" then t.ok((wish(gus, "seen"))) end end
+		gus = back(gus, SHOW.visit + 1); t.equal(me(gus).card, nil, "he has seen them all")
 		out(gus)
+	end)
+	t.test("his back room was full: one card for the Big Back Room, and only once", function()
+		local ira = new("Ira"); t.equal(me(ira).room, true)
+		t.ok((wish(ira, "seen", "gold"))); t.equal(Profiles.get(ira).extra.seen.gold, nil, "another card was not there"); t.equal(me(ira).room, true)
+		t.ok((wish(ira, "seen", "bigback"))); t.equal(me(ira).room, nil); ira = back(ira, SHOW.visit + 1); t.equal(me(ira).room, nil); out(ira)
+		owns.Ira2 = { [asset.bigback] = true }; ira = new("Ira2"); t.equal(me(ira).room, nil, "he has it"); out(ira)
+	end)
+	t.test("a bundle: all its parts are his for ever, also the passes, and nobody pays for less than he gets", function()
+		local lou = new("Lou"); Bus.fire("night", lou, 1); owns.Lou = { [asset.stars] = true }; wish(lou, "open"); frames(3)
+		t.ok(pay(lou, "collector")); local v = me(lou)
+		for _, id in { "collector", "wheel", "candy", "space", "stars", "thunder", "fireworks" } do t.ok(v.owns[id] and Offers.has(lou, id), id) end
+		t.equal({ v.hosts, v.look.theme ~= nil, v.look.fx ~= nil }, { 0, true, true }, "he wears what he has bought"); t.equal({ wish(lou, "buy", "wheel") }, { false, "You have it already!" })
+		lou = back(lou); frames(5); t.ok(Offers.has(lou, "space"), "Roblox does not know it, his saved game does"); t.equal(me(lou).trial, {})
+		t.ok(pay(lou, "collector")); t.equal(me(lou).hosts, 4, "bought twice in the shop of Roblox"); t.ok((wish(lou, "wear", "space"))); t.equal(Offers.look(lou, "theme"), "space"); t.ok((wish(lou, "wear", "space"))); t.equal(Offers.look(lou, "theme"), nil)
+		out(lou)
+		local function sees_(p, id) return table.find(me(p).show, id) ~= nil end
+		owns.Moe = {}; local moe = new("Moe"); Bus.fire("night", moe, 1); t.ok(sees_(moe, "collector"))
+		for _, id in { "space", "candy" } do owns.Moe[asset[id]] = true end; wish(moe, "open"); frames(3); t.no(sees_(moe, "collector"), "the rest costs less one by one"); t.equal({ wish(moe, "buy", "collector") }, { false, "unknown" }); out(moe)
+	end)
+	t.test("a pass that he had in a bundle, and then he has paid for it on Roblox's own page: a show to host, once", function()
+		local uma = new("Uma"); Bus.fire("night", uma, 1); t.ok(pay(uma, "collector")); t.equal(me(uma).hosts, 0)
+		owns.Uma = { [asset.wheel] = true }; wish(uma, "open"); frames(3); t.equal(me(uma).hosts, 1); t.ok(string.find(told(uma), "show to host")); for _, q in Config.OFFERS do if q.id == "wheel" then Offers.bought(uma, q) end end; t.equal(me(uma).hosts, 1)
+		uma = back(uma); frames(5); t.equal(me(uma).hosts, 1, "not again on the next visit"); out(uma)
+		local vic = new("Vic"); Bus.fire("night", vic, 1); owns.Vic = { [asset.stars] = true }; wish(vic, "open"); frames(3); t.ok(pay(vic, "collector")); vic = back(vic); frames(5); t.equal(me(vic).hosts, 0, "he had it before the bundle, and knew it"); out(vic)
+	end)
+	t.test("on and off can be said, then a second news does not turn it round. And no card for a bundle that is gone", function()
+		local wim = new("Wim"); Bus.fire("night", wim, 1); t.ok(pay(wim, "collector"))
+		for _ = 1, 2 do t.ok((wish(wim, "wear", "space", { on = true }))); t.equal(Offers.look(wim, "theme"), "space") end; for _ = 1, 2 do t.ok((wish(wim, "wear", "space", { on = false }))); t.equal(Offers.look(wim, "theme"), nil) end; out(wim)
+		local xia = new("Xia"); Bus.fire("night", xia, 1); xia = back(xia, SHOW.visit + 1); for _ = 1, 3 do wish(xia, "seen"); xia = back(xia, SHOW.visit + 1) end
+		t.equal(me(xia).card, "collector"); owns.Xia = { [asset.space] = true, [asset.candy] = true }; wish(xia, "open"); frames(3); t.equal(me(xia).card, nil); out(xia)
+	end)
+	t.test("for the statistics: a try and the window YOU NEED MORE COINS, each once a minute", function()
+		local pat, news = new("Pat"), {}; local stop = Bus.on("offer", function(p, id, what) if p == pat then table.insert(news, id .. " " .. what) end end)
+		for _ = 1, 5 do Offers.count(pat, "wheel", "try"); t.ok((wish(pat, "need", "coins2"))) end; t.equal({ wish(pat, "need", "nonsense") }, { false, "unknown" }); t.equal(news, { "wheel try", "coins2 need" }); stop(); out(pat)
 	end)
 	t.test("who hosts", function()
 		local a, b, c = new("Ada"), new("Bob"), new("Cid")
@@ -213,7 +257,7 @@ return function(t)
 		Bus.fire("phase", "Shop", 0, 2); Offers.step(now); out(a, b, c, d)
 	end)
 	t.test("who has a show always finds the way to take his turn", function()
-		local uma = new("Uma"); t.ok(pay(uma, "host"), "bought in the shop of Roblox, on his first day"); t.equal(me(uma).show, { "bigback", "shoes", "kit", "trail", "host" }); t.equal({ wish(uma, "host") }, { true, 1 }); out(uma)
+		local uma = new("Uma"); t.ok(pay(uma, "host"), "bought in the shop of Roblox, on his first day"); t.equal(me(uma).show, { "bigback", "shoes", "wheel", "candy", "space", "kit", "trail", "host" }); t.equal({ wish(uma, "host") }, { true, 1 }); out(uma)
 	end)
 	t.test("a gold card brings one show a week", function()
 		owns.Hal = { [asset.gold] = true }

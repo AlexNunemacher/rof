@@ -6,7 +6,7 @@
 ]]
 local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local Config, Lines, Rules = require(Game:WaitForChild("Config")), require(Game:WaitForChild("Lines")), require(Game:WaitForChild("Rules"))
-local Ui, State, Screens = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens)
+local Ui, State, Screens, Need = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens), require(script.Parent.NeedScreen)
 local Tools = { name = "Tools", mode = false, parts = {} }
 local parts = Tools.parts
 local TAB, GAP, BUY = 66, 8, 236 -- the two tabs at the top, the room between things, the width of a button that buys
@@ -53,6 +53,10 @@ local function turn(p)
 	choose()
 end
 
+local function poor(p, q) -- a tool is worth to save for: he sees how he gets there. A snack is not
+	if p.name == "tools" then Need.ask({ need = q.price, what = q.name, icon = q.id, back = "Tools", args = "tools" }) else State.say("Not enough coins!", "bad", "coin") end
+end
+
 ---------------------------------------------------------------- building
 local function buildRow(list, p, i, q) -- picture, name, what it does for me, and the button
 	local row = Ui.plate(list, { name = q.id, color = "navylight", studs = 0.3, at = UDim2.fromScale(0, (i - 1) / #p.list), box = UDim2.new(1, 0, 1 / #p.list, -GAP) })
@@ -62,7 +66,7 @@ local function buildRow(list, p, i, q) -- picture, name, what it does for me, an
 	local does = Ui.text(words, { name = "Does", text = q.text, size = 24, color = "cream", align = "left", wrap = true, at = { 0, 31 }, box = UDim2.new(1, 0, 0, 49) })
 	local place = Ui.box(row, { name = "Place", at = UDim2.new(1, -8, 0.5, 0), pin = { 1, 0.5 }, box = UDim2.new(0, BUY, 1, -12), z = 2 })
 	local b = Ui.button(place, { name = "Buy", box = UDim2.fromScale(1, 1), key = KEYS[i], click = function() buy(p, q) end,
-		refused = function() if useless(q) then State.say(LATER, "info", "popcorn") elseif not busy[q.id] then State.say("Not enough coins!", "bad", "coin") end end })
+		refused = function() if useless(q) then State.say(LATER, "info", "popcorn") elseif not busy[q.id] then poor(p, q) end end })
 	parts[q.id] = b
 	local can = Ui.box(b.face, { name = "Can", z = 4 })
 	Ui.icon(can, "coin", { at = UDim2.new(0, 14, 0.5, 0), pin = { 0, 0.5 }, box = { 52, 52 } })

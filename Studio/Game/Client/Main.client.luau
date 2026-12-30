@@ -22,13 +22,13 @@ end
 
 Ui.keys()
 -- screens: they are built when they open for the first time
-for _, name in { "CounterScreen", "AuctionScreen", "LookScreen", "StockScreen", "ItemScreen", "TonightScreen", "BookScreen", "ToolsScreen", "UpgradeScreen", "DailyScreen", "ResultsScreen", "SettingsScreen", "TravelScreen", "OffersScreen", "OpenScreen", "BackScreen" } do
+for _, name in { "CounterScreen", "AuctionScreen", "LookScreen", "StockScreen", "ItemScreen", "TonightScreen", "BookScreen", "ToolsScreen", "UpgradeScreen", "DailyScreen", "ResultsScreen", "SettingsScreen", "TravelScreen", "NeedScreen", "PaintScreen", "WantedScreen", "OffersScreen", "OpenScreen", "BackScreen" } do
 	local x = get(name)
 	if x then Screens.add(x) end
 	if x and x.card then Screens.add(x.card) end
 end
-for _, name in { "Sounds", "Hud", "Corners", "Line", "Toasts", "Folk", "Prompts", "World", "Stage", "Throws", "Party", "View" } do start(get(name), name) end
-for _, name in { "CounterScreen", "AuctionScreen", "ResultsScreen", "DailyScreen", "OffersScreen", "OpenScreen", "BackScreen" } do start(get(name), name) end
+for _, name in { "Sounds", "Hud", "Corners", "Line", "Toasts", "Folk", "Prompts", "World", "Stage", "Throws", "Party", "View", "Themes" } do start(get(name), name) end
+for _, name in { "CounterScreen", "AuctionScreen", "ResultsScreen", "DailyScreen", "OffersScreen", "OpenScreen", "BackScreen", "WantedScreen" } do start(get(name), name) end
 for _, name in { "Coach", "Tutorial", "Hints", "Vfx" } do start(get(name), name) end
 local all = State.start()
 local World = get("World")

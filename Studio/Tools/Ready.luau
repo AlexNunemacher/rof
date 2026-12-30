@@ -98,7 +98,7 @@ function Ready.save(o)
 	want("FieldOfView", math.round(workspace.CurrentCamera.FieldOfView), 70)
 	for _, x in workspace:GetChildren() do if not (x:IsA("Terrain") or x:IsA("Camera") or x.Name == "Map") then table.insert(bad, "workspace." .. x.Name .. " is too much") end end
 	local HOME = {
-		[RS] = { "Skies", "MarketLight", "MarketLayout", "MarketTools", "ItemMotion", "GameAssets", "Game" }, [SS] = { "MapBuilder", "ShopLevels", "Collectibles" },
+		[RS] = { "Skies", "MarketLight", "MarketLayout", "MarketTools", "ItemMotion", "GameAssets", "Game" }, [SS] = { "MapBuilder", "ShopLevels", "ShopThemes", "Collectibles" },
 		[game:GetService("ServerScriptService")] = { "Game" }, [game:GetService("ReplicatedFirst")] = { "Loading" }, [game:GetService("StarterGui")] = {}, [game:GetService("SoundService")] = {},
 		[game:GetService("StarterPlayer").StarterPlayerScripts] = { "MarketLife", "MarketFolk", "ShopCamera", "ItemIdle", "Game" },
 	}

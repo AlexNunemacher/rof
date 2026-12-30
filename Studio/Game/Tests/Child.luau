@@ -19,7 +19,7 @@ local Client = game:GetService("StarterPlayer").StarterPlayerScripts.Game
 local Device = require(script.Parent.Device)
 local Child = {}
 Child.__index = Child
-local SCREENS = { "Counter", "Auction", "Look", "Stock", "Item", "Tonight", "Book", "Tools", "Upgrade", "Daily", "Results", "Settings", "Travel", "Offers", "Open", "Back" }
+local SCREENS = { "Counter", "Auction", "Look", "Stock", "Item", "Tonight", "Book", "Tools", "Upgrade", "Daily", "Results", "Settings", "Travel", "Offers", "Open", "Back", "Need", "Paint", "Wanted" }
 local TIMES = { "act", "think", "word", "stuck", "seen", "rest", "calm", "life" } -- of Config.COACH: seconds of our clock
 local NEXT = 0.3 -- seconds of ours between two things he does
 local NOT = { SKIP = true, ["SURE?"] = true } -- what the wild one leaves alone: it would be the end of the lesson
