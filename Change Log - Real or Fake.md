@@ -22,6 +22,7 @@ You said: put the bacon hair character into the thumbnails, upload the 21 pictur
 - [x] **The 21 pictures** of the Robux shop are uploaded, every offer has its own
 - [x] **The five badges exist and are in the game.** Roblox knows all five numbers, and the running game reads them without a mistake. No badge has been earned yet
 - [x] **Devices:** computer, phone, tablet. VR was still on, now it is off like console
+- [x] **Security:** looked at every switch. All off, only the one for your saved tests is on
 - [x] **Who meets whom:** *Occupancy* 6, *Friends* 20, so the first few players land in one market
 - [x] **Quick Words:** our five are in a group of their own, *Market*. Roblox is checking them
 - [x] **The five templates** that delete a player's data when they ask for it. The names are the same as in the code
