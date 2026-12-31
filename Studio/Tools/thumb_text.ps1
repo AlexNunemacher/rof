@@ -89,7 +89,7 @@ switch ($Name) {
 	}
 	"split" { Word "REAL" 420 130 190 $GREEN -turn -4 -ink 34 -rim 10; Word "FAKE" 1500 130 190 $RED -turn 4 -ink 34 -rim 10; Check 118 850 88; Cross 1806 850 88; Word '$40,000' 400 985 118 $GREEN -turn -2 -ink 28; Word '$2,000' 1540 985 118 $RED -turn 2 -ink 28 }
 	"caught" { Word "!!" 1822 190 170 $RED -turn 12 -ink 22 -rim 11 }
-	"trick" { Word '$12,000!' 960 120 170 $GREEN -turn -2 -ink 34; Arrow @(1716, 320) @(1740, 560) @(1520, 640) 62 }
+	"trick" { Word '$12,000!' 960 120 170 $GREEN -turn -2 -ink 34; Arrow @(1806, 1046) @(1830, 846) @(1566, 846) 58 }
 	"spot" { Arrow @(520, 96) @(330, 40) @(272, 262) 54 @("FFF27A", "FFB60A"); Arrow @(1420, 96) @(1590, 40) @(1650, 262) 54 @("FFF27A", "FFB60A") }
 }
 Done "front"
