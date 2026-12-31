@@ -17,7 +17,8 @@ You sent a screenshot of Roblox Home: "so many good thumbnails use bacons, style
 - [x] **Icon and six pictures are new,** in the style of your screenshot: white line around the heroes, strong colors, one huge word or price, arrows → [[Roblox Page]]
 - [x] **One new idea: "Real or fake".** The same golden mask twice, green and red, $40,000 or $2,000, and the bacon screams. It is the name of the game as a picture. "Here it comes" went out for it, the icon shows the same thing
 - [x] **Every price is true.** $40,000 is what a Mythic is worth in the game, a fake is worth 5% of it
-- [ ] **You:** say yes, then I upload them
+- [x] **They are on the page.** Roblox has checked and approved the icon and all six within minutes. **"Caught" is the main picture,** your choice
+- [x] **A sheet for your own test** → [[Test Day]], *Your own test*
 
 ## 2026-12-30, evening: the page at Roblox, badges, and a face for the pictures
 You said: put the bacon hair character into the thumbnails, upload the 21 pictures, make the badges, and do the Creator Hub, the templates and the questionnaire.
@@ -584,13 +585,14 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 - [x] **Tests in Studio are saved.** The switch *Enable Studio Access to API Services* is on since 2026-12-30, you allowed it. Tried with Roblox's real store: play, stop, play again, and coins, shop level and lesson were still there. NEW GAME in the settings begins from the start. **Always open the game from Roblox** (Studio, File, Open from Roblox): the file on this PC never saves
 - [ ] **Ask 7 people aged 16+ if they want to test,** so that 5 come. This is the most important step of all. At least 4 of them should be online at the same time for Test 2. They need the Roblox app and a finished age check
 - [x] **Three settings:** server size 8, avatars on R15 only, the new chat. Done 2026-12-28
-- [ ] **Look at the game on your phone,** version 79 of 2026-12-30 is published, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], step 3
+- [ ] **Look at the game on your phone,** version 79 of 2026-12-30 is published, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], *Your own test*
 - [ ] **Listen to the game for 15 minutes,** with and without headphones. I can measure loudness, but only you can hear if it sounds good
 - [ ] **Let the testers in** and do both tests. Then give me the two tables
 
 **Before the launch.** The whole list, with days and buttons: [[Launch Plan]]
 - [x] **The name: Real or Fake? Auction Night.** Your decision of 2026-12-30, it is on the page
-- [ ] **Upload the icon, the six pictures and the film,** at least 3 days before the launch, because Roblox looks at every picture first. They are in `Art/Roblox Page`, what goes where: [[Roblox Page]]
+- [x] **The icon and the six pictures** are on the page. Done 2026-12-30
+- [ ] **Upload the film,** on the launch day: Roblox takes it only once the game is public → [[Roblox Page]]
 - [x] **The GitHub page stays public.** Your decision of 2026-12-30. Everybody can read the plans and scripts there, also how the fakes are made
 - [x] **The 11 passes and 10 products** of the Robux shop exist at Roblox. Done 2026-12-30, after you had allowed it in Studio
 - [x] **Both updates are in the private Roblox version.** Done 2026-12-30
@@ -631,7 +633,7 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 **Launch to 16+**
 - [ ] The 7 points in the [[Monetization Plan]], section 9 (step 14)
 - [x] **Item names and shapes stay as they are.** Your decision of 2026-12-28. If a brand ever complains, reserve names are ready
-- [x] **Icon and six new pictures** for the page → [[Roblox Page]]. New with the bacon since 2026-12-30. **You:** look at them and say if I shall upload them
+- [x] **Icon and six new pictures** for the page → [[Roblox Page]]. New with the bacon since 2026-12-30. Uploaded and approved, "Caught" is the main picture
 - [x] **All switches, the five templates, genre and name.** Done 2026-12-30 → [[Launch Plan]], part 1
 - [x] **Roblox's content questionnaire.** Sent 2026-12-30, rating *Minimal* → [[Roblox Page]]
 - [ ] **You:** the final yes to go public

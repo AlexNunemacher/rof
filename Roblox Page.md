@@ -40,7 +40,7 @@ For parents: this is a guessing game about looking closely. Everybody knows that
 988 of 1,000 characters, as Roblox counts them. If the page says it is too long, take out the line about the crowns first.
 
 ## Pictures
-New since 2026-12-30, in the style of the big games on Roblox Home (your screenshot): **the bacon as the player**, a white line around the heroes, strong colors, one big word or price, an arrow. All modeled and rendered in Blender with the real collectibles of the game. They lie in `Art/Roblox Page`, 1920 x 1080, ready to upload. The older ones are in the folder `First pictures` and in the history on GitHub.
+New since 2026-12-30, in the style of the big games on Roblox Home (your screenshot): **the bacon as the player**, a white line around the heroes, strong colors, one big word or price, an arrow. All modeled and rendered in Blender with the real collectibles of the game. They lie in `Art/Roblox Page`, 1920 x 1080. **All of them are at Roblox since 2026-12-30, checked and approved.** Order on the page: **Caught** (the main picture, your choice), Real or fake, Trick them, Spot it, Everybody wants it, Stamp it. The older ones are in the folder `First pictures` and in the history on GitHub.
 
 | | What it shows | What it says in one second |
 |---|---|---|
@@ -67,16 +67,16 @@ New since 2026-12-30, in the style of the big games on Roblox Home (your screens
 8. **Nothing important at the bottom,** the player count covers it
 
 **How to test them.** No picture can promise clicks, only real players can tell:
-- Start with **2, 3, 4, 5 and 6**: five different ideas. Number 1 comes later, against the winner
+- **"Caught" is the main picture** and the only one on Home, your choice of 2026-12-30. Roblox can also show several and pick the best one for every visitor (*Personalize your thumbnails*). That is off. It only makes sense with visitors, so decide after the launch. Then **2, 3, 4, 5 and 6** would be five different ideas
 - Look after **7 days** at *qualified play-through rate* (Creator Hub, **Thumbnails**, the numbers below each picture). With fewer than about 1,000 visitors a day the differences are mostly luck, so don't change anything too early
 - Then keep the best one and make two new pictures **of the same idea**. Different ideas first, small changes later
 - New ones in 15 minutes: `bash Studio/Tools/thumbs.sh caught draft` for a quick look, `final` for the real size, `words` when only the words change. The scenes are in `Studio/Tools/thumb_scenes.py`, the words in `thumb_text.ps1`. A different collectible is one word: `item="Lucky Kitty"`
 - Since October 2026 Roblox no longer recommends games on Home that have no pictures of their own
 
-**How they get onto the page** (Creator Hub, looked up on [Roblox's page](https://create.roblox.com/docs/production/publishing/thumbnails) on 2026-12-26). In the left menu of the game: **Configurations**, **Places**, then the place itself.
+**How they got onto the page,** for the next time (Creator Hub, looked up on [Roblox's page](https://create.roblox.com/docs/production/publishing/thumbnails) on 2026-12-26). In the left menu of the game: **Configurations**, **Places**, then the place itself.
 1. **Icon** → **Change** → choose the icon → **Save Changes**
-2. **Thumbnails**, tab **Home Page** → **Edit active thumbnails** → upload all six, leave five of them on **Active** (all but number 1) → **Save changes** → **Start**. Roblox then tries them out and shows everybody the one that works best for them. In Roblox's own test games won 8.5% on average with it. Leave several switched on, also later
-3. Tab **Experience Detail Page** → the same six, in the order of the table
+2. **Thumbnails**, tab **Experience Detail Page** → **Upload thumbnail**, one after the other. A new one lands on top. Pull them into order with the two lines on the right → **Save Changes**. The first one is also the picture on Home
+3. Only if you want Roblox to try several on Home: tab **Home Page** → **Upload thumbnails** → choose them → **Start**. In Roblox's own test games won 8.5% on average with it
 - Roblox looks at every picture first. That can take a while, so do it before the launch day
 - **On the launch day: the film.** It is ready: `Art/Roblox Page/Page video.mp4`, 26 seconds of the real game (stamp, market, a dog figure without its button, your shop, the auction, tomatoes). It has no sound, because I can't record the sound of the game. Same place as the thumbnails, but **Videos** in the left menu. Roblox shows it before all pictures and also on its front page. Two known games in Roblox's own test got 30% and 41% more plays there with one
 - Roblox takes it only **once the game is public**, and every try counts as one of the 3 free uploads a month. It keeps all the rules I found: 1920 x 1080 (your first game had a smaller copy refused), only the real game, no voices, no advertising words
@@ -138,7 +138,7 @@ No country is closed. To change an answer: Creator Hub, **Content rating**, **Ed
 
 ## Before the page goes live
 - [x] Six pictures and the icon: `Art/Roblox Page`, in the order of their numbers. New with the bacon since 2026-12-30
-- [ ] **You:** say yes or no to the pictures. Then they can be uploaded
+- [x] The icon and all six pictures are uploaded and approved. Done 2026-12-30
 - [x] Name, text and genre are on the page. The five badges exist
 - [x] The auction is allowed: Roblox told the owner so (2026-12-28)
 - [x] The content questionnaire is sent, the rating is *Minimal*

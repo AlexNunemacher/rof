@@ -39,6 +39,26 @@ Please don't open the game before I call you: I want to watch your very first vi
 Are you in?
 ```
 
+## Your own test (30 minutes, on your phone)
+You start as a real beginner: your tests in Studio have their own saves. The button NEW GAME is only in Studio, so your very first start on the phone comes only once. Write it down while it happens. A short answer is enough, also "fine".
+
+| | What to look at | Your answer |
+|---|---|---|
+| 1 | Seconds until you can tap SERVE! Is something still missing then (shop, customer, the thing on the counter)? | |
+| 2 | The lesson: was there a moment when you did not know what to do? | |
+| 3 | The second customer after the lesson brings a fake. Stamp it. **Is there a button KEEP?** Keep it | |
+| 4 | Is every button easy to hit with your thumb? Does anything lie on top of something else? | |
+| 5 | Does it run smoothly in your shop, in the market and in the auction? Which phone is it? | |
+| 6 | Did the badge *My Own Shop* appear, at about minute 5? | |
+| 7 | Your first auction: did you understand it? Was it fun? | |
+| 8 | Remember your coins and things, leave, come back after a minute. **Is everything still there?** | |
+| 9 | JOBS, SHOP and the settings: open each once. Does everything look right? | |
+| 10 | The sounds, with and without headphones: the nine questions under *Listen* below | |
+| 11 | **Did you want to go on when the 30 minutes were over?** Be honest, this is the most important one | |
+
+- Something looks wrong? Take a screenshot on the phone and send it to me
+- Don't buy anything with Robux just for the test. If you want to try one purchase, take the cheapest offer
+
 ## Test 1: is spotting fakes fun?
 One person at a time, by appointment: 20 minutes to play, 5 for your questions. Let them share their screen, and **don't help**. Every "what do I do now?" is a gift: write it down.
 

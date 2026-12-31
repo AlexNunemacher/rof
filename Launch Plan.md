@@ -16,7 +16,7 @@ _From the two tests to the first 100 real players. Looked up on 2026-12-26 and c
 ## 1. The week before (2 hours, only you)
 All of it in the Creator Hub, on the page of the game. Nothing here makes the game public.
 
-> ✅ **Done on 2026-12-30:** everything in this table except the icon, the six pictures and the film. The security switches are all off, only the one for saved tests in Studio is on. Roblox is still checking the Quick Words. The devices were hard to find: they are under **Advanced settings**
+> ✅ **Done on 2026-12-30:** everything in this table except the film, which Roblox takes only once the game is public. The security switches are all off, only the one for saved tests in Studio is on. Roblox is still checking the Quick Words. The devices were hard to find: they are under **Advanced settings**
 
 | What | Where | What to choose |
 |---|---|---|
