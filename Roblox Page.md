@@ -40,7 +40,7 @@ For parents: this is a guessing game about looking closely. Everybody knows that
 988 of 1,000 characters, as Roblox counts them. If the page says it is too long, take out the line about the crowns first.
 
 ## Pictures
-New since 2026-12-30, in the style of the big games on Roblox Home (your screenshot): **the bacon as the player**, a white line around the heroes, strong colors, one big word or price, an arrow. All modeled and rendered in Blender with the real collectibles of the game. They lie in `Art/Roblox Page`, 1920 x 1080. **All of them are at Roblox since 2026-12-30, checked and approved.** Order on the page: **Caught** (the main picture, your choice), Real or fake, Trick them, Spot it, Everybody wants it, Stamp it. The older ones are in the folder `First pictures` and in the history on GitHub.
+New since 2026-12-30, in the style of the big games on Roblox Home (your screenshot): **the bacon as the player**, a white line around the heroes, strong colors, one big word or price, an arrow. All modeled and rendered in Blender with the real collectibles of the game. They lie in `Art/Roblox Page`, 1920 x 1080. **All of them are at Roblox since 2026-12-30 (1 and 6 in their new version since 2026-12-31), checked and approved.** Order on the page: **Caught** (the main picture, your choice), Real or fake, Trick them, Spot it, Everybody wants it, Stamp it. The older ones are in the folder `First pictures` and in the history on GitHub.
 
 | | What it shows | What it says in one second |
 |---|---|---|

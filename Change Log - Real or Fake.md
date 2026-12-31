@@ -16,6 +16,7 @@ You said: take Stanley Rex out and move the $40,000 up, and put the Bugatti Chir
 - [x] **"Everybody wants it" has no name any more,** also not on the plate under the skull. The $40,000 stands at the top, a little bigger
 - [x] **"Stamp it" shows the Bugnotti Charon,** our version of the Bugatti Chiron, on a display plate. The price stays $12,000, because the car is a Legendary too
 - [x] **The name in the picture is the one from the game.** The real brand name on a public page could get the picture or the game taken down
+- [x] **Both are on the page,** approved by Roblox. The two old ones are deleted there. "Caught" is still the main picture
 - [x] **New tool:** items that were drawn in Studio can go to Blender now (`ItemToBlend.luau`), so the older ones can be in a picture too. Tested with the Charon
 
 ## 2026-12-30, night: thumbnails like the big games, with the bacon
