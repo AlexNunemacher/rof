@@ -40,41 +40,42 @@ For parents: this is a guessing game about looking closely. Everybody knows that
 988 of 1,000 characters, as Roblox counts them. If the page says it is too long, take out the line about the crowns first.
 
 ## Pictures
-New since 2026-12-30, all modeled and rendered in Blender with the real collectibles of the game. The player in them is **Dibs**, a figure of our own: purple wave of hair, yellow hoodie with a magnifying glass, a pencil behind the ear. The classic bacon hair stays out, because that hair and its clothes are designs of Roblox. They lie in `Art/Roblox Page`, 1920 x 1080, ready to upload. The first ones, with words on them, are in the folder `First pictures`.
+New since 2026-12-30, in the style of the big games on Roblox Home (your screenshot): **the bacon as the player**, a white line around the heroes, strong colors, one big word or price, an arrow. All modeled and rendered in Blender with the real collectibles of the game. They lie in `Art/Roblox Page`, 1920 x 1080, ready to upload. The older ones are in the folder `First pictures` and in the history on GitHub.
 
-| | What it shows | What it says without words |
+| | What it shows | What it says in one second |
 |---|---|---|
-| **Icon** | Dibs grins and holds the big FAKE stamp towards you | stamp fakes |
-| **1. Stamp it** | through your own eyes: King Toot's Mask has just got the stamp | you decide |
-| **2. Caught** | the vase is a fake, the seller sweats, Dibs grins | catch the one who tricks you |
-| **3. Here it comes** | the big stamp comes at you | the same as the icon, but wide |
+| **Icon** | the bacon grins and holds the big FAKE stamp towards you | stamp fakes |
+| **1. Stamp it** | through your own eyes: magnifying glass left, stamp right, the monster Kaijuro for $12,000 in front of you | you decide |
+| **2. Caught** | CAUGHT! The vase is a fake (its sign says MING DARGON), the seller sweats | catch the one who tricks you |
+| **3. Real or fake** | green and red, the same mask twice: $40,000 or $2,000. The bacon screams | the name of the game as a picture |
 | **4. Trick them** | auction at night, from behind: only we see the FAKE sticker, the whole crowd bids | trick others yourself |
-| **5. Spot it** | two ducks, the magnifier shows a crooked eye | look closely |
-| **6. Everybody wants it** | your hand holds up Stanley Rex for $40K, two customers can't wait | get rich |
+| **5. Spot it** | the bacon with a huge eye in the magnifying glass, two ducks: which one is the fake? | look closely |
+| **6. Everybody wants it** | a small bacon carries the giant Stanley Rex, $40,000 | get rich |
 
 ![[1 Stamp it.jpg|400]] ![[2 Caught.jpg|400]]
-![[3 Here it comes.jpg|400]] ![[4 Trick them.jpg|400]]
+![[3 Real or fake.jpg|400]] ![[4 Trick them.jpg|400]]
 ![[5 Spot it.jpg|400]] ![[6 Everybody wants it.jpg|400]]
 
-**Rules behind them.** From the video you sent, the best games of this kind and Roblox's own pages:
-1. **One picture = the verb of the game.** In one second everybody must know what you *do*: stamp, catch, trick, look, sell
-2. **No text on top.** Nobody reads it. The only word is on the stamp, because it belongs there
-3. **One big thing, at most three figures,** and nothing else to look at. The background is simple and blurred
+**Rules behind them.** From your screenshot, the video you sent, the best games of this kind and Roblox's own pages:
+1. **One picture = the verb of the game.** In one second everybody must know what you *do*: stamp, catch, trick, look, get rich
+2. **At most one or two words, or one price,** huge, with a thick black edge. Until 2026-12-30 the rule was "no text". The games on your Home page show that it works when it is this big
+3. **One big thing, at most three figures in front.** The background is simple and a little blurred
 4. **A clear feeling:** grin, shock, greed. Big eyes, readable as small as a stamp
-5. **Bright, but not garish.** Overdone colors look like cheap AI pictures
-6. **Only what the game has:** real collectibles, real prices, animals as sellers, square bid signs. No coins that look like casino chips, no red splashes that look like blood, nothing that looks like a famous brand. That is why no sneaker is in them
-7. **Nothing important at the bottom,** the player count covers it
+5. **Strong colors, but real ones:** everything comes from the game's own models, nothing looks painted by an AI
+6. **Only what the game has.** Every price is the real one of the Guidebook: $40,000 is a Mythic, $12,000 a Legendary, a fake is worth 5% of the real one. No "1 in 849 million", because our game has no such number. No coins that look like casino chips, no red splashes that look like blood
+7. **The bacon is allowed here:** hair, jacket and shirt are Roblox's own free things, and a Roblox character on a Roblox page is normal. Outside of Roblox (TikTok, YouTube) better film the game itself. The files of the hair stay out of the public GitHub page
+8. **Nothing important at the bottom,** the player count covers it
 
 **How to test them.** No picture can promise clicks, only real players can tell:
-- Start with **1, 2, 4, 5 and 6**: five different ideas. Number 3 comes later, against the winner
+- Start with **2, 3, 4, 5 and 6**: five different ideas. Number 1 comes later, against the winner
 - Look after **7 days** at *qualified play-through rate* (Creator Hub, **Thumbnails**, the numbers below each picture). With fewer than about 1,000 visitors a day the differences are mostly luck, so don't change anything too early
 - Then keep the best one and make two new pictures **of the same idea**. Different ideas first, small changes later
-- New ones in 15 minutes: `bash Studio/Tools/thumbs.sh caught draft` for a quick look, `final` for the real size. All scenes are in `Studio/Tools/thumb_scenes.py`, a different collectible is one word: `item="Lucky Kitty"`
+- New ones in 15 minutes: `bash Studio/Tools/thumbs.sh caught draft` for a quick look, `final` for the real size, `words` when only the words change. The scenes are in `Studio/Tools/thumb_scenes.py`, the words in `thumb_text.ps1`. A different collectible is one word: `item="Lucky Kitty"`
 - Since October 2026 Roblox no longer recommends games on Home that have no pictures of their own
 
 **How they get onto the page** (Creator Hub, looked up on [Roblox's page](https://create.roblox.com/docs/production/publishing/thumbnails) on 2026-12-26). In the left menu of the game: **Configurations**, **Places**, then the place itself.
 1. **Icon** → **Change** → choose the icon → **Save Changes**
-2. **Thumbnails**, tab **Home Page** → **Edit active thumbnails** → upload all six, leave five of them on **Active** (all but number 3) → **Save changes** → **Start**. Roblox then tries them out and shows everybody the one that works best for them. In Roblox's own test games won 8.5% on average with it. Leave several switched on, also later
+2. **Thumbnails**, tab **Home Page** → **Edit active thumbnails** → upload all six, leave five of them on **Active** (all but number 1) → **Save changes** → **Start**. Roblox then tries them out and shows everybody the one that works best for them. In Roblox's own test games won 8.5% on average with it. Leave several switched on, also later
 3. Tab **Experience Detail Page** → the same six, in the order of the table
 - Roblox looks at every picture first. That can take a while, so do it before the launch day
 - **On the launch day: the film.** It is ready: `Art/Roblox Page/Page video.mp4`, 26 seconds of the real game (stamp, market, a dog figure without its button, your shop, the auction, tomatoes). It has no sound, because I can't record the sound of the game. Same place as the thumbnails, but **Videos** in the left menu. Roblox shows it before all pictures and also on its front page. Two known games in Roblox's own test got 30% and 41% more plays there with one
@@ -136,7 +137,7 @@ No country is closed. To change an answer: Creator Hub, **Content rating**, **Ed
 - What else younger players need (100 good plays, the fee) stands in [[Release Checklist]]
 
 ## Before the page goes live
-- [x] Six pictures and the icon: `Art/Roblox Page`, in the order of their numbers. New with Dibs since 2026-12-30
+- [x] Six pictures and the icon: `Art/Roblox Page`, in the order of their numbers. New with the bacon since 2026-12-30
 - [ ] **You:** say yes or no to the pictures. Then they can be uploaded
 - [x] Name, text and genre are on the page. The five badges exist
 - [x] The auction is allowed: Roblox told the owner so (2026-12-28)

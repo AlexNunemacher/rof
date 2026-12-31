@@ -3,10 +3,10 @@
     blender -b --factory-startup -P thumbs.py -- SCENE OUT.png [draft|final] [key=value ...]          the scenes stand in thumb_scenes.py
     draft = 960 x 540 in about 20 seconds, final = 1920 x 1080 in some minutes. Then thumbs.sh gives it a little glow and writes the .png and .jpg for Roblox
 
-THE RULES (research of 2026-12-29, more in Roblox Page.md)
-    One glance, one verb: the picture shows what you DO in the game. One hero as big as 40 to 50 % of the picture. Never more than three characters.
-    No title, no logo: a word stands only on a thing (the stamp print). Clear feelings in the faces. Calm, bright background, out of focus.
-    Nothing important at the bottom (the player count covers it) and nothing that never happens in the game. Only collectibles that players can get from the first day.
+THE RULES (style since 2026-12-30, after the owner's screenshot of Roblox Home; more in Roblox Page.md)
+    One glance, one verb: the picture shows what you DO in the game. One hero as big as 40 to 50 % of the picture. The player is always the bacon.
+    Strong colors, a white line around the heroes, one big number or one or two words, one arrow. The words are not in Blender: thumb_text.ps1 draws them, thumb_look.py puts all together.
+    Nothing important at the bottom (the player count covers it) and nothing that never happens in the game: every price is the real one of the Guidebook.
 
 SPACE   x = right, y = away from the viewer, z = up. 1 unit = 1 stud. Everybody looks towards the viewer (-y) and stands on z = 0.
 """
@@ -292,44 +292,75 @@ def limb(root, joint, target, hint, material, thick=0.94, long=2.0, cuff=None, c
     z = (way[-1] - way[-2]).normalized(); x = z.cross(Vector((0, 0, 1)) if abs(z.z) < 0.95 else Vector((0, 1, 0))).normalized(); y = z.cross(x)
     M = Matrix((x, y, z)).transposed().to_4x4(); M.translation = way[-1]
     return root @ M
-HOODIE, HAIR = (255, 196, 28), (122, 48, 214)
-def wave(at):
-    """the hair of Dibs: short at the back, and a thick wave in front that flips up"""
-    m, tip = mat(HAIR, 0.42, studs=0.45, deep=0.035, coat=0.3), mat((150, 78, 236), 0.4, coat=0.35)
-    lathe([(0, 1.07), (0.655, 1.07), (0.67, 1.11), (0.65, 1.2), (0.56, 1.29), (0.4, 1.33), (0, 1.34)], at, m, 48)
-    arc = [Vector((0.655 * cos(a), 0.655 * sin(a), 0.8)) for a in (radians(-8 + 196 * i / 40) for i in range(41))]
-    sweep(arc, lambda t: (0.62, 0.13), at, m, up=lambda t: Vector((cos(radians(-8 + 196 * t)), sin(radians(-8 + 196 * t)), 0)), r=0.6, end=0.06)
-    for i, (x, high, on) in enumerate(((-0.42, 0.62, 0.1), (-0.14, 0.82, 0.14), (0.15, 0.92, 0.18), (0.43, 0.7, 0.18))):
-        z = lambda q: 1.14 + q * high
-        way = curve([(x, 0.5, 1.1), (x, 0.1, 1.36), (x, -0.36, 1.3), (x + on * 0.3, -0.68, z(0.3)), (x + on * 0.8, -0.8, z(0.58)), (x + on * 1.4, -0.66, z(0.82)), (x + on * 1.9, -0.42, z(0.86))], 40)
-        sweep(way, lambda t: (0.44 - 0.14 * smooth((t - 0.55) / 0.45), 0.42 - 0.16 * smooth((t - 0.55) / 0.45)), at, m if i % 2 else tip, up=lambda t: Vector((0, 0.9 * t, 1 - 0.9 * t)), r=0.8, end=0.13)
-def lens(at, k=1.0):
-    """the print on the hoodie: a magnifying glass"""
-    ink, light = mat((40, 30, 84), 0.6, name="print"), mat((214, 244, 255), 0.5, name="print light")
-    q = at @ R(0, 45, 0); decal([(x * k, z * k) for x, z in ((-0.055, -0.5), (0.055, -0.5), (0.055, -0.2), (-0.055, -0.2))], q, ink, None, 0.004)
-    decal(oval(0, 0.02 * k, 0.25 * k, 0.25 * k), at, ink, None, 0.006); decal(oval(0, 0.02 * k, 0.175 * k, 0.175 * k), at, light, None, 0.01); decal(oval(-0.06 * k, 0.08 * k, 0.035 * k, 0.06 * k, 35), at, mat((255, 255, 255), 0.4), None, 0.014)
-def pencil(at):
-    """behind the ear"""
-    lathe([(0, 0), (0.045, 0.12), (0.045, 0.62), (0.05, 0.62), (0.05, 0.7), (0.045, 0.7), (0.045, 0.78), (0, 0.79)], at, mat((255, 120, 40), 0.4), 12); lathe([(0, -0.004), (0.046, 0.121), (0, 0.13)], at, mat((250, 214, 160), 0.6), 12); ball(0.02, at @ T(0, 0, 0.02), mat((30, 26, 40), 0.5), 2)
-def dibs(at, hands=((-1.6, -0.6, 2.2), (1.6, -0.6, 2.2)), hints=((-0.6, 0.6, -1), (0.6, 0.6, -1)), feet=((-0.5, 0, 0), (0.5, 0, 0)), lean=0, turn=0, head=(0, 0, 0), big=1.18, face=None, reach=(2.0, 2.0)):
-    """the player in all pictures is Dibs, our own figure: purple wave, yellow hoodie with a magnifying glass, a pencil behind the ear. hands, feet = where they are, in studs from the feet: first the one at the left of the picture. -> matrices of the two hands"""
-    skin, yellow, deep, blue = mat(SKIN, 0.42, soft=0.12), mat(HOODIE, 0.6, studs=0.5, deep=0.045), mat((232, 158, 10), 0.6), mat((48, 66, 150), 0.7, studs=0.5, deep=0.03)
+JACKET, BLUE = (40, 42, 52), (24, 122, 236)
+def bacon_hair(at, up=0.11):
+    """the real Pal Hair of Roblox. Studio exports it: a character out of CreateHumanoidModelFromDescription (hair 63690008, shirt 144076358, pants 144076760, R6, head at 0, 3, 0)
+    alone in an empty place, File, Export as .obj -> Export/bacon/bacon.obj. hair.png = its part of the picture, four times as big. Both belong to Roblox, so they are not in the repository"""
+    home = os.path.join(GAME, "Studio", "Export", "bacon"); V, U, F, on = [], [], [], False
+    for l in open(os.path.join(home, "bacon.obj")):
+        p = l.split()
+        if not p: continue
+        if p[0] == "v": V.append(tuple(map(float, p[1:4])))
+        elif p[0] == "vt": U.append(tuple(map(float, p[1:3])))
+        elif p[0] == "g": on = p[1].startswith("Handle")
+        elif p[0] == "f" and on: F.append([tuple(int(x or 0) - 1 for x in q.split("/")[:2]) for q in p[1:]])
+    bm = bmesh.new(); uv = bm.loops.layers.uv.new("uv"); new = {}
+    k = 0.62 / 0.6
+    for f in F:
+        vs = []
+        for v, _ in f:
+            key = tuple(round(c, 4) for c in V[v])
+            if key not in new: x, y, z = V[v]; new[key] = bm.verts.new((-x * k * 1.02, z * k * 1.02, (y - 2.4) * k + up))
+            vs.append(new[key])
+        if len(set(vs)) < 3: continue
+        try: g = bm.faces.new(vs)
+        except ValueError: continue
+        for loop, (_, u) in zip(g.loops, f): loop[uv].uv = ((U[u][0] - 0.75) * 4, U[u][1] * 2)
+    crease = bm.edges.layers.float.new("crease_edge"); bm.normal_update()
+    for e in bm.edges: e[crease] = 0.0 if len(e.link_faces) != 2 else (0.55 if e.calc_face_angle(0) > radians(48) else 0.0)
+    M = _mats.get("bacon")
+    if not M:
+        M = _mats["bacon"] = bpy.data.materials.new("bacon hair"); M.use_nodes = True; nt = M.node_tree; b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+        tex, hsv = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeHueSaturation"); tex.image = bpy.data.images.load(os.path.join(home, "hair.png")); tex.interpolation = "Cubic"
+        hsv.inputs["Saturation"].default_value, hsv.inputs["Value"].default_value = 1.02, 1.45
+        nt.links.new(tex.outputs["Color"], hsv.inputs["Color"]); nt.links.new(hsv.outputs["Color"], b.inputs["Base Color"])
+        b.inputs["Roughness"].default_value = 0.4; b.inputs["Coat Weight"].default_value, b.inputs["Coat Roughness"].default_value = 0.25, 0.2
+    o = put(from_bm(bm, "bacon hair"), at, M)
+    s = o.modifiers.new("round", "SUBSURF"); s.levels = s.render_levels = 2
+    return o
+def motorbike(at, k=1.0):
+    """the print on the blue shirt"""
+    ink, blue = mat((14, 20, 38), 0.7, name="print"), mat(BLUE, 0.7); p = lambda *q: [(x * k, z * k) for x, z in q]
+    for x in (-0.2, 0.2): decal(oval(x * k, -0.09 * k, 0.115 * k, 0.115 * k), at, ink, None, 0.004); decal(oval(x * k, -0.09 * k, 0.066 * k, 0.066 * k), at, blue, None, 0.008); decal(oval(x * k, -0.09 * k, 0.026 * k, 0.026 * k), at, ink, None, 0.012)
+    decal(p((-0.24, 0.06), (-0.05, 0.05), (0.02, 0.12), (0.14, 0.13), (0.19, 0.04), (0.08, -0.1), (-0.1, -0.12), (-0.14, -0.01)), at, ink, None, 0.006)
+    decal(p((0.12, 0.2), (0.15, 0.2), (0.225, -0.08), (0.185, -0.08)), at, ink, None, 0.007); decal(p((0.02, 0.19), (0.17, 0.215), (0.17, 0.185), (0.02, 0.16)), at, ink, None, 0.007)
+def bacon(at, hands=((-1.6, -0.6, 2.2), (1.6, -0.6, 2.2)), hints=((-0.6, 0.6, -1), (0.6, 0.6, -1)), feet=((-0.5, 0, 0), (0.5, 0, 0)), lean=0, turn=0, head=(0, 0, 0), big=1.18, face=None, reach=(2.0, 2.0)):
+    """the player: the classic bacon hair of Roblox, black jacket over the blue motorcycle shirt, dark green jeans. hands, feet = where they are, in studs from the feet: first the one at the left of the picture. -> matrices of the two hands"""
+    skin, black, blue, jeans = mat(SKIN, 0.42, soft=0.12), mat(JACKET, 0.5, studs=0.5, deep=0.045, coat=0.12), mat(BLUE, 0.65), mat((38, 72, 62), 0.75, studs=0.5, deep=0.03)
     hip = at @ T(0, 0, 2) @ R(lean, 0, turn)
-    box(2.02, 1.02, 1.9, hip @ T(0, 0, 1.06), yellow, 0.16); box(2.04, 1.05, 0.22, hip @ T(0, 0, 0.12), deep, 0.07); box(1.12, 0.14, 0.5, hip @ T(0, -0.5, 0.42), deep, 0.06)
-    ring = [Vector((0.62 * cos(a), 0.5 * sin(a) + 0.02, 1.98 + 0.1 * sin(a))) for a in (2 * pi * i / 40 for i in range(41))]
-    sweep(ring, lambda t: (0.3, 0.26), hip, deep, r=0.9); box(1.3, 0.5, 0.62, hip @ T(0, 0.6, 1.72) @ R(-14, 0, 0), yellow, 0.22)
-    for s in (-1, 1): sweep(curve([(s * 0.2, -0.56, 1.9), (s * 0.23, -0.6, 1.72), (s * 0.22, -0.57, 1.5)], 12), lambda t: (0.06, 0.06), hip, mat((255, 252, 240), 0.6), up=(0, 1, 0), r=1, end=0.03)
-    lens(hip @ T(0, -0.52, 1.12), 0.95)
+    box(1.86, 0.9, 1.97, hip @ T(0, 0, 0.99), blue, 0.1); box(1.2, 0.2, 2, hip @ T(0, 0.42, 1), black, 0.08)
+    for s in (-1, 1):
+        box(0.64, 1.06, 2.02, hip @ T(s * 0.7, 0, 1.01), black, 0.13)
+        box(0.13, 0.07, 1.98, hip @ T(s * 0.4, -0.5, 1.0), mat((26, 27, 35), 0.45, coat=0.2), 0.03); box(0.2, 0.09, 0.62, hip @ T(s * 0.43, -0.53, 1.66) @ R(0, s * 14, 0), mat((54, 57, 70), 0.45, coat=0.2), 0.035)
+    lathe([(0.4, 0), (0.4, 0.12), (0.36, 0.16), (0, 0.16)], hip @ T(0, 0, 1.9), skin, 32); decal([(0.3 * cos(a), 1.99 - 0.24 * sin(a)) for a in (pi * i / 20 for i in range(21))], hip @ T(0, -0.45, 0), skin, None, 0.006)
+    motorbike(hip @ T(0, -0.45, 1.18), 0.98)
     out = []
-    for s, h, hint, far in zip((-1, 1), hands, hints, reach): out.append(limb(at, at.inverted() @ (hip @ T(s * 1.48, 0, 1.55)).translation, h, hint, skin, cuff=yellow, cuffed=0.62, long=far))
+    for s, h, hint, far in zip((-1, 1), hands, hints, reach): out.append(limb(at, at.inverted() @ (hip @ T(s * 1.46, 0, 1.55)).translation, h, hint, skin, cuff=black, long=far))
     for s, f in zip((-1, 1), feet):
-        limb(at, at.inverted() @ (hip @ T(s * 0.5, 0, -0.05)).translation, f, (0, -1, 0), blue, thick=0.97, long=2.02)
-        box(1.0, 1.1, 0.34, at @ T(*f) @ T(0, -0.04, 0.17), mat((250, 250, 250), 0.45), 0.1); box(1.03, 1.13, 0.12, at @ T(*f) @ T(0, -0.04, 0.06), mat((255, 110, 60), 0.5), 0.04)
-    H = hip @ T(0, 0, 2.0) @ R(*head) @ S(big)
+        limb(at, at.inverted() @ (hip @ T(s * 0.5, 0, -0.05)).translation, f, (0, -1, 0), jeans, thick=0.97, long=2.02)
+        box(1.0, 1.06, 0.3, at @ T(*f) @ T(0, -0.02, 0.15), mat((22, 22, 26), 0.5), 0.08); box(0.72, 0.2, 0.2, at @ T(*f) @ T(0, -0.5, 0.14), mat((250, 250, 250), 0.4), 0.08)
+    H = hip @ T(0, 0, 1.98) @ R(*head) @ S(big)
     lathe(rounded(0.62, 1.2, 0.26), H, skin, 64)
-    wave(H); pencil(H @ T(-0.69, -0.42, 0.72) @ R(-68, 0, 6))
+    bacon_hair(H)
     if face: face(H, 0.62)
     return out
+def dots(at, wrap, x=0.2, z=0.62, rx=0.1, rz=0.165, look=(0, 0), lid=(0, 0), wide=(1, 1)):
+    """the eyes of the classic smile: tall, black, only bigger and with a glint. lid = closed from above, 0 to 1"""
+    black, shine = mat(INK, 0.25, coat=0.5, name="ink"), mat((255, 255, 255), 0.2, glow=0.8, name="glint")
+    for i, s in enumerate((-1, 1)):
+        cx, cz, h = s * x + look[0] * 0.05, z + look[1] * 0.05, rz * wide[i]; cut = cz + h - 2 * h * lid[i]
+        o = [(a, min(b, cut)) for a, b in oval(cx, cz, rx, h)]; decal(o, at, black, wrap, 0.012)
+        decal(oval(cx - rx * 0.28, min(cz + h * 0.42, cut - h * 0.36), rx * 0.34, h * 0.27), at, shine, wrap, 0.018, clip=o); decal(oval(cx + rx * 0.36, cz - h * 0.45, rx * 0.16, h * 0.13), at, shine, wrap, 0.018, clip=o)
 ANIMALS = { # head, belly, inside of the ears, ears
     "cat": ((246, 160, 60), (255, 226, 178), (240, 130, 130), "point"), "panda": ((248, 248, 250), (248, 248, 250), (40, 42, 54), "round"),
     "dog": ((222, 184, 130), (250, 236, 206), (140, 88, 52), "hang"), "bear": ((150, 96, 56), (232, 196, 146), (206, 150, 100), "round"), "fox": ((238, 108, 40), (255, 244, 230), (60, 40, 40), "point"),
@@ -412,7 +443,7 @@ def print_on(objs, image, frame, wide, high, deep=9):
             ok = nt.nodes.new("ShaderNodeMath"); ok.operation = "GREATER_THAN"; ok.inputs[1].default_value = -deep; nt.links.new(co.outputs["Object"], geo.inputs[0]); nt.links.new(geo.outputs["Z"], ok.inputs[0])
             mu = nt.nodes.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; nt.links.new(tx.outputs["Alpha"], mu.inputs[0]); nt.links.new(ok.outputs[0], mu.inputs[1])
             nt.links.new(mu.outputs[0], mx.inputs["Factor"]); nt.links.new(next(t for t in mx.outputs if t.type == "RGBA"), bc)
-            for key, v in (("Metallic", 0.0), ("Roughness", 0.32)): # ink is not metal
+            for key, v in (("Metallic", 0.0), ("Roughness", 0.6)): # ink is not metal
                 f = nt.nodes.new("ShaderNodeMix"); f.inputs["A"].default_value, f.inputs["B"].default_value = b.inputs[key].default_value, v
                 nt.links.new(mu.outputs[0], f.inputs["Factor"]); nt.links.new(f.outputs["Result"], b.inputs[key])
 def sticker(at, image, wide, high, bend=0, glow=0.0):
@@ -429,7 +460,7 @@ def sticker(at, image, wide, high, bend=0, glow=0.0):
     t.image = bpy.data.images.load(image, check_existing=True); nt.links.new(t.outputs["Color"], b.inputs["Base Color"]); nt.links.new(t.outputs["Alpha"], b.inputs["Alpha"]); b.inputs["Roughness"].default_value = 0.6
     if glow: nt.links.new(t.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = glow
     o = put(me, at, M); m = o.modifiers.new("t", "SOLIDIFY"); m.thickness = 0.02; return o
-def hand(points, thick, sleeve=HOODIE, part=0.46):
+def hand(points, thick, sleeve=JACKET, part=0.46):
     """your own arm in the picture: from outside to the hand"""
     w = curve(points, 34); sweep(w, lambda t: (thick, thick), T(), mat(SKIN, 0.42, soft=0.12), r=0.3, end=0.2 * thick)
     sweep(w[:int(35 * part)], lambda t: (thick * 1.13, thick * 1.13), T(), mat(sleeve, 0.65, studs=0.5), r=0.3, end=0.08)
@@ -545,9 +576,9 @@ def seen(cam, fov, u, v, dist):
     return cam @ Vector(((u - 0.5) * 2 * w, (0.5 - v) * 2 * w * 9 / 16, -dist))
 def render(out, final, look="Khronos PBR Neutral", exposure=0.0, samples=None, size=(1920, 1080)):
     s = bpy.context.scene; r = s.render; r.engine = "CYCLES"; c = s.cycles
-    c.device = "CPU"; c.samples = samples or (80 if final else 24); c.use_adaptive_sampling = True; c.adaptive_threshold = 0.03 if final else 0.08
+    c.device = "CPU"; c.samples = samples or (int(os.environ.get("THUMB_SAMPLES", 80)) if final else 24); c.use_adaptive_sampling = True; c.adaptive_threshold = 0.03 if final else 0.08
     c.use_denoising = True; c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transparent_max_bounces = 5, 3, 3, 12; c.caustics_reflective = c.caustics_refractive = False
-    r.threads_mode, r.threads = "FIXED", 9 # this PC does not like full load
+    r.threads_mode, r.threads = "FIXED", int(os.environ.get("THUMB_THREADS", 9)) # this PC does not like full load
     r.resolution_x, r.resolution_y, r.resolution_percentage = *size, 100 if final else 50
     try: s.view_settings.view_transform = look
     except TypeError: s.view_settings.view_transform = "Standard"
@@ -557,7 +588,7 @@ def render(out, final, look="Khronos PBR Neutral", exposure=0.0, samples=None, s
 
 
 # ------------------------------------------------------------------ the sets
-def lawn(color=(104, 204, 70), size=400, studs=1.0): box(size, size, 1, T(0, size / 2 - 40, -0.5), mat(color, 0.75, studs=studs), 0)
+def lawn(color=(104, 204, 70), size=400, studs=1.0): box(size, size, 1, T(0, size / 2 - 40, -0.5), mat(color, 0.75, studs=studs), 0).visible_diffuse = False # or its color shines on every chin
 def stall(at, a=(236, 62, 54), b=CREAM, wide=9, deep=4, high=7.5):
     """a market stall: two posts, a striped awning, a counter"""
     w = mat(WOOD, 0.5, studs=0.8)
@@ -583,6 +614,31 @@ def shop_wall(y=16, wall=(70, 176, 190), wide=46, high=22, shelf=((-11, 0), (11,
                     else: ball(0.75 * k, T(x, y - 1.8, z0 + z + 0.2 + 0.8 * k), c); box(1.2 * k, 1, 1.2 * k, T(x, y - 1.8, z0 + z + 0.25 + 1.9 * k), c, 0.2)
 
 
+class hero:
+    """with hero(): everything that is made in here gets the white line. More than one group: hero(2), hero(3)"""
+    def __init__(self, n=1): self.n = n
+    def __enter__(self): self.old = set(bpy.data.objects)
+    def __exit__(self, *e):
+        for o in set(bpy.data.objects) - self.old: o["hero"] = self.n
+def mask(out):
+    """a second, very fast picture: heroes red, green or blue, all other things black. thumb_look.py makes the white line out of it"""
+    s = bpy.context.scene; c = s.cycles; ms = []
+    for i, k in enumerate(((0, 0, 0), (255, 0, 0), (0, 255, 0), (0, 0, 255))):
+        m = bpy.data.materials.new("mask %d" % i); m.use_nodes = True; nt = m.node_tree
+        for q in list(nt.nodes): nt.nodes.remove(q)
+        e, q = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeOutputMaterial"); e.inputs[0].default_value = rgb(k); nt.links.new(e.outputs[0], q.inputs[0]); ms.append(m)
+    for o in list(s.objects):
+        if o.type == "LIGHT" or o.name.startswith(("halo", "lens", "ray")): o.hide_render = True; continue
+        if o.type not in ("MESH", "CURVE", "FONT"): continue
+        m = ms[o.get("hero", 0)]
+        if not o.material_slots: o.data.materials.append(m)
+        for q in o.material_slots: q.link = "OBJECT"; q.material = m
+    s.world = bpy.data.worlds.new("black"); s.world.use_nodes = True
+    next(n for n in s.world.node_tree.nodes if n.type == "BACKGROUND").inputs[1].default_value = 0
+    s.camera.data.dof.use_dof = False; s.view_settings.view_transform = "Standard"; s.view_settings.exposure = 0
+    c.samples, c.use_adaptive_sampling, c.use_denoising, c.max_bounces = 12, False, False, 0; s.render.filepath = os.path.abspath(out); bpy.ops.render.render(write_still=True)
+
+
 SCENES = {}
 def scene(fn): SCENES[fn.__name__] = fn; return fn
 exec(compile(open(os.path.join(HERE, "thumb_scenes.py"), encoding="utf-8").read(), "thumb_scenes.py", "exec"))
@@ -594,3 +650,4 @@ if __name__ == "__main__":
     os.makedirs(WORK, exist_ok=True)
     more = SCENES[a[0]](o) or {}
     render(a[1], len(a) > 2 and a[2] == "final", **more)
+    mask(a[1].replace(".raw.png", ".mask.png"))

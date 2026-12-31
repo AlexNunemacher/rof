@@ -10,6 +10,15 @@ _Newest first. One entry per session. "Left to do" at the bottom is always the c
 
 > **Where it stands (2026-12-30, evening):** two big updates are finished. First the Paint Shop with Color Wheel and Themes, the Wanted board and a shop for Robux with 21 offers. Then saving between tests, daily jobs, a special guest, medals, crowns and goals for months. All 1,320 checks passed. They are saved on this PC, on GitHub and in the private game at Roblox. **Your phone gets them too: version 79 is published, only for you.** Nobody else can see the game. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]], for the time after it: [[Update Plan]]. **Next: people.** The two tests with real players decide what comes after that → [[Test Day]]
 
+## 2026-12-30, night: thumbnails like the big games, with the bacon
+You sent a screenshot of Roblox Home: "so many good thumbnails use bacons, style it like these".
+
+- [x] **The player in all pictures is the bacon,** with Roblox's original hair, black jacket and blue shirt. I had left it out in the evening, that was too careful: a Roblox character on a Roblox page is normal. Dibs is gone again
+- [x] **Icon and six pictures are new,** in the style of your screenshot: white line around the heroes, strong colors, one huge word or price, arrows → [[Roblox Page]]
+- [x] **One new idea: "Real or fake".** The same golden mask twice, green and red, $40,000 or $2,000, and the bacon screams. It is the name of the game as a picture. "Here it comes" went out for it, the icon shows the same thing
+- [x] **Every price is true.** $40,000 is what a Mythic is worth in the game, a fake is worth 5% of it
+- [ ] **You:** say yes, then I upload them
+
 ## 2026-12-30, evening: the page at Roblox, badges, and a face for the pictures
 You said: put the bacon hair character into the thumbnails, upload the 21 pictures, make the badges, and do the Creator Hub, the templates and the questionnaire.
 
@@ -622,7 +631,7 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 **Launch to 16+**
 - [ ] The 7 points in the [[Monetization Plan]], section 9 (step 14)
 - [x] **Item names and shapes stay as they are.** Your decision of 2026-12-28. If a brand ever complains, reserve names are ready
-- [x] **Icon and six new pictures** for the page → [[Roblox Page]]. New with Dibs since 2026-12-30. **You:** look at them and say if I shall upload them
+- [x] **Icon and six new pictures** for the page → [[Roblox Page]]. New with the bacon since 2026-12-30. **You:** look at them and say if I shall upload them
 - [x] **All switches, the five templates, genre and name.** Done 2026-12-30 → [[Launch Plan]], part 1
 - [x] **Roblox's content questionnaire.** Sent 2026-12-30, rating *Minimal* → [[Roblox Page]]
 - [ ] **You:** the final yes to go public
