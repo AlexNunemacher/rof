@@ -10,6 +10,14 @@ _Newest first. One entry per session. "Left to do" at the bottom is always the c
 
 > **Where it stands (2026-12-30, evening):** two big updates are finished. First the Paint Shop with Color Wheel and Themes, the Wanted board and a shop for Robux with 21 offers. Then saving between tests, daily jobs, a special guest, medals, crowns and goals for months. All 1,320 checks passed. They are saved on this PC, on GitHub and in the private game at Roblox. **Your phone gets them too: version 79 is published, only for you.** Nobody else can see the game. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]], for the time after it: [[Update Plan]]. **Next: people.** The two tests with real players decide what comes after that → [[Test Day]]
 
+## 2026-12-31: two thumbnails changed
+You said: take Stanley Rex out and move the $40,000 up, and put the Bugatti Chiron where the Kaijuro was.
+
+- [x] **"Everybody wants it" has no name any more,** also not on the plate under the skull. The $40,000 stands at the top, a little bigger
+- [x] **"Stamp it" shows the Bugnotti Charon,** our version of the Bugatti Chiron, on a display plate. The price stays $12,000, because the car is a Legendary too
+- [x] **The name in the picture is the one from the game.** The real brand name on a public page could get the picture or the game taken down
+- [x] **New tool:** items that were drawn in Studio can go to Blender now (`ItemToBlend.luau`), so the older ones can be in a picture too. Tested with the Charon
+
 ## 2026-12-30, night: thumbnails like the big games, with the bacon
 You sent a screenshot of Roblox Home: "so many good thumbnails use bacons, style it like these".
 

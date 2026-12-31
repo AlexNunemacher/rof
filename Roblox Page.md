@@ -45,12 +45,12 @@ New since 2026-12-30, in the style of the big games on Roblox Home (your screens
 | | What it shows | What it says in one second |
 |---|---|---|
 | **Icon** | the bacon grins and holds the big FAKE stamp towards you | stamp fakes |
-| **1. Stamp it** | through your own eyes: magnifying glass left, stamp right, the monster Kaijuro for $12,000 in front of you | you decide |
+| **1. Stamp it** | through your own eyes: magnifying glass left, stamp right, the car Bugnotti Charon (our version of the Bugatti Chiron) for $12,000 in front of you. Your choice of 2026-12-31, before it was the monster Kaijuro | you decide |
 | **2. Caught** | CAUGHT! The vase is a fake (its sign says MING DARGON), the seller sweats | catch the one who tricks you |
 | **3. Real or fake** | green and red, the same mask twice: $40,000 or $2,000. The bacon screams | the name of the game as a picture |
 | **4. Trick them** | auction at night, from behind: only we see the FAKE sticker, the whole crowd bids | trick others yourself |
 | **5. Spot it** | the bacon with a huge eye in the magnifying glass, two ducks: which one is the fake? | look closely |
-| **6. Everybody wants it** | a small bacon carries the giant Stanley Rex, $40,000 | get rich |
+| **6. Everybody wants it** | a small bacon carries a giant dinosaur skull, $40,000. No name on it since 2026-12-31, only the price | get rich |
 
 ![[1 Stamp it.jpg|400]] ![[2 Caught.jpg|400]]
 ![[3 Real or fake.jpg|400]] ![[4 Trick them.jpg|400]]
@@ -70,7 +70,7 @@ New since 2026-12-30, in the style of the big games on Roblox Home (your screens
 - **"Caught" is the main picture** and the only one on Home, your choice of 2026-12-30. Roblox can also show several and pick the best one for every visitor (*Personalize your thumbnails*). That is off. It only makes sense with visitors, so decide after the launch. Then **2, 3, 4, 5 and 6** would be five different ideas
 - Look after **7 days** at *qualified play-through rate* (Creator Hub, **Thumbnails**, the numbers below each picture). With fewer than about 1,000 visitors a day the differences are mostly luck, so don't change anything too early
 - Then keep the best one and make two new pictures **of the same idea**. Different ideas first, small changes later
-- New ones in 15 minutes: `bash Studio/Tools/thumbs.sh caught draft` for a quick look, `final` for the real size, `words` when only the words change. The scenes are in `Studio/Tools/thumb_scenes.py`, the words in `thumb_text.ps1`. A different collectible is one word: `item="Lucky Kitty"`
+- New ones in 15 minutes: `bash Studio/Tools/thumbs.sh caught draft` for a quick look, `final` for the real size, `words` when only the words change. The scenes are in `Studio/Tools/thumb_scenes.py`, the words in `thumb_text.ps1`. A different collectible is one word: `item="Lucky Kitty"`. It needs a file in `Art/Blender Models`. The first 47 items were drawn in Studio, only the Charon has such a file. For another one: `Studio/Tools/ItemToBlend.luau`, then `item_to_blend.py`, about 2 minutes
 - Since October 2026 Roblox no longer recommends games on Home that have no pictures of their own
 
 **How they got onto the page,** for the next time (Creator Hub, looked up on [Roblox's page](https://create.roblox.com/docs/production/publishing/thumbnails) on 2026-12-26). In the left menu of the game: **Configurations**, **Places**, then the place itself.

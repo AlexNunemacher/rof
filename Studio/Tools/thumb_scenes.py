@@ -41,16 +41,28 @@ def burst(at, n, r, color, glow=0.8, wide=0.5):
     for i in range(n):
         a, h = 2 * pi * (i + 0.25) / n, pi / n * wide; decal([(0, 0), (r * cos(a - h), r * sin(a - h)), (r * cos(a + h), r * sin(a + h))], at, m)
 
+def silver(objs, color=(214, 220, 230)):
+    """the steel of an item as bright as on a photo. Between dark things it mirrors only the dark"""
+    for m in {s.material for q in objs for s in q.material_slots if s.material.name.startswith("Chrome")}:
+        b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"); b.inputs["Metallic"].default_value, b.inputs["Roughness"].default_value = 0.15, 0.3
+        for n in m.node_tree.nodes:
+            if n.type == "MIX": next(s for s in n.inputs if s.type == "RGBA" and not s.links).default_value = rgb(color)
+
 @scene
 def stamp_first(o):
-    """STAMP: through your own eyes. Magnifying glass left, stamp right, and in front of you a little monster for $12,000"""
+    """STAMP: through your own eyes. Magnifying glass left, stamp right, and in front of you the dream car for $12,000"""
     F = 62; cam = camera((0.0, -9.4, 7.0), (0.0, 0, 5.15), F, (0, 0.4, 5), 0.9)
     daylight(); lamp((5, -5, 10), (0, 0, 5), 700, 4, (255, 236, 200)); lawn((92, 214, 62)); cloud(T(22, 70, 22), 3.0, 2)
     for x, y, a in ((-13.5, 12, 0), (13.5, 14, 0)): box(9, 9, 26, T(x, y, 13), mat((206, 104, 40), 0.55, studs=1.6), 0.1)
     stall(T(4.6, 34, 0), (236, 62, 54)); stall(T(-5.2, 36, 0), (40, 150, 220))
     box(6.4, 4.6, 2.3, T(0, 0.9, 1.15), WOODEN(), 0.14); box(6.9, 5.1, 0.5, T(0, 0.9, 2.45), mat((250, 196, 50), 0.4, studs=0.7, coat=0.3), 0.12)
     halo(T(0, 5, 5.4), 5.0, (255, 236, 140), 1.3)
-    with hero(): objs, size = item(o.get("item", "Kaijuro"), T(-0.1, 0.6, 2.7) @ R(0, 0, 4), high=float(o.get("high", 3.9)))
+    P = T(float(o.get("x", 0)), float(o.get("y", 1.2)), float(o.get("z", 3.8))) @ R(float(o.get("tip", 12)), 0, 0); plate = mat((104, 58, 214), 0.4, studs=0.6, coat=0.3) # the car stands on a tilted plate, so one sees all of it
+    lathe([(0, -0.4), (2.7, -0.4), (2.77, -0.33), (2.77, -0.07), (2.7, 0), (0, 0)], P, plate, 72); lathe([(0, 2.6), (1.5, 2.6), (1.5, 3.2), (0, 3.2)], T(P.translation.x, P.translation.y, 0), mat(GOLD, 0.3, studs=0.5, metal=0.4), 48)
+    lamp((-3.5, -5, 8.5), (-0.6, 0.6, 4.2), 420, 3, (255, 250, 240))
+    with hero():
+        objs, size = item(o.get("item", "Bugnotti Charon"), P @ R(0, 0, float(o.get("turn", 52))), long=float(o.get("long", 5.4)))
+        silver(objs)
     with hero(2):
         M, face = held((2.45, -2.4, 4.35), (0.42, 0.66, 0.62), -8); k = 0.8
         g = stamp(M, 2.7, 1.5, k).translation; sticker(face @ T(0, -0.02, 0), PRINT(), 2.7 * k, 2.7 * k * 0.4267, glow=0.35)
@@ -73,7 +85,8 @@ def giant(o):
     k = 0.6; B = T(3.3, -0.6, 0) @ S(k)
     with hero():
         bacon(B, hands=((-1.55, -0.15, 6.35), (1.55, -0.15, 6.35)), hints=((-1, 0, 0), (1, 0, 0)), feet=((-0.75, -0.1, 0), (0.75, 0.1, 0)), reach=(2.9, 2.9), head=(4, 0, 0), big=1.42, face=cheer())
-        item("Stanley Rex", T(3.3, -0.5, 6.4 * k) @ R(0, -3, -20), high=4.55)
+        objs, size = item("Stanley Rex", T(3.3, -0.5, 6.4 * k) @ R(0, -3, -20), high=4.55)
+        for q in objs: q.hide_render = q.type == "FONT" # no name on the plate, only the price counts (the owner, 2026-12-31)
     with hero(2): animal("cat", T(-5.6, 0.2, 0) @ S(0.7), hands=((-1.7, -0.5, 5.6), (1.7, -0.5, 5.8)), hints=((-1, 0, 0), (1, 0, 0)), turn=22, lean=6, head=(-4, 0, 8), face=happy((0.6, 0.5)), shirt=(236, 62, 54))
     with hero(3): animal("dog", T(-2.0, 0.8, 0) @ S(0.7), hands=((-1.7, -0.5, 5.8), (1.7, -0.5, 5.6)), hints=((-1, 0, 0), (1, 0, 0)), turn=18, lean=6, head=(-4, 0, 6), face=happy((0.7, 0.5), brow=(90, 60, 40)), shirt=(48, 176, 110))
     return {"exposure": 0.05}

@@ -81,10 +81,10 @@ switch ($Name) {
 Done "back"
 Layer
 switch ($Name) {
-	"stamp_first" { Word "KAIJURO" 950 84 112 $WHITE -turn -2 -ink 26; Word '$12,000' 950 218 146 $RAINBOW -turn -2 -ink 30 -across }
+	"stamp_first" { Word "BUGNOTTI CHARON" 950 90 100 $WHITE -turn -2 -ink 26; Word '$12,000' 950 232 160 $RAINBOW -turn -2 -ink 32 -across }
 	"giant" {
-		Word "STANLEY REX" 480 130 118 $WHITE -turn -3 -ink 28; Word '$40,000' 470 300 190 $GREEN -turn -3 -ink 36
-		Arrow @(560, 440) @(760, 560) @(960, 420) 62
+		Word '$40,000' 492 172 204 $GREEN -turn -3 -ink 38
+		Arrow @(520, 390) @(740, 530) @(960, 390) 66
 		Word "!!" 1770 330 170 $RED -turn 12 -ink 22 -rim 11
 	}
 	"split" { Word "REAL" 420 130 190 $GREEN -turn -4 -ink 34 -rim 10; Word "FAKE" 1500 130 190 $RED -turn 4 -ink 34 -rim 10; Check 118 850 88; Cross 1806 850 88; Word '$40,000' 400 985 118 $GREEN -turn -2 -ink 28; Word '$2,000' 1540 985 118 $RED -turn 2 -ink 28 }
