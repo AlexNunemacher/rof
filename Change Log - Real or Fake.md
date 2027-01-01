@@ -8,7 +8,7 @@ Back to [[Game Plan]] · [[Map]] · [[Style Guide]] · [[Monetization Plan]]
 
 _Newest first. One entry per session. "Left to do" at the bottom is always the current list._
 
-> **Where it stands (2026-12-30, evening):** two big updates are finished. First the Paint Shop with Color Wheel and Themes, the Wanted board and a shop for Robux with 21 offers. Then saving between tests, daily jobs, a special guest, medals, crowns and goals for months. All 1,320 checks passed. They are saved on this PC, on GitHub and in the private game at Roblox. **Your phone gets them too: version 79 is published, only for you.** Nobody else can see the game. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]], for the time after it: [[Update Plan]]. **Next: people.** The two tests with real players decide what comes after that → [[Test Day]]
+> **Where it stands (2027-01-01):** the screen clears itself after every thing, a beginner is led from his first customer until he is home after his first auction, and every window was measured on all device sizes. Before that, two big updates were finished. First the Paint Shop with Color Wheel and Themes, the Wanted board and a shop for Robux with 21 offers. Then saving between tests, daily jobs, a special guest, medals, crowns and goals for months. All 1,320 checks passed. They are saved on this PC, on GitHub and in the private game at Roblox. **Your phone gets everything too: version 86 is published, only for you.** Nobody else can see the game. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]], for the time after it: [[Update Plan]]. **Next: people.** The two tests with real players decide what comes after that → [[Test Day]]
 
 ## 2027-01-01: a clean screen, and somebody who tells a beginner what comes next
 You said: clear the screen when one thing is finished, prompt the player through the whole tutorial up to the auction, and check every button on every device for overlap.
@@ -26,6 +26,8 @@ You said: clear the screen when one thing is finished, prompt the player through
 **Every button on every device**
 - [x] **Two new tools look for overlaps by themselves.** One measures the counter, the auction, the messages and the help sentences on 13 screen sizes, from the smallest phone to an iPad Pro and a computer. The other one opens all windows in the running game on 26 simulated devices and lists every pair of buttons that touch
 - [x] **Found and repaired:** SKIP lay a little under Roblox's jump button on small phones (iPhone SE size). Messages covered the sheet with your result after an auction, also on small phones. On the flattest phones (Galaxy S22 size) the back room in MY ITEMS was a few pixels too low, icons touched the words in BIGGER SHOP, and an icon in the window after the lesson stuck out at the top. A message in an open window lay on its tabs and buttons: now it lies on the title of the window, and in the Paint Shop on the picture of your shop. The plate with the shop level stuck out at the top on big screens. The gear stands beside JOBS, because the hand that points at HOME covered it, and in wide buttons the hand stands at the end of the button and covers no words
+- [x] **Played once through the first evening** on a simulated iPhone 17 Pro, from the first customer to HOME. Everything came in the right order
+- [x] **Version 86 is published, still only for you.** All 175 scripts there are the same as on this PC. On the way the numbers of the five badges had fallen out of the copy at Roblox: found by the comparison and put back before publishing
 
 ## 2026-12-31: two thumbnails changed
 You said: take Stanley Rex out and move the $40,000 up, and put the Bugatti Chiron where the Kaijuro was.
@@ -611,7 +613,7 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 - [x] **Tests in Studio are saved.** The switch *Enable Studio Access to API Services* is on since 2026-12-30, you allowed it. Tried with Roblox's real store: play, stop, play again, and coins, shop level and lesson were still there. NEW GAME in the settings begins from the start. **Always open the game from Roblox** (Studio, File, Open from Roblox): the file on this PC never saves
 - [ ] **Ask 7 people aged 16+ if they want to test,** so that 5 come. This is the most important step of all. At least 4 of them should be online at the same time for Test 2. They need the Roblox app and a finished age check
 - [x] **Three settings:** server size 8, avatars on R15 only, the new chat. Done 2026-12-28
-- [ ] **Look at the game on your phone,** version 79 of 2026-12-30 is published, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], *Your own test*
+- [ ] **Look at the game on your phone,** version 86 of 2027-01-01 is published, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], *Your own test*
 - [ ] **Listen to the game for 15 minutes,** with and without headphones. I can measure loudness, but only you can hear if it sounds good
 - [ ] **Let the testers in** and do both tests. Then give me the two tables
 
