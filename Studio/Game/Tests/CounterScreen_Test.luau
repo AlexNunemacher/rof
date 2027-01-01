@@ -1,5 +1,5 @@
 -- The window of a talk on the device: nobody buys what he has not seen, an impatient second tap does nothing, coins that change while he talks, what is not there or comes later (the lesson and the two arranged guests),
--- the fake that he has kept goes to the auction from its receipt, and how every page looks
+-- the fake that he has kept goes to the auction from its receipt, the screen clears itself when a thing is done, and how every page looks
 -- Stand-ins: Models,Shops
 local Server, Game = game:GetService("ServerScriptService").Game, game:GetService("ReplicatedStorage").Game
 local Client = game:GetService("StarterPlayer").StarterPlayerScripts.Game
@@ -29,6 +29,7 @@ return function(t)
 	function Ui.choose(b) chosen = b end
 	local jumped, pop = {}, Ui.pop -- what has jumped in
 	function Ui.pop(x, from) if from == 0.6 then table.insert(jumped, x) end return pop(x, from) end
+	require(Client.Folk).waiting = function() return coming end
 	local Counter = Screens.get("Counter")
 	local parts = Counter.parts
 	Counter.drawer = d.drawer
@@ -216,6 +217,38 @@ return function(t)
 		keeps(); task.wait(CALM); quiet(); d.slow = true; press(parts.tonight); Screens.close("Counter"); d.slow = false; soon(function() return said(Lines.hints.sent) end); t.equal(Screens.now, nil)
 		Profiles.tell(me, { send = false }); lies(REAL); t.equal(sees(), "fake no offers buy tools hearts")
 		for id in Stock.items(me) do Stock.remove(me, id) end
+	end)
+
+	---------------------------------------------------------------- he is done with this thing
+	local function book() return Ui.seen(parts.guide.gui) end
+	local function bubble() return Ui.home.CounterScreen.Root.Middle.Bubble.Visible end
+	local function stamped() return Ui.home.CounterScreen.Root:FindFirstChild("Stamp", true) ~= nil end
+	local function left(more, least, most) -- it closes by itself after so many seconds
+		local from = os.clock(); soon(function() return Screens.now == nil end, more .. ": it closes by itself", most + 2); local s = os.clock() - from
+		t.ok(s > least and s < most, string.format("%s: after %.1f s", more, s))
+	end
+	t.test("nothing to choose: he can read why it was a fake, then the screen is empty", function()
+		caught(FAKE); does("send"); soon(on); t.ok(book(), "the red line of the Guidebook still tells him why"); t.ok(bubble()); left("sent away", 2.5, 8)
+		comes(REAL); does("refuse"); soon(on); t.ok(book()); left("refused", 2, 8)
+	end)
+	t.test("something to choose: only the thing and its receipt are left, as long as he needs", function()
+		lies(REAL); does("buy"); soon(function() return Ui.seen(parts.normal.gui) end); t.no(book(), "nobody needs the Guidebook now"); t.no(bubble()); t.equal(Counter.bench.left, 0, "the thing has the room of it")
+		task.wait(4); t.equal(has("fast", "normal", "slow"), "fast normal slow", "he still thinks about it"); press(parts.normal); soon(function() return Screens.now == nil end, "done")
+		lies(REAL); t.ok(book(), "the next one has everything again"); t.ok(bubble()); t.equal(Counter.bench.left, Counter.bench.LEFT)
+		keeps(); t.no(book()); t.no(bubble()); t.no(stamped()); t.ok(Ui.seen(parts.tonight.gui)); task.wait(CALM); quiet(); press(parts.tonight); t.ok(d.reads("Counter", "Sent!")); left("sent", 0.8, 3.5); Profiles.tell(me, { send = false })
+		for id in Stock.items(me) do Stock.remove(me, id) end
+	end)
+	t.test("he turns the thing once more: it waits for him", function()
+		caught(FAKE); does("send"); soon(on)
+		local from = os.clock()
+		while os.clock() - from < 7 do Counter.bench.look.moved = os.clock(); task.wait() end
+		t.ok(on(), "he is still looking at it"); left("and then", 0.8, 3)
+	end)
+	t.test("NEXT: nobody is there, so it closes. Somebody is there: an empty counter, and then he comes", function()
+		comes(REAL); does("refuse"); soon(on); task.wait(CALM); quiet(); press(parts.next); soon(function() return Screens.now == nil end); t.equal(#d.wishes("serve"), 0)
+		comes(REAL); does("refuse"); soon(on); task.wait(CALM); quiet(); coming = customer(REAL)
+		d.slow = true; press(parts.next); task.wait(0.15); t.equal(Screens.now, "Counter"); t.equal({ book(), bubble(), on(), stamped(), Counter.bench.look.gone }, { false, false, false, false, true }, "nothing of the old thing is left"); d.slow = false
+		soon(function() return State.deal ~= nil and State.deal.over == nil end); t.equal(Screens.now, "Counter"); t.ok(book())
 	end)
 	t.test("every page on every screen", function()
 		local bad = {}

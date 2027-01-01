@@ -22,7 +22,7 @@ local BEHIND = 0.3 -- seconds: a message that lets all others go first. What was
 local COINS = 3 -- so many of the flying coins can be heard, however many there are
 local root, list, count = nil, nil, 0
 local shown = {}
-local TOP, HEAD, WIDE = 74, 140, 580 -- units: how far down they begin on the street and beside a thing, and how wide they may be
+local TOP, HEAD, TOLD, WIDE = 74, 140, 200, 580 -- units: how far down they begin on the street, beside a thing, and below REAL or FAKE and the reasons (Auction), and how wide they may be
 local LETTER, ROW = 12.5, 22 -- how wide one letter is, and how high one line
 
 local function fit(q) -- as many lines as the words need
@@ -37,7 +37,8 @@ local function place()
 	if Screens.busy() then
 		local small = Ui.small -- those screens are drawn smaller
 		wide = math.min(Ui.size.X - (Bench.LEFT + Bench.RIGHT) * small, WIDE)
-		x, y = Bench.LEFT * small + (Ui.size.X - (Bench.LEFT + Bench.RIGHT) * small) / 2, math.max(HEAD, Bench.below()) * small
+		local lot = Screens.now == "Auction" and State.lot
+		x, y = Bench.LEFT * small + (Ui.size.X - (Bench.LEFT + Bench.RIGHT) * small) / 2, math.max(lot and lot.stage == "reveal" and TOLD or HEAD, Bench.below()) * small
 	end
 	list.Position, list.Size = UDim2.fromOffset(x, y), UDim2.fromOffset(wide, 240)
 	for _, q in shown do fit(q) end
@@ -119,7 +120,7 @@ function Toasts.start()
 	root = Ui.layer("Toasts", 60)
 	list = Ui.box(root, { name = "List", pin = { 0.5, 0 } })
 	Ui.list(list, { gap = 8 })
-	Screens.on(place); Ui.resized(place); place()
+	Screens.on(place); Ui.resized(place); State.on("lot", place); place()
 	State.on("toast", function(v)
 		if v.now then Toasts.show(v) return end
 		if v.later then task.wait(BEHIND) end

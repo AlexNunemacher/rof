@@ -1,11 +1,11 @@
--- Help after the lesson: the two arranged guests from the beginning to the end, and the seven hints. When each one comes and what it shows, how long and how often, when the server hears that he knows it, and never two things at once
+-- Help after the lesson: the two arranged guests from the beginning to the end, the whole first evening, and the seven hints. When each one comes and what it shows, how long and how often, when the server hears that he knows it, and never two things at once
 local Server, Game = game:GetService("ServerScriptService").Game, game:GetService("ReplicatedStorage").Game
 local Client = game:GetService("StarterPlayer").StarterPlayerScripts.Game
 local Device, Walls, Plate = require(script.Parent.Device), require(script.Parent.Walls), require(script.Parent.Plate)
 
 return function(t)
 	local Config, Lines, Net = require(Game.Config), require(Game.Lines), require(Game.Net)
-	local COACH, SAY = Config.COACH, Lines.hints
+	local COACH, SAY, TELL = Config.COACH, Lines.hints, Lines.lesson
 	COACH.act, COACH.think, COACH.word, COACH.stuck, COACH.life, COACH.seen, COACH.rest, COACH.calm = 0.1, 0.2, 0.02, 0.7, 2.4, 0.9, 1.5, 4 -- nobody reads here
 	local me = { hints = {}, first = { guests = 2 }, stats = { days = 1 }, extra = { nights = 1 }, tools = {}, coins = 300 } -- what the server knows
 	Net.handle("hint", { id = "word?" }, function(player, q)
@@ -14,7 +14,7 @@ return function(t)
 		return true
 	end)
 	Net.handle("stand", {}, function() return true end)
-	local d = Device.new(t, { screens = { "Counter", "Auction", "Settings" }, start = { require(Server.Stock) } })
+	local d = Device.new(t, { screens = { "Counter", "Auction", "Settings", "Tonight", "Results", "Open" }, start = { require(Server.Stock) } })
 	local Ui, State, Screens, soon = d.Ui, d.State, d.Screens, d.soon
 	local walls = Walls.new(d)
 	function Ui.show(x, is) x.Visible = is end
@@ -24,6 +24,8 @@ return function(t)
 	local Counter, Auction = Screens.get("Counter"), Screens.get("Auction")
 	Counter.drawer, Auction.drawer = d.drawer, d.drawer
 	local at = Vector3.new(0, 500, 0) -- where he stands
+	local somebody = nil -- a customer stands at his counter
+	require(Client.Folk).waiting = function() return somebody end
 	function Hud.where() return at end
 	Hud.start(); d.Toasts.start(); Counter.start(); Auction.start(); Coach.start()
 	local plate = Plate.new(d, walls)
@@ -74,7 +76,7 @@ return function(t)
 	local day = 0
 	local function test(name, fn) -- a new day, everything is open again, and he has been here for some time
 		t.test(name, function()
-			street(); deal, lot, mine, at = nil, nil, nil, Vector3.new(0, 500, 0)
+			street(); deal, lot, mine, at, somebody = nil, nil, nil, Vector3.new(0, 500, 0), nil
 			day += 1
 			State.set("day", day); State.set("phase", "Shop"); item(nil)
 			know({ hints = {}, first = { guests = 2 }, stats = { days = 1 }, extra = { nights = 1 }, tools = {}, coins = 300, send = false })
@@ -84,7 +86,7 @@ return function(t)
 	end
 
 	t.test("right after the start he has time to look around. Only the bell cannot wait", function()
-		State.set("day", 0); item({}); know(me); know({ extra = { nights = 0 } }); State.set("phase", "Bell")
+		State.set("day", 0); item({}); know(me); know({ extra = { nights = 0 }, stats = { days = 9 } }); State.set("phase", "Bell")
 		Hints.start()
 		local from = os.clock()
 		points(Hud.parts.auction.gui, "left"); t.ok(os.clock() - from < 2, "at once"); State.set("phase", "Shop"); quiet()
@@ -106,11 +108,11 @@ return function(t)
 		soon(function() return plate.side == "over" and plate.hand ~= nil end, "the hand slides over it"); plate.check("guest 1, turn", bad)
 		bench.look.moved = os.clock(); soon(function() return plate.side ~= "over" end); t.equal(plate.hand, nil, "now he looks for himself"); points(p.guide.rows.worn.button.gui, "right"); t.equal(plate.text(), SAY.worn); plate.check("guest 1, scratches", bad)
 		talk({ found = { worn = "scratched" }, ask = 65 }); reads("Real, but old! Now only $65. Buy it!"); t.ok(Ui.seen(p.buy.gui)); points(p.buy.gui, "left"); plate.check("guest 1, cheaper", bad)
-		talk({ over = { how = "bought", price = 65, coins = -65, uid = "x1", slot = 1 } }); quiet("the receipt he knows already")
+		talk({ over = { how = "bought", price = 65, coins = -65, uid = "x1", slot = 1 } }); reads(TELL.price); points(p.normal.gui, "left"); plate.check("guest 1, price", bad)
 	end)
 	test("a tap on LIKE NEW? turns it too. And who has no coins left sees NO THANKS", function()
 		talk({ id = "skyhoopster1", tip = "worn", hide = HIDE[1] }); reads(SAY.worn); tap(Counter.bench, "worn"); points(Counter.parts.guide.rows.worn.button.gui, "right")
-		know({ coins = 20 }); talk({ found = { worn = "scratched" }, ask = 65 }); points(Counter.parts.no.gui, "left"); t.equal(plate.text(), "", "nobody tells him to buy it")
+		know({ coins = 20 }); talk({ found = { worn = "scratched" }, ask = 65 }); points(Counter.parts.no.gui, "left"); t.equal(plate.text(), SAY.full)
 	end)
 	test("BUY is never there for a moment and gone again, and after ten seconds he may buy it as it is", function()
 		local seen, from = 0, os.clock()
@@ -146,14 +148,14 @@ return function(t)
 		points(row("label").gui.Tap, "above", "the next line that he has not looked at")
 		for _, what in { "label", "seams", "worn" } do tap(bench, what) end; talk({ tried = { color = true, worn = true } })
 		points(row("count").button.gui, "right", "he has looked at all of them: the first one that he has not tried")
-		talk({ found = { count = "3 eyes" } }); points(p.fake.gui, "left"); t.equal(plate.text(), "", "STAMP IT! says it already"); plate.check("guest 2, stamp", bad)
+		talk({ found = { count = "3 eyes" } }); points(p.fake.gui, "left"); t.equal(plate.text(), TELL.stamp); plate.check("guest 2, stamp", bad)
 		talk({ stamped = true }); reads(SAY.keep); points(p.cheap.gui, "left"); plate.check("guest 2, keep", bad)
 		State.items.k = { uid = "k", id = "winklo", at = "back", state = "fake", from = "customer", worth = 50 }
-		talk({ over = { how = "cheap", price = 5, coins = -5, truth = "fake", uid = "k" } }); soon(function() return Ui.seen(p.tonight.gui) end); points(p.tonight.gui, "left"); t.equal(plate.text(), ""); plate.check("guest 2, receipt", bad)
+		talk({ over = { how = "cheap", price = 5, coins = -5, truth = "fake", uid = "k" } }); soon(function() return Ui.seen(p.tonight.gui) end); points(p.tonight.gui, "left"); t.equal(plate.text(), SAY.send); plate.check("guest 2, receipt", bad)
 		know({ send = "k" }); soon(function() return plate.hand == nil end, "it is sent"); State.items.k = nil
 	end)
-	test("he cannot keep the fake: the hand shows SEND AWAY, without a word", function()
-		talk({ tip = "fake", hide = { "offer", "tools", "hearts", "buy", "no", "cheap" }, found = { count = "3 eyes" }, stamped = true }); points(Counter.parts.send.gui, "left"); t.equal(plate.text(), "")
+	test("he cannot keep the fake: the hand shows SEND AWAY", function()
+		talk({ tip = "fake", hide = { "offer", "tools", "hearts", "buy", "no", "cheap" }, found = { count = "3 eyes" }, stamped = true }); points(Counter.parts.send.gui, "left"); t.equal(plate.text(), "Send it away. You get $10!")
 	end)
 	test("he taps the plate: it goes away, and the next sentence comes as always", function()
 		talk({ tip = "fake", hide = HIDE[2] }); reads(SAY.fake)
@@ -164,19 +166,65 @@ return function(t)
 		talk({ tip = "fake", hide = HIDE[2] }); never(1.5, "the lesson speaks"); d.me:SetAttribute("Learning", nil); reads(SAY.fake)
 	end)
 
+	---------------------------------------------------------------- the first evening
+	local function begins(more) local q = { extra = { nights = 0 }, first = { guests = 0, open = true }, plot = 3, coins = 300 }; for k, x in more or {} do q[k] = x end; at = workspace.Map.Shops["Shop 3"]:FindFirstChild("OwnerSpot", true).Position; know(q) end
+	local spot = workspace.Map.Shops["Shop 3"]:FindFirstChild("InspectSpot", true)
+	local function ends() know({ plot = false }) end
+	test("first evening: the window of his shop, then his customers one after the other", function()
+		begins({ first = { guests = 0, open = false } }); never(0.6, "the window comes in a moment")
+		d.open("Open", {}); points(Screens.get("Open").parts.main.gui, nil); t.equal(plate.text(), ""); Screens.close()
+		know({ first = { guests = 0, open = true } }); reads(TELL.soon); t.equal(plate.place, nil); plate.check("he comes", bad)
+		somebody = {}; reads(TELL.serve); soon(function() return plate.place == spot end, "the big arrow"); plate.check("serve", bad)
+		talk({ tip = "fake", hide = HIDE[2] }); reads(SAY.fake); t.equal(plate.place, nil)
+		somebody = nil; talk(NO); street(); know({ first = { guests = 1, open = true } }); reads(TELL.soon); ends()
+	end)
+	test("first evening: he sends his fake, and then he waits for the bell", function()
+		begins({ first = { guests = 2, open = true } }); State.items.x = { uid = "x", id = "winklo", at = "back", state = "fake", from = "customer", worth = 50 }; State.set("items", State.items)
+		reads(SAY.send); points(Hud.parts.auction.gui, "left"); plate.check("first evening, send", bad)
+		d.press(Hud.parts.auction); soon(function() return Screens.now == "Tonight" end); local pile = Screens.get("Tonight").pile
+		soon(function() return pile.cards.x ~= nil and plate.hand == pile.cards.x.gui end, "his fake"); t.equal(plate.text(), "")
+		State.items.x.at = "auction"; State.set("items", State.items); know({ send = "x" }); soon(function() return plate.hand ~= nil and plate.hand == Screens.cross() end, "the way out")
+		Screens.close(); reads(SAY.wait); t.equal({ plate.hand, plate.place }, {}); plate.check("first evening, wait", bad)
+		somebody = {}; soon(function() return plate.place == spot end, "a customer"); t.equal(plate.text(), SAY.wait); know({ send = false }); item(nil); ends()
+	end)
+	test("first evening: every step of the auction", function()
+		begins({ first = { guests = 2, open = true } }); State.set("phase", "Auction")
+		auction(nil, { mine = true, lines = { "It came here on a pirate ship", "I polished it with my best sock", "This is as real as it gets" } }); local p = Auction.parts
+		reads(SAY.mine); points(p.line1.gui, "left"); plate.check("first evening, my item", bad); auction({ line = "A" }); reads(SAY.shh); t.equal(plate.hand, nil); plate.check("first evening, shh", bad)
+		auction({ n = 2 }, { left = 0 }); reads(SAY.call); t.equal(plate.hand, nil); reads(TELL.line); points(Auction.bench.guide.rows.count.gui.Tap, "above"); tap(Auction.bench, "count"); reads(SAY.call)
+		auction(nil, { call = "real" }); reads(TELL.ready); points(p.skip.gui, "left"); plate.check("first evening, ready", bad)
+		auction({ stage = "bid" }); reads(SAY.bid); points(p.bid.gui, "left"); plate.check("first evening, bid", bad)
+		auction({ top = 25, topId = 1, topName = "Ann", small = 30 }, { lead = true }); reads(TELL.lead); points(p.skip.gui, "left"); plate.check("first evening, lead", bad)
+		auction({ top = 30, topId = "bot1", topName = "Penny Pockets", small = 35 }, { lead = false }); reads(SAY.more); t.equal(plate.hand, nil, "nobody tells him to spend more"); plate.check("first evening, more", bad)
+		auction({ small = 900 }); reads(SAY.dear); points(p.skip.gui, "left")
+		know({ extra = { nights = 0, trades = false } }); reads(SAY.watch); points(p.skip.gui, "left"); plate.check("first evening, watch", bad); know({ extra = { nights = 0 } })
+		auction({ n = 3, stage = "bid" }); reads(TELL.silent); auction(nil, { call = "fake" }); reads(TELL.out); points(p.skip.gui, "left"); plate.check("first evening, out", bad)
+		auction({ stage = "reveal" }); quiet("the stamp"); auction({ truth = "real", said = {}, price = 30, winnerId = "bot1" }, { right = false }); points(p.next.gui, "left", "the paper has come"); t.equal(plate.text(), "")
+		ends()
+	end)
+	test("first evening: the winners, and home", function()
+		begins({ first = { guests = 2, open = true } }); State.set("phase", "Auction"); auction({ n = 5 }); reads(SAY.call)
+		auction({ stage = "over" }); know({ extra = { nights = 1 } }); State.set("phase", "Results"); street(); never(0.8, "the winners come in a moment")
+		at += Vector3.new(0, 0, 300); d.open("Results"); points(Screens.get("Results").parts.done.gui, nil); t.equal(plate.text(), ""); Screens.close()
+		reads(SAY.home); points(Hud.parts.shop.gui, "left"); plate.check("first evening, home", bad); at -= Vector3.new(0, 0, 300); reads(SAY.over); plate.check("first evening, over", bad); quiet("that was all"); ends()
+	end)
+	test("first evening: not for somebody who has played for days without it", function()
+		begins({ first = { guests = 2, open = true }, stats = { days = 4 } }); never(1.5, "he knows his way"); ends()
+	end)
+
 	---------------------------------------------------------------- the seven: when, and what
 	local function done(id) soon(function() return #d.wishes("hint") == 1 end, "the server hears it: " .. id); t.equal(d.wishes("hint"), { { id = id } }) end
-	test("bell: only the hand, on AUCTION in the street and on the purple button in a talk. Never again after his first auction", function()
+	test("bell: on AUCTION in the street and on the purple button in a talk. Never again after his first auction", function()
 		know({ extra = { nights = 0 }, hints = { call = true } }); State.set("phase", "Bell")
-		points(Hud.parts.auction.gui, "left"); t.equal(plate.text(), "")
+		points(Hud.parts.auction.gui, "left"); t.equal(plate.text(), SAY.bell); plate.check("the bell in the street", bad)
 		d.open("Settings"); soon(function() return plate.hand == nil end, "he looks into a window"); Screens.close(); points(Hud.parts.auction.gui, "left")
-		talk(); soon(function() return Ui.seen(Counter.parts.auction.gui) end); points(Counter.parts.auction.gui, "above"); t.equal(plate.text(), "")
-		street(); auction(); done("bell"); quiet()
+		talk(); soon(function() return Ui.seen(Counter.parts.auction.gui) end); points(Counter.parts.auction.gui, "left"); t.equal(plate.text(), SAY.bell); plate.check("the bell at the counter", bad)
+		street(); auction(); done("bell"); reads(SAY.call)
 		street(); know({ hints = {}, extra = { nights = 1 } }); never(1.5, "he knows the way")
 	end)
 	test("bell: a no when he is too late, and in the last thing of the evening", function()
-		know({ extra = { nights = 0 } }); State.set("phase", "Results"); never(0.8, "it is over")
-		State.set("lot", { run = "big", n = 5, of = 5, stage = "inspect", ends = 0, people = {} }); State.set("phase", "Auction"); never(0.8, "nobody can come in any more")
+		know({ extra = { nights = 0 } }); State.set("phase", "Results"); reads(SAY.wait); t.equal(plate.hand, nil, "it is over")
+		State.set("lot", { run = "big", n = 5, of = 5, stage = "inspect", ends = 0, people = {} }); State.set("phase", "Auction"); task.wait(0.8); t.equal({ plate.text(), plate.hand }, { SAY.wait }, "nobody can come in any more")
 	end)
 	test("bell: the window at the end of the lesson goes first, it has a button for the auction", function()
 		know({ first = { guests = 0, open = false }, extra = { nights = 0 } }); State.set("phase", "Bell"); never(1, "the window comes in a moment")
@@ -185,7 +233,7 @@ return function(t)
 	test("bell: whoever has got his place there waits, nobody sends him again. Who has only walked there has none", function()
 		know({ plot = 3, extra = { nights = 0 } }); at = workspace.Map.Yard["Auction yard"]["Bid stand 3"].BidSpot_3.Position + Vector3.new(0, 3, 0)
 		State.set("phase", "Bell"); points(Hud.parts.auction.gui, "left"); task.wait(0.7); t.equal(plate.hand, Hud.parts.auction.gui, "the server does not know that he wants to take part")
-		d.press(Hud.parts.auction); soon(function() return plate.hand == nil end, "he has got it"); never(1, "he waits"); t.equal(#d.wishes("stand"), 1)
+		d.press(Hud.parts.auction); soon(function() return plate.hand == nil end, "he has got it"); reads(SAY.stay); plate.check("he waits at the stage", bad); t.equal(#d.wishes("stand"), 1)
 		know({ plot = false })
 	end)
 	test("call: at the real auction, not for his own thing, and not when he has called", function()
@@ -286,8 +334,8 @@ return function(t)
 	test("never two: the bell throws another hint away, and messages wait until a hint has gone", function()
 		item({}); know({ extra = { nights = 0 } }); reads(SAY.send)
 		Net.send(d.me, "toast", { text = "News for you!", kind = "info" }); task.wait(0.5); t.equal(Ui.home:FindFirstChild("Toast", true), nil, "the message waits")
-		State.set("phase", "Bell"); soon(function() return plate.text() == "" and plate.hand == Hud.parts.auction.gui end, "now or never"); t.equal(Ui.home:FindFirstChild("Toast", true), nil)
-		soon(function() return Ui.home:FindFirstChild("Toast", true) ~= nil end, "and then the message", 6); t.equal(plate.text(), "")
+		State.set("phase", "Bell"); soon(function() return plate.text() == SAY.bell and plate.hand == Hud.parts.auction.gui end, "now or never"); t.equal(Ui.home:FindFirstChild("Toast", true), nil)
+		soon(function() return Ui.home:FindFirstChild("Toast", true) ~= nil end, "and after some time the message may come too", 8); t.equal(plate.text(), SAY.bell)
 	end)
 	test("a message stands there: the hint waits. In the stamp nothing comes at all", function()
 		d.Toasts.show({ text = "Something else", kind = "info" }); item({}); never(1.5, "one after the other"); reads(SAY.send, nil, 5)

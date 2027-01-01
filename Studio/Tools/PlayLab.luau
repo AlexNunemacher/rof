@@ -11,6 +11,8 @@
 	                            UNDER X = something else lies over it. Nothing: all layers. Pixels as user_mouse_input wants them: y counts from below the bar of Roblox, and on a phone
 	                            x and y count from the corner of the glass (on a simulated iPhone 17 Pro that is 62 and 20 more than AbsolutePosition)
 	return P.buttons()          what can be pressed: x,y and the words in it
+	return P.clash()            which buttons and plates of all layers lie on each other or outside of the screen now
+	return P.devices({ "iphone_7" })   the same on these simulated devices, one after the other, nothing = all sizes that Studio knows. Ends on the normal screen. P.SIZES = one device for every size
 	return P.help(10)           what the plate of the lesson says and where the hand points: x,y of the button to click. Waits up to so many seconds until the hand comes
 	P.diary()   return P.diary(true)   writes down by itself, ten times a second, when the plate, the hand, the window, a message or the part of the day changes. true gives it back
 	return P.state()            where I stand, the part of the day, what is saved on my player, which layers are there
@@ -112,6 +114,59 @@ function P.buttons(name)
 		end
 	end
 	return table.concat(out, "\n")
+end
+
+---------------------------------------------------------------- what lies on what
+local PLATES = { Toast = true, Hint = true, Tab = true, Bubble = true, Head = true, Guide = true, Result = true, Low = true, Word = true, Why = true, Left = true, Coins = true, Stars = true, Clock = true, Paper = true, Over = true, Test = true, Sent = true } -- what is no button, but has to be read
+function P.clash()
+	local w, h, bar = screen()
+	local list, out, seen = {}, {}, {}
+	for _, g in layers() do
+		for _, x in g:GetDescendants() do
+			local button = x:IsA("GuiButton") and x.Name ~= "Glass" and x.Active
+			if not button and not (x:IsA("GuiObject") and PLATES[x.Name]) or x:FindFirstAncestorWhichIsA("ViewportFrame") or not shown(x) then continue end
+			if not button and x.BackgroundTransparency > 0.95 and not x:IsA("CanvasGroup") then continue end -- an empty box
+			local p, s = x.AbsolutePosition, x.AbsoluteSize
+			local scroll = x:FindFirstAncestorWhichIsA("ScrollingFrame")
+			local a = { p.X, p.Y, p.X + s.X, p.Y + s.Y }
+			if scroll then
+				local u, v = scroll.AbsolutePosition, scroll.AbsolutePosition + scroll.AbsoluteSize
+				a = { math.max(a[1], u.X), math.max(a[2], u.Y), math.min(a[3], v.X), math.min(a[4], v.Y) }
+			end
+			table.insert(list, { x, a, button, g })
+			if p.X < -1 or p.Y < -bar - 1 or p.X + s.X > w + 1 or p.Y + s.Y > h + 1 then table.insert(out, string.format("OUT %s/%s %d,%d %dx%d", g.Name, x.Name, p.X, p.Y, s.X, s.Y)) end
+		end
+	end
+	local function name(q) local x = q[1]; return q[4].Name .. "/" .. (x.Name == "Tap" and x.Parent.Name or x.Name) end
+	for i, q in list do
+		for j = i + 1, #list do
+			local r = list[j]
+			if not (q[3] or r[3] or q[4] ~= r[4]) or q[1]:IsAncestorOf(r[1]) or r[1]:IsAncestorOf(q[1]) then continue end
+			local a, b = q[2], r[2]
+			local x, y = math.min(a[3], b[3]) - math.max(a[1], b[1]), math.min(a[4], b[4]) - math.max(a[2], b[2])
+			if x > 2 and y > 2 then
+				local text = string.format("%s on %s %dx%d", name(r), name(q), x, y)
+				if not seen[text] then seen[text] = true; table.insert(out, text) end
+			end
+		end
+	end
+	return table.concat(out, "; "), #list
+end
+P.SIZES = { "samsung_galaxy_s22_ultra", "samsung_galaxy_a16", "samsung_galaxy_a06", "iphone_7", "iphone_6_Plus", "iphone_14", "iphone_16", "iphone_17_pro", "iphone_XR", "iphone_13_pro_max", "iphone_16_pro_max", "samsung_galaxy_tab_a8", "ipad_6th_generation",
+	"ipad_9th_generation", "ipad_10th_generation", "ipad_pro_M4_11in", "samsung_galaxy_tab_S11", "samsung_galaxy_tab_a9", "ipad_pro_M5_13in", "hd_720", "average_windows", "average_macbook", "hd_1080", "xbox", "generic_handheld_720", "generic_handheld_1080" }
+function P.devices(list, note)
+	local S = game:GetService("StudioDeviceSimulatorService") :: any
+	local out, fine, none = {}, 0, 0
+	for _, id in list or P.SIZES do
+		S:SetDeviceAsync(id)
+		task.wait(0.35)
+		local text, n = P.clash()
+		local v = workspace.CurrentCamera.ViewportSize
+		if n == 0 then none += 1 end
+		if text == "" then fine += 1 else table.insert(out, string.format("%s (%dx%d): %s", id, v.X, v.Y, text)) end
+	end
+	S:StopSimulationAsync()
+	return (note or "") .. " " .. fine .. " fine" .. (none > 0 and ", " .. none .. " with nothing on the screen" or "") .. (#out > 0 and "\n" .. table.concat(out, "\n") or "")
 end
 
 function P.help(seconds)

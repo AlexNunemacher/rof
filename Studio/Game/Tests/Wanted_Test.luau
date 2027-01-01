@@ -84,8 +84,11 @@ return function(t)
 		t.equal({ Net.call("wanted", ann, { uid = "nonsense" }) }, { false, "gone" }); t.equal({ Net.call("wanted", ann, {}) }, { false, "bad data" }); t.equal({ Net.call("wanted", Fake.player("Nobody"), { uid = "x" }) }, { false, "loading" })
 		t.ok((hand(ann, item)))
 	end)
-	t.test("he hears it when he buys one, but not in the lesson and not when it is done", function()
-		local function toasts(id) local n = #Fake.sent(Net, ann, "toast"); Bus.fire("bought", ann, { id = id }, 10, "customer"); return #Fake.sent(Net, ann, "toast") - n end
+	t.test("he hears it when he buys one, but not in the lesson, not before his first two customers are over, not about a fake that he knows, and not when it is done", function()
+		local function toasts(id, state) local n = #Fake.sent(Net, ann, "toast"); Bus.fire("bought", ann, { id = id, state = state }, 10, "customer"); return #Fake.sent(Net, ann, "toast") - n end
+		local first = Profiles.get(ann).first
+		first.guests = 1; t.equal(toasts(list[4].id), 0, "one thing after the other"); first.guests = 2
+		t.equal(toasts(list[4].id, "fake"), 0, "the board does not take it")
 		t.equal({ toasts(list[4].id), toasts(list[2].id), toasts(list[1].id), toasts("nothing") }, { 1, 1, 0, 0 })
 		ann:SetAttribute("Learning", true); t.equal(toasts(list[4].id), 0); ann:SetAttribute("Learning", nil)
 	end)

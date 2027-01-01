@@ -100,6 +100,7 @@ function Device.new(t, o)
 	function Inspector.open(q) -- the real one would take the camera of Studio away
 		local look = { model = q.model }
 		for _, name in { "spot", "home", "sign", "dark", "shake", "close" } do look[name] = function() end end
+		function look.away() look.gone = true end
 		return look
 	end
 	local State, Screens, Toasts = require(Client.State), require(Client.Screens), require(Client.Toasts)

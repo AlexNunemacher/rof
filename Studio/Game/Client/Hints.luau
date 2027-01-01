@@ -172,7 +172,7 @@ local SEVEN = { -- now = now or never.  is() -> what to show and for which occas
 local FIRST = { bell = true, call = true, bid = true, send = true } -- these of the seven belong to it
 local path -- nil = he has not been at the stage yet. "show" = he is there. "won" = he has seen the winners. A number = since then he only has to go home
 local led = {} -- [number of the thing] = he was the highest bidder
-local told = false -- something of it stood there at the last look
+local told, since = nil, 0 -- the key of it that stood there at the last look, and since when
 local function early() return path ~= nil or State.me.first ~= nil and State.me.extra ~= nil and nights() == 0 and days() <= FEW end
 local function stage(lot, mine) -- every step of his first real auction
 	local p, bench, n = Auction.parts, Auction.bench, lot.n
@@ -309,7 +309,8 @@ local function look(dt)
 	local tip = guest()
 	local what, kind = evening()
 	if what and kind ~= "here" and not (told and Line.stays(kind or "hint") or Line.free(kind or "hint")) then what = nil end -- something more important is there. Once it stands there it only goes for that
-	told = what ~= nil
+	if told ~= (what and what.key) then told, since = what and what.key, os.clock() end
+	local long = told and os.clock() - since > COACH.life -- he knows this sentence by now. It may stay, but nobody waits for it any more
 	local own = State.me.hints and seven(what ~= nil) or nil
 	if not what then what, kind = own or tip, stands and SEVEN[stands.id].now and "now" or "hint" end
 	if not what or shut and shut ~= what.key then shut = nil end
@@ -320,7 +321,7 @@ local function look(dt)
 		if stands then used[stands.id] = stands.at; away() end
 		Coach.clear("hint")
 	end
-	if kind and kind ~= "here" then Line.took(kind, EVERY * 2.5) end
+	if kind and kind ~= "here" and not long then Line.took(kind, EVERY * 2.5) end
 	if Coach.say("hint", what) and stands then
 		local before = stands.seen
 		stands.seen += dt
