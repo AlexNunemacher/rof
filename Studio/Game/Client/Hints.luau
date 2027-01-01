@@ -57,7 +57,8 @@ end
 local function fake(v, p, bench) -- a fake with one mistake: find it, keep it, send it to the auction
 	if v.over then return p.tonight and Ui.seen(p.tonight.gui) and o("tonight", SAY.send, p.tonight.gui, "left") or nil end
 	if v.stamped then
-		if Ui.seen(p.cheap.gui) and p.cheap.on then return o("keep", SAY.keep, p.cheap.gui, "left") end
+		local may = (State.me.extra or {}).trades ~= false and v.cheap and v.cheap <= (State.me.coins or 0) and not v.full and not (v.hide and table.find(v.hide, "cheap")) -- not "can he see the button": the stamp falls first, and for that second he read the wrong sentence
+		if may then return o("keep", SAY.keep, p.cheap.gui, "left") end
 		return o("send", Lines.fill(TELL.send, { price = Rules.money(v.reward) }), p.send.gui, "left")
 	elseif mistake(v) then return o("stamp", TELL.stamp, p.fake.gui, "left") end
 	-- this device does not know which line is wrong. The hand goes from one to the next, and to WRONG! only where he has looked himself

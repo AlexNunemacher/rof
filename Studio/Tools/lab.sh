@@ -24,7 +24,7 @@ if [ -z "$COPY" ]; then
   cmp -s "$LAB/files.now" Game/files.txt || cp "$LAB/files.now" Game/files.txt # the list for GameCode.luau
 fi
 until echo "$id" >> "$LAB/queue.txt"; do sleep 0.2; done 2>/dev/null # the file server may read it in this moment
-for i in $(seq 1 900); do
+for i in $(seq 1 1800); do
   if [ -s "$LAB/$id.out.txt" ]; then
     if [ "$what" = check ] && [ -n "$1" ]; then
       grep -F "$1" "$LAB/$id.out.txt" || echo "compile: $1 is fine"
@@ -38,6 +38,6 @@ for i in $(seq 1 900); do
   fi
   sleep 0.4
 done
-echo "no answer from the test bench after 6 minutes (Studio may be busy or playing). What it does: $(cat "$LAB/now.txt" 2>/dev/null). Only the checker without Studio:"
+echo "no answer from the test bench after 12 minutes (Studio may be busy or playing). What it does: $(cat "$LAB/now.txt" 2>/dev/null). Only the checker without Studio:"
 [ "$what" = check ] && perl Tools/lint.pl "$@"
 exit 1

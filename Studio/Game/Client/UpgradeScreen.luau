@@ -64,11 +64,12 @@ function Upgrade.build(root)
 	gui.more = more
 	for i, q in { { "slots", "SHELVES", "tag" }, { "stands", "SHOW STANDS", "trophy" }, { "back", "BACK ROOM", "box" } } do
 		local f = Ui.plate(more, { name = q[1], color = "navylight", studs = 0.35, ink = 3.5, at = UDim2.fromScale((i - 1) / 2, 0), pin = { (i - 1) / 2, 0 }, box = UDim2.new(1 / 3, -GAP * 2 / 3, 1, -LOW - BAR - WORDS - NEWS - GAP * 2) })
-		Ui.icon(f, q[3], { at = UDim2.new(0, 10, 0.4, 0), pin = { 0, 0.5 }, box = { 76, 76 }, z = 2 })
-		local now = Ui.text(f, { size = 40, color = "cream", at = UDim2.new(0, 90, 0.4, 0), pin = { 0, 0.5 }, box = { 46, 60 }, fit = true, z = 2 })
-		Ui.icon(f, "arrow", { at = UDim2.new(0, 137, 0.4, 0), pin = { 0, 0.5 }, box = { 50, 50 }, z = 2 })
-		local new = Ui.text(f, { size = 66, color = "yellow", ink = 5, at = UDim2.new(0, 188, 0.4, 0), pin = { 0, 0.5 }, box = UDim2.new(1, -196, 0, 78), fit = true, z = 2 })
-		Ui.text(f, { text = q[2], size = 25, at = UDim2.new(0, 8, 1, -8), pin = { 0, 1 }, box = UDim2.new(1, -16, 0, 34), fit = true, z = 2 })
+		local mid = -17 -- in the middle over the words. On the flattest phones there is just enough room
+		Ui.icon(f, q[3], { at = UDim2.new(0, 10, 0.5, mid), pin = { 0, 0.5 }, box = { 76, 76 }, z = 2 })
+		local now = Ui.text(f, { size = 40, color = "cream", at = UDim2.new(0, 90, 0.5, mid), pin = { 0, 0.5 }, box = { 46, 60 }, fit = true, z = 2 })
+		Ui.icon(f, "arrow", { at = UDim2.new(0, 137, 0.5, mid), pin = { 0, 0.5 }, box = { 50, 50 }, z = 2 })
+		local new = Ui.text(f, { size = 66, color = "yellow", ink = 5, at = UDim2.new(0, 188, 0.5, mid), pin = { 0, 0.5 }, box = UDim2.new(1, -196, 0, 76), fit = true, z = 2 })
+		Ui.text(f, { text = q[2], size = 25, at = UDim2.new(0, 8, 1, -4), pin = { 0, 1 }, box = UDim2.new(1, -16, 0, 30), fit = true, z = 2 })
 		gui.tiles[q[1]] = { now, new }
 	end
 	gui.why = Ui.text(more, { name = "Why", text = "Rarer things come to a bigger shop!", size = 27, color = "yellow", at = UDim2.new(0, 0, 1, -LOW - BAR - GAP * 1.5), pin = { 0, 1 }, box = UDim2.new(1, 0, 0, WORDS), fit = true, z = 2 })
