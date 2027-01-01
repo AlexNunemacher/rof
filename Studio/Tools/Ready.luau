@@ -36,8 +36,7 @@ local function quiet() -- the test bench stops and cleans up. false = it still w
 end
 local function out() -- the things of a playtest
 	for _, name in { "PlayLab", "VfxLab", "FriendLab", "LabWire" } do if RS:FindFirstChild(name) then RS[name]:Destroy() end end
-	local start = game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("FriendStart")
-	if start then start:Destroy() end
+	for _, name in { "FriendStart", "PlayHands" } do local x = game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild(name); if x then x:Destroy() end end
 	for _, k in { "Quiet", "Do", "Done" } do workspace:SetAttribute(k, nil) end
 end
 
@@ -53,6 +52,9 @@ function Ready.play(o)
 	table.insert(list, tostring(require(SS.MapBuilder.GameCode).scripts()))
 	module("Tools/PlayLab.luau", base).Parent = RS
 	module("Tools/VfxLab.luau", base).Parent = RS
+	local hands = Instance.new("LocalScript")
+	hands.Name, hands.Source = "PlayHands", H:GetAsync(BASE .. "Tools/PlayHands.luau", true)
+	hands.Parent = game:GetService("StarterPlayer").StarterPlayerScripts
 	workspace:SetAttribute("Quiet", true)
 	shared.ready = H:GetAsync(BASE .. "Tools/Ready.luau", true)
 	if o.device then S:SetDeviceAsync(o.device) else pcall(function() S:StopSimulationAsync() end) end

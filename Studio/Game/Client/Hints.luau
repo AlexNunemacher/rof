@@ -255,7 +255,7 @@ local function know(id)
 	known[id] = true
 	State.tell("hint", { id = id })
 end
-local function anew() tries, used, known, was, stands, shut = {}, {}, {}, {}, nil, nil end
+local function anew() tries, used, known, was, stands, shut, path = {}, {}, {}, {}, nil, nil, nil; table.clear(led) end
 local function away() -- the hint goes
 	if not stands then return end
 	local q = stands

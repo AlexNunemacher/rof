@@ -2,7 +2,9 @@
 	REAL OR FAKE - hangs the windows of a test on walls in the world (SurfaceGui): there the engine really lays them out, so a test can measure letters, buttons and gaps. A helper, no test.
 
 	local walls = Walls.new(d)                  d = Device.new(...). Before the first window opens
-	walls.screen(Walls.PHONE)                   so big is the screen from now on. Also SQUARE and COMPUTER. It begins as a small phone
+	walls.screen(Walls.PHONE)                   so big is the screen from now on. Also SQUARE and COMPUTER. It begins as a small phone. On a phone with round corners it is what lies between them
+	Walls.more                                  the other sizes of the devices that Studio knows. Too slow for every day: before a test of the layout on all of them, copy Game to Studio/Export/wide, write
+	                                            sizes = Walls.more there, and run  COPY=wide bash Tools/lab.sh run CounterScreen_Test 300
 	walls.tidy("Book", "book empty", bad, { letter = 21, finger = 66 })       looks at the whole window as it stands there now, and writes everything that is not good into the list bad.
 	                                            letter, finger = the smallest letters and buttons, in units. These are the ones of a window. The narrow sides around an item may be smaller
 	walls.area(gui) -> { left, top, right, bottom } in pixels      walls.inside(a, b, by), walls.touch(a, b, by) -> bool
@@ -11,6 +13,8 @@
 local BAR = 58 -- pixels: the bar with the buttons of Roblox pushes every window down
 local Walls = { PHONE = { 667, 375 }, SQUARE = { 960, 640 }, COMPUTER = { 1920, 1080 } } -- a small phone, the narrowest window that Ui can make, a computer
 Walls.sizes = { ["a small phone"] = Walls.PHONE, ["a narrow window"] = Walls.SQUARE, ["a computer"] = Walls.COMPUTER }
+Walls.more = { ["677x338 (Galaxy S22)"] = { 677, 338 }, ["750x381 (iPhone 17 Pro)"] = { 750, 381 }, ["735x413 (iPhone 6 Plus)"] = { 735, 413 }, ["831x427 (iPhone 13 Pro Max)"] = { 831, 427 }, ["959x599 (Galaxy Tab A8)"] = { 959, 599 },
+	["1023x768 (iPad)"] = { 1023, 768 }, ["1375x1032 (iPad Pro 13)"] = { 1375, 1032 }, ["1279x720 (small laptop, Steam Deck)"] = { 1279, 720 }, ["1281x823 (a window)"] = { 1281, 823 }, ["1440x899 (MacBook)"] = { 1440, 899 } }
 
 function Walls.new(d)
 	local Ui, home, out = d.Ui, d.Ui.home, {}

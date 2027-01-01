@@ -13,6 +13,8 @@
 	return P.buttons()          what can be pressed: x,y and the words in it
 	return P.clash()            which buttons and plates of all layers lie on each other or outside of the screen now
 	return P.devices({ "iphone_7" })   the same on these simulated devices, one after the other, nothing = all sizes that Studio knows. Ends on the normal screen. P.SIZES = one device for every size
+	P.hands("open Stock")       opens a window, and more (Tools/PlayHands.luau) -> the answer
+	return P.windows({ "Stock", "Tools snacks" })   opens one window after the other on all sizes and looks for clashes. nothing = all windows. About 12 seconds for each
 	return P.help(10)           what the plate of the lesson says and where the hand points: x,y of the button to click. Waits up to so many seconds until the hand comes
 	P.diary()   return P.diary(true)   writes down by itself, ten times a second, when the plate, the hand, the window, a message or the part of the day changes. true gives it back
 	return P.state()            where I stand, the part of the day, what is saved on my player, which layers are there
@@ -121,7 +123,13 @@ local PLATES = { Toast = true, Hint = true, Tab = true, Bubble = true, Head = tr
 function P.clash()
 	local w, h, bar = screen()
 	local list, out, seen = {}, {}, {}
+	local floor = -1 -- what lies under an open window cannot be pressed, its glass is over it
 	for _, g in layers() do
+		local glass = g:IsA("ScreenGui") and g.Enabled and string.match(g.Name, "Screen$") and g:FindFirstChild("Glass", true)
+		if glass and shown(glass) then floor = math.max(floor, g.DisplayOrder) end
+	end
+	for _, g in layers() do
+		if g:IsA("ScreenGui") and (not g.Enabled or g.DisplayOrder < floor) then continue end
 		for _, x in g:GetDescendants() do
 			local button = x:IsA("GuiButton") and x.Name ~= "Glass" and x.Active
 			if not button and not (x:IsA("GuiObject") and PLATES[x.Name]) or x:FindFirstAncestorWhichIsA("ViewportFrame") or not shown(x) then continue end
@@ -167,6 +175,25 @@ function P.devices(list, note)
 	end
 	S:StopSimulationAsync()
 	return (note or "") .. " " .. fine .. " fine" .. (none > 0 and ", " .. none .. " with nothing on the screen" or "") .. (#out > 0 and "\n" .. table.concat(out, "\n") or "")
+end
+
+function P.hands(text)
+	local was = me:GetAttribute("HandsDone")
+	me:SetAttribute("Hands", text)
+	local t0 = os.clock()
+	while me:GetAttribute("HandsDone") == was and os.clock() - t0 < 3 do task.wait() end
+	return tostring(me:GetAttribute("HandsDone"))
+end
+P.WINDOWS = { "Stock", "Item", "Tonight", "Upgrade", "Book", "Tools tools", "Tools snacks", "Travel", "Jobs", "Daily", "Results", "Settings", "Need", "Paint", "Paint wheel", "Wanted", "Offers deals", "Offers coins", "Offers looks", "Offers show", "Card", "Open", "Back" }
+function P.windows(list, sizes)
+	local out = {}
+	for _, name in list or P.WINDOWS do
+		P.hands("close"); task.wait(0.25)
+		local answer = P.hands("open " .. name); task.wait(0.5)
+		table.insert(out, P.devices(sizes, name .. " (" .. answer .. "):"))
+	end
+	P.hands("close")
+	return table.concat(out, "\n")
 end
 
 function P.help(seconds)
