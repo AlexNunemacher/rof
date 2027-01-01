@@ -10,6 +10,23 @@ _Newest first. One entry per session. "Left to do" at the bottom is always the c
 
 > **Where it stands (2026-12-30, evening):** two big updates are finished. First the Paint Shop with Color Wheel and Themes, the Wanted board and a shop for Robux with 21 offers. Then saving between tests, daily jobs, a special guest, medals, crowns and goals for months. All 1,320 checks passed. They are saved on this PC, on GitHub and in the private game at Roblox. **Your phone gets them too: version 79 is published, only for you.** Nobody else can see the game. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]], for the time after it: [[Update Plan]]. **Next: people.** The two tests with real players decide what comes after that → [[Test Day]]
 
+## 2027-01-01: a clean screen, and somebody who tells a beginner what comes next
+You said: clear the screen when one thing is finished, prompt the player through the whole tutorial up to the auction, and check every button on every device for overlap.
+
+**A clean screen**
+- [x] **When a thing is finished, everything that belonged to it goes.** Bought, sent away or kept: Guidebook, bubble, stamp and red rings are gone. Only what you still have to choose stays: a price, or SEND TO AUCTION! And when there is nothing left to choose, the whole screen closes by itself
+- [x] **The green message no longer lies on the Guidebook or the X.** While a thing is on the counter, messages stand in the middle, below the bubble. In the auction they stand below REAL or FAKE
+- [x] **"That one is WANTED!" waits** until your first two customers are over, and it never comes for something you already know is fake
+
+**From the first customer to home after the first auction**
+- [x] **There is always a sentence or a hand now.** Before, the help stopped after the lesson. Now it goes on: your next customer is coming, send your fake, serve until the bell, **the bell: tap AUCTION!**, stay here, your item, listen, REAL or FAKE, BID, GO ON, I'M OUT, the winners, home, "Well done! Now the shop is yours!"
+- [x] **The hand shows BID only the first time.** When somebody bids more, the game asks "Still want it?" and shows nothing. Nobody is pushed to spend more
+- [x] **A test that plays like a child** and does only what the hand shows now gets from the first customer to the end of the first evening without stopping once
+
+**Every button on every device**
+- [x] **Two new tools look for overlaps by themselves.** One measures the counter, the auction, the messages and the help sentences on 13 screen sizes, from the smallest phone to an iPad Pro and a computer. The other one opens all windows in the running game on 26 simulated devices and lists every pair of buttons that touch
+- [x] **Found and repaired:** SKIP lay a little under Roblox's jump button on small phones (iPhone SE size). Messages covered the sheet with your result after an auction, also on small phones. On the flattest phones (Galaxy S22 size) the back room in MY ITEMS was a few pixels too low, and an icon in the window after the lesson stuck out at the top
+
 ## 2026-12-31: two thumbnails changed
 You said: take Stanley Rex out and move the $40,000 up, and put the Bugatti Chiron where the Kaijuro was.
 

@@ -184,7 +184,7 @@ local function buildShelf() -- the places of my shop. Again when it was built bi
 	local info = shop()
 	local rows = math.ceil((info.slots + info.stands) / SIDE)
 	local tight = rows > 1 and Ui.phone -- two rows on a phone: the back room gets what is left, that is one row and a half
-	local tall = tight and 76 or rows > 1 and 104 or Ui.phone and 100 or 116
+	local tall = tight and (Ui.scale < 0.64 and 72 or 76) or rows > 1 and 104 or Ui.phone and 100 or 116 -- 72: on the flattest phones (338 pixels high) the back room needs every line
 	local high = rows * (tall + 8) + 44 -- of the shelf with its board
 	local wide, side = math.ceil(info.slots / rows), math.ceil(info.stands / rows) -- columns
 	local all = wide + side
