@@ -25,7 +25,7 @@ You said: clear the screen when one thing is finished, prompt the player through
 
 **Every button on every device**
 - [x] **Two new tools look for overlaps by themselves.** One measures the counter, the auction, the messages and the help sentences on 13 screen sizes, from the smallest phone to an iPad Pro and a computer. The other one opens all windows in the running game on 26 simulated devices and lists every pair of buttons that touch
-- [x] **Found and repaired:** SKIP lay a little under Roblox's jump button on small phones (iPhone SE size). Messages covered the sheet with your result after an auction, also on small phones. On the flattest phones (Galaxy S22 size) the back room in MY ITEMS was a few pixels too low, icons touched the words in BIGGER SHOP, and an icon in the window after the lesson stuck out at the top
+- [x] **Found and repaired:** SKIP lay a little under Roblox's jump button on small phones (iPhone SE size). Messages covered the sheet with your result after an auction, also on small phones. On the flattest phones (Galaxy S22 size) the back room in MY ITEMS was a few pixels too low, icons touched the words in BIGGER SHOP, and an icon in the window after the lesson stuck out at the top. A message in an open window lay on its tabs and buttons: now it lies on the title of the window, and in the Paint Shop on the picture of your shop. The plate with the shop level stuck out at the top on big screens. The gear stands beside JOBS, because the hand that points at HOME covered it, and in wide buttons the hand stands at the end of the button and covers no words
 
 ## 2026-12-31: two thumbnails changed
 You said: take Stanley Rex out and move the $40,000 up, and put the Bugatti Chiron where the Kaijuro was.

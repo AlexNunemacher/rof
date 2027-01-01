@@ -142,7 +142,7 @@ function P.clash()
 				a = { math.max(a[1], u.X), math.max(a[2], u.Y), math.min(a[3], v.X), math.min(a[4], v.Y) }
 			end
 			table.insert(list, { x, a, button, g })
-			if p.X < -1 or p.Y < -bar - 1 or p.X + s.X > w + 1 or p.Y + s.Y > h + 1 then table.insert(out, string.format("OUT %s/%s %d,%d %dx%d", g.Name, x.Name, p.X, p.Y, s.X, s.Y)) end
+			if a[1] < -1 or a[2] < -bar - 1 or a[3] > w + 1 or a[4] > h + 1 then table.insert(out, string.format("OUT %s/%s %d,%d %dx%d", g.Name, x.Name, p.X, p.Y, s.X, s.Y)) end
 		end
 	end
 	local function name(q) local x = q[1]; return q[4].Name .. "/" .. (x.Name == "Tap" and x.Parent.Name or x.Name) end
@@ -185,11 +185,12 @@ function P.hands(text)
 	return tostring(me:GetAttribute("HandsDone"))
 end
 P.WINDOWS = { "Stock", "Item", "Tonight", "Upgrade", "Book", "Tools tools", "Tools snacks", "Travel", "Jobs", "Daily", "Results", "Settings", "Need", "Paint", "Paint wheel", "Wanted", "Offers deals", "Offers coins", "Offers looks", "Offers show", "Card", "Open", "Back" }
-function P.windows(list, sizes)
+function P.windows(list, sizes, say) -- say: a message stands there at the same time. It stays 5 seconds, so not more than 10 sizes
 	local out = {}
 	for _, name in list or P.WINDOWS do
 		P.hands("close"); task.wait(0.25)
 		local answer = P.hands("open " .. name); task.wait(0.5)
+		if say then P.hands("say " .. say) end
 		table.insert(out, P.devices(sizes, name .. " (" .. answer .. "):"))
 	end
 	P.hands("close")

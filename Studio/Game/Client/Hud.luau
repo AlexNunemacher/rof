@@ -165,11 +165,15 @@ local function pill(parent, o) -- a dark plate with an icon that sticks out
 	if o.icon then Ui.icon(f, o.icon, { at = UDim2.new(0, -6, 0.5, 0), pin = { 0, 0.5 }, box = { 50, 50 }, z = 3 }) end
 	return f
 end
+local function lower(root) return math.max(27 - root.AbsoluteSize.Y / Ui.scale / 2, 0) end -- on a big screen our plates are higher than the bar of Roblox: so much further down they do not stick out at the top
 local function buildTop() -- the bar
 	local gui
 	top, gui = Ui.layer("HudTop", 3, "top")
 	local row = Ui.box(top, { name = "Bar", at = { 8, 0 }, box = UDim2.new(1, -16, 1, 0) })
 	Ui.make("UISizeConstraint", row, { MaxSize = Vector2.new(5000, 96) })
+	local function sink() row.Position = UDim2.fromOffset(8, lower(top)) end
+	sink()
+	top:GetPropertyChangedSignal("AbsoluteSize"):Connect(sink)
 	Ui.list(row, { side = "x", gap = 16, align = "left" })
 	local coins = pill(row, { name = "Coins", icon = "coin", box = { COINS[1], 46 }, order = 1 })
 	parts.coins = coins
@@ -252,11 +256,14 @@ local function buildLevel() -- the upper right corner
 	local function fit() -- between the clock and the edge
 		local free = root.AbsoluteSize.X / Ui.scale - TOPROW
 		b.gui.Size = UDim2.fromOffset(math.clamp(free, LEVEL[1], LEVEL[2]), 48)
+		b.gui.Position = UDim2.new(1, -8, 0.5, lower(root))
 	end
 	fit()
 	root:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
 	Ui.resized(fit)
-	Screens.on(function(_, mode) b.gui.Visible = not (mode and Ui.phone) end)
+	local function see() b.gui.Visible = not (Screens.busy() and Ui.phone) end
+	Screens.on(see)
+	Ui.resized(see)
 end
 function Hud.corners()
 	local touch = Ui.touch()
@@ -270,7 +277,7 @@ local function buildSides() -- the big buttons left and right
 	side, gui = Ui.layer("HudSide", 2)
 	left = Ui.box(side, { name = "Left", box = { WIDE, 271 } }) -- three big ones
 	Ui.list(left, { gap = 14 })
-	right = Ui.box(side, { name = "Right", box = { WIDE, 271 } }) -- three big ones, and the gear beside the last one: four in one column would reach into the list of all players
+	right = Ui.box(side, { name = "Right", box = { WIDE, 271 } }) -- three big ones, and the gear beside JOBS: four in one column would reach into the list of all players
 	Ui.list(right, { gap = 14 }) -- the light around AUCTION needs this distance
 	Hud.corners()
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(Hud.corners)
@@ -283,11 +290,18 @@ local function buildSides() -- the big buttons left and right
 	big(left, "book", { icon = "guide", word = "BOOK", color = "teal", order = 2, key = Enum.KeyCode.G, click = function() Screens.toggle("Book") end })
 	big(left, "extras", { icon = "cart", word = "SHOP", color = "pink", order = 3, key = Enum.KeyCode.B, click = function() Screens.toggle("Offers") end })
 	big(right, "auction", { icon = "hammer", word = "AUCTION", color = "royal", order = 1, key = Enum.KeyCode.T, click = function() Hud.auction() end })
-	big(right, "jobs", { icon = "check", word = "JOBS", color = "green", order = 2, key = Enum.KeyCode.J, click = function() Screens.toggle("Jobs") end })
+	local mid = Ui.box(right, { name = "Mid", order = 2, box = { WIDE, 81 } })
+	big(mid, "jobs", { icon = "check", word = "JOBS", color = "green", key = Enum.KeyCode.J, click = function() Screens.toggle("Jobs") end })
 	local low = Ui.box(right, { name = "Low", order = 3, box = { WIDE, 81 } })
 	big(low, "shop", { icon = "shop", word = "HOME", color = "blue", key = Enum.KeyCode.H, click = home })
 	big(low, "gear", { icon = "gear", word = "", color = "gray", click = function() Screens.toggle("Settings") end })
 	parts.gear.gui.Size, parts.gear.gui.AnchorPoint, parts.gear.gui.Position = UDim2.fromOffset(66, 66), Vector2.new(1, 1), UDim2.new(0, -14, 1, 0)
+	local function beside() -- as long as there are no JOBS it waits beside HOME. Beside HOME it would lie under the hand that points at HOME
+		local on = parts.jobs.gui.Visible
+		mid.Visible, parts.gear.gui.Parent = on, on and mid or low
+	end
+	parts.jobs.gui:GetPropertyChangedSignal("Visible"):Connect(beside)
+	beside()
 	State.on("jobs", function(j) -- so many of the three jobs of today are done
 		local n = 0
 		for _, q in j and j.list or {} do if q.done then n += 1 end end

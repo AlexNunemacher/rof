@@ -42,7 +42,7 @@ for _, q in Config.TOOLS do TOOLS[q.id] = q end
 local KEYS = { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three }
 
 local function drop() -- so far everything under the level moves down, in units of a small layer. The bar of Roblox keeps its 58 pixels also in a small window
-	return Ui.phone and 0 or math.max(Bench.CORNER, (29 / Ui.scale + 28) / Ui.small - 8)
+	return Ui.phone and 0 or math.max(Bench.CORNER, (math.max(29 / Ui.scale, 27) + 28) / Ui.small - 8)
 end
 function Bench.below() return 82 + drop() end -- below the cross, in units of a small layer
 function Bench.corner(bubble, exit, second) -- second = a line right below the bubble, it ends beside the cross. the level of his shop (Hud) is wider than the right column: what the seller says ends beside it, and the cross moves under it. On a phone it is not there

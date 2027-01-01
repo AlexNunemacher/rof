@@ -77,7 +77,7 @@ return function(t)
 		t.test("no message lies on something else: " .. name, function()
 			table.clear(bad); walls.screen(size); street(); hush()
 			say(3); look("street"); Coach.say("hint", { key = "a", text = LONG, tab = "TIP" }); look("street with a sentence"); Coach.clear("hint"); hush()
-			d.open("Settings"); say(1); task.wait(); hush(); street() -- over a window they may stand: it is the answer to what he has pressed there
+			d.open("Settings"); task.wait(0.4); LOOK.Head = nil; say(3); task.wait(0.5); look("a window"); if Ui.phone then t.equal(#toasts(), 1, "only the newest one") end LOOK.Head = true; hush(); street() -- in a window they lie on its title
 			talk(); say(2); Coach.say("hint", { key = "b", text = LONG, tab = "TIP" }); look("talk"); Coach.clear("hint"); hush()
 			local v = talk({ found = { count = "There are 3 buttons" } }); say(2); look("a mistake"); v = table.clone(v); v.stamped = true; State.set("deal", v); look("stamped"); hush()
 			v = talk(); v = table.clone(v); v.over = { how = "bought", price = 12800, coins = -12800, uid = "x1", slot = 1 }; State.set("deal", v); say(2); look("prices"); task.wait(0.3); look("prices, a moment later"); hush()

@@ -2,7 +2,7 @@
 	REAL OR FAKE - shows a new player where to go and what to press. Only on this device.
 
 	Arrow.world(marker or nil, up)       a big arrow hops over this marker, and small arrows on the ground lead to the place in front of it, round the corners. up = how high over the marker
-	Arrow.ui(guiObject or nil, side, ring)      a hand points at this button and a yellow frame breathes round it. side = "below", "above", "left", "right", or nothing: where the most room is
+	Arrow.ui(guiObject or nil, side, ring)      a hand points at this button and a yellow frame breathes round it. side = "below", "above", "left", "right", or nothing: where the most room is. In a very wide button it stands at the right end: there it covers no words
 	                                     side = "over": no button but a place. The hand slides over it from left to right, again and again, without a frame: turn this thing!
 	                                     ring = the frame goes round this one instead, and the hand stands beside it: a row with several buttons
 	Only Coach calls this.
@@ -130,7 +130,8 @@ end
 local screen, hand, frame, target, wish, round = nil, nil, nil, nil, nil, nil
 local SLIDE, REST = 1.6, 0.6 -- seconds: once over the thing, and a little break
 local since = 0 -- when the hand came to this place
-local SIDES = { below = { 0, 1, 0 }, above = { 0, -1, 180 }, left = { -1, 0, 90 }, right = { 1, 0, -90 } } -- where the hand is, and how it is turned to point back
+local BROAD = 270 -- wider than this the hand finds room in the button itself
+local SIDES = { below = { 0, 1, 0 }, above = { 0, -1, 180 }, left = { -1, 0, 90 }, right = { 1, 0, -90 }, inside = { 1, 0, -90 } } -- where the hand is, and how it is turned to point back
 local function build()
 	screen = Ui.layer("Arrow", 70, "none")
 	screen.Interactable = false
@@ -159,12 +160,12 @@ local function build()
 		local side = wish
 		if not side then -- where is the most room for the hand?
 			local room = { below = all.Y - at.Y - size.Y, above = at.Y, left = at.X, right = all.X - at.X - size.X }
-			side = room.below > 86 and "below" or room.above > 86 and "above" or room.left > room.right and "left" or "right"
+			side = size.X > BROAD and "inside" or room.below > 86 and "below" or room.above > 86 and "above" or room.left > room.right and "left" or "right"
 		end
 		local q = SIDES[side]
 		local breathe = 5 + math.sin(t * 6) * 3
 		frame.Position, frame.Size = UDim2.fromOffset(at.X - breathe, at.Y - breathe), UDim2.fromOffset(size.X + breathe * 2, size.Y + breathe * 2)
-		local far = 44 + math.abs(math.sin(t * 4.5)) * 16
+		local far = side == "inside" and -46 - math.abs(math.sin(t * 4.5)) * 8 or 44 + math.abs(math.sin(t * 4.5)) * 16
 		hand.Position = UDim2.fromOffset(mid.X + q[1] * (size.X / 2 + far), mid.Y + q[2] * (size.Y / 2 + far))
 		hand.Rotation = q[3]
 	end)

@@ -24,6 +24,7 @@ local root, list, count = nil, nil, 0
 local shown = {}
 local SHEET = 366 -- units: so much at the right belongs to the sheet with the result of the auction, and a little air
 local TOP, HEAD, TOLD, WIDE = 74, 140, 200, 580 -- units: how far down they begin on the street, beside a thing, and below REAL or FAKE and the reasons (Auction), and how wide they may be
+local CROSS, BROAD = 180, 700 -- units: in a window a message lies on its title. So much of the title it leaves free for the cross, and it is never wider than this
 local LETTER, ROW = 12.5, 22 -- how wide one letter is, and how high one line
 
 local function fit(q) -- as many lines as the words need
@@ -34,8 +35,24 @@ local function fit(q) -- as many lines as the words need
 end
 local function place()
 	if not list then return end
-	local x, y, wide = Ui.size.X / 2, TOP, WIDE
-	if Screens.busy() then
+	local x, y, wide, low = Ui.size.X / 2, TOP, WIDE, nil
+	local window = Screens.now and root.Parent.Parent:FindFirstChild(Screens.now .. "Screen")
+	local head = window and not Screens.busy() and window:FindFirstChild("Head", true)
+	local paints = Screens.now == "Paint" and window and window:FindFirstChild("Side", true)
+	if head then -- above a window only as many as have room there. Not even for the newest one? Then it lies on the title, never on the buttons
+		local at, size = (head.AbsolutePosition - root.AbsolutePosition) / Ui.scale, head.AbsoluteSize / Ui.scale
+		local ends = TOP
+		list.Size = UDim2.fromOffset(WIDE, 240)
+		for i = #shown, 1, -1 do
+			fit(shown[i]); ends += shown[i].gui.Size.Y.Offset + 8
+			if ends > at.Y and i < #shown then shown[i].till = 0
+			elseif ends > at.Y then x, wide, low = at.X + size.X / 2, math.min(size.X - CROSS, BROAD), at.Y + size.Y - 7 end
+		end
+	end
+	if paints then -- the Paint Shop: over the picture of his shop, beside the paints
+		local free = (paints.AbsolutePosition.X - root.AbsolutePosition.X) / Ui.scale
+		x, wide = free / 2, math.min(free - 30, WIDE)
+	elseif Screens.busy() then
 		local small = Ui.small -- those screens are drawn smaller
 		wide = math.min(Ui.size.X - (Bench.LEFT + Bench.RIGHT) * small, WIDE)
 		local told = Screens.now == "Auction" and State.lot and State.lot.stage == "reveal"
@@ -44,8 +61,11 @@ local function place()
 		local bar = math.max(Ui.size.Y - root.AbsoluteSize.Y / Ui.scale, 0) -- this layer begins below the bar of Roblox, those screens do not
 		y = math.max(math.max(told and TOLD or HEAD, Bench.below()) * small - bar, 8)
 	end
-	list.Position, list.Size = UDim2.fromOffset(x, y), UDim2.fromOffset(wide, 240)
+	list.Size = UDim2.fromOffset(wide, 240)
 	for _, q in shown do fit(q) end
+	local new = shown[#shown]
+	if low then y = math.max(low - (new and new.gui.Size.Y.Offset or 0), 2) end
+	list.Position = UDim2.fromOffset(x, y)
 end
 
 function Toasts.show(o)
@@ -58,11 +78,10 @@ function Toasts.show(o)
 	Ui.icon(f, o.icon or o.kind == "good" and "check" or o.kind == "bad" and "cross" or "bell", { at = UDim2.new(0, -4, 0.5, 0), pin = { 0, 0.5 }, box = { 56, 56 }, z = 3 })
 	Ui.text(f, { text = o.text, size = 22, at = { 54, 2 }, box = UDim2.new(1, -66, 1, -4), z = 3, wrap = true, fit = true, line = 0.92 })
 
-	place()
 	Ui.pop(f, 0.6)
 	local q = { gui = f, text = o.text, till = os.clock() + (o.long and LONG or STAYS) }
-	fit(q)
 	table.insert(shown, q)
+	place()
 	if o.click then
 		local b = Ui.make("TextButton", f, { Name = "Tap", Text = "", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), AutoButtonColor = false, ZIndex = 6 })
 		b.Activated:Once(function() Ui.sound("tap"); q.till = 0; o.click() end)
@@ -125,7 +144,8 @@ function Toasts.start()
 	root = Ui.layer("Toasts", 60)
 	list = Ui.box(root, { name = "List", pin = { 0.5, 0 } })
 	Ui.list(list, { gap = 8 })
-	Screens.on(place); Ui.resized(place); State.on("lot", place); place()
+	local function soon() place(); task.delay(0.1, place); task.delay(0.35, place) end -- a window grows while it opens, and after a new size of the screen everything needs a moment
+	Screens.on(soon); Ui.resized(soon); State.on("lot", place); place()
 	State.on("toast", function(v)
 		if v.now then Toasts.show(v) return end
 		if v.later then task.wait(BEHIND) end

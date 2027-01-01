@@ -15,7 +15,7 @@ end
 local ARGS = {
 	Item = function() return { uid = first(function(v) return v.at ~= "auction" end), back = "Stock" } end,
 	Look = function() return { uid = first(function(v) return v.at ~= "auction" end), back = "Stock" } end,
-	Need = function() return { price = 90000, name = "Bigger shop" } end,
+	Need = function() return { need = 90000, what = "the Bigger shop", icon = "shop" } end,
 	Open = function() return { gift = 100, party = false } end,
 	Back = function() return { hours = 9, coins = 940, sold = { { id = "boltbot", price = 110 }, { id = "yeti350", price = 420, new = true }, { id = "aibark", price = 330 }, { id = "winklo", price = 80 } }, back = { "rubaduck" }, empty = 2 } end,
 	Card = function() return "kit" end,
