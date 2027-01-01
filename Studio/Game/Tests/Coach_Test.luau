@@ -162,11 +162,21 @@ return function(t)
 		t.no(Coach.say("hint", { key = "a", text = "From the hints", tab = "TIP" }), "nobody sees it now"); t.equal(plate.text(), "From the lesson")
 		Coach.clear("lesson"); t.equal(plate.text(), "From the hints"); Coach.clear("hint"); t.equal(plate.text(), "")
 	end)
-	test("no plate in a window and where the purple way to the auction lies, but the hand is there", function()
-		talk(); State.set("phase", "Bell"); soon(function() return Ui.seen(Counter.parts.auction.gui) end, "the bell rings")
-		local o = { key = "a", text = "One", wait = 0, ui = Counter.parts.auction.gui, side = "above" }
-		t.ok(Coach.say("hint", o)); t.equal(plate.text(), ""); t.equal(plate.hand, Counter.parts.auction.gui)
-		State.set("phase", "Shop"); soon(function() return not Counter.parts.auction.gui.Visible end); Coach.say("hint", o); t.equal(plate.text(), "One")
+	test("the purple way to the auction: the plate stands above it and the hand beside it, on every screen, with the Guidebook and without it", function()
+		local bad, purple = {}, Counter.parts.auction.gui
+		for name, size in Walls.sizes do
+			walls.screen(size); talk(); State.set("phase", "Bell"); soon(function() return Ui.seen(purple) end, "the bell rings")
+			for _, book in { true, false } do
+				Counter.bench:book(book); task.wait()
+				Coach.say("hint", { key = "a" .. tostring(book), text = "The auction is on! Tap AUCTION!", tab = "TIP", wait = 0, ui = purple, side = "left" }); task.wait()
+				t.equal(plate.hand, purple); t.equal(plate.text(), "The auction is on! Tap AUCTION!"); plate.check(name .. (book and "" or ", no Guidebook"), bad)
+			end
+			Counter.bench:book(true); Coach.clear("hint"); State.set("phase", "Shop"); alone()
+		end
+		t.equal(bad, {})
+	end)
+	test("no plate in a window, but the hand is there", function()
+		talk()
 		t.no(Coach.say("hint", { key = "b", wait = 9, ui = Counter.parts.buy.gui }), "nothing of it is on the screen yet")
 		Coach.say("hint", { key = "c", text = "One", world = workspace.Map.Shops["Shop 1"]:FindFirstChild("InspectSpot", true), up = 5 }); t.equal(plate.place, nil, "no arrow in the market while he talks")
 		alone(); d.open("Settings")

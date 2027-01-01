@@ -25,6 +25,7 @@ local AUCTION = { first = SAY.practice, buy = SAY.one, sell = SAY.two } -- the c
 local step -- the message of the server: { step, n, of }. nil = no lesson
 local back = false -- he has come back in the middle of it, and nobody has talked to him yet
 local shown, since = nil, 0 -- what the Coach says now, and since when
+local JUMP = 102 -- pixels: so far from the right edge the jump button of Roblox begins on a phone, and a little air
 local root, skip, card, go
 local open = false -- the card is there
 local asked = false -- the small auction is on its way, or it is over
@@ -182,7 +183,9 @@ local function look()
 	showCard(walks and key == "card")
 	-- under the card, or beside the sentence. The first step is the shortest one, there nobody needs it
 	skip.gui.Visible = walks and step.n > 1 and not asked
-	skip.gui.AnchorPoint, skip.gui.Position = Vector2.new(open and 0.5 or 0, 1), UDim2.new(0.5, open and 0 or 276, 1, -14)
+	local tight = not open and Ui.touch() and Ui.phone and (Ui.size.X / 2 - 276 - 96) * Ui.scale < JUMP -- on a narrow phone it would lie under the jump button of Roblox. There it stands over the end of the sentence
+	skip.gui.AnchorPoint = Vector2.new(open and 0.5 or tight and 1 or 0, 1)
+	skip.gui.Position = UDim2.new(0.5, open and 0 or tight and 260 or 276, 1, tight and -98 or -14)
 	local d = State.deal
 	Counter.wait(step.step == "robot" and not (d and d.found.count) and { "fake" } or nil) -- first the mistake, then the stamp
 	Auction.wait(o and o.off or nil)

@@ -91,7 +91,7 @@ end
 
 ---------------------------------------------------------------- building
 function Open.build(root)
-	local panel = Ui.panel(root, { title = "", icon = "shop", color = "yellow", at = UDim2.new(0.5, 0, 0.5, 12), box = { 660, 416 }, close = function() if not early() then Screens.close("Open") end end })
+	local panel = Ui.panel(root, { title = "", icon = "shop", color = "yellow", at = UDim2.new(0.5, 0, 0.5, 15), box = { 660, 416 }, close = function() if not early() then Screens.close("Open") end end })
 	gui.root, gui.title = root, panel.title
 	gui.gift = Ui.plate(panel.head, { name = "Gift", color = "cream", round = 10, studs = 0.3, at = UDim2.new(1, -64, 0, 8), pin = { 1, 0 }, box = { 96, 38 }, z = 4 })
 	gui.coins = Ui.text(gui.gift, { size = 25, color = "ink", ink = false, fit = true, at = { 4, 0 }, box = UDim2.new(1, -8, 1, 0), z = 2 })

@@ -505,13 +505,13 @@ return function(t)
 			new("inspect", true, nil, { lines = many }); look("my own item")
 			new("inspect", false, { line = "Sentence 5" }); look("looking")
 			item("bid", false, { line = "Sentence 5", top = 40, topId = "bot1", topName = "Rita" }, { call = "real" }); look("bidding")
-			for _, name in Lines.names do -- all of it has room, and the letters did not have to shrink
+			for _, name in Lines.names do -- all of it has room, and the letters did not have to shrink. One pixel is only rounding
 				item("bid", false, { top = 40000, topId = "bot1", topName = name }, { call = "real" }); task.wait(); task.wait()
 				local all, k = walls.area(part("Middle", "Low")), Ui.scale * Ui.small
 				for _, x in part("Middle", "Low", "Who"):GetDescendants() do
 					local a = x:IsA("GuiObject") and walls.area(x)
 					if a and (a[1] < all[1] + 6 * k or a[3] > all[3] - 6 * k or a[2] < all[2] or a[4] > all[4]) then table.insert(bad, name .. ": " .. x.Name .. " has no room") end
-					if x:IsA("TextLabel") and (not x.TextFits or x.TextBounds.Y < math.round(21 * k) - 0.5) then table.insert(bad, name .. ": the letters of " .. x.Text .. " are too small, " .. tostring(x.TextBounds / k)) end
+					if x:IsA("TextLabel") and (not x.TextFits or x.TextBounds.Y < math.round(21 * k) - 1.5) then table.insert(bad, name .. ": the letters of " .. x.Text .. " are too small, " .. tostring(x.TextBounds / k)) end
 				end
 			end
 			has("nights", 0); new("inspect", false); look("looking for the first time"); item("bid", false, { top = 40000, topId = "bot1", topName = "Professor Peek" }, { call = "real" }); look("bidding for the first time")

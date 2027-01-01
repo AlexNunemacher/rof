@@ -22,6 +22,7 @@ local BEHIND = 0.3 -- seconds: a message that lets all others go first. What was
 local COINS = 3 -- so many of the flying coins can be heard, however many there are
 local root, list, count = nil, nil, 0
 local shown = {}
+local SHEET = 366 -- units: so much at the right belongs to the sheet with the result of the auction, and a little air
 local TOP, HEAD, TOLD, WIDE = 74, 140, 200, 580 -- units: how far down they begin on the street, beside a thing, and below REAL or FAKE and the reasons (Auction), and how wide they may be
 local LETTER, ROW = 12.5, 22 -- how wide one letter is, and how high one line
 
@@ -37,8 +38,11 @@ local function place()
 	if Screens.busy() then
 		local small = Ui.small -- those screens are drawn smaller
 		wide = math.min(Ui.size.X - (Bench.LEFT + Bench.RIGHT) * small, WIDE)
-		local lot = Screens.now == "Auction" and State.lot
-		x, y = Bench.LEFT * small + (Ui.size.X - (Bench.LEFT + Bench.RIGHT) * small) / 2, math.max(lot and lot.stage == "reveal" and TOLD or HEAD, Bench.below()) * small
+		local told = Screens.now == "Auction" and State.lot and State.lot.stage == "reveal"
+		x = Bench.LEFT * small + (Ui.size.X - (Bench.LEFT + Bench.RIGHT) * small) / 2
+		if told then x = math.min(x, Ui.size.X - SHEET * small - wide / 2) end
+		local bar = math.max(Ui.size.Y - root.AbsoluteSize.Y / Ui.scale, 0) -- this layer begins below the bar of Roblox, those screens do not
+		y = math.max(math.max(told and TOLD or HEAD, Bench.below()) * small - bar, 8)
 	end
 	list.Position, list.Size = UDim2.fromOffset(x, y), UDim2.fromOffset(wide, 240)
 	for _, q in shown do fit(q) end
@@ -54,6 +58,7 @@ function Toasts.show(o)
 	Ui.icon(f, o.icon or o.kind == "good" and "check" or o.kind == "bad" and "cross" or "bell", { at = UDim2.new(0, -4, 0.5, 0), pin = { 0, 0.5 }, box = { 56, 56 }, z = 3 })
 	Ui.text(f, { text = o.text, size = 22, at = { 54, 2 }, box = UDim2.new(1, -66, 1, -4), z = 3, wrap = true, fit = true, line = 0.92 })
 
+	place()
 	Ui.pop(f, 0.6)
 	local q = { gui = f, text = o.text, till = os.clock() + (o.long and LONG or STAYS) }
 	fit(q)

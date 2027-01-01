@@ -128,7 +128,7 @@ return function(t)
 	local function card(at) State.items.c1 = { uid = "c1", id = "winklo", from = "customer", at = at, paid = 70, worth = 100, state = "real" }; State.set("items", State.items) end
 	test("the card: buy it, a price, somebody wants it, and what he got for it", function()
 		tut("buy", 2); task.wait(0.3)
-		t.equal(plate.text(), "", "nobody is there yet"); t.equal(plate.place, marker("InspectSpot"), "but he knows where to look")
+		t.equal(plate.text(), SAY.soon, "nobody is there yet"); t.equal(plate.place, marker("InspectSpot"), "and he knows where to look"); plate.check("the next one is coming", bad)
 		guest = true; reads(SAY.next); t.equal(Coach.parts.tab.Text.Text, "2 / 3")
 		guest = false; talk({ id = "winklo", only = { "buy" }, ask = 70 })
 		local p = Counter.parts
@@ -196,6 +196,21 @@ return function(t)
 		local go = d.buttons[sheet():FindFirstChild("Go", true)]
 		d.press(go); answers.next = false; d.press(go); task.wait(0.4)
 		t.no(Ui.seen(sheet()), "he is on his way"); t.equal(d.wishes("tut"), { { act = "next" } })
+	end)
+	test("SKIP in the street lies neither on the sentence nor on the jump button of Roblox, with fingers on every screen", function()
+		local skip, touch = Ui.home:FindFirstChild("Tutorial", true):FindFirstChild("Skip", true), Ui.touch
+		function Ui.touch() return true end
+		tut("buy", 2); local wrong = {}
+		for name, size in Walls.sizes do
+			walls.screen(size); task.wait(0.4)
+			local a, plate_, small = walls.area(skip), walls.area(Coach.parts.plate), math.min(size[1], size[2]) <= 500
+			local jump = small and { size[1] - 95, size[2] - 90, size[1] - 25, size[2] - 20 } or { size[1] - 170, size[2] - 210, size[1] - 50, size[2] - 90 } -- where PlayerModule puts it
+			t.ok(Ui.seen(skip), name); t.ok(Ui.seen(Coach.parts.plate), name)
+			if walls.touch(a, jump, 0) then table.insert(wrong, name .. ": the jump button") end
+			if walls.touch(a, plate_, 0) then table.insert(wrong, name .. ": the sentence") end
+			if a[1] < 0 or a[3] > size[1] then table.insert(wrong, name .. ": outside") end
+		end
+		Ui.touch = touch; t.equal(wrong, {})
 	end)
 	test("the card on three screens: everything can be read, and SKIP lies under it", function()
 		State.me.first = { lot = 0 }; tut("auction", 3); soon(function() return Ui.seen(sheet()) end)
