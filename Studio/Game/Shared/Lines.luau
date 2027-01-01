@@ -78,7 +78,7 @@ Lines.lesson = { -- the first three steps (Client/Tutorial)
 	comes = "Your first customer is coming!", serve = "A customer! Tap SERVE!", again = "Welcome back! Tap SERVE!", count = "Tap COUNT! Look at its eyes.", book = "The book says 2 eyes. And here?",
 	wrong = "3 eyes! Tap WRONG!", stamp = "Yes! Now stamp it!", send = "Send it away. You get {price}!",
 	-- the real card
-	next = "Next one! Tap SERVE!", buy = "Same as in the book? Buy it!", price = "Now sell it! Pick a price.", watch = "Look! Somebody wants your card!", profit = "You paid {paid} and got {price}!",
+	soon = "Your next customer is coming!", next = "Next one! Tap SERVE!", buy = "Same as in the book? Buy it!", price = "Now sell it! Pick a price.", watch = "Look! Somebody wants your card!", profit = "You paid {paid} and got {price}!",
 	-- the small auction
 	practice = "Practice first, only for you!", one = "1. Buy a REAL thing!", two = "2. Sell YOUR fake duck!", -- the card before it
 	look = "Is it REAL or FAKE? Look closely!", line = "Tap a line. It shows you where!", real = "All the same? Tap REAL!", unsure = "Sure? Which line is wrong? Look again!", ready = "Secret until the stamp! Tap READY!",
@@ -87,7 +87,12 @@ Lines.lesson = { -- the first three steps (Client/Tutorial)
 Lines.hints = { -- help in the moment (Client/Hints)
 	-- the two arranged guests
 	worn = "Turn it! Is it like new?", cheaper = "Real, but old! Now only {price}. Buy it!", fake = "Is one line wrong? Tap it!", keep = "A FAKE! KEEP it! Fool them all!", sent = "Sent! Now wait for the bell!",
-	-- Config.HINTS. The bell needs no words, only the hand
+	full = "You can't buy it now. Say NO THANKS!",
+	-- his first evening: from these two to the end of his first real auction
+	wait = "Serve until the bell. Then: the auction!", bell = "The bell! Tap AUCTION!", on = "The auction is on! Tap AUCTION!", stay = "Stay here! The show begins soon!",
+	mine = "Your item! Tap a sentence!", shh = "Shh! Let them think!", others = "Good! Now wait for the others!", more = "Somebody bids more! Still want it?", dear = "Too expensive? Tap I'M OUT!", watch = "Watch who buys it! Tap I'M OUT!",
+	home = "Well done! Tap HOME!", over = "Well done! Now the shop is yours!",
+	-- Config.HINTS. The words of the bell stand above
 	call = "REAL or FAKE? Secret until the stamp!", bid = "Want it? Tap BID!", send = "Send your fake! Fool them all!", offer = "Too expensive? Say your own price!", stall = "You are the customer now. Look twice!", tool = "You have a {name}! Tap it!",
 	easy = "First time! They go easy on you.",
 }

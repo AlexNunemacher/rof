@@ -9,6 +9,7 @@
 	AuctionScreen.simple() -> bool             the small auction of the lesson, or his first real one: no way out in the middle, no tests, no purse, no BIG BID, no row, and the host says nothing
 	AuctionScreen.wait({ "skip" } or nil)      lesson: these buttons are not there yet, nil = all of them again. real, fake, skip
 	AuctionScreen.low(bool)                    lesson and hints: false = the plate at the bottom is away, a sentence stands there
+	AuctionScreen.alone() -> bool              only computer bidders are here with him
 	AuctionScreen.missed(input)                a finger that came down beside all buttons, on the glass of the item
 ]]
 local GuiService = game:GetService("GuiService")
@@ -102,10 +103,13 @@ local function skip() -- the button is dark at once. A no: he may press again
 	if not State.ask("skip", { n = lot.n, stage = stage, lead = mine.lead }) and shown.key == key and shown.stage == stage then shown.skip = nil; Auction.render() end
 end
 
-local function waiting() -- he taps once more. Computer bidders press nothing, so whoever is alone with them waits for nobody: in the small auction, and often in his first real one
+function Auction.alone() -- computer bidders press nothing, so whoever is alone with them waits for nobody: in the small auction, and often in his first real one
 	local n = 0
 	for _, p in lot and lot.people or {} do if not bot(p.id) then n += 1 end end
-	if n > 1 then State.say("Waiting for the others!", "info", "clock") end
+	return n < 2
+end
+local function waiting() -- he taps once more
+	if not Auction.alone() then State.say("Waiting for the others!", "info", "clock") end
 end
 
 function Auction.build(root)

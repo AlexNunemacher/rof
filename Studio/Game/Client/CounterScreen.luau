@@ -3,6 +3,9 @@
 	Left the Guidebook, in the middle the item, right what you can do. Shows State.deal (deal:view() of the server) and sends the wish "deal".
 	Who has kept a fake finds SEND TO AUCTION! on the receipt (wish "send").
 
+	WHEN A TALK IS OVER the screen clears itself (settle). He reads what it was: then the Guidebook, the red rings and the stamp still show him why. As soon as he only has to choose something (a price, SEND TO AUCTION!)
+	nothing but the thing and its receipt stay. And when nothing is left to do for him all of it closes: the next customer comes to a clean counter. NEXT does the same at once.
+
 	CounterScreen.start()     opens by itself when a talk begins
 	CounterScreen.parts       buttons and rows by name, for the hand of the lesson: guide, buy, offers (the whole row), less, offer, more, no, fake, tools, send, cheap, auction, exit,
 	                          and on the receipt: next, fast, normal, slow, tonight (SEND TO AUCTION!)
@@ -17,7 +20,7 @@ local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local Config, Rules, Lines = require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules")), require(Game:WaitForChild("Lines"))
 local Ui, State, Screens, Bench, Inspector = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens), require(script.Parent.Bench), require(script.Parent.Inspector)
 local Folk, Toasts, Hud = require(script.Parent.Folk), require(script.Parent.Toasts), require(script.Parent.Hud)
-local Counter = { name = "Counter", mode = true, parts = {}, DEEP = 8 } -- DEEP = studs: no camera further behind the item. In the first small shop a beam lies over the open back, 9.7 behind it
+local Counter = { name = "Counter", mode = true, parts = {}, DEEP = 8, BELL = { 12, 70 } } -- DEEP = studs: no camera further behind the item. In the first small shop a beam lies over the open back, 9.7 behind it. BELL = how far the purple way to the auction is from the lower edge, and how high. Left of it is room for the hand
 local parts = Counter.parts
 local LEFT, RIGHT = Bench.LEFT, Bench.RIGHT
 local gui = {}
@@ -26,6 +29,8 @@ local offer = 0
 local CALM = 0.6 -- seconds: so long a new page does not listen. BUY lies where NEXT was, and an impatient second tap would buy something that nobody has seen
 local AFTER = 0.35 -- seconds after the stamp: the sound that says how it went
 local QUIET = 1.7 -- seconds after the end of a talk without any message: first he sees what it was, then a new Eye Rank may come
+local READ, WORD, SLOW = 1.8, 0.3, 0.55 -- seconds: so long the last page stays when there is nothing to choose, and so much more for every word on it. SLOW = the same for a beginner
+local DONE = 1.5 -- seconds: he has chosen. So long he sees that it has worked. It is also the time without a finger on the thing: whoever still looks at it may go on
 local BLIND = 6 -- seconds: before he can see the thing he cannot buy it. After this time he may, whatever keeps it away
 local calm = 0 -- until then no button listens
 local seen = false -- the thing is there
@@ -96,7 +101,7 @@ function Counter.build(root)
 	Ui.list(low, { side = "x", gap = 12 })
 	gui.time = Ui.bar(low, { box = { 120, 20 }, color = "yellow", order = 2 })
 	-- the bell rings while you talk: he waits, you go
-	button(mid, "auction", { text = "AUCTION", small = "he will wait for you", icon = "hammer", isize = 52, size = 25, color = "royal", at = UDim2.new(0.5, 0, 1, -12), pin = { 0.5, 1 }, box = { 300, 70 }, key = Enum.KeyCode.T, click = function()
+	button(mid, "auction", { text = "AUCTION", small = "he will wait for you", icon = "hammer", isize = 52, size = 25, color = "royal", at = UDim2.new(0.5, 20, 1, -Counter.BELL[1]), pin = { 0.5, 1 }, box = { 256, Counter.BELL[2] }, key = Enum.KeyCode.T, click = function()
 		if Hud.stand() and view and view.over then Screens.close("Counter") end -- an open talk is closed by the server, but this page would stay
 	end })
 	parts.auction.gui.Visible = false
@@ -179,10 +184,10 @@ function Counter.price(uid, i) -- FAST, NORMAL, SLOW
 end
 
 ---------------------------------------------------------------- show the talk
-local function say(text, me) -- me: I say it myself
+local function say(text)
 	if gui.said == text then return end
 	gui.said = text
-	if text and text ~= "" and not me then
+	if text and text ~= "" then
 		local guest = view.kind == "counter" and Folk.at(State.me.plot)
 		Ui.sound("talk", { who = view.who or guest and guest:GetAttribute("Look") or "dog", text = text, mood = view.mood })
 	end
@@ -286,6 +291,21 @@ function Counter.send()
 	if gui.sent.Visible then Ui.pop(gui.sent, 0.6) end
 	refind()
 end
+local function clear() -- what nobody needs for the next step goes away: the Guidebook, the red rings, the stamp, what he has said
+	if gui.cleared then return end
+	gui.cleared = true
+	bench:book(false)
+	stamp(nil)
+	gui.bubble.Visible = false
+end
+local function open() return gui.prices.Visible or parts.tonight.gui.Visible end -- there is something to choose on the last page
+local function settle() -- again and again while the last page is there: he is done with this thing, so the screen gets empty
+	if not (view and view.over and gui.till) then return end
+	if open() then
+		clear()
+		gui.till = os.clock() + DONE
+	elseif os.clock() > gui.till and bench:idle() > DONE then Screens.close("Counter") end
+end
 local function finish()
 	local o = view.over
 	local title, text
@@ -306,11 +326,14 @@ local function finish()
 	parts.next:set({ text = sell and "KEEP IT" or view.kind == "counter" and "NEXT" or "DONE", color = sell and "gray" or "green" })
 	parts.next.gui.Visible = not (first and sell)
 	tonight()
+	local _, words = string.gsub(title .. " " .. text, "%S+", "")
+	gui.till = os.clock() + READ + words * ((view.only or view.tip) and SLOW or WORD)
 	local sound = SOUND[o.how] or not o.truth and "page" or o.truth == "fake" and "good" or "none"
 	if o.truth and bench.look then bench.look:home() end
 	if o.truth and not gui.stamped then -- first the stamp, then the music
 		stamp(o.truth == "fake" and "FAKE" or "REAL", function() task.delay(AFTER, function() if view and view.over == o then Ui.sound(sound) end end) end)
 	else Ui.sound(sound) end -- he has stamped it himself already
+	if open() or not o.truth then clear() end -- nobody tells him what it was, so there is nothing to look at any more
 end
 
 local function page(name)
@@ -325,7 +348,8 @@ end
 function render()
 	local v = view
 	if bench.key ~= v.key then
-		gui.page, gui.stamped, gui.finished, gui.lastask, offer, seen = nil, false, false, nil, 0, false
+		gui.page, gui.stamped, gui.finished, gui.cleared, gui.till, gui.lastask, offer, seen = nil, false, false, false, nil, nil, 0, false
+		gui.bubble.Visible = true
 		stamp(nil)
 		bench:open({ key = v.key, id = v.id }) -- the Guidebook is there at once
 		task.spawn(bring)
@@ -399,7 +423,7 @@ local function bell() -- the way to the auction
 	local on = view ~= nil and view.only == nil and State.stage()
 	if parts.auction.gui.Visible ~= on then
 		parts.auction.gui.Visible = on
-		bench:room("bell", on and 92 or nil)
+		bench:room("bell", on and Counter.BELL[1] + Counter.BELL[2] + 10 or nil)
 		if on then Ui.pop(parts.auction.gui, 0.6) end
 	end
 	if on then parts.auction:set({ text = State.phase == "Bell" and "AUCTION " .. Rules.clock(State.left()) or "AUCTION IS ON!", small = view.kind == "counter" and "he will wait for you" or "it may be gone then", glow = true }) end -- on a stall everybody can buy it meanwhile
@@ -411,7 +435,7 @@ function Counter.open()
 	if not gui.clock then
 		local slow = 0
 		gui.clock = RunService.Heartbeat:Connect(function()
-			if os.clock() > slow then slow = os.clock() + 0.25; bell(); tonight() end
+			if os.clock() > slow then slow = os.clock() + 0.25; bell(); tonight(); settle() end
 			if view and view.ends and not view.over then
 				local left = math.max(view.ends - State.now(), 0)
 				gui.time:set(left / Config.CUSTOMERS.talk, left < Config.CUSTOMERS.talk * 0.2 and "red" or "yellow")
@@ -429,13 +453,14 @@ function Counter.close()
 	view, gui.page, gui.said = nil, nil, nil
 end
 
-function Counter.next() -- the next customer comes up while you stay at the counter
-	if view and view.kind ~= "counter" then Screens.close("Counter") return end
+function Counter.next() -- does somebody wait already? Then he comes up at once, and you stay at the counter. Otherwise it closes: nobody looks at an old thing while he waits for a new one
+	if not view or view.kind ~= "counter" or not Folk.waiting(State.me.plot) then Screens.close("Counter") return end
 	local mine = view
-	gui.over.Visible = false
-	stamp(nil)
-	say("Next, please!", true)
-	for _ = 1, 9 do
+	gui.till, gui.over.Visible = nil, false
+	clear()
+	bench:empty()
+	mat(false)
+	for _ = 1, 6 do
 		if view ~= mine or Screens.now ~= "Counter" then return end
 		local ok, reason = State.ask("serve")
 		if ok then return end

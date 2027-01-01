@@ -9,7 +9,6 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Game = ReplicatedStorage:WaitForChild("Game")
-local SHOPS = require(ReplicatedStorage:WaitForChild("MarketLayout")).SHOPS -- where the shops stand
 local Config, Rules, Lines = require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules")), require(Game:WaitForChild("Lines"))
 local Folder = script.Parent
 local Ui, State, Screens, Line, Coach = require(Folder.Ui), require(Folder.State), require(Folder.Screens), require(Folder.Line), require(Folder.Coach)
@@ -39,33 +38,22 @@ local function marker(name)
 	local shop = map and plot and map:FindFirstChild("Shops") and map.Shops:FindFirstChild("Shop " .. plot)
 	return shop and shop:FindFirstChild(name, true)
 end
-local function counter() -- where his customer stands. A weak phone has forgotten his shop when he is far away from it: then the big arrow gets the place out of the plan of the market, and he finds his way back
-	local real, q = marker("InspectSpot"), SHOPS[State.me.plot]
-	if real or not q then return real end
-	local cf = q.cf * CFrame.new(4, 4.7, 4.2) * CFrame.Angles(0, math.pi, 0) -- there it is in every shop, on every level
-	return { CFrame = cf, Position = cf.Position }
-end
 local function row(bench, what) return bench.guide.rows[what].gui.Tap end -- he taps on a line, not on its WRONG!
 local function lines(bench) -- -> how many lines he has tapped, and the first one that he has not
 	local n, open = 0, nil
 	for _, what in ROWS do if bench.asked[what] then n += 1 else open = open or what end end
 	return n, open and row(bench, open)
 end
-local function words(sheet) -- everything that can be read there now
-	local out = {}
-	for _, x in sheet:GetDescendants() do if x:IsA("TextLabel") and x.Text ~= "" and Ui.seen(x) and not x:FindFirstAncestorWhichIsA("TextButton") then table.insert(out, x.Text) end end
-	return table.concat(out, " ")
-end
 
 ---------------------------------------------------------------- what to do now: the o of Coach.say, or nothing. o.off = these buttons of the auction have to wait
 local function customer(key) -- nobody is talking
-	local here = { world = counter(), up = 5 }
+	local here = { world = Coach.counter(), up = 5 }
 	if Folk.waiting(State.me.plot) then
 		here.key = back and "again" or key
 		here.text = SAY[here.key]
 		return here
 	elseif key == "serve" then return { key = "comes", text = SAY.comes } end
-	here.key = "soon" -- the second one is on his way
+	here.key, here.text = "soon", SAY.soon -- the second one is on his way
 	return here
 end
 local function receipt(d, p) -- the talk is over, its last page still stands there
@@ -110,7 +98,7 @@ local STEPS = {
 		if lot.stage == "reveal" then
 			if mine.mine and not lot.truth then return { key = "shh", text = SAY.shh } end
 			if mine.skip or not Ui.seen(p.next.gui) then return nil end
-			return { key = "sheet", ui = p.next.gui, side = "left", wait = Coach.time(words(p.next.gui.Parent)) }
+			return { key = "sheet", ui = p.next.gui, side = "left", wait = Coach.reads(p.next.gui.Parent) }
 		elseif mine.mine then
 			if lot.stage == "inspect" and not lot.line and Ui.seen(p.line1.gui) then return hand("own", p.line1.gui) end
 			return { key = "shh", text = SAY.shh }

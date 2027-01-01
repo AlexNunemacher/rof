@@ -1,5 +1,6 @@
 --[[
 	REAL OR FAKE - small messages at the top, coins that fly, and the big moments (rank up).
+	At the counter, at the auction and wherever else a thing floats they stand between the two sides, below what somebody says: they never lie on the Guidebook or on a button.
 	Toasts.start()
 	Toasts.show({ text, kind = "good" / "bad" / "info", icon, coins, long = true, sound, click = fn, stays = fn })      click: a tap on it does this. stays: when this says no, the message is not true any more and goes at once
 	Toasts.hush(seconds)                 so long nothing comes: a stamp is about to fall (Line.hold)
@@ -12,6 +13,7 @@
 local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local Catalog, Config, Rules = require(Game:WaitForChild("Catalog")), require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules"))
 local Ui, State, Hud, Screens, Line, Vfx = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Hud), require(script.Parent.Screens), require(script.Parent.Line), require(script.Parent.Vfx)
+local Bench = require(script.Parent.Bench)
 local Toasts = {}
 local COLORS = { good = "real", bad = "fake", info = "navylight" }
 local MOST = 3
@@ -20,6 +22,26 @@ local BEHIND = 0.3 -- seconds: a message that lets all others go first. What was
 local COINS = 3 -- so many of the flying coins can be heard, however many there are
 local root, list, count = nil, nil, 0
 local shown = {}
+local TOP, HEAD, WIDE = 74, 140, 580 -- units: how far down they begin on the street and beside a thing, and how wide they may be
+local LETTER, ROW = 12.5, 22 -- how wide one letter is, and how high one line
+
+local function fit(q) -- as many lines as the words need
+	local most, wide = list.Size.X.Offset - 20, #q.text * LETTER
+	local width = math.clamp(wide + 90, 220, most)
+	local lines = math.clamp(math.ceil(wide * 1.08 / (width - 66)), 1, 4) -- a line never ends exactly at the edge
+	q.gui.Size = UDim2.fromOffset(width, 30 + lines * ROW)
+end
+local function place()
+	if not list then return end
+	local x, y, wide = Ui.size.X / 2, TOP, WIDE
+	if Screens.busy() then
+		local small = Ui.small -- those screens are drawn smaller
+		wide = math.min(Ui.size.X - (Bench.LEFT + Bench.RIGHT) * small, WIDE)
+		x, y = Bench.LEFT * small + (Ui.size.X - (Bench.LEFT + Bench.RIGHT) * small) / 2, math.max(HEAD, Bench.below()) * small
+	end
+	list.Position, list.Size = UDim2.fromOffset(x, y), UDim2.fromOffset(wide, 240)
+	for _, q in shown do fit(q) end
+end
 
 function Toasts.show(o)
 	if not root then return end
@@ -27,14 +49,13 @@ function Toasts.show(o)
 	Line.took(o.later and "late" or "news", (o.long and LONG or STAYS) + 0.3)
 	for _, q in shown do if q.text == o.text and q.gui.Parent then Ui.pop(q.gui, 1.08); q.till = os.clock() + STAYS; return end end
 	count += 1
-	local width = math.clamp(#o.text * 12.5 + 90, 220, 560)
-	local lines = #o.text * 12.5 > 460 and 2 or 1
-	local f = Ui.plate(list, { color = COLORS[o.kind or "info"], round = 14, studs = 0.45, ink = 3.5, box = { width, lines == 2 and 74 or 52 }, order = -count, name = "Toast" })
+	local f = Ui.plate(list, { color = COLORS[o.kind or "info"], round = 14, studs = 0.45, ink = 3.5, order = -count, name = "Toast" })
 	Ui.icon(f, o.icon or o.kind == "good" and "check" or o.kind == "bad" and "cross" or "bell", { at = UDim2.new(0, -4, 0.5, 0), pin = { 0, 0.5 }, box = { 56, 56 }, z = 3 })
 	Ui.text(f, { text = o.text, size = 22, at = { 54, 2 }, box = UDim2.new(1, -66, 1, -4), z = 3, wrap = true, fit = true, line = 0.92 })
 
 	Ui.pop(f, 0.6)
 	local q = { gui = f, text = o.text, till = os.clock() + (o.long and LONG or STAYS) }
+	fit(q)
 	table.insert(shown, q)
 	if o.click then
 		local b = Ui.make("TextButton", f, { Name = "Tap", Text = "", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), AutoButtonColor = false, ZIndex = 6 })
@@ -96,8 +117,9 @@ function Toasts.hush(seconds) Line.hold(seconds) end
 function Toasts.start()
 	Line.start()
 	root = Ui.layer("Toasts", 60)
-	list = Ui.box(root, { name = "List", at = UDim2.new(0.5, 0, 0, 74), pin = { 0.5, 0 }, box = { 580, 240 } })
+	list = Ui.box(root, { name = "List", pin = { 0.5, 0 } })
 	Ui.list(list, { gap = 8 })
+	Screens.on(place); Ui.resized(place); place()
 	State.on("toast", function(v)
 		if v.now then Toasts.show(v) return end
 		if v.later then task.wait(BEHIND) end

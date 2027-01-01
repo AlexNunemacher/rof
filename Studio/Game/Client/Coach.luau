@@ -14,16 +14,19 @@
 	    tap = fn                  he taps on the plate
 	Coach.clear("hint")           nothing more to say
 	Coach.time(text) -> seconds   so long he needs to read this and to think
+	Coach.reads(sheet) -> seconds      the same for everything that can be read on this paper now
+	Coach.counter() -> marker     where his customer stands, for the big arrow
 	Coach.tap()                   what a finger on the plate does
 	Coach.start()
 	Coach.parts                   plate, words, tab: for tests
 
 	THE CLOCK of the hand begins when he can see what it is about: at the counter and at the auction the thing has to be there first.
 	THE PLACE of the plate is between the two sides of the big screens, and the thing makes room for it (Bench:room). While he walks around it stands where the goal is, and the goal is away meanwhile.
-	In a window, and as long as the purple way to the auction lies there (CounterScreen), there is no plate, only the hand.
+	The purple way to the auction (CounterScreen) lies below it. In a window there is no plate, only the hand.
 ]]
 local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local COACH = require(Game:WaitForChild("Config")).COACH
+local SHOPS = require(game:GetService("ReplicatedStorage"):WaitForChild("MarketLayout")).SHOPS -- where the shops stand
 local Folder = script.Parent
 local Ui, State, Screens, Bench, Arrow = require(Folder.Ui), require(Folder.State), require(Folder.Screens), require(Folder.Bench), require(Folder.Arrow)
 local Hud, Counter, Auction = require(Folder.Hud), require(Folder.CounterScreen), require(Folder.AuctionScreen)
@@ -47,10 +50,26 @@ local function big() -- the big screen that is open: counter or auction
 	local screen = Screens.now == "Counter" and Counter or Screens.now == "Auction" and Auction or nil
 	return screen and screen.bench and screen or nil
 end
-local function seen() local screen = big(); return not screen or screen.bench.look ~= nil end
+local function seen() -- the thing is there. After the bids the stage is in the picture, and nothing floats there any more
+	local screen = big()
+	return not screen or screen.bench.look ~= nil or screen == Auction and State.lot ~= nil and State.lot.stage == "reveal"
+end
 function Coach.time(text)
 	local _, n = string.gsub(text or "", "%S+", "")
 	return COACH.think + COACH.word * n
+end
+function Coach.reads(sheet)
+	local out = {}
+	for _, x in sheet:GetDescendants() do if x:IsA("TextLabel") and x.Text ~= "" and Ui.seen(x) and not x:FindFirstAncestorWhichIsA("TextButton") then table.insert(out, x.Text) end end
+	return Coach.time(table.concat(out, " "))
+end
+function Coach.counter() -- A weak phone has forgotten his shop when he is far away from it: then the big arrow gets the place out of the plan of the market, and he finds his way back
+	local map, plot = workspace:FindFirstChild("Map"), State.me.plot
+	local shop = map and plot and map:FindFirstChild("Shops") and map.Shops:FindFirstChild("Shop " .. plot)
+	local real, q = shop and shop:FindFirstChild("InspectSpot", true), SHOPS[plot]
+	if real or not q then return real end
+	local cf = q.cf * CFrame.new(4, 4.7, 4.2) * CFrame.Angles(0, math.pi, 0) -- there it is in every shop, on every level
+	return { CFrame = cf, Position = cf.Position }
 end
 
 ---------------------------------------------------------------- the plate
@@ -73,11 +92,14 @@ end
 local function place(all) -- where the plate stands: x of its middle, width, height, how far from the lower edge. nil = here is no room for it
 	if not Screens.now then return { x = all.X / 2, w = STREET[1], h = STREET[2], under = STREET[3] } end
 	local screen = big()
-	if not screen or screen == Counter and Counter.parts.auction.gui.Visible then return nil end
+	if not screen then return nil end
 	local small = Ui.small -- the two big screens are drawn smaller than this plate
-	local free = all.X - (Bench.LEFT + Bench.RIGHT) * small
+	local left = screen.bench.left * small -- the Guidebook can be away
+	local free = all.X - left - Bench.RIGHT * small
 	local bids = screen == Auction and State.lot ~= nil and State.lot.stage == "bid" -- there lies the highest bid
-	return { x = Bench.LEFT * small + free / 2, w = math.min(free - 30, WIDE), h = HIGH, under = bids and 94 * small + 10 or EDGE, bench = screen.bench, calls = screen == Auction and not bids }
+	local purple = screen == Counter and Counter.parts.auction.gui.Visible
+	if purple then left = Bench.LEFT * small; free = all.X - left - Bench.RIGHT * small end -- it stays above the purple way
+	return { x = left + free / 2, w = math.min(free - 30, WIDE), h = HIGH, under = bids and 94 * small + 10 or purple and (Counter.BELL[1] + Counter.BELL[2]) * small + 12 or EDGE, bench = screen.bench, calls = screen == Auction and not bids }
 end
 local function fit(spot, all, x, side) -- where the hand lies over an end of the plate the words make room for it. From the start, so they do not jump when it comes
 	local from, to = GLASS, spot.w - REST

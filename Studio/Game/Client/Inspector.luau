@@ -173,6 +173,8 @@ function Look:close()
 	cam.CFrame = self.before[2]
 end
 
+function Look:away() self.folder.Parent = nil end -- the item is gone, the camera stays here until close
+
 -- people who stand between the camera and the item would hide it. Whoever goes away again can be seen again
 function Look:hide(from, people)
 	for _, player in people or Players:GetPlayers() do

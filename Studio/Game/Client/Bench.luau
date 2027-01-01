@@ -19,9 +19,12 @@
 	bench:tool("scale" or nil)                                       shows the card of this tool, nil puts it away
 	bench:tools(bool)                                                shows or hides the tools
 	bench:ring(what)                                                 a red ring around this mistake
+	bench:book(bool)                                                 false = the Guidebook and the red rings go away, and the item moves over into the middle. A new item brings them back
+	bench:empty()                                                    the item has gone too, only the camera stays where it is: the next one comes in a moment
 	bench:close()
 	bench.look (Inspector), bench.guide (Guide), bench.buttons[tool], bench.shown
 	Bench.LEFT, Bench.RIGHT        how much room the two sides take. Like every number here in the units of a small layer (Ui.layer): Ui.size / Ui.small is the whole screen
+	Bench.below() -> units         everything above it belongs to the bubble and the cross
 	Bench.slam(root, "FAKE", bench, { sound = "slam", done = fn })    my big stamp comes down in the middle, with the look and the effect that I wear (State.me.extra.look)   -> CanvasGroup
 	                                   who wears no bought stamp has a frame in the color of his Eye Rank (Config.RANKS)
 	                                   sound: nothing = "stamp"       done: it has hit the table. It never comes when the stamp was taken away before
@@ -41,6 +44,7 @@ local KEYS = { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three }
 local function drop() -- so far everything under the level moves down, in units of a small layer. The bar of Roblox keeps its 58 pixels also in a small window
 	return Ui.phone and 0 or math.max(Bench.CORNER, (29 / Ui.scale + 28) / Ui.small - 8)
 end
+function Bench.below() return 82 + drop() end -- below the cross, in units of a small layer
 function Bench.corner(bubble, exit, second) -- second = a line right below the bubble, it ends beside the cross. the level of his shop (Hud) is wider than the right column: what the seller says ends beside it, and the cross moves under it. On a phone it is not there
 	local place, size = exit and exit.Position, bubble.Size
 	bubble.Position, bubble.AnchorPoint = UDim2.fromOffset(14, 8), Vector2.zero
@@ -54,7 +58,7 @@ function Bench.corner(bubble, exit, second) -- second = a line right below the b
 	bubble.Destroying:Once(Ui.resized(fit))
 end
 function Bench.new(root, side, o)
-	local self = setmetatable({ root = root, o = o, state = {}, buttons = {}, z = 2, low = LOW, rooms = {}, asked = {}, busy = os.clock() }, Bench)
+	local self = setmetatable({ root = root, o = o, state = {}, buttons = {}, z = 2, left = Bench.LEFT, low = LOW, rooms = {}, asked = {}, busy = os.clock() }, Bench)
 	self.glass = Ui.make("TextButton", root, { Name = "Glass", Text = "", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), AutoButtonColor = false, ZIndex = 0, Selectable = false })
 	self.guide = Guide.new(root, { at = { 12, 12 }, box = UDim2.new(0, Bench.LEFT - 12, 1, -24), wrong = o.wrong, look = function(what)
 		self.asked[what], self.busy = (self.asked[what] or 0) + 1, os.clock()
@@ -106,7 +110,12 @@ function Bench:ring(what)
 	local point, normal, lift, s = spot(self, what)
 	if point then self.look:sign("ring_" .. what, point, normal, { color = "fake", size = s.size, lift = lift }) end
 end
+function Bench:book(on)
+	self.guide.gui.Visible, self.left = on, on and Bench.LEFT or 0
+	if not on and self.look then for _, list in { Config.SEEN, Config.HIDDEN } do for _, what in list do self.look:sign("ring_" .. what) end end end
+end
 local function rings(self) -- round every mistake that is known. Hidden ones only when he found them himself: at the end nobody understands a ring where nothing can be seen
+	if self.left == 0 then return end
 	for what in self.state.found or {} do self:ring(what) end
 	for _, what in Config.SEEN do if self.state.flaws and self.state.flaws[what] then self:ring(what) end end
 end
@@ -124,6 +133,7 @@ function Bench:open(o)
 	if o.key == self.key and (self.look or not o.model) then return end
 	if o.key ~= self.key then
 		self.key, self.id, self.state, self.asked = o.key, o.id, {}, {}
+		self:book(true)
 		self:tool(nil)
 		if self.look then self.look:close(); self.look = nil end
 		self.guide:set(o.id, { found = {}, tried = {}, off = true })
@@ -133,7 +143,7 @@ function Bench:open(o)
 	self.top, self.busy = o.top or TOP, os.clock()
 	self.look = Inspector.open({ model = o.model, at = o.at, deep = o.deep, glass = self.glass, up = 0.26, color = o.color, free = function()
 		local all = Ui.size / Ui.small
-		return (Bench.LEFT + 8) / all.X, self.top / all.Y, (all.X - Bench.RIGHT - 6 - room) / all.X, 1 - self.low / all.Y
+		return (self.left + 8) / all.X, self.top / all.Y, (all.X - Bench.RIGHT - 6 - room) / all.X, 1 - self.low / all.Y
 	end })
 	rings(self)
 	if self.shown then self:tool(self.shown) end
@@ -144,6 +154,11 @@ function Bench:room(name, height)
 end
 function Bench:idle() return os.clock() - math.max(self.busy, self.look and self.look.moved or 0) end
 function Bench:turned() return self.look ~= nil and self.look.moved ~= nil and self.look.moved ~= false end
+function Bench:empty()
+	self:tool(nil)
+	self:book(false)
+	if self.look then self.look:away() end
+end
 function Bench:close()
 	self:tool(nil)
 	if self.look then self.look:close() end

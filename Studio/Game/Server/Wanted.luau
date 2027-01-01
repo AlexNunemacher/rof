@@ -19,6 +19,7 @@ local S = script.Parent
 local Bus, Forge, Profiles, Progress, Stock = require(S.Bus), require(S.Forge), require(S.Profiles), require(S.Progress), require(S.Stock)
 local Wanted = {}
 local W = Config.WANTED
+local GUESTS = 2 -- so many customers are arranged for him after the lesson (Tutorial)
 
 local day, week, list = nil, nil, {} -- what hangs there now
 
@@ -96,7 +97,7 @@ function Wanted.start()
 	Bus.hello("wanted", view)
 	Bus.on("bought", function(player, item) -- from a customer, a stall or the auction
 		local data, q = Profiles.get(player), find(item.id)
-		if data and q and not done(data, q) and not player:GetAttribute("Learning") then
+		if data and q and item.state ~= "fake" and not done(data, q) and not player:GetAttribute("Learning") and data.first.guests >= GUESTS then -- the board takes no fake that he knows himself, and his first two customers are about something else
 			Net.send(player, "toast", { text = "That one is WANTED! Bring it to the board at the gate.", kind = "good", icon = "wanted", long = true })
 		end
 	end)
