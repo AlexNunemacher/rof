@@ -19,7 +19,7 @@ local Folk = {}
 local FAR, NEAR, MOST = 135, 75, 16 -- studs: further away nobody is drawn, up to here he moves smoothly. And never more than 16 people
 local WALK = Config.CUSTOMERS.walk
 local SAY = 4.2 -- seconds a bubble stays
-local CLOSE = 16 -- studs: nearer than this a bubble does not grow any more, or it would fill the whole screen
+local CLOSE = 16 -- studs: nearer than this a feeling does not grow any more, or it would fill the whole screen
 local GROUND, FLOOR = 0.2, 1.2 -- street and shop
 local DOOR = 13.5 -- z: here he goes over the front step
 local MOODS = { happy = "happy", angry = "angry", panic = "sweat", love = "heart" } -- icon over the head
@@ -83,32 +83,14 @@ end
 
 ---------------------------------------------------------------- the speech bubble and the feeling over the head
 local function bubble(f)
-	local g = Ui.make("BillboardGui", nil, {
-		Name = "Talk", Adornee = f.head, Size = UDim2.new(8, 90, 2.4, 34), SizeOffset = Vector2.new(0, 0.5), StudsOffsetWorldSpace = Vector3.new(0, 2.1, 0),
-		AlwaysOnTop = true, LightInfluence = 0, MaxDistance = 48, DistanceLowerLimit = CLOSE, Enabled = false, ResetOnSpawn = false,
-	})
-	local box = Ui.make("Frame", g, { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0.92), Size = UDim2.fromScale(0.94, 0.82), BackgroundColor3 = Ui.C.white })
-	Ui.make("UICorner", box, { CornerRadius = UDim.new(0.28, 0) })
-	Ui.make("UIStroke", box, { Color = Ui.C.ink, StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize, Thickness = 0.06 })
-	local t = Ui.make("TextLabel", box, {
-		BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.9, 0.8),
-		FontFace = Ui.FONT.ui, TextColor3 = Ui.C.ink, TextScaled = true, TextWrapped = true, Text = "",
-	})
-	g.Parent = home
-	return { gui = g, box = box, text = t }
+	local me = Ui.talk("Talk", f.head, { far = 48, lift = 2.1 })
+	me.gui.Parent = home
+	return me
 end
 local function sign(f) -- over the special guest of the day: everybody sees who it is
-	local g = Ui.make("BillboardGui", nil, {
-		Name = "Guest", Adornee = f.head, Size = UDim2.new(5.5, 40, 0.85, 14), SizeOffset = Vector2.new(0, 0.5), StudsOffsetWorldSpace = Vector3.new(0, 1.7, 0),
-		AlwaysOnTop = true, LightInfluence = 0, MaxDistance = 90, DistanceLowerLimit = CLOSE, ResetOnSpawn = false,
-	})
-	local box = Ui.make("Frame", g, { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.C.yellow })
-	Ui.make("UICorner", box, { CornerRadius = UDim.new(0.3, 0) })
-	Ui.make("UIStroke", box, { Color = Ui.C.ink, StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize, Thickness = 0.08 })
-	Ui.make("TextLabel", box, {
-		BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.92, 0.8),
-		FontFace = Ui.FONT.ui, TextColor3 = Ui.C.ink, TextScaled = true, Text = "SPECIAL GUEST",
-	})
+	local root, g = Ui.board("Guest", f.head, { box = { 232, 44 }, far = 90, lift = 1.7, studs = 8, grow = true, press = false })
+	local box = Ui.plate(root, { color = "yellow", round = 13, ink = 3, shine = false, at = { 4, 4 }, box = UDim2.new(1, -8, 1, -8) })
+	Ui.text(box, { text = "SPECIAL GUEST", size = 24, color = "ink", ink = false, fit = true, at = { 8, 0 }, box = UDim2.new(1, -16, 1, 0), z = 2 })
 	g.Parent = home
 	return g
 end
@@ -285,9 +267,7 @@ local function words(f, now) -- the bubble
 		f.say = at
 		f.talk = f.talk or bubble(f)
 		if f.sign then f.talk.gui.StudsOffsetWorldSpace = Vector3.new(0, 3.7, 0) end -- above his sign
-		f.talk.text.Text = text
-		f.talk.gui.Enabled = true
-		Ui.pop(f.talk.box, 0.3)
+		f.talk:say(text)
 	elseif not on and f.talk and f.talk.gui.Enabled then f.talk.gui.Enabled = false end
 end
 

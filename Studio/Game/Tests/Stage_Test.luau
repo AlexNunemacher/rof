@@ -31,6 +31,7 @@ return function(t)
 			{ { truth = "real", price = 125000 }, "REAL! / STAMPED! / $125,000 / SOLD!" },
 			{ { truth = "real" }, "REAL! / STAMPED! / $0 / NO BIDS" },
 			{ { truth = "fake", busted = true }, "FAKE! / STAMPED! / BUSTED / NOBODY PAYS" },
+			{ { truth = "fake", busted = true, price = 90 }, "FAKE! / STAMPED! / $90 / SOLD!" },
 		} do t.equal(read(lot("reveal", q[1]), true), q[2]) end
 	end)
 	t.test("one stamp falls, the other one makes room", function()

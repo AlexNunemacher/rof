@@ -1,7 +1,7 @@
 --[[
 	REAL OR FAKE - what this device knows. The server's messages fill it, every screen reads it and listens for changes.
 
-	State.me        coins, rep, eye, shop, plot, tools, found, stats, settings, tut, first, hints, send, snacks, safe, goal, extra, build (Builder Coins), jobs, guest, medals, crowns      (HOW THE GAME CODE WORKS.md, section 7)
+	State.me        coins, rep, eye, shop, plot, tools, found, stats, settings, tut, first, hints, send, snacks, safe, goal, extra, build (Builder Coins), jobs, guest, medals, fakes (the Fake Book), crowns      (HOW THE GAME CODE WORKS.md, section 7)
 	State.items     [uid] = view of one of my items
 	State.deal      the running talk (deal:view()) or nil       State.lot, State.lotMe    the auction      State.results    after the auction
 	State.daily     Fake of the Day                                 State.wanted    the four posters of the Wanted board: { day, list = { { id, pays, week, done } } }

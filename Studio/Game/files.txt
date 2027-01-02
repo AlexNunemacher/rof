@@ -28,6 +28,7 @@ Game/Client/Prompts.luau
 Game/Client/ResultsScreen.luau
 Game/Client/Screens.luau
 Game/Client/SettingsScreen.luau
+Game/Client/Signs.luau
 Game/Client/SoundList.luau
 Game/Client/Sounds.luau
 Game/Client/Stage.luau
@@ -63,6 +64,7 @@ Game/Server/Desk.luau
 Game/Server/Door.luau
 Game/Server/Drops.luau
 Game/Server/Extras.luau
+Game/Server/Fakes.luau
 Game/Server/Forge.luau
 Game/Server/Guests.luau
 Game/Server/Jobs.luau

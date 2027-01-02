@@ -11,7 +11,7 @@
 local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local Config, Rules = require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules"))
 local Ui, State, Screens, Offers = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens), require(script.Parent.OffersScreen)
-local Need = { name = "Need", mode = false, parts = {} }
+local Need = { name = "Need", mode = false, small = "popup", parts = {} }
 local parts = Need.parts
 local EARLY = 0.4 -- the press that opened this window must not press a button in it too
 local ROW, GAP, BUTTON, LOW = 104, 12, 214, 72 -- one way, the room between things, its button, KEEP PLAYING

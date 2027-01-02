@@ -15,7 +15,7 @@ Config.SAVE = {
 }
 
 ---------------------------------------------------------------- the market day
-Config.DAY = { SHOP = 150, BELL = 15, RESULTS = 15, LENGTH = 305, WAIT = 30, SOON = 45, GUESTS = 150, EARLY = 3 } -- the auction lies between BELL and RESULTS, it takes as long as its lots take. WAIT = so long the stage waits for the first player
+Config.DAY = { SHOP = 150, BELL = 15, RESULTS = 15, LENGTH = 305, WAIT = 30, SOON = 25, WARN = 30, GUESTS = 150, EARLY = 3 } -- WARN: so many seconds before the bell everybody sees AUCTION SOON (Client/Hud). the auction lies between BELL and RESULTS, it takes as long as its lots take. WAIT = so long the stage waits for the first player
 -- as long as everybody here is a beginner the shop time stands still, also for his two arranged guests, but for them at most GUESTS seconds. Then at most SOON seconds of it are left: his first auction is near
 -- EARLY: everybody who may come stands at the stage already. Then nobody waits for the end of the bell, the show begins in so many seconds
 Config.LOT = {
@@ -171,7 +171,7 @@ Config.AUCTION = {
 	bonusMost = 1.3, -- ... up to 1.3 x V. Once per item, and only for things he bought from a customer or at a stall
 	row = { 20, 40, 80, 150, 300 }, -- coins from the game for the 1st, 2nd ... right call in a row in one auction
 	catch = 0.5, catchMost = 6000, -- FAKE! called at a fake: the players who were right share half of V, but nobody gets more than this for one call. Shared, or friends could send in fakes only to call them
-	refunds = 3, -- the first bad buys are paid back by the game ...
+	refunds = 0, -- so many of the first bad buys are paid back by the game. None any more (2027-01-02): who buys a fake has really bought it, and it goes into his Fake Book
 	refundMost = 600, -- ... up to this
 	bidders = 5, -- computer bidders fill up to this many people ...
 	botsLeast = 2, -- ... but so many are always there, or five friends could agree to let one of them have everything cheap
@@ -299,6 +299,11 @@ Config.MEDALS = { -- three for every collectible: found, seen through a fake of 
 	found = 1000, -- coins for a family that is complete for the first time
 	prizes = { { at = 10, coins = 500 }, { at = 25, coins = 2000 }, { at = 50, paint = "bronze" }, { at = 80, coins = 15000 }, { at = 110, paint = "silver" }, { at = 140, coins = 50000 }, { at = 170, paint = "golden" }, { at = 200, coins = 100000 }, { at = 240, coins = 200000 }, { at = 280, coins = 300000 } }, -- 61 collectibles are open: 183 medals. The last three prizes come into reach with the weekly drops (all 94: 282)
 }
+Config.FAKES = { -- the Fake Book: a page for the fake of every collectible (Server/Fakes). It pays for the fakes that he keeps, buys by mistake or wins at the auction
+	coins = { Common = 50, Rare = 200, Epic = 750, Legendary = 3000, Mythic = 10000 }, -- for a new page: a quarter of what a real one is worth
+	family = 1500, -- coins for all fakes of a family. A Mythic is extra
+	prizes = { { at = 5, coins = 500 }, { at = 12, coins = 2000 }, { at = 22, paint = "trick" }, { at = 35, coins = 15000 }, { at = 48, paint = "villain" }, { at = 58, coins = 60000 } },
+}
 Config.CROWNS = { -- the Grand Reopening: from the biggest shop back to the stall, and a crown for it (Server/Crowns)
 	price = { 250000, 350000, 500000, 700000, 1000000 },
 	sells = 0.05, -- everything on his shelves brings so much more, for each crown
@@ -352,13 +357,15 @@ Config.PAINTS = { -- finished paints for coins: walls, roof, details, letters, f
 	{ id = "arcade", name = "Night Arcade", price = 5000, colors = { { 56, 46, 108 }, { 255, 72, 170 }, { 40, 216, 236 }, { 130, 255, 240 }, { 76, 66, 128 } } },
 	{ id = "snow", name = "Snow Palace", price = 7500, colors = { { 246, 250, 255 }, { 186, 220, 250 }, { 136, 188, 236 }, { 88, 158, 230 }, { 232, 242, 252 } } },
 	{ id = "midnight", name = "Black and Gold", price = 10000, colors = { { 46, 44, 62 }, { 246, 184, 50 }, { 210, 146, 36 }, { 255, 214, 90 }, { 74, 70, 92 } } },
-	-- prize = nobody can buy it, neither for coins nor for Robux: this is how he gets it (JOBS.prizes, MEDALS.prizes, CROWNS.paints)
+	-- prize = nobody can buy it, neither for coins nor for Robux: this is how he gets it (JOBS.prizes, MEDALS.prizes, FAKES.prizes, CROWNS.paints)
 	{ id = "cherry", name = "Cherry Pop", prize = "7 job days", colors = { { 255, 176, 190 }, { 226, 40, 66 }, { 120, 28, 52 }, { 255, 252, 246 }, { 255, 230, 232 } } },
 	{ id = "steel", name = "Robot Steel", prize = "30 job days", colors = { { 176, 190, 208 }, { 72, 88, 116 }, { 255, 138, 44 }, { 186, 246, 255 }, { 206, 214, 226 } } },
 	{ id = "aurora", name = "Northern Lights", prize = "100 job days", colors = { { 40, 52, 112 }, { 60, 226, 170 }, { 146, 90, 242 }, { 190, 255, 226 }, { 66, 84, 150 } } },
 	{ id = "bronze", name = "Bronze Medal", prize = "50 medals", colors = { { 232, 178, 134 }, { 176, 104, 56 }, { 122, 70, 42 }, { 255, 232, 204 }, { 244, 214, 184 } } },
 	{ id = "silver", name = "Silver Medal", prize = "110 medals", colors = { { 220, 228, 238 }, { 150, 166, 188 }, { 98, 114, 142 }, { 255, 255, 255 }, { 236, 240, 246 } } },
 	{ id = "golden", name = "Golden Medal", prize = "170 medals", colors = { { 255, 222, 120 }, { 236, 164, 30 }, { 186, 112, 20 }, { 255, 250, 214 }, { 255, 238, 180 } } },
+	{ id = "trick", name = "Magic Trick", prize = "22 fakes", colors = { { 120, 70, 190 }, { 60, 200, 110 }, { 250, 196, 66 }, { 222, 255, 200 }, { 206, 186, 240 } } },
+	{ id = "villain", name = "Fake Factory", prize = "48 fakes", colors = { { 66, 60, 78 }, { 232, 48, 62 }, { 156, 24, 44 }, { 255, 226, 226 }, { 120, 112, 134 } } },
 	{ id = "ruby", name = "Royal Ruby", prize = "crown 1", colors = { { 176, 30, 58 }, { 104, 14, 40 }, { 250, 196, 66 }, { 255, 226, 130 }, { 226, 150, 150 } } },
 	{ id = "emerald", name = "Emerald City", prize = "crown 3", colors = { { 24, 146, 104 }, { 8, 88, 72 }, { 250, 196, 66 }, { 206, 255, 226 }, { 150, 220, 190 } } },
 	{ id = "diamond", name = "Pure Diamond", prize = "crown 5", colors = { { 206, 244, 255 }, { 92, 206, 246 }, { 255, 255, 255 }, { 46, 128, 220 }, { 226, 248, 255 } } },

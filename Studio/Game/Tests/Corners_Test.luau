@@ -45,11 +45,30 @@ return function(t)
 				t.ok(a[2] >= 58 and a[4] <= size[2] - 94, name .. " ends at " .. a[4] .. ", the thumbs begin at " .. size[2] - 94)
 			end
 		end
+		walls.screen({ 959, 599 }); task.wait(); task.wait() -- a small tablet: its jump button begins 210 pixels from the lower edge
+		for _, name in { "auction", "jobs", "shop" } do t.ok(area(name)[4] <= 599 - 210, name .. " on a small tablet ends at " .. area(name)[4]) end
 		walls.screen({ 1024, 768 }); task.wait(); task.wait()
 		for _, name in { "stock", "auction" } do t.near(area(name)[2], 58 + 0.14 * (768 - 58), 2, name .. " on a tablet") end
 		finger = false; Hud.corners()
 		task.wait()
 		t.ok(area("auction")[2] > 100, "a mouse again")
+	end)
+
+	t.test("coins, stars, clock and shop level never lie on each other, however much room the buttons of Roblox take", function()
+		local parts = Hud.parts
+		for _, q in { { 666, 374, 0 }, { 733, 391, 0 }, { 750, 381, 20 }, { 568, 320, 0 }, { 959, 599, 0 }, { 1920, 1080, 0 } } do
+			walls.screen({ q[1], q[2] })
+			local free = q[1] - 169 - q[3] -- the buttons of Roblox at the left: measured in Studio on 2027-01-02. And the round corner of the glass
+			for _, name in { "HudTop", "HudLevel" } do Ui.home[name].CanvasSize = Vector2.new(free, 58) end
+			task.wait(); task.wait(); Ui.measure(Vector2.new(q[1], q[2])); task.wait(0.35); task.wait() -- here nobody tells the bar that it has become narrower
+			local last, n = 0, 0
+			for _, x in { parts.coins, parts.stars, parts.clock, parts.level.gui } do
+				if not x.Visible then continue end
+				local a = walls.area(x)
+				t.ok(a[1] >= last, x.Name .. " begins at " .. a[1] .. ", the one before ends at " .. last .. " on " .. q[1]); last, n = a[3], n + 1
+			end
+			t.ok(n >= 3 and last <= free, "all of them are on the screen: " .. n .. ", " .. last)
+		end
 	end)
 
 	t.test("every window frees the mouse: in the first person view Roblox holds it in the middle", function()

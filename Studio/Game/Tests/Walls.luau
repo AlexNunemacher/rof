@@ -19,12 +19,12 @@ Walls.more = { ["677x338 (Galaxy S22)"] = { 677, 338 }, ["750x381 (iPhone 17 Pro
 function Walls.new(d)
 	local Ui, home, out = d.Ui, d.Ui.home, {}
 	local walls, now = {}, nil -- walls[root] = { its SurfaceGui, pixels that are missing at the top }
-	local function unit(root) return Ui.scale * (root:GetAttribute("Small") and Ui.small or 1) end -- pixels
+	local function unit(root) local k, high = Ui.part(root:GetAttribute("Small")); return Ui.scale * k, high end -- pixels, and how much of the height it has
 	local function fit(root, w)
-		local k = unit(root)
+		local k, high = unit(root)
 		w[1].CanvasSize = Vector2.new(now[1], now[2] - w[2])
 		root:FindFirstChildOfClass("UIScale").Scale = k
-		root.Size = UDim2.fromScale(1 / k, 1 / k)
+		root.Size = UDim2.fromScale(1 / k, high / k)
 	end
 	local function screen(size)
 		now = size
@@ -57,7 +57,9 @@ function Walls.new(d)
 	local function inside(a, b, by) return a[1] >= b[1] - by and a[2] >= b[2] - by and a[3] <= b[3] + by and a[4] <= b[4] + by end
 	local function touch(a, b, by) return math.min(a[3], b[3]) - math.max(a[1], b[1]) > by and math.min(a[4], b[4]) - math.max(a[2], b[2]) > by end
 	local function readable(x, letter) -- is it all there, and big enough? What shrinks until it fits is measured as it stands there now
-		if x.TextScaled then return x.TextBounds.Y > letter * math.min(Ui.scale, 1) - 1 end
+		local root = x:FindFirstAncestor("Root")
+		local k = root and root:GetAttribute("Small") == "popup" and Ui.popup or 1 -- on a phone these windows are smaller on purpose
+		if x.TextScaled then return x.TextBounds.Y > letter * k * math.min(Ui.scale, 1) - 1 end
 		return x.TextSize >= letter and x.TextFits
 	end
 	local SOLID = { Icon = true, Lock = true, Level = true, Family = true, Done = true, Bar = true, Sign = true, Mark = true, Clock = true, Have = true } -- nothing may be written under these, and nothing under a button

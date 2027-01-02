@@ -116,7 +116,7 @@ Roblox bans "betting, wagering, or casino-style mechanics", and simulated gambli
 1. **Bought coins can't be bid.** Builder Coins pay only for shop levels, tools and paint. Nothing bought with Robux can be auctioned or traded.
 2. **Calling REAL or FAKE is always free.** Eye Points can't be bought or bid.
 3. **Two tool tests before bidding, with any tool** (not yet in the practice auction and in the first real auction of a new player. A third one with popcorn, only for earned coins), and plain white light on the item. With one test, finding a Perfect fake would be mostly luck.
-4. **A busted fake goes back to its owner as a trophy.** It can't be auctioned or sold again. If they lost it, it would look like a stake.
+4. **Nobody loses a thing for nothing.** A bid is a purchase: who wins gets the thing and pays for it, also when it is a fake, and the seller gets the coins (since 2027-01-02). When no player has bid for a busted fake, it goes back to its owner as a trophy. If they lost it, it would look like a stake.
 5. **Two limits on bids.** A bid stops at twice the normal price in the Guidebook, so it is harder to pass coins to a friend or sell them outside the game. Factory Errors get the same limit, because a higher one would give the answer away. And in one auction you can spend at most half the coins you have when the show begins (or when you join later).
 6. **No betting words or pictures.** No chips, dice, playing cards or jackpots. Say "bid" and "call".
 7. **Some players aren't allowed to trade paid items** (Roblox tells the game who). Its pages disagree on whether that includes items bought with earned coins. Until Roblox answers, these players look, test and call at every lot, but don't bid or send items in.

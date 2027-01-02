@@ -338,7 +338,7 @@ return function(t)
 		t.equal({ v.id, v.ask, v.hide, v.tip, v.only, v.ends, v.say }, { "skyhoopster1", 160, { "offer", "tools", "fake", "hearts" }, "worn", nil, nil, Lines.short.hello })
 		for _, what in { "count", "color", "label", "seams" } do t.ok((deal(p, "wrong", { what = what }))) end
 		v = box[p].deal; t.equal({ v.ask, v.hearts, v.say }, { 160, Config.HAGGLE.hearts, Lines.short.fine })
-		go(200); t.ok((deal(p, "wrong", { what = "worn" }))); t.equal(box[p].deal.ask, 130); t.ok((deal(p, "buy")))
+		go(160); t.ok((deal(p, "wrong", { what = "worn" }))); t.equal(box[p].deal.ask, 130); t.ok((deal(p, "buy")))
 		t.equal({ heard, box[p].me.first.guests, Profiles.get(p).first.guests }, { { "guest 1" }, 1, 1 })
 		t.equal(select(2, next(Stock.items(p))).state, "real", "the help has said so. In the window of the shoe it must not say that nobody knows yet")
 		v = talk(p)

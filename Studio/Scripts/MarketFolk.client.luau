@@ -17,10 +17,10 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local TweenService = game:GetService("TweenService")
 
 local Tools = require(ReplicatedStorage:WaitForChild("MarketTools"))
 local Layout = require(ReplicatedStorage:WaitForChild("MarketLayout"))
+local Ui = require(script.Parent:WaitForChild("Game"):WaitForChild("Ui")) -- the same speech bubbles as the customers have
 local WALK = Layout.WALK
 local each, here, rig, closest = Tools.each, Tools.here, Tools.rig, Tools.closest
 local moves = Tools.mover()
@@ -79,63 +79,19 @@ local SHOW = { -- HostSays -> what he says. true = the gavel comes down
 local function bubble(f)
 	local head = f.limbs.Head
 	if not head then return nil end
-	local g = Instance.new("BillboardGui")
-	g.Name = "Speech"
-	g.Adornee = head.parts[1]
-	g.Size = UDim2.new(9, 60, 2.5, 26) -- studs and pixels together: on a phone the words stay readable from the other side of the way
-	g.SizeOffset = Vector2.new(0, 0.5) -- it grows upwards only, so it never hangs into the hat
-	g.StudsOffsetWorldSpace = Vector3.new(0, (f.model:GetAttribute("Height") or 8) - (head.parts[1].Position.Y - f.home.Position.Y) + 0.45, 0)
-	g.AlwaysOnTop = true
-	g.LightInfluence = 0
-	g.MaxDistance = f.kind == "rooster" and 110 or 60 -- the rooster speaks to the whole yard
-	g.DistanceLowerLimit = 16 -- studs: closer it does not grow any more, or it would fill the whole screen
-	g.Enabled = false
-	g.ResetOnSpawn = false
-	local box = Instance.new("Frame")
-	box.AnchorPoint = Vector2.new(0.5, 1)
-	box.Position = UDim2.fromScale(0.5, 0.94)
-	box.Size = UDim2.fromScale(0.94, 0.84)
-	box.BackgroundColor3 = Color3.fromRGB(255, 252, 246)
-	box.Parent = g
-	local round = Instance.new("UICorner")
-	round.CornerRadius = UDim.new(0.3, 0)
-	round.Parent = box
-	local line = Instance.new("UIStroke")
-	line.Color = Color3.fromRGB(30, 28, 48)
-	line.StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize
-	line.Thickness = 0.06
-	line.Parent = box
-	local t = Instance.new("TextLabel")
-	t.BackgroundTransparency = 1
-	t.AnchorPoint = Vector2.new(0.5, 0.5)
-	t.Position = UDim2.fromScale(0.5, 0.5)
-	t.Size = UDim2.fromScale(0.9, 0.78)
-	t.FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Bold)
-	t.TextColor3 = Color3.fromRGB(30, 28, 48)
-	t.TextScaled = true
-	t.TextWrapped = true
-	t.Parent = box
-	local size = Instance.new("UIScale")
-	size.Parent = box
-	g.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-	return { gui = g, text = t, size = size }
+	return Ui.talk("Speech", head.parts[1], {
+		far = f.kind == "rooster" and 110 or 60, -- the rooster speaks to the whole yard
+		lift = (f.model:GetAttribute("Height") or 8) - (head.parts[1].Position.Y - f.home.Position.Y) + 0.45, -- it grows upwards only, so it never hangs into the hat
+	})
 end
 local function say(f, words, seconds)
 	f.speech = f.speech or bubble(f)
 	local s = f.speech
 	if not s then return end
-	s.text.Text = words
-	s.size.Scale = 0.2
-	s.gui.Enabled = true
-	TweenService:Create(s.size, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	s:say(words)
 	s.turn = (s.turn or 0) + 1
 	local mine = s.turn
-	task.delay(seconds, function()
-		if s.turn ~= mine then return end
-		TweenService:Create(s.size, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 0 }):Play()
-		task.wait(0.2)
-		if s.turn == mine then s.gui.Enabled = false end
-	end)
+	task.delay(seconds, function() if s.turn == mine then s.gui.Enabled = false end end)
 end
 
 ---------------------------------------------------------------- shopkeepers

@@ -6,7 +6,7 @@ local Device, Walls = require(script.Parent.Device), require(script.Parent.Walls
 
 return function(t)
 	local Lines = require(Game.Lines)
-	local d = Device.new(t, { screens = { "Counter", "Auction", "Settings" }, start = { require(Server.Stock) } })
+	local d = Device.new(t, { screens = { "Counter", "Auction", "Settings", "Book" }, start = { require(Server.Stock) } })
 	local Ui, State, Screens, soon = d.Ui, d.State, d.Screens, d.soon
 	local walls = Walls.new(d)
 	function Ui.show(x, is) x.Visible = is end
@@ -78,6 +78,7 @@ return function(t)
 			table.clear(bad); walls.screen(size); street(); hush()
 			say(3); look("street"); Coach.say("hint", { key = "a", text = LONG, tab = "TIP" }); look("street with a sentence"); Coach.clear("hint"); hush()
 			d.open("Settings"); task.wait(0.4); LOOK.Head = nil; say(3); task.wait(0.5); look("a window"); if Ui.phone then t.equal(#toasts(), 1, "only the newest one") end LOOK.Head = true; hush(); street() -- in a window they lie on its title
+			d.open("Book"); task.wait(0.4); LOOK.Head = nil; say(3); task.wait(0.5); look("the Guidebook with its second button"); LOOK.Head = true; hush(); street()
 			talk(); say(2); Coach.say("hint", { key = "b", text = LONG, tab = "TIP" }); look("talk"); Coach.clear("hint"); hush()
 			local v = talk({ found = { count = "There are 3 buttons" } }); say(2); look("a mistake"); v = table.clone(v); v.stamped = true; State.set("deal", v); look("stamped"); hush()
 			v = talk(); v = table.clone(v); v.over = { how = "bought", price = 12800, coins = -12800, uid = "x1", slot = 1 }; State.set("deal", v); say(2); look("prices"); task.wait(0.3); look("prices, a moment later"); hush()

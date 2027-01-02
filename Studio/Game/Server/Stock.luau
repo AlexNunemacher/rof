@@ -194,6 +194,7 @@ end
 function Stock.touch(player, item)
 	assert(Stock.get(player, item.uid) == item, "Stock.touch: this thing is not his: " .. tostring(item.uid))
 	Net.send(player, "item", Stock.view(item))
+	if item.state == "fake" then Bus.fire("proven", player, item) end -- he knows that this one of his things is a fake (Fakes)
 end
 
 function Stock.add(player, item)

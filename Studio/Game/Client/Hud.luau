@@ -10,12 +10,16 @@
 	THE GOAL        what he could do next (me.goal, Server/Progress). A tap leads there. When it is about the auction it is purple.
 	                His first real auction goes before all other goals as long as he can still go there, and AUCTION leads straight to the stage then.
 
+	THE AUCTION     a purple button at the top in the middle: AUCTION SOON with the seconds (the last Config.DAY.WARN of them), the bell, and THE AUCTION IS ON with the item that is on the stage. A tap does what AUCTION does.
+	                Not in the lesson, not in a window (there a message says it once), and not when he takes part or has his place already.
+
 	MY SHOP LEVEL   always stands in the upper right corner, also at the counter and at the auction: the level, and how much of the coins for the next one he has. A tap opens BIGGER SHOP.
 	                Only on a phone it goes away while he looks at an item: there the corner belongs to the buttons.
 
 	Hud.start()
-	Hud.parts          coins, stars, clock, level, stock, book, extras = SHOP, jobs, shop = HOME, auction, gear, goal: for the hand of the Coach and for flying coins
+	Hud.parts          coins, stars, clock, level, stock, book, extras = SHOP, jobs, shop = HOME, auction, gear, goal, show = the purple one at the top: for the hand of the Coach and for flying coins
 	Hud.hush(bool)     true: the goal is away, a sentence of the Coach stands in its place
+	Hud.low()          so far down the purple button at the top reaches, in units. 0 = it is not there. What else comes from the top begins below it
 	Hud.corners()      puts the big buttons where they belong now
 	Hud.auction()      what AUCTION does
 	Hud.left()         seconds until the next auction begins. 0 when it is on
@@ -35,14 +39,18 @@ local Hud = { parts = {} }
 local parts = Hud.parts
 local GUESTS, NIGHTS = 2, 1 -- so many of his first customers have to be over for AUCTION and BOOK. When nobody has told us how many real auctions he has seen, it was so many
 local FAR = 60 -- studs: further away from his shop HOME is there
-local EVERY = 0.5 -- seconds between two looks where he is
+local EVERY = 0.25 -- seconds between two looks where he is
 local WIDE = 100 -- the big buttons at the edge: the longest word (AUCTION) has room without shrinking
+local SHOW = { 6, 400, 66, 6 } -- the purple button: how far from the top, its width, its height, the air below it
 local COINS = { 176, 214 } -- how wide his coins are, without and with the plus
 local LEVEL, TOPROW = { 190, 290 }, 440 + COINS[2] -- how wide the shop level may be, and what coins, stars and clock take beside it
+local LESS = { [0] = 0, 94, 182 } -- so much less they take when they move together: one star with a number instead of five, a narrower plate for the coins, smaller gaps. 2: no stars at all. The buttons of Roblox take 164 pixels at the left, on a small phone that is a quarter of the screen
+local THUMB = 216 -- pixels: so far from the lower edge the jump button of a tablet begins, and a little air
 local WORDS = { Shop = "AUCTION IN", Bell = "BELL!", Auction = "AUCTION", Results = "RESULTS" }
 local FIRST = { text = "Go to the auction!", icon = "hammer", go = "stand" } -- his first real auction
 local top, side, left, right
 local hushed = false
+local tight = 0 -- how close together coins, stars and clock stand, see LESS
 
 ---------------------------------------------------------------- where he is
 local function spot(plot, name) -- a marker of a shop
@@ -91,7 +99,7 @@ local said -- the words of the goal
 local function look()
 	local lesson = State.learning() or not State.ready
 	if State.lotMe then came = nil end -- it has begun. Whoever leaves it in the middle needs a new place
-	parts.stars.Visible, parts.clock.Visible = not lesson, not lesson
+	parts.stars.Visible, parts.clock.Visible = not lesson and tight < 2, not lesson
 	if lesson then table.clear(there) end
 	local new = false
 	for name, needs in NEEDS do
@@ -106,7 +114,7 @@ local function look()
 	parts.shop.gui.Visible = not lesson and Hud.far() and not (nights() == 0 and Hud.waits()) -- he waits for his first auction. There he stays
 	local plus = there.extras == true and Hud.sells()
 	parts.plus.Visible, parts.buy.Visible = plus, plus
-	parts.coins.Size = UDim2.fromOffset(COINS[plus and 2 or 1], 46)
+	parts.coins.Size = UDim2.fromOffset(plus and tight > 0 and 192 or COINS[plus and 2 or 1], 46)
 	-- the goal
 	local goal, g = parts.goal, aim()
 	goal.gui.Visible = g ~= nil and not lesson and not hushed
@@ -127,6 +135,42 @@ function Hud.hush(on)
 	hushed = on
 	if parts.goal then look() end
 end
+
+---------------------------------------------------------------- soon, the bell, it is on
+local warned, rang -- the market day on which a message has said it, and the part of the day for which the button has jumped in
+local function soon() -- -> what stands on the purple button, and below it. nil = nothing to say
+	if State.learning() or not State.ready or State.lotMe or State.due or Hud.waits() or State.me.first and State.me.first.open == false then return nil end
+	local lot = State.lot
+	if State.phase == "Shop" then
+		local left = Hud.left()
+		if Hud.soon() or left > Config.DAY.WARN + Config.DAY.BELL or left <= 0 then return nil end
+		local sendable = false
+		for _, item in State.items do sendable = sendable or Rules.sendable(item) end
+		return "AUCTION SOON! " .. Rules.clock(left), State.me.send and "your item is in" or sendable and "tap to send an item" or "get ready"
+	elseif not State.stage() then return nil
+	elseif State.phase == "Bell" then return "AUCTION IN " .. Rules.clock(State.left()), "tap to take your place" end
+	return "AUCTION IS ON!", lot.stage == "wait" and "tap to join" or "item " .. lot.n .. " of " .. lot.of .. ", tap to join"
+end
+local function call()
+	local b = parts.show
+	local text, small = soon()
+	local there, can = text ~= nil, not Screens.now
+	if there then
+		b:set({ text = text, small = small })
+		if can and not b.gui.Visible then
+			b.gui.Visible = true
+			local now = tostring(State.day) .. tostring(State.phase)
+			if rang ~= now then rang = now; Ui.pop(b.gui, 0.5); Ui.sound("pop") end -- not again after every window
+		end
+		if Screens.now and not Screens.busy() and State.phase == "Shop" and warned ~= State.day then -- he looks into a window: there only a message says it
+			State.set("toast", { text = "The auction begins soon!", kind = "info", icon = "hammer" })
+		end
+		warned = State.day
+	end
+	if not there or not can then b.gui.Visible = false end
+end
+local function high() return math.max(SHOW[1], 64 - top.AbsoluteSize.Y / Ui.scale) end -- on a big screen the plates of the bar hang further down, see lower
+function Hud.low() return parts.show and parts.show.gui.Visible and not Screens.now and high() + SHOW[3] + SHOW[4] or 0 end
 
 ---------------------------------------------------------------- where the buttons lead
 local function home() State.ask("go", { to = "shop" }) end
@@ -174,7 +218,7 @@ local function buildTop() -- the bar
 	local function sink() row.Position = UDim2.fromOffset(8, lower(top)) end
 	sink()
 	top:GetPropertyChangedSignal("AbsoluteSize"):Connect(sink)
-	Ui.list(row, { side = "x", gap = 16, align = "left" })
+	local gaps = Ui.list(row, { side = "x", gap = 16, align = "left" })
 	local coins = pill(row, { name = "Coins", icon = "coin", box = { COINS[1], 46 }, order = 1 })
 	parts.coins = coins
 	local money = Ui.text(coins, { text = "...", size = 28, align = "center", at = { 42, 0 }, box = UDim2.new(0, COINS[1] - 50, 1, 0), fit = true, z = 3 })
@@ -199,7 +243,18 @@ local function buildTop() -- the bar
 	local stars = pill(row, { name = "Stars", box = { 138, 46 }, order = 2 })
 	parts.stars = stars
 	local five = Ui.row(stars, { n = 5, icon = "star", empty = "starempty", size = 26, step = 25, at = UDim2.fromScale(0.5, 0.5), pin = { 0.5, 0.5 } })
-	State.on("rep", function(rep) five:set(Rules.stars(rep)) end)
+	local one = Ui.box(stars, { name = "One", box = UDim2.fromScale(1, 1) })
+	Ui.icon(one, "star", { at = UDim2.new(0, 5, 0.5, 0), pin = { 0, 0.5 }, box = { 30, 30 } })
+	local count = Ui.text(one, { text = "", size = 27, align = "center", at = { 34, 0 }, box = UDim2.new(1, -38, 1, 0), fit = true, z = 3 })
+	State.on("rep", function(rep) five:set(Rules.stars(rep)); count.Text = tostring(Rules.stars(rep)) end)
+	function parts.squeeze(n) -- 0, 1 or 2, see LESS
+		tight = n
+		gaps.Padding = UDim.new(0, n > 0 and 10 or 16)
+		five.gui.Visible, one.Visible = n == 0, n > 0
+		stars.Size = UDim2.fromOffset(n > 0 and 78 or 138, 46)
+		money.Size = UDim2.new(0, n > 0 and 104 or COINS[1] - 50, 1, 0)
+	end
+	parts.squeeze(0)
 	local clock = pill(row, { name = "Clock", icon = "hammer", box = { 240, 46 }, order = 3 })
 	parts.clock = clock
 	local word = Ui.text(clock, { text = "", size = 21, align = "center", at = { 42, 0 }, box = UDim2.new(1, -124, 1, 0), fit = true, z = 3, wrap = true, line = 0.85, color = "cream" })
@@ -255,6 +310,10 @@ local function buildLevel() -- the upper right corner
 	show()
 	local function fit() -- between the clock and the edge
 		local free = root.AbsoluteSize.X / Ui.scale - TOPROW
+		local n = 0
+		while n < 2 and free + LESS[n] < LEVEL[1] do n += 1 end
+		if n ~= tight then parts.squeeze(n) end -- the next look sees to the rest
+		free += LESS[n]
 		b.gui.Size = UDim2.fromOffset(math.clamp(free, LEVEL[1], LEVEL[2]), 48)
 		b.gui.Position = UDim2.new(1, -8, 0.5, lower(root))
 	end
@@ -269,7 +328,9 @@ function Hud.corners()
 	local touch = Ui.touch()
 	for i, f in { left, right } do
 		f.AnchorPoint = Vector2.new(i - 1, touch and 0 or 1)
-		f.Position = UDim2.new(i - 1, i == 1 and 14 or -14, touch and (Ui.phone and 0.02 or 0.14) or 1, touch and 0 or -14) -- a phone is so low that three of them only fit above the thumbs when they begin right at the top
+		local y = Ui.phone and 0.02 or 0.14 -- a phone is so low that three of them only fit above the thumbs when they begin right at the top
+		if not Ui.phone then y = math.clamp(1 - (THUMB + 271 * Ui.scale) / math.max(Ui.size.Y * Ui.scale - 58, 1), 0.02, 0.14) end -- a small tablet is low too. 58: the bar of Roblox
+		f.Position = UDim2.new(i - 1, i == 1 and 14 or -14, touch and y or 1, touch and 0 or -14)
 	end
 end
 local function buildSides() -- the big buttons left and right
@@ -334,16 +395,29 @@ local function buildGoal() -- bottom centre
 	b.ink = b.words:FindFirstChildOfClass("UIStroke")
 	b.meter = Ui.bar(b.face, { color = "green", at = UDim2.new(0, 60, 1, -8), pin = { 0, 1 }, box = UDim2.new(1, -72, 0, 15), z = 4 })
 end
+local function buildShow() -- top centre
+	parts.show = Ui.button(side, { name = "Show", text = "", small = " ", icon = "hammer", isize = 58, size = 28, color = "royal", at = UDim2.new(0.5, 0, 0, SHOW[1]), pin = { 0.5, 0 }, box = { SHOW[2], SHOW[3] }, hide = true, hint = false, glow = true, click = function() Hud.auction() end })
+	parts.show:set({ glow = true })
+	local function fit()
+		parts.show.gui.Size = UDim2.fromOffset(SHOW[2] * Ui.popup, SHOW[3]) -- as high as ever: a finger has to hit it
+		parts.show.gui.Position = UDim2.new(0.5, 0, 0, high())
+	end
+	fit()
+	top:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+	Ui.resized(fit)
+end
 
 function Hud.start()
 	buildTop()
 	buildLevel()
 	local gui = buildSides()
 	buildGoal()
-	Screens.on(function(now) gui.Enabled = now == nil; look() end)
-	for _, key in { "me", "phase", "lot", "lotMe" } do State.on(key, look) end
-	task.spawn(function() -- he walks, and the lesson ends
-		while gui.Parent do task.wait(EVERY); look() end
+	buildShow()
+	local function all() look(); call() end
+	Screens.on(function(now) gui.Enabled = now == nil; all() end)
+	for _, key in { "me", "phase", "lot", "lotMe" } do State.on(key, all) end
+	task.spawn(function() -- he walks, the seconds run, and the lesson ends
+		while gui.Parent do task.wait(EVERY); all() end
 	end)
 end
 

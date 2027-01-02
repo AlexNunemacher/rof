@@ -10,7 +10,7 @@ return function(Config)
 	Config.HAGGLE.fine, Config.HAGGLE.fineLeast, Config.HAGGLE.bounty, Config.HAGGLE.bountyLeast = 0.1, 10, 0.1, 10
 	Config.STALL.bounty = 0.08
 	local A = Config.AUCTION
-	A.catch, A.refundMost = 0, 300
+	A.catch, A.refunds, A.refundMost = 0, 3, 300
 	for i, n in { 10, 20, 40, 80, 150 } do A.row[i] = n end
 	Config.RESCUE.below, Config.RESCUE.gift, Config.RESCUE.backMost = 85, 100, 300
 	Config.START.coins, Config.START.gift = 300, 100

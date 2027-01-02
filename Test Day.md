@@ -9,7 +9,7 @@ Back to [[Game Plan]] · [[Change Log - Real or Fake]]
 
 _Two tests with real people decide if this game is fun. No numbers and no computer player can answer that. You need 5 friends aged 16+. Test 1 takes 25 minutes with each of them, on any day. Test 2 is one evening of 45 minutes, with at least 4 of them together._
 
-**Since 2027-01-02:** you said that all tests are done except the one on phones. What came out of them: the auction was too slow, and that is repaired. So only *Your own test* below is left.
+**Since 2027-01-02:** you said that all tests are done except the one on phones. What came out of them: the auction was too slow, and that is repaired. Your first look on a phone found words that flicker, and that is repaired too. So only *Your own test* below is left.
 
 **The auction is allowed:** Roblox told you so (2026-12-28). Step 1 and 2 below are done since then, so begin with step 3.
 
@@ -51,6 +51,7 @@ You start as a real beginner: your tests in Studio have their own saves. The but
 | 3 | The second customer after the lesson brings a fake. Stamp it. **Is there a button KEEP?** Keep it | |
 | 4 | Is every button easy to hit with your thumb? Does anything lie on top of something else? | |
 | 5 | Does it run smoothly in your shop, in the market and in the auction? Which phone is it? | |
+| 5b | **Do words still flicker or vanish?** Turn the camera around in the market for half a minute, then again at the counter and at the stage. That was repaired on 2027-01-02, but only a real phone can prove it | |
 | 6 | Did the badge *My Own Shop* appear, at about minute 5? | |
 | 7 | Your first auction: did you understand it? Was it fun? **Is it quick enough now?** | |
 | 8 | In the auction: can you hit THROW at the bottom left while you look and bid, without touching something else? And did you catch the pigeon after the third thing? | |

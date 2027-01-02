@@ -81,6 +81,7 @@ function Profiles.new()
 		style = { paint = "plain", paints = {}, own = {} }, -- the colors of his shop (Style)
 		jobs = { days = 0, prize = 0 }, guest = { n = 0 }, -- the jobs of today and of the week (Jobs), the special guest (Guests)
 		medals = { fakes = {}, sold = {}, families = {}, prize = 0 }, crowns = 0, -- Medals, Crowns
+		fakes = { got = {}, families = {}, prize = 0 }, -- the Fake Book (Fakes)
 		wanted = { done = {} }, -- the Wanted board: what he has brought today and this week (Wanted)
 		buys = {}, news = {}, lost = {}, joined = Profiles.time(),
 		extra = { build = 0, parties = 0, partied = 0, hosts = 0, visits = 0, nights = 0, sales = 0, look = {}, seen = {}, paid = {}, both = {} }, -- what costs Robux, and when he may see it (Offers)
@@ -112,7 +113,7 @@ local function repair(data)
 	local new = Profiles.new()
 	local function fill(part, from) for k, x in from do if part[k] == nil then part[k] = x end end end
 	fill(data, new)
-	for _, part in { "stats", "settings", "extra", "first", "card", "style", "wanted", "jobs", "guest", "medals" } do fill(data[part], new[part]) end
+	for _, part in { "stats", "settings", "extra", "first", "card", "style", "wanted", "jobs", "guest", "medals", "fakes" } do fill(data[part], new[part]) end
 	for uid, item in data.lost do -- an older server did not know this thing, but we do
 		if Catalog.items[item.id] then
 			data.lost[uid] = nil
@@ -349,7 +350,7 @@ end
 function Profiles.start()
 	Bus.hello("me", function(player) -- coins come from Stock
 		local d = all[player]
-		return d and { rep = d.rep, eye = d.eye, shop = d.shop, crowns = d.crowns, tools = d.tools, found = d.found, medals = d.medals, stats = d.stats, settings = d.settings, test = Store.alone or nil, tut = d.tut, first = d.first, hints = d.hints, snacks = d.snacks, build = d.extra.build, safe = Profiles.safe(player) }
+		return d and { rep = d.rep, eye = d.eye, shop = d.shop, crowns = d.crowns, tools = d.tools, found = d.found, medals = d.medals, fakes = d.fakes, stats = d.stats, settings = d.settings, test = Store.alone or nil, tut = d.tut, first = d.first, hints = d.hints, snacks = d.snacks, build = d.extra.build, safe = Profiles.safe(player) }
 	end)
 	Bus.hello("news", function(player)
 		local d = all[player]

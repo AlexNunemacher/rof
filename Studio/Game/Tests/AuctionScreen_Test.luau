@@ -376,12 +376,12 @@ return function(t, only) -- only = "fit": nothing but the sizes of the devices. 
 		local FAKE = { truth = "fake", fooled = 4, said = crowd(2, 2, 4, 2) }
 		local function fake(price) local o = table.clone(FAKE); o.price = price; return o end
 		after("dear", false, { price = 40000, worth = 40000, said = crowd(3, 2, 3, 2) }, won({ right = true, coins = -39850 }), "REAL AND YOURS!", "You paid $40,000. It is worth $40,000!", "5 right calls in a row! Next one: +$150")
-		after("busted", false, { truth = "fake", busted = true, said = crowd(2, 0, 4, 1) }, won({ right = false }), "BUSTED!", "It was fake. You pay nothing!", "Next right call: +$10")
+		after("busted", false, { truth = "fake", busted = true, price = 90, said = crowd(2, 0, 4, 1) }, won({ right = false }), "YOU BOUGHT A FAKE!", "You paid $90. It is in your back room now.", "Next right call: +$10")
 		after("his first one", false, fake(40), won({ right = false, refund = 40, saves = Config.AUCTION.refunds - 1 }), "YOU BOUGHT A FAKE!", "The market gives you $40 back. 2 more times!", "Everybody gets fooled sometimes!")
 		after("his second one", false, fake(40), won({ right = false, refund = 40, saves = 1 }), "YOU BOUGHT A FAKE!", "The market gives you $40 back. 1 more time!", "Next right call: +$10")
 		after("the last one, and very dear", false, fake(40000), won({ right = false, refund = Config.AUCTION.refundMost, saves = 0 }), "YOU BOUGHT A FAKE!", "You paid $40,000. The market gives you $300 back. That was the last time!", "Next right call: +$10")
 		after("the first one, and very dear", false, fake(40000), won({ right = false, refund = Config.AUCTION.refundMost, saves = 2 }), "YOU BOUGHT A FAKE!", "You paid $40,000. The market gives you $300 back. 2 more times!", "Everybody gets fooled sometimes!")
-		after("nothing back any more", false, fake(40000), won({ right = false }), "YOU BOUGHT A FAKE!", "You paid $40,000. Look twice next time!", "Next right call: +$10")
+		after("nothing back any more", false, fake(40000), won({ right = false }), "YOU BOUGHT A FAKE!", "You paid $40,000. It is in your back room now.", "Next right call: +$10")
 		after("nobody has said how often", false, fake(40), won({ right = false, refund = 40 }), "YOU BOUGHT A FAKE!", "The market gives you $40 back.", "Next right call: +$10")
 	end)
 	t.test("it was his own", function()
@@ -394,6 +394,7 @@ return function(t, only) -- only = "fit": nothing but the sizes of the devices. 
 		after("some bots", true, sold(4, 3), OWN, "YOU FOOLED 3 BOTS!", "Sold for $26,000.", ROW); after("one bot", true, sold(4, 1), OWN, "YOU FOOLED 1 BOT!", "Sold for $26,000.", ROW)
 		after("people", true, sold(4, 0, 3, 2), OWN, "YOU FOOLED 2 PEOPLE!", "Sold for $26,000.", ROW); after("one of them", true, sold(4, 0, 3, 1), OWN, "YOU FOOLED 1 PERSON!", "Sold for $26,000.", ROW); after("both", true, sold(4, 3, 3, 2), OWN, "YOU FOOLED 5 OF 7!", "Sold for $26,000.", ROW)
 		after("they go easy on him", true, sold(4, 3), { row = 1, next = 20, easy = true }, "YOU FOOLED 3 BOTS!", "Sold for $26,000.", Lines.hints.easy)
+		after("busted, and a player buys it all the same", true, { truth = "fake", busted = true, price = 90, winnerId = 702, said = crowd(3, 3, 1, 0), callers = 4 }, { row = 1, next = 20, coins = 100 }, "BUSTED, BUT SOLD!", "Most saw through it. You get $90.", "Your item counts too: 1 in a row! Next one: +$20")
 		after("a real player has seen it", true, { truth = "fake", busted = true, said = crowd(3, 3, 1, 0), callers = 4 }, { row = 1, next = 20, easy = true }, "BUSTED!", "They saw through it. You keep it as a trophy!", "Your item counts too: 1 in a row! Next one: +$20")
 		after("real", true, { price = 26000 }, { row = 5, next = 150, coins = 26150 }, "SOLD!", "You get $26,150.", ROW)
 		after("nobody wants it", true, { said = crowd(4, 0) }, OWN, "NOBODY WANTED IT", "It is back in your back room.", ROW); after("nobody wants the fake", true, { truth = "fake", said = {} }, OWN, "NOBODY WANTED IT", "It is back. Now everybody knows it is fake.", ROW)
@@ -418,7 +419,7 @@ return function(t, only) -- only = "fit": nothing but the sizes of the devices. 
 		end
 		chips("-$25 +$10", false, { truth = "real", price = 25 }, { call = "real", right = true, won = true, coins = -15 }); chips("-$25", false, { truth = "real", price = 25 }, { call = "fake", right = false, won = true, coins = -25 })
 		chips("-$9,990 +$150 +10", false, { truth = "real", price = 9990 }, { call = "real", right = true, won = true, coins = -9840, eye = 10 }); chips("-$39,850 +10", false, { truth = "real", price = 40000 }, { call = "real", right = true, won = true, coins = -39850, eye = 10 })
-		chips("-$40", false, { truth = "fake", price = 340 }, { call = "real", right = false, won = true, coins = -40, refund = 300 }); chips("+$10 +5", false, { truth = "fake", busted = true }, { call = "fake", right = true, won = true, coins = 10, eye = 5 })
+		chips("-$40", false, { truth = "fake", price = 340 }, { call = "real", right = false, won = true, coins = -40, refund = 300 }); chips("-$40 +$10 +5", false, { truth = "fake", busted = true, price = 40 }, { call = "fake", right = true, won = true, coins = -30, eye = 5 })
 		chips("", false, { truth = "fake", price = 40 }, { call = "real", right = false, won = true, coins = 0, refund = 40 })
 		-- his own fake: "Sold for $80."
 		chips("+$80 +$10", true, { truth = "fake", price = 80, fooled = 1 }, { coins = 90 }); chips("+$80", true, { truth = "fake", price = 80, fooled = 1 }, { coins = 80 }); chips("+$10", true, { truth = "fake", busted = true, caught = 4 }, { coins = 10 })

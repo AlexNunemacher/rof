@@ -14,7 +14,7 @@ return function(t)
 		return true
 	end)
 	Net.handle("stand", {}, function() return true end)
-	local d = Device.new(t, { screens = { "Counter", "Auction", "Settings", "Tonight", "Results", "Open" }, start = { require(Server.Stock) } })
+	local d = Device.new(t, { screens = { "Counter", "Auction", "Settings", "Tonight", "Results", "Open", "Tools", "Wanted" }, start = { require(Server.Stock) } })
 	local Ui, State, Screens, soon = d.Ui, d.State, d.Screens, d.soon
 	local walls = Walls.new(d)
 	function Ui.show(x, is) x.Visible = is end
@@ -210,6 +210,34 @@ return function(t)
 	end)
 	test("first evening: not for somebody who has played for days without it", function()
 		begins({ first = { guests = 2, open = true }, stats = { days = 4 } }); never(1.5, "he knows his way"); ends()
+	end)
+
+	---------------------------------------------------------------- the big arrow: to a tool and to a collector
+	local TOOL, WANTS = Lines.fill(SAY.buytool, { name = "Serial Book" }), Lines.fill(SAY.collector, { name = "Winklo" })
+	local function leads(text, x, y, z) -- the sentence stands there, and the arrow is about here
+		reads(text, nil, 8); soon(function() return plate.place ~= nil end, "the arrow"); local p = plate.place.Position
+		t.ok((Vector3.new(p.X, 0, p.Z) - Vector3.new(x, 0, z)).Magnitude < y, "the arrow is at " .. tostring(p)); t.equal(plate.hand, nil)
+	end
+	local L = require(game:GetService("ReplicatedStorage").MarketLayout)
+	local stall; for _, s in L.STALLS do if s.id == "Tools" then stall = s.cf.Position end end
+	test("the arrow to the tools: when he can pay the Serial Book or the UV Lamp, and the hand on its button", function()
+		know({ coins = 399 }); never(4, "he cannot pay it yet"); know({ build = 1 }); leads(TOOL, stall.X, 12, stall.Z); plate.check("the way to the tools", bad)
+		t.ok(Config.TOOLS[2].price == 400 and Config.TOOLS[3].price == 1200)
+		d.open("Tools", "tools"); points(Screens.get("Tools").parts.book.gui, "left"); t.equal(plate.text(), "", "in a window there is only the hand")
+		know({ tools = { book = true } }); quiet("he has it"); Screens.close(); never(3.5, "nothing else to buy"); know({ coins = 1300 }); leads(Lines.fill(SAY.buytool, { name = "UV Lamp" }), stall.X, 12, stall.Z)
+		know({ tools = { book = true, lamp = true } }); quiet("he has both"); know({ build = 0 })
+	end)
+	test("he taps it away: not again on this market day. And everything else goes first", function()
+		know({ coins = 500 }); reads(TOOL, nil, 8); Coach.tap(); quiet(); never(4, "he does not want to"); day += 1; State.set("day", day); reads(TOOL, nil, 8)
+		State.set("phase", "Bell"); soon(function() return plate.text() ~= TOOL end, "the bell"); State.set("phase", "Shop"); reads(TOOL, nil, 8); talk(); soon(function() return plate.text() ~= TOOL end, "a customer"); talk({ over = { how = "refused", price = 0, truth = "real" } }); street()
+		know({ tools = { book = true } }); quiet()
+	end)
+	test("the arrow to the WANTED board: when he has what a collector looks for", function()
+		local function wanted(...) State.set("wanted", { day = 20000, list = { { id = "boltbot", pays = 900 }, { id = "winklo", pays = 700, done = (...) } } }) end
+		wanted(); item({ state = "new" }); leads(WANTS, L.WANTED.Position.X, 12, L.WANTED.Position.Z); plate.check("the way to the board", bad)
+		item({ state = "fake", ran = true }); quiet("he knows that it is a fake"); item({ state = "new", sticker = "FAKE" }); never(3.5, "he thinks that it is one"); item({ state = "real" }); reads(WANTS, nil, 8)
+		d.open("Wanted"); points(Screens.get("Wanted").parts.give2.gui, "left"); Screens.close(); reads(WANTS, nil, 8)
+		wanted(true); quiet("he has brought it"); wanted(); begins({ first = { guests = 2, open = true } }); soon(function() return plate.text() ~= WANTS end, "not on his first evening"); ends(); State.set("wanted", nil)
 	end)
 
 	---------------------------------------------------------------- the seven: when, and what

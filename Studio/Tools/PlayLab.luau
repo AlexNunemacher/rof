@@ -184,7 +184,7 @@ function P.hands(text)
 	while me:GetAttribute("HandsDone") == was and os.clock() - t0 < 60 do task.wait() end
 	return tostring(me:GetAttribute("HandsDone"))
 end
-P.WINDOWS = { "Stock", "Item", "Tonight", "Upgrade", "Book", "Tools tools", "Tools snacks", "Travel", "Jobs", "Daily", "Results", "Settings", "Need", "Paint", "Paint wheel", "Wanted", "Offers deals", "Offers coins", "Offers looks", "Offers show", "Card", "Open", "Back" }
+P.WINDOWS = { "Stock", "Item", "Tonight", "Upgrade", "Book", "Book fakes", "Book boltbot", "Tools tools", "Tools snacks", "Travel", "Jobs", "Daily", "Results", "Settings", "Need", "Paint", "Paint wheel", "Wanted", "Offers deals", "Offers coins", "Offers looks", "Offers show", "Card", "Open", "Back" }
 function P.windows(list, sizes, say) -- say: a message stands there at the same time. It stays 5 seconds, so not more than 10 sizes
 	local out = {}
 	for _, name in list or P.WINDOWS do

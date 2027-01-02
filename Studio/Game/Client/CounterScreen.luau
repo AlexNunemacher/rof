@@ -17,7 +17,7 @@ local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
-local Config, Rules, Lines = require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules")), require(Game:WaitForChild("Lines"))
+local Catalog, Config, Rules, Lines = require(Game:WaitForChild("Catalog")), require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules")), require(Game:WaitForChild("Lines"))
 local Ui, State, Screens, Bench, Inspector = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens), require(script.Parent.Bench), require(script.Parent.Inspector)
 local Folk, Toasts, Hud = require(script.Parent.Folk), require(script.Parent.Toasts), require(script.Parent.Hud)
 local Counter = { name = "Counter", mode = true, parts = {}, DEEP = 8, BELL = { 12, 70 } } -- DEEP = studs: no camera further behind the item. In the first small shop a beam lies over the open back, 9.7 behind it. BELL = how far the purple way to the auction is from the lower edge, and how high. Left of it is room for the hand
@@ -379,7 +379,8 @@ function render()
 	if v.stamped then
 		if not gui.stamped then gui.stamped = true; stamp("FAKE") end
 		parts.send:set({ small = "+" .. Rules.money(v.reward) .. " reward" })
-		parts.cheap:set({ text = "KEEP " .. Rules.money(v.cheap), on = keep })
+		local page = State.me.fakes ~= nil and not State.me.fakes.got[v.id] -- its page in the Fake Book is still empty
+		parts.cheap:set({ text = "KEEP " .. Rules.money(v.cheap), small = page and "FAKE BOOK: +" .. Rules.money(Config.FAKES.coins[Catalog.items[v.id].level]) or "to fool the auction", on = keep })
 		return
 	end
 	if gui.lastask ~= v.ask then

@@ -365,7 +365,7 @@ local function fooled() -- my fake is sold: whom has it fooled? A bot is called 
 end
 local function back() -- he has bought a fake: what the market gives him back, and how often it will still do that
 	local paid, saves = "You paid " .. Rules.money(lot.price) .. ". ", mine.saves
-	if (mine.refund or 0) == 0 then return paid .. "Look twice next time!" end
+	if (mine.refund or 0) == 0 then return paid .. "It is in your back room now." end
 	return (mine.refund < lot.price and paid or "") .. "The market gives you " .. Rules.money(mine.refund) .. " back."
 		.. (saves == nil and "" or saves == 0 and " That was the last time!" or saves == 1 and " 1 more time!" or " " .. saves .. " more times!")
 end
@@ -373,7 +373,7 @@ local function last() -- the small line at the bottom of the paper: one thing to
 	local m = mine
 	if lot.ran then return "" end
 	if practice() then return m.mine and "Real people look closer!" or m.won and "Real people bid more!" or "Look at every line!" end
-	if m.saves == Config.AUCTION.refunds - 1 then return "Everybody gets fooled sometimes!" end -- his first one
+	if m.saves and m.saves == Config.AUCTION.refunds - 1 then return "Everybody gets fooled sometimes!" end -- his first one
 	if m.easy and lot.price then return Lines.hints.easy end
 	if Auction.simple() then return "" end
 	local more = lot.n < lot.of and Rules.money(m.next or 0) -- after the last item the row is over
@@ -402,13 +402,13 @@ local function result()
 	if lot.ran then -- somebody left the game before the stamp
 		title, text = "NO SALE!", lot.ran == "seller" and "The seller has left the market." or "The highest bidder has left the market."
 	elseif m.mine then
-		if lot.busted then title, text = "BUSTED!", "They saw through it. You keep it as a trophy!"
+		if lot.busted and price then title, text = "BUSTED, BUT SOLD!", "Most saw through it. You get " .. price .. "."
+		elseif lot.busted then title, text = "BUSTED!", "They saw through it. You keep it as a trophy!"
 		elseif not real and price then title, text = "YOU FOOLED " .. fooled(), "Sold for " .. price .. "." .. (bot(lot.winnerId) and not practice() and " It comes back as a trophy!" or "") -- a bot keeps nothing
 		elseif price then title, text = "SOLD!", "You get " .. Rules.money(m.coins or lot.price) .. "."
 		else title, text = "NOBODY WANTED IT", real and "It is back in your back room." or "It is back. Now everybody knows it is fake." end
 	elseif m.won then
 		if real then title, text = "REAL AND YOURS!", (practice() and "The other " .. bots .. " said FAKE!\n" or "") .. "You paid " .. price .. ". It is worth " .. Rules.money(worth) .. "!"
-		elseif lot.busted then title, text = "BUSTED!", "It was fake. You pay nothing!"
 		else title, text = "YOU BOUGHT A FAKE!", back() end
 	elseif practice() then title, text = "IT WAS REAL!", m.call == "real" and "You were right!" or "The other " .. bots .. " said FAKE" .. (m.call and " too." or "!")
 	else
@@ -431,8 +431,8 @@ local function result()
 	-- how it went for me, as a sound. After the stamp and the first of the crowd
 	local sound = "page"
 	if lot.ran then sound = "page"
-	elseif m.mine then sound = lot.busted and "none" or price and (real and "sale" or "sly") or "page" -- busted: the people have said it already
-	elseif m.won then sound = real and lot.price <= worth and "win" or (real or lot.busted) and "page" or "bad" -- he has paid more than it is worth: that is nothing to cheer about
+	elseif m.mine then sound = lot.busted and not price and "none" or price and (real and "sale" or "sly") or "page" -- busted: the people have said it already
+	elseif m.won then sound = real and lot.price <= worth and "win" or real and "page" or "bad" -- he has paid more than it is worth: that is nothing to cheer about
 	elseif m.right ~= nil then sound = m.right and "good" or "bad" end
 	local key = shown.key
 	task.delay(lot.ran and 0 or Config.LOT.TELL, function() if shown.key == key and shown.stage == "reveal" then Ui.sound(sound, { step = m.row }) end end)

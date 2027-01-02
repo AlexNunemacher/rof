@@ -740,7 +740,7 @@ return function(t)
 		for i = 1, 9 do table.insert(data.news, { text = "News " .. i, kind = "info", icon = "bell" }) end
 		local hello = Bus.helloFor(ann)
 		t.equal(Fake.secret(hello), nil)
-		t.equal(hello.me, { rep = Config.REP.start, eye = 7, shop = 1, tools = { scale = true }, found = {}, stats = data.stats, settings = { music = 5, sound = 8, voice = 8, buzz = true, offers = true }, tut = 0, first = data.first, hints = {}, snacks = { day = "x/1", cup = true }, build = 0, safe = true, crowns = 0, medals = { fakes = {}, sold = {}, families = {}, prize = 0 } })
+		t.equal(hello.me, { rep = Config.REP.start, eye = 7, shop = 1, tools = { scale = true }, found = {}, stats = data.stats, settings = { music = 5, sound = 8, voice = 8, buzz = true, offers = true }, tut = 0, first = data.first, hints = {}, snacks = { day = "x/1", cup = true }, build = 0, safe = true, crowns = 0, fakes = { got = {}, families = {}, prize = 0 }, medals = { fakes = {}, sold = {}, families = {}, prize = 0 } })
 		t.equal(#hello.news, 6); t.equal({ hello.news[1].text, hello.news[6].text }, { "News 4", "News 9" }, "the newest")
 		t.equal(Bus.helloFor(ann).news, {}, "only once"); t.equal(Bus.helloFor(bob).news, {})
 		Profiles.tell(ann, { eye = 8 })

@@ -229,10 +229,9 @@ function Bench.slam(root, word, bench, o)
 	local _, rank = Rules.rank(State.me.eye or 0)
 	local at = UDim2.new(0.5, (Bench.LEFT - Bench.RIGHT) / 2, 0.56, 0)
 	local s = Ui.stamp(root, word, { look = look.stamp, frame = rank.stamp, at = at, pin = { 0.5, 0.5 }, box = look.stamp == "kit" and { 330, 256 } or { 320, 128 }, z = 6 })
-	local k = Ui.make("UIScale", s, { Name = "Move", Scale = Ui.calm() and 1.2 or 2.6 })
 	s.GroupTransparency = 1
 	Ui.tween(s, 0.1, { GroupTransparency = 0 })
-	Ui.tween(k, Bench.SLAM, { Scale = 1 }, "Quad", "In").Completed:Once(function()
+	Ui.fall(s, Bench.SLAM).Completed:Once(function()
 		if not s.Parent then return end
 		Ui.sound(o and o.sound or "stamp")
 		if bench and bench.look then bench.look:shake() end

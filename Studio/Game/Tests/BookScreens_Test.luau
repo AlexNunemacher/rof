@@ -144,7 +144,7 @@ return function(t)
 	t.test("the book: my Eye Rank, and what is missing for the next one", function()
 		fresh()
 		show("Book")
-		local function part() return body().All.Rank.Inside.Bar.Fill.Frame.Size.X.Scale end
+		local function part() return body().All.Rank.Inside.Bar.Fill.Size.X.Scale end
 		for i, r in Config.RANKS do
 			local new = Config.RANKS[i + 1]
 			eye(r.at)
@@ -213,6 +213,27 @@ return function(t)
 		show("Book", { id = id }); t.ok(reads("Book", "FOUND!")); t.ok(reads("Book", "FAKE CAUGHT!")); t.ok(reads("Book", "SOLD " .. need - 1 .. " OF " .. need)); data.medals.sold[id] = need; tell(); t.ok(reads("Book", "SOLD " .. need .. "!"))
 		for _, x in Catalog.families.Robots do if Catalog.items[x].level ~= "Mythic" then data.found[x], data.medals.fakes[x], data.medals.sold[x] = true, true, 99 end end
 		show("Book"); tell(); t.equal(list().Robots.Count.Text, "12/12"); t.ok(reads("Book", "+" .. math.floor(Config.MEDALS.family * 100 + 0.5) .. "% PRICE")); t.equal(dots(), 3)
+	end)
+
+	t.test("the Fake Book: in color what I had as a fake, and a page that knows only the mistakes I have seen", function()
+		fresh(0, {}, { winklo = true }); show("Book"); settled()
+		local data, id, F = Profiles.get(me), "boltbot", Config.FAKES
+		local item = Catalog.items[id]
+		local function tell() Profiles.tell(me, { fakes = data.fakes }); settled() end
+		t.ok(reads("Book", "GUIDEBOOK")); t.equal({ dark(Book.cards[id].gui), dark(Book.cards.winklo.gui) }, { true, false })
+		task.wait(0.35); press(Book.parts.fakes); settled()
+		t.ok(reads("Book", "FAKE BOOK")); t.ok(reads("Book", "0 OF " .. #Catalog.launch)); t.ok(reads("Book", "Keep, buy or win fakes for coins!")); t.equal({ dark(Book.cards[id].gui), dark(Book.cards.winklo.gui) }, { true, true }, "a real one is not in it")
+		t.no(Book.cards[id].gui.Medal1.Visible)
+		data.fakes.got[id] = { is = true, count = true, weight = true }; tell()
+		t.ok(reads("Book", "1 OF " .. #Catalog.launch)); t.ok(reads("Book", "New ones bring coins!\nNext prize at " .. F.prizes[1].at .. "!")); t.equal({ dark(Book.cards[id].gui), list().Robots.Count.Text }, { false, "1 OF 5" })
+		press(Book.cards[id].button); settled()
+		t.ok(reads("Book", "FAKE " .. upper(item.name))); t.ok(reads("Book", "IN YOUR BOOK!")); t.ok(reads("Book", "MISTAKES: 2 OF 7")); t.ok(reads("Book", item.count[2])); t.ok(reads("Book", "GOT " .. Rules.money(F.coins[item.level])))
+		for _, what in { "color", "label", "seams" } do t.no(reads("Book", item[what][2]), "not seen yet: " .. what) end; t.no(reads("Book", item.count[1]))
+		press(Book.parts.all); settled(); t.ok(reads("Book", "FAKE BOOK"), "back to the fakes")
+		show("Book", { id = "winklo", fakes = true }); t.ok(reads("Book", "NOT YET")); t.ok(reads("Book", "Keep, buy or win a fake one to fill this page!"))
+		for _, x in Catalog.families.Robots do data.fakes.got[x] = { is = true } end; show("Book", { fakes = true }); tell(); t.ok(reads("Book", "ALL FAKES!"))
+		task.wait(0.35); press(Book.parts.fakes); settled(); t.ok(reads("Book", "GUIDEBOOK")); t.no(reads("Book", "ALL FAKES!")); t.equal({ dark(Book.cards[id].gui), dark(Book.cards.winklo.gui) }, { true, false }); t.ok(Book.cards[id].gui.Medal1.Visible)
+		show("Book", { id = id }); t.ok(reads("Book", item.count[1])); t.no(reads("Book", item.count[2]), "the real half says nothing about a fake")
 	end)
 
 	local function mark() -- the picture of the hidden mark, read back from its blocks

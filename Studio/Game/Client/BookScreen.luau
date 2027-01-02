@@ -3,8 +3,10 @@
 	Every thing has three medals: found, seen through a fake of it, sold so many real ones (Server/Medals). The three dots on its card are the medals, on its page stands what is missing.
 	A family that is complete shows its medals instead of what I have found. With all of them it is gold.
 	The page says the same as the paper beside a customer (Guide) and as the card of a tool (Bench). It never says how a fake looks.
+	The other half is the FAKE BOOK (Server/Fakes): the same list, in color is what I had as a fake. Its pages say which mistakes I have seen on one, the others are question marks.
 
-	Screens.open("Book")      Screens.open("Book", { id = "boltbot" })      right to this page
+	Screens.open("Book")      Screens.open("Book", { id = "boltbot" })      right to this page      { fakes = true } the Fake Book
+	BookScreen.parts.fakes        from one half to the other
 	BookScreen.parts              all: from a page back to all things
 	BookScreen.cards[id].gui      the card of a thing. Only what is on the screen has one: a 3D picture is hard work for a phone,
 	                              so a card that scrolls away is used again for the next thing
@@ -27,6 +29,7 @@ local DOT = 14 -- a medal on a card
 local BROWN = Ui.shade(Ui.C.brown, -0.35) -- the brown of the kit is too light for small letters on dark paper
 local gui = { rows = {}, facts = {} }
 local spare = {} -- [id] = a card that nobody needs now. It still shows this thing
+local fakes = false -- the Fake Book is open
 local page, want, since = nil, nil, 0 -- page = the thing I read about, nil = all of them. want = the card a controller has to stand on as soon as it is there. since = when the window was opened
 local render, turn
 
@@ -43,6 +46,14 @@ local FACTS = { -- what stands on a page, in the order and in the words of the c
 	{ "serial", "NUMBER", function(item) return item.serial[1] == "" and "has no number" or "starts with " .. item.serial[1] end },
 }
 local function found(id) return (State.me.found or {})[id] == true end
+local function fake(id) return ((State.me.fakes or {}).got or {})[id] end -- the page of its fake, nil = still empty
+local function has(id) if fakes then return fake(id) ~= nil end; return found(id) end
+local WRONG = { -- what stands on the page of a fake: the mistake, in the words of the counter
+	count = function(item) return item.count[2] end, color = function(item) return item.color[2] end, label = function(item) return item.label[2] end, seams = function(item) return item.seams[2] end,
+	weight = function(item) return Rules.weight(item.weight[2]) .. " instead of " .. Rules.weight(item.weight[1]) end,
+	uv = function() return "The hidden mark is wrong" end,
+	serial = function(item) return item.serial[1] == "" and "A real one has no number" or "starts with " .. item.serial[2] end,
+}
 
 ---------------------------------------------------------------- the cards. There are only as many as fit on the screen
 local function newCard()
@@ -73,15 +84,16 @@ end
 local function dress(c, id, dark) -- from now on this card shows this thing
 	local color = Ui.color(Catalog.items[id].level)
 	c.button:set({ color = dark and Ui.shade(color, -0.4) or color })
-	c.paper.BackgroundColor3 = dark and Ui.shade(Ui.C.navylight, 0.14) or Ui.C.cream -- a dark thing needs something lighter behind it
-	c.sign.Visible = not dark
+	c.paper.BackgroundColor3 = dark and Ui.shade(Ui.C.navylight, 0.14) or fakes and Ui.C.fake:Lerp(Ui.C.white, 0.66) or Ui.C.cream -- a dark thing needs something lighter behind it
+	c.sign.Visible, c.sign.Image = not dark, Ui.ICONS[fakes and "cross" or "check"]
+	c.fakes = fakes
 	c.thumb.gui.Ambient = c.light -- a dark picture has left it white
 	c.thumb:set(id, dark)
 	c.id, c.dark = id, dark
 end
 local function shine(c) -- its medals
 	local n = Rules.medals(State.me, c.id)
-	for i, dot in c.dots do dot.BackgroundColor3 = i <= n and Ui.C.gold or Ui.C.navydark end
+	for i, dot in c.dots do dot.Visible = not fakes; dot.BackgroundColor3 = i <= n and Ui.C.gold or Ui.C.navydark end
 end
 local function fill() -- gives a card to everything that is on the screen now
 	if Screens.now ~= "Book" or page then return end
@@ -96,8 +108,8 @@ local function fill() -- gives a card to everything that is on the screen now
 	end
 	for _, row in seen do
 		for i, id in row.ids do
-			local c, dark = cards[id] or spare[id], not found(id)
-			local right = c ~= nil and c.dark == dark -- a card shows it already. Dark before and found now: it needs a new picture
+			local c, dark = cards[id] or spare[id], not has(id)
+			local right = c ~= nil and c.dark == dark and c.fakes == fakes -- a card shows it already. Dark before and found now: it needs a new picture
 			if cards[id] and right then shine(c) continue end
 			if not right and left == 0 then missing = true continue end
 			c = cards[id] or take(id)
@@ -119,9 +131,9 @@ local function plate(into, name, icon, word, o) -- a picture, a word and somethi
 	o.name, o.color, o.studs, o.ink = name, "navylight", 0.35, 3.5
 	local f = Ui.plate(into, o)
 	local box = Ui.box(f, { name = "Inside", at = UDim2.fromScale(0, 0.5), pin = { 0, 0.5 }, box = UDim2.new(1, 0, 0, o.tall), z = 2 }) -- on a computer the plate is higher
-	Ui.icon(box, icon, { at = { 7, 0 }, box = { 64, 64 } })
-	Ui.text(box, { text = word, size = 22, color = "cream", align = "left", at = { 79, 5 }, box = UDim2.new(1, -86, 0, 24) })
-	return box, Ui.text(box, { name = "Value", size = 32, color = "yellow", align = "left", at = { 79, 29 }, box = UDim2.new(1, -86, 0, 33), fit = true })
+	local picture = Ui.icon(box, icon, { at = { 7, 0 }, box = { 64, 64 } })
+	local title = Ui.text(box, { text = word, size = 22, color = "cream", align = "left", at = { 79, 5 }, box = UDim2.new(1, -86, 0, 24) })
+	return box, Ui.text(box, { name = "Value", size = 32, color = "yellow", align = "left", at = { 79, 29 }, box = UDim2.new(1, -86, 0, 33), fit = true }), title, picture
 end
 local function buildAll(body)
 	local all = Ui.box(body, { name = "All" })
@@ -136,7 +148,7 @@ local function buildAll(body)
 	gui.stamp = Ui.plate(gui.gift, { name = "Stamp", color = "cream", round = 7, ink = 4, shine = false, at = { 41, 2 }, box = { 46, 26 } })
 	Ui.icon(gui.stamp, "stamp", { at = UDim2.fromScale(0.5, 0.5), pin = { 0.5, 0.5 }, box = { 26, 26 } })
 	gui.coins = Ui.text(gui.gift, { size = 26, color = "yellow", align = "left", at = { GIFT, 1 }, box = UDim2.new(1, -GIFT, 0, 28) })
-	have, gui.count = plate(all, "Found", "check", "FOUND", { tall = 134, at = UDim2.fromScale(0, 1), pin = { 0, 1 }, box = { LEFT, FOUND } })
+	have, gui.count, gui.word, gui.picture = plate(all, "Found", "check", "FOUND", { tall = 134, at = UDim2.fromScale(0, 1), pin = { 0, 1 }, box = { LEFT, FOUND } })
 	gui.have = Ui.bar(have, { color = "green", at = { 12, 68 }, box = UDim2.new(1, -24, 0, 20) })
 	gui.hint = Ui.text(have, { size = 22, color = "cream", wrap = true, at = { 8, 90 }, box = UDim2.new(1, -16, 0, 45) })
 
@@ -151,7 +163,7 @@ local function sort() -- { { family, { id, ... } }, ... }: what is in the game n
 	local out = {}
 	for _, family in Catalog.familyOrder do
 		local ids = {}
-		for _, id in Catalog.families[family] do if Catalog.items[id].launch or found(id) then table.insert(ids, id) end end
+		for _, id in Catalog.families[family] do if Catalog.items[id].launch or found(id) or fake(id) then table.insert(ids, id) end end
 		if #ids > 0 then table.insert(out, { family, ids }) end
 	end
 	return out
@@ -200,7 +212,13 @@ local function drawAll()
 	local all, have = 0, 0
 	for _, row in gui.rows do
 		local n = 0
-		for _, id in row.ids do if found(id) then n += 1 end end
+		for _, id in row.ids do if has(id) then n += 1 end end
+		all, have = all + #row.ids, have + n
+		if fakes then
+			row.count.Text, row.count.Size, row.cup.Visible, row.done.Visible = n .. " OF " .. #row.ids, UDim2.fromOffset(100, 26), false, Rules.fakeFamily(State.me, row.family)
+			row.bonus.Text, row.done.BackgroundColor3 = "ALL FAKES!", Ui.C.red
+			continue
+		end
 		local done, gold = Rules.familyDone(State.me.found or {}, row.family), Rules.familyGold(State.me, row.family)
 		local got, most = 0, 0
 		for _, id in row.ids do if Catalog.items[id].level ~= "Mythic" then got += Rules.medals(State.me, id); most += 3 end end -- a Mythic is extra
@@ -209,10 +227,18 @@ local function drawAll()
 		row.cup.Visible, row.done.Visible = done, done
 		row.bonus.Text = "+" .. (gold and GOLD or BONUS) .. " PRICE"
 		row.done.BackgroundColor3 = gold and Ui.C.gold or Ui.C.green
-		all, have = all + #row.ids, have + n
 	end
 	gui.count.Text = have .. " OF " .. all
-	gui.have:set(have / math.max(all, 1), have == all and "gold" or "green")
+	gui.have:set(have / math.max(all, 1), have == all and "gold" or fakes and "red" or "green")
+	gui.word.Text, gui.picture.Image = fakes and "FAKES" or "FOUND", Ui.ICONS[fakes and "cross" or "check"]
+	parts.fakes:set({ text = fakes and "REAL BOOK" or "FAKE BOOK", icon = fakes and "guide" or "cross", color = fakes and "teal" or "red" })
+	if fakes then
+		local n, most = Rules.fakeCount(State.me)
+		local prize = Config.FAKES.prizes[((State.me.fakes or {}).prize or 0) + 1]
+		gui.hint.Text = n == 0 and "Keep, buy or win fakes for coins!" or prize and prize.at <= most and "New ones bring coins!\nNext prize at " .. prize.at .. "!" or "New ones bring coins!\nYou have every prize!"
+		fill()
+		return
+	end
 	local medals, most = Rules.medalCount(State.me)
 	local prize = Config.MEDALS.prizes[((State.me.medals or {}).prize or 0) + 1]
 	gui.hint.Text = medals == 0 and "Sell or win real ones!" or medals .. " of " .. most .. " medals\n" .. (prize and prize.at <= most and "Next prize at " .. prize.at .. "!" or "You have every prize!")
@@ -234,7 +260,7 @@ local function buildPage(body)
 	gui.medals = {}
 	for i = 1, 3 do
 		local row = Ui.box(gui.sign, { name = "Medal" .. i, at = { 0, 4 + (i - 1) * 32 }, box = UDim2.new(1, 0, 0, 32), z = 2 })
-		gui.medals[i] = { icon = Ui.icon(row, "trophy", { at = UDim2.new(0, 6, 0.5, 0), pin = { 0, 0.5 }, box = { 34, 34 } }), text = Ui.text(row, { name = "Words", text = "", size = 24, align = "left", fit = true, at = { 46, 0 }, box = UDim2.new(1, -52, 1, 0) }) }
+		gui.medals[i] = { box = row, icon = Ui.icon(row, "trophy", { at = UDim2.new(0, 6, 0.5, 0), pin = { 0, 0.5 }, box = { 34, 34 } }), text = Ui.text(row, { name = "Words", text = "", size = 24, align = "left", fit = true, at = { 46, 0 }, box = UDim2.new(1, -52, 1, 0) }) }
 	end
 	-- what the lamp shows
 	gui.lamp = Ui.plate(pic, { name = "Mark", color = Ui.shade(Ui.C.purple, -0.72), round = 10, ink = 3, inkcolor = "purple", shine = false, at = UDim2.new(1, -8, 0, 8), pin = { 1, 0 }, box = { 78, 78 }, z = 4 })
@@ -253,10 +279,11 @@ local function buildPage(body)
 		local row = Ui.plate(paper, { name = q[1], color = "cream", round = 8, ink = false, shine = false, at = UDim2.new(0, 7, y, 6 - 9 * y), box = UDim2.new(1, -14, 1 / #FACTS, -9 / #FACTS - 3) })
 		local tool = Config.TOOL_OF[q[1]]
 		Ui.icon(row, tool or "glass", { at = UDim2.new(0, 5, 0.5, 0), pin = { 0, 0.5 }, box = { 30, 30 }, z = 2 })
+		local icon = Ui.icon(row, "cross", { name = "Cross", at = UDim2.new(1, -5, 0.5, 0), pin = { 1, 0.5 }, box = { 30, 30 }, z = 2, hide = true })
 		Ui.text(row, { name = "Word", text = q[2], size = 22, color = BROWN, ink = false, align = "left", at = { 42, 0 }, box = UDim2.new(0, 124, 1, 0), z = 2 })
 		local text = Ui.text(row, { name = "Text", size = 26, color = "ink", ink = false, align = "left", at = { 170, 0 }, box = UDim2.new(1, -212, 1, 0), z = 2, raw = q[1] == "label" })
 		local lock = tool and Ui.icon(row, "lock", { name = "Lock", at = UDim2.new(1, -5, 0.5, 0), pin = { 1, 0.5 }, box = { 30, 30 }, z = 2 })
-		gui.facts[q[1]] = { gui = row, text = text, lock = lock }
+		gui.facts[q[1]] = { gui = row, text = text, lock = lock, cross = icon }
 	end
 end
 
@@ -269,6 +296,27 @@ local function drawMark(name) -- as it glows in the light of the lamp
 		end
 	end
 end
+local function drawFake() -- the same page for its fake: what I have seen on one
+	local item, got = Catalog.items[page], fake(page)
+	local n, all = 0, #Config.SEEN + #Config.HIDDEN
+	for _, q in FACTS do
+		local row, seen = gui.facts[q[1]], got ~= nil and got[q[1]] == true
+		if seen then n += 1 end
+		row.text.Text = q[1] == "worn" and "Scratches are no mistake" or seen and WRONG[q[1]](item) or "? ? ?"
+		row.text.TextColor3 = seen and Ui.C.ink or BROWN
+		row.gui.BackgroundColor3 = seen and Ui.C.fake:Lerp(Ui.C.white, 0.78) or Ui.C.paperdark
+		row.cross.Visible = seen
+		if row.lock then row.lock.Visible = false end
+	end
+	for i, q in { { got ~= nil, got and "IN YOUR BOOK!" or "NOT YET" }, { n > 0, "MISTAKES: " .. n .. " OF " .. all }, { got ~= nil, (got and "GOT " or "BRINGS ") .. Rules.money(Config.FAKES.coins[item.level]) } } do
+		local x = gui.medals[i]
+		x.icon.Image = Ui.ICONS[({ "cross", "glass", "coin" })[i]]
+		x.icon.ImageTransparency, x.icon.ImageColor3 = q[1] and 0 or 0.45, q[1] and Ui.C.white or Color3.fromRGB(110, 116, 150)
+		x.text.Text, x.text.TextColor3 = q[2], q[1] and Ui.C.yellow or Ui.C.cream
+	end
+	gui.lamp.Visible = false
+	gui.about.Text = got and "Mistakes that you have seen on it:" or "Keep, buy or win a fake one to fill this page!"
+end
 local function drawPage()
 	local item, tools = Catalog.items[page], State.me.tools or {}
 	if gui.shown ~= page then
@@ -278,12 +326,15 @@ local function drawPage()
 		gui.familytext.Text = string.upper(item.family)
 		gui.family.Size = UDim2.fromOffset(#item.family * 16 + 26, 36)
 		gui.price.Text = "worth " .. Rules.money(Rules.price(page))
-		gui.about.Text = item.about
 		drawMark(item.uv.mark)
 	end
+	gui.price.Visible = not fakes
+	if fakes then drawFake() return end
+	gui.about.Text = item.about
 	local _, a, b, c, sold, need = Rules.medals(State.me, page)
 	for i, q in { { a, a and "FOUND!" or "NOT FOUND YET" }, { b, b and "FAKE CAUGHT!" or "CATCH A FAKE" }, { c, c and "SOLD " .. need .. "!" or "SOLD " .. sold .. " OF " .. need } } do
 		local x = gui.medals[i]
+		x.icon.Image = Ui.ICONS.trophy
 		x.icon.ImageTransparency, x.icon.ImageColor3 = q[1] and 0 or 0.45, q[1] and Ui.C.white or Color3.fromRGB(110, 116, 150)
 		x.text.Text, x.text.TextColor3 = q[2], q[1] and Ui.C.yellow or Ui.C.cream
 	end
@@ -293,10 +344,9 @@ local function drawPage()
 		local known = not tool or tools[tool] == true
 		row.text.Text = known and q[3](item) or "The " .. TOOLS[tool].name .. " shows this"
 		row.text.TextColor3 = known and Ui.C.ink or BROWN
-		if tool then
-			row.lock.Visible = not known
-			row.gui.BackgroundColor3 = known and Ui.C.purple:Lerp(Ui.C.white, 0.78) or Ui.C.paperdark
-		end
+		row.cross.Visible = false
+		row.gui.BackgroundColor3 = not tool and Ui.C.cream or known and Ui.C.purple:Lerp(Ui.C.white, 0.78) or Ui.C.paperdark
+		if tool then row.lock.Visible = not known end
 	end
 end
 
@@ -327,18 +377,26 @@ function Book.build(root)
 	gui.panel = panel
 	gui.level = Ui.plate(panel.head, { name = "Level", color = "navydark", round = 10, ink = 3, shine = false, at = UDim2.new(1, -68, 0.5, -4), pin = { 1, 0.5 }, box = { 180, 38 }, z = 3, hide = true })
 	gui.leveltext = Ui.text(gui.level, { size = 26, z = 2 })
+	parts.fakes = Ui.button(panel.head, { name = "Fakes", text = "FAKE BOOK", icon = "cross", isize = 50, size = 26, color = "red", at = UDim2.new(1, -64, 0, -10), pin = { 1, 0 }, box = { 226, 66 }, z = 5, key = Enum.KeyCode.E, pad = Enum.KeyCode.ButtonY, click = function() -- to the other half
+		if os.clock() - since < EARLY then return end
+		fakes = not fakes
+		Ui.sound("page")
+		gui.scroll.CanvasPosition = Vector2.zero
+		render()
+	end })
 	buildAll(panel.body)
 	buildPage(panel.body)
-	for _, key in { "found", "eye", "tools", "medals" } do State.on(key, function() render() end) end
+	for _, key in { "found", "eye", "tools", "medals", "fakes" } do State.on(key, function() render() end) end
 	Ui.resized(function() render() end)
 end
 
 function render()
 	if Screens.now ~= "Book" then return end
 	local item = page and Catalog.items[page]
-	local color = item and Ui.color(item.level) or Ui.C.teal
-	gui.all.Visible, gui.page.Visible, gui.level.Visible = not item, item ~= nil, item ~= nil
-	gui.panel.title.Text = item and string.upper(item.name) or "GUIDEBOOK"
+	local color = item and Ui.color(item.level) or fakes and Ui.C.red or Ui.C.teal
+	gui.all.Visible, gui.page.Visible, gui.level.Visible, parts.fakes.gui.Visible = not item, item ~= nil, item ~= nil, not item
+	gui.panel.title.Text = item and (fakes and "FAKE " or "") .. string.upper(item.name) or fakes and "FAKE BOOK" or "GUIDEBOOK"
+	parts.all:set({ text = fakes and "ALL FAKES" or "ALL ITEMS" })
 	gui.panel.head.Face.BackgroundColor3, gui.panel.head.Lip.BackgroundColor3 = color, Ui.shade(color, -0.42)
 	if item then
 		gui.leveltext.Text, gui.leveltext.TextColor3 = string.upper(item.level), Ui.shade(color, 0.3)
@@ -349,6 +407,7 @@ end
 function Book.open(args)
 	since = os.clock()
 	page = args and Catalog.items[args.id] and args.id or nil
+	fakes = args ~= nil and args.fakes == true
 	render()
 	if page then Ui.choose(parts.all) return end
 	gui.scroll.CanvasPosition = Vector2.zero

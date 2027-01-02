@@ -1,5 +1,6 @@
 --[[
 	REAL OR FAKE - small messages at the top, coins that fly, and the big moments (rank up).
+	On the street they begin right at the top, below the purple AUCTION button when it is there (Hud.low). On a phone all of it is a bit smaller.
 	At the counter, at the auction and wherever else a thing floats they stand between the two sides, below what somebody says: they never lie on the Guidebook or on a button.
 	Toasts.start()
 	Toasts.show({ text, kind = "good" / "bad" / "info", icon, coins, long = true, sound, click = fn, stays = fn })      click: a tap on it does this. stays: when this says no, the message is not true any more and goes at once
@@ -23,38 +24,50 @@ local COINS = 3 -- so many of the flying coins can be heard, however many there 
 local root, list, count = nil, nil, 0
 local shown = {}
 local SHEET = 366 -- units: so much at the right belongs to the sheet with the result of the auction, and a little air
-local TOP, HEAD, TOLD, WIDE = 74, 140, 200, 580 -- units: how far down they begin on the street, beside a thing, and below REAL or FAKE and the reasons (Auction), and how wide they may be
+local HEAD, TOLD = 140, 200 -- units: how far down they begin beside a thing, and below REAL or FAKE and the reasons (Auction)
 local CROSS, BROAD = 180, 700 -- units: in a window a message lies on its title. So much of the title it leaves free for the cross, and it is never wider than this
-local LETTER, ROW = 12.5, 22 -- how wide one letter is, and how high one line
+local BIGGER = { top = 74, wide = 580, icon = 56, words = 22, letter = 12.5, row = 22, pad = 30, big = 1, mid = 0.42 } -- how far down they begin on the street, how wide they may be, the picture, the words, how wide a letter and how high a line is, the room around them. big, mid = the big moments: their size, and where their middle is
+local SMALLER = { top = 6, wide = 480, icon = 46, words = 21, letter = 12, row = 21, pad = 21, big = 0.8, mid = 0.33 } -- on a phone
+local function size() return Ui.phone and SMALLER or BIGGER end
+local function top() return math.max(size().top, Hud.low()) end
 
 local function fit(q) -- as many lines as the words need
-	local most, wide = list.Size.X.Offset - 20, #q.text * LETTER
-	local width = math.clamp(wide + 90, 220, most)
-	local lines = math.clamp(math.ceil(wide * 1.08 / (width - 66)), 1, 4) -- a line never ends exactly at the edge
-	q.gui.Size = UDim2.fromOffset(width, 30 + lines * ROW)
+	local s = size()
+	local most, wide = list.Size.X.Offset - 20, #q.text * s.letter
+	local width = math.clamp(wide + s.icon + 34, 220, most)
+	local lines = math.clamp(math.ceil(wide * 1.08 / (width - s.icon - 10)), 1, 4) -- a line never ends exactly at the edge
+	q.gui.Size = UDim2.fromOffset(width, s.pad + lines * s.row)
 end
 local function place()
 	if not list then return end
-	local x, y, wide, low = Ui.size.X / 2, TOP, WIDE, nil
+	local most = size().wide
+	local x, y, wide, low = Ui.size.X / 2, top(), most, nil
 	local window = Screens.now and root.Parent.Parent:FindFirstChild(Screens.now .. "Screen")
 	local head = window and not Screens.busy() and window:FindFirstChild("Head", true)
 	local paints = Screens.now == "Paint" and window and window:FindFirstChild("Side", true)
 	if head then -- above a window only as many as have room there. Not even for the newest one? Then it lies on the title, never on the buttons
 		local at, size = (head.AbsolutePosition - root.AbsolutePosition) / Ui.scale, head.AbsoluteSize / Ui.scale
-		local ends = TOP
-		list.Size = UDim2.fromOffset(WIDE, 240)
+		local ends = y
+		list.Size = UDim2.fromOffset(most, 240)
 		for i = #shown, 1, -1 do
 			fit(shown[i]); ends += shown[i].gui.Size.Y.Offset + 8
 			if ends > at.Y and i < #shown then shown[i].till = 0
-			elseif ends > at.Y then x, wide, low = at.X + size.X / 2, math.min(size.X - CROSS, BROAD), at.Y + size.Y - 7 end
+			elseif ends > at.Y then
+				x, wide, low = at.X + size.X / 2, math.min(size.X - CROSS, BROAD), at.Y + size.Y - 7
+				local more = head:FindFirstChild("Fakes") -- the Guidebook has a button beside the cross
+				if more and more.Visible then
+					local room = (more.AbsolutePosition.X - head.AbsolutePosition.X) / Ui.scale
+					x, wide = at.X + room / 2, math.min(room - 16, BROAD)
+				end
+			end
 		end
 	end
 	if paints then -- the Paint Shop: over the picture of his shop, beside the paints
 		local free = (paints.AbsolutePosition.X - root.AbsolutePosition.X) / Ui.scale
-		x, wide = free / 2, math.min(free - 30, WIDE)
+		x, wide = free / 2, math.min(free - 30, most)
 	elseif Screens.busy() then
 		local small = Ui.small -- those screens are drawn smaller
-		wide = math.min(Ui.size.X - (Bench.LEFT + Bench.RIGHT) * small, WIDE)
+		wide = math.min(Ui.size.X - (Bench.LEFT + Bench.RIGHT) * small, most)
 		local told = Screens.now == "Auction" and State.lot and (State.lot.stage == "reveal" or State.lot.stage == "thief")
 		x = Bench.LEFT * small + (Ui.size.X - (Bench.LEFT + Bench.RIGHT) * small) / 2
 		if told then x = math.min(x, Ui.size.X - SHEET * small - wide / 2) end
@@ -74,9 +87,10 @@ function Toasts.show(o)
 	Line.took(o.later and "late" or "news", (o.long and LONG or STAYS) + 0.3)
 	for _, q in shown do if q.text == o.text and q.gui.Parent then Ui.pop(q.gui, 1.08); q.till = os.clock() + STAYS; return end end
 	count += 1
+	local s = size()
 	local f = Ui.plate(list, { color = COLORS[o.kind or "info"], round = 14, studs = 0.45, ink = 3.5, order = -count, name = "Toast" })
-	Ui.icon(f, o.icon or o.kind == "good" and "check" or o.kind == "bad" and "cross" or "bell", { at = UDim2.new(0, -4, 0.5, 0), pin = { 0, 0.5 }, box = { 56, 56 }, z = 3 })
-	Ui.text(f, { text = o.text, size = 22, at = { 54, 2 }, box = UDim2.new(1, -66, 1, -4), z = 3, wrap = true, fit = true, line = 0.92 })
+	Ui.icon(f, o.icon or o.kind == "good" and "check" or o.kind == "bad" and "cross" or "bell", { at = UDim2.new(0, -4, 0.5, 0), pin = { 0, 0.5 }, box = { s.icon, s.icon }, z = 3 })
+	Ui.text(f, { text = o.text, size = s.words, at = { s.icon - 2, 2 }, box = UDim2.new(1, -s.icon - 10, 1, -4), z = 3, wrap = true, fit = true, line = 0.92 })
 
 	Ui.pop(f, 0.6)
 	local q = { gui = f, text = o.text, till = os.clock() + (o.long and LONG or STAYS) }
@@ -125,14 +139,15 @@ end
 function Toasts.big(o)
 	if not root then return end
 	Line.took("rank", BIG)
-	local f = Ui.box(root, { at = UDim2.fromScale(0.5, 0.42), pin = { 0.5, 0.5 }, box = { 520, 300 }, name = "Big", z = 10 })
+	local k, mid = size().big, size().mid
+	local f = Ui.box(root, { at = UDim2.fromScale(0.5, mid), pin = { 0.5, 0.5 }, box = { 520 * k, 300 * k }, name = "Big", z = 10 })
 	local rays = Ui.make("ImageLabel", f, { BackgroundTransparency = 1, Image = Ui.PICTURES.rays, ImageColor3 = Ui.color(o.color or "yellow"), ImageTransparency = 0.25, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.4), Size = UDim2.fromOffset(620, 620), ZIndex = 1 })
 	if not Ui.calm() then Ui.tween(rays, 4, { Rotation = 90 }, "Linear") end
-	Ui.icon(f, o.icon or "star", { at = UDim2.fromScale(0.5, 0.3), pin = { 0.5, 0.5 }, box = { 170, 170 }, z = 3 })
-	Ui.text(f, { text = o.title, size = 54, font = "sign", ink = 6, at = UDim2.fromScale(0, 0.56), box = UDim2.new(1, 0, 0, 60), z = 4, fit = true })
-	Ui.text(f, { text = o.text or "", size = 27, ink = 4, valign = "top", at = UDim2.fromScale(0, 0.79), box = UDim2.new(1, 0, 0, 60), z = 4, fit = true })
+	Ui.icon(f, o.icon or "star", { at = UDim2.fromScale(0.5, 0.3), pin = { 0.5, 0.5 }, box = { 170 * k, 170 * k }, z = 3 })
+	Ui.text(f, { text = o.title, size = math.round(54 * k), font = "sign", ink = 6, at = UDim2.fromScale(0, 0.56), box = UDim2.new(1, 0, 0, 60 * k), z = 4, fit = true })
+	Ui.text(f, { text = o.text or "", size = math.round(27 * k), ink = 4, valign = "top", at = UDim2.fromScale(0, 0.79), box = UDim2.new(1, 0, 0, 56), z = 4, fit = true })
 	Ui.pop(f, 0.3)
-	Vfx.screen(root, "reward", UDim2.new(0.5, 0, 0.42, -60), { z = 9, color = o.color or "yellow" })
+	Vfx.screen(root, "reward", UDim2.new(0.5, 0, mid, -60 * k), { z = 9, color = o.color or "yellow" })
 	Ui.sound(o.sound or "fanfare")
 	task.delay(BIG, function() Ui.show(f, false); task.wait(0.15); f:Destroy() end)
 end
@@ -146,6 +161,7 @@ function Toasts.start()
 	Ui.list(list, { gap = 8 })
 	local function soon() place(); task.delay(0.1, place); task.delay(0.35, place) end -- a window grows while it opens, and after a new size of the screen everything needs a moment
 	Screens.on(soon); Ui.resized(soon); State.on("lot", place); place()
+	if Hud.parts.show then Hud.parts.show.gui:GetPropertyChangedSignal("Visible"):Connect(place) end
 	State.on("toast", function(v)
 		if v.now then Toasts.show(v) return end
 		if v.later then task.wait(BEHIND) end

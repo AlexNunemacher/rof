@@ -222,16 +222,16 @@ end
 
 --[[
 	The golden eyes: right of the name, where the number of the shop stands a second time. Above the name are the big letters of the roof and the crown of the Gold Card, below it hangs the awning.
-	They are as big as a thing of the world. A plate that always keeps its size on the screen would be bigger than the shop from far away.
+	They are a thing of the world, flat on the wall like the name. A plate that always keeps its size on the screen would be bigger than the shop from far away.
 ]]
 local WIDE, HIGH, eyes, crowns = 4.4, 2.1, {}, {} -- studs
 local function eye(eyes, spot, text, icon, side) -- side: -1 = right of the name, 1 = left of it
 	local had = eyes[spot]
 	if not had or not had.gui.Parent then
-		local gui = Ui.make("BillboardGui", nil, {
-			Name = side < 0 and "Eyes" or "Crowns", Adornee = spot, Size = UDim2.new(WIDE, 14, HIGH, 7), SizeOffset = Vector2.new(-side / 2, 0), LightInfluence = 0, MaxDistance = 140, ResetOnSpawn = false,
-			StudsOffsetWorldSpace = Vector3.new(side * (spot.Size.X / 2 + 0.1), 0, -0.9), -- whatever its name says: it counts along the edges of its thing. People see the front of the plate, that is -Z, so their right side is -X
-		})
+		local wall = Ui.make("Part", workspace, { Name = "NamePlate", Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false, Transparency = 1, Size = Vector3.new(WIDE, HIGH, 0.05),
+			CFrame = spot.CFrame * CFrame.new(side * (spot.Size.X / 2 + 0.1 + WIDE / 2), 0, -0.9) }) -- people see the front of the name, that is -Z, so their right side is -X
+		local gui = Ui.make("SurfaceGui", nil, { Name = side < 0 and "Eyes" or "Crowns", Adornee = wall, Face = Enum.NormalId.Front, SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud, PixelsPerStud = 24, LightInfluence = 0, MaxDistance = 140, ResetOnSpawn = false })
+		gui.Destroying:Once(function() wall:Destroy() end)
 		local f = Ui.make("Frame", gui, { Name = "Plate", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.C.gold })
 		Ui.make("UICorner", f, { CornerRadius = UDim.new(0.25, 0) })
 		Ui.make("UIStroke", f, { Color = Ui.C.ink, StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize, Thickness = 0.06 })

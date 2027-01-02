@@ -513,7 +513,7 @@ return function(t)
 		for eye, text in { [0] = "SPOTTER: 25 to go", [24] = "SPOTTER: 1 to go", [25] = "APPRAISER: 225 to go", [800] = "MASTER: 1,200 to go", [2000] = "DETECTIVE: 3,000 to go", [99999] = "GOLDEN EYE!" } do
 			Profiles.tell(me, { eye = eye })
 			t.ok(reads("Results", text), text)
-			local _, _, _, far = Rules.rank(eye); t.near(body.Rank.Bar.Fill.Frame.Size.X.Scale, far, 0.001)
+			local _, _, _, far = Rules.rank(eye); t.near(body.Rank.Bar.Fill.Size.X.Scale, far, 0.001)
 			tidy("Results", text)
 		end
 		Screens.close()

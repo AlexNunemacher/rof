@@ -169,7 +169,7 @@ Each lot, 39 seconds:
 | Result | What happens |
 |---|---|
 | Real | Buyer keeps it, seller is paid |
-| Fake, most people caught it | **Busted!** No sale. The fake goes back to its owner as a trophy and can never be auctioned or sold again |
+| Fake, most people caught it | **Busted!** Did a player bid for it? Then he has bought it anyway: he pays, the seller gets the coins, and the fake goes into his back room and his Fake Book (since 2027-01-02). A computer bidder takes his bid back: no sale, and the fake goes back to its owner as a trophy that can never be auctioned or sold again |
 | Fake, the buyer fell for it | Seller is paid. The buyer owns the fake and can try to pass it on, on the next visit: on this server everybody has seen it |
 
 **Whose calls count?** For the item of a player only the calls of real players. The computer bidders decide when it is a tie. Still a tie? Then it has fooled them. For an item of the game all calls count.
@@ -179,7 +179,7 @@ Each lot, 39 seconds:
 **Keeping it friendly:**
 - **A bid stops at twice the normal price** in the Guidebook. Factory Errors have the same limit, because a higher one would give the answer away.
 - In one auction you can spend at most **half the coins you have when the show begins** (or when you join later).
-- Your first 3 bad buys are refunded by the game, up to $600 each.
+- **What you win is yours,** also a fake. No coins back any more (until 2027-01-02 the first 3 bad buys were refunded, and nobody understood why nothing happened). A new fake pays a bit in the Fake Book instead.
 - Items on your show stands are never for sale.
 - Computer bidders fill up to 5 people, and at least 2 are always there. So quiet servers still work, and friends cannot agree on a cheap price.
 
@@ -192,7 +192,6 @@ Each lot, 39 seconds:
 | **Your own lot broke your row of right calls** | It counts as a right call, so sending something in never costs you |
 | **Ties.** Two people bid the limit | The first one wins |
 | **Everybody sees the stamp** | The same item does not run again on the server where it ran last. The game says: "Everybody here has seen it. Try it on your next visit!" |
-| **Who pays the 3 refunds?** | The game, up to $600 each |
 | **Somebody leaves in the middle** | When the seller or the highest bidder leaves the server, the lot ends and nobody pays. The seller gets the item back, and nobody gets it for a smaller bid |
 
 ---
@@ -210,6 +209,7 @@ Each lot, 39 seconds:
 | **Jobs** (since 2026-12-30) | Three small ones every day and a big one every week. All three done is one *job day*. Job days only grow, and bring coins and three paints that nobody can buy |
 | **Special guest** (since 2026-12-30) | Once a day somebody brings something better than usual at a fair price |
 | **Medals** (since 2026-12-30) | Three for every collectible: found, seen through a fake, sold often enough. From shop level 6 on every bigger shop needs some. A family with all medals sells for 10% more |
+| **Fake Book** (since 2027-01-02) | The other half of the Guidebook: a page for the fake of every collectible. Keep one at the counter, win one at the auction or find one in your back room, and its page fills up with the mistakes you have seen. Every new page pays $50 (Common) to $10,000 (Mythic), a whole family $1,500. Prizes at 5, 12, 22, 35, 48 and 58 fakes, two of them are paints nobody can buy: Magic Trick and Fake Factory |
 | **Grand Reopening** (since 2026-12-30) | After the biggest shop: start again with the Stall and get a crown on your sign. Your things, tools, medals, rank and paints stay. Five crowns |
 
 When you have all tools and the biggest shop, the next goals on the screen are: the crowns, the next Eye Rank, find all collectibles, all medals. A weekly drop brings the last two back. How long all that takes, and what comes next: [[Update Plan]].
@@ -349,7 +349,7 @@ The first version had five lessons and took more than five minutes. An average v
 
 **Then the real game, with a safety net:**
 - **Two arranged customers.** One brings a scratched shoe: find the scratches and the price falls. The other one brings a good fake. Catch it, keep it, and send it to the auction with one tap.
-- **The market clock waits while only beginners are here:** during the whole lesson, and after it at most 2:30 for these two customers. When you are alone, the bell then comes within 45 seconds. If somebody who knows the game is here too, nothing waits for you, and nothing is taken from you either.
+- **The market clock waits while only beginners are here:** during the whole lesson, and after it at most 2:30 for these two customers. When you are alone, the bell then comes within 25 seconds. If somebody who knows the game is here too, nothing waits for you, and nothing is taken from you either.
 - **Your first own fake in a real auction** gets an easy audience of bots, one single time, when it is a Common or Rare item and no other real player takes part. The game says so honestly.
 - **The whole first evening is guided** (since 2027-01-01). After the lesson somebody always says what comes next: the next customer, the fake for the auction, the bell, the way to the stage, every step of the first real auction, the winners, the way home. The last sentence is: "Well done! Now the shop is yours!" Where he can spend coins again and again, no hand pushes him: the hand shows BID only the first time.
 - **Seven small tips** come at the moment you need them (your first bell, your first call, your first offer ...), one at a time, and never again once you know it. TIPS AGAIN in the settings brings them back.
@@ -373,7 +373,7 @@ Who knows the game already can press SKIP, from step 2 on. Who leaves in the mid
 |---|---|
 | A brand complains about a name that is too close | Reserve names are ready ([[Item Sources]]). Names and labels stay easy to swap |
 | Spotting gets boring | Fakes built from parts, Factory Errors, weekly drops |
-| Players hate being fooled | Bid limit, refunds at the start, fakes become trophies |
+| Players hate being fooled | Bid limit, every new fake pays in the Fake Book, fakes become trophies |
 | Empty servers at launch | Computer bidders |
 | Too small to see on a phone | Big items, two fingers bring them closer. The test on a real phone is still open |
 | Someone copies it | Launch small and update weekly |

@@ -66,7 +66,7 @@ function Stage.words(lot, hit, left)
 	elseif lot.ran then return "NO SALE", item, "BYE!", lot.ran == "bidder" and "BIDDER LEFT" or "SELLER LEFT"
 	elseif not hit then return "REAL?", "OR FAKE?", top, "TOP BID" end
 	local truth = lot.truth == "fake" and "FAKE!" or "REAL!"
-	if lot.busted then return truth, "STAMPED!", "BUSTED", "NOBODY PAYS" end -- a short word: the rooster's head hides the end of a long line
+	if lot.busted and not lot.price then return truth, "STAMPED!", "BUSTED", "NOBODY PAYS" end -- a short word: the rooster's head hides the end of a long line
 	return truth, "STAMPED!", lot.price and Rules.money(lot.price) or "$0", lot.price and "SOLD!" or "NO BIDS"
 end
 local function screens()
@@ -240,14 +240,10 @@ local function sign(id, spot, icon, text, color) -- floats over a bid stand
 	local old = signs[id]
 	if old and old.text == text and old.gui.Parent then return end
 	if old then old.gui:Destroy() end
-	local g = Ui.make("BillboardGui", nil, { Name = "Call", Adornee = spot, Size = UDim2.new(5.4, 26, 2, 10), StudsOffsetWorldSpace = Vector3.new(0, 9, 0), AlwaysOnTop = true, LightInfluence = 0, MaxDistance = 150, ResetOnSpawn = false })
-	local f = Ui.make("Frame", g, { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Ui.color(color) })
-	Ui.make("UICorner", f, { CornerRadius = UDim.new(0.25, 0) })
-	Ui.make("UIStroke", f, { Color = Ui.C.ink, StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize, Thickness = 0.06 })
-	Ui.icon(f, icon, { at = UDim2.fromScale(0.02, 0.06), box = UDim2.fromScale(0.36, 0.88) })
-	local label = Ui.make("TextLabel", f, { BackgroundTransparency = 1, Position = UDim2.fromScale(0.36, 0.14), Size = UDim2.fromScale(0.6, 0.72), FontFace = Ui.FONT.ui, Text = text, TextScaled = true, TextColor3 = Ui.C.white })
-	Ui.make("UIStroke", label, { Color = Ui.C.ink, StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize, Thickness = 0.07 })
-	g.Parent = Ui.home or game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+	local root, g = Ui.board("Call", spot, { box = { 150, 58 }, far = 150, lift = 9, studs = 7, press = false })
+	local f = Ui.plate(root, { color = color, round = 13, ink = 3, shine = false, at = { 4, 4 }, box = UDim2.new(1, -8, 1, -8) })
+	Ui.icon(f, icon, { at = UDim2.new(0, 3, 0.5, 0), pin = { 0, 0.5 }, box = { 46, 46 }, z = 2 })
+	Ui.text(f, { text = text, size = 28, fit = true, at = { 50, 0 }, box = UDim2.new(1, -56, 1, 0), z = 2 })
 	signs[id] = { gui = g, text = text }
 	Ui.pop(f, 0.4)
 end

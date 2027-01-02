@@ -124,6 +124,27 @@ return function(t)
 		end
 		t.ok(p.gear.gui.Size.X.Offset >= 66 and p.gear.gui.Size.Y.Offset >= 66, "big enough for a finger")
 	end)
+	t.test("the purple button at the top: soon, the bell, it is on. Never in a window, never for somebody who takes part", function()
+		State.set("phase", "Shop"); d.quiet(); if Screens.now then Screens.close() end
+		local function says(gui) local out = {}; for _, x in gui:GetDescendants() do if x:IsA("TextLabel") and x.Text ~= "" then table.insert(out, x.Text) end end return table.concat(out, " | ") end
+		local b, was = p.show, { Hud.left, State.lot, State.me.send, State.left }
+		local left = 60; function Hud.left() return left end; function State.left() return 9 end
+		local function reads(...) local want = { ... }; d.soon(function() return Ui.seen(b.gui) and string.find(says(b.gui), want[1], 1, true) ~= nil and string.find(says(b.gui), want[2], 1, true) ~= nil end, table.concat(want, " / ") .. ", there is: " .. says(b.gui), 3) end
+		local function gone(note) d.soon(function() return not b.gui.Visible end, note, 3); t.equal(Hud.low(), 0) end
+		gone("too early"); left = 44; reads("AUCTION SOON! 0:44", "tap to send an item"); t.ok(Hud.low() > 66); t.ok(b.gui.AbsoluteSize.Y >= 66 * Ui.scale - 1, "big enough for a finger")
+		d.press(b); t.equal(Screens.now, "Tonight"); gone("not in a window"); Screens.close()
+		send("me", { send = "x" }); reads("AUCTION SOON!", "your item is in"); send("me", { send = was[3] or false })
+		Toasts.show({ text = "News!", kind = "info" }); task.wait(0.1); local toast = toasts()[1]; t.ok(toast.AbsolutePosition.Y >= b.gui.AbsolutePosition.Y + b.gui.AbsoluteSize.Y, "a message begins below it"); d.quiet()
+		left = 0; State.set("phase", "Bell"); reads("AUCTION IN 0:09", "tap to take your place")
+		State.set("lot", { run = "big9", n = 1, of = 5, stage = "wait", ends = State.now() + 9 }); State.set("phase", "Auction"); reads("AUCTION IS ON!", "tap to join"); t.no(string.find(says(b.gui), "item", 1, true))
+		State.set("lot", { run = "big9", n = 2, of = 5, stage = "inspect", ends = State.now() + 9 }); reads("AUCTION IS ON!", "item 2 of 5, tap to join")
+		State.set("lot", { run = "big9", n = 5, of = 5, stage = "bid", ends = State.now() + 9 }); gone("the last item: too late")
+		State.set("lot", was[2]); State.set("phase", "Shop"); left = 200; gone("a new day")
+		-- in a window only a message says it, once
+		d.open("Settings"); State.day += 1; left = 40; local function told() for _, x in toasts() do if words(x) == "The auction begins soon!" then return true end end return false end
+		d.soon(told, "a message in the window", 9); d.soon(function() return not told() end, "it goes", 9); task.wait(1.5); t.no(told(), "only once")
+		State.day -= 1; Screens.close(); Hud.left, State.left = was[1], was[4]; task.wait(0.3)
+	end)
 	t.test("AUCTION: first his thing for tonight, after that the stand", function()
 		State.set("phase", "Shop"); d.quiet()
 		Hud.auction(); task.wait(); t.equal(Screens.now, "Tonight"); Screens.close()
@@ -323,15 +344,23 @@ return function(t)
 	t.test("golden eyes: so many cards of the Fake of the Day were full. They stand beside the name and cover neither it nor the letters of the roof", function()
 		local live, mine = game:GetService("ReplicatedStorage").Live, State.me.plot
 		local q, other = live.Shops[tostring(mine)], live.Shops[tostring(mine % Config.PLOTS + 1)]
+		local function nameOf(wall) -- the name that is the nearest, and where the sign is, seen from there
+			local best, far
+			for _, s in workspace.Map.Shops:GetChildren() do
+				local n = s:FindFirstChild("OwnerName", true)
+				local d_ = n and (n.Position - wall.Position).Magnitude or math.huge
+				if d_ < (far or math.huge) then best, far = n, d_ end
+			end
+			return best, best.CFrame:PointToObjectSpace(wall.Position)
+		end
 		local function signs() -- what is written on them
 			World.eyes(live)
 			local out = {}
 			for _, x in Ui.home:GetChildren() do
 				if x.Name ~= "Eyes" then continue end
-				local name, at = x.Adornee, x.StudsOffsetWorldSpace -- it counts along the edges of the name plate. People see its front, that is -Z: their right side is -X
-				t.equal({ name.Name, x.AlwaysOnTop }, { "OwnerName", false })
-				t.ok(at.X < -name.Size.X / 2 and x.SizeOffset.X == 0.5, "it begins where the name ends"); t.ok(math.abs(at.Y) < 0.1 and at.Z < 0, "as high as the name, before the wall")
-				t.ok(x.Size.X.Scale > 3 and x.Size.X.Offset < 20, "a thing of the world: the farther away, the smaller")
+				local wall, name, at = x.Adornee, nameOf(x.Adornee) -- People see the front of the name, that is -Z: their right side is -X
+				t.equal({ x:IsA("SurfaceGui"), x.AlwaysOnTop, x.Face }, { true, false, Enum.NormalId.Front }, "a thing of the world: the farther away, the smaller")
+				t.ok(at.X + wall.Size.X / 2 < -name.Size.X / 2, "it begins where the name ends"); t.ok(math.abs(at.Y) < 0.1 and at.Z < 0, "as high as the name, before the wall")
 				table.insert(out, words(x))
 			end
 			table.sort(out)
@@ -343,7 +372,7 @@ return function(t)
 		for _ = 1, 2 do t.equal(signs(), { "1", "12" }, "mine too") end
 		q:SetAttribute("Cards", 2); other:SetAttribute("Cards", 0); t.equal(signs(), { "2" }, "he has gone home")
 		q:SetAttribute("Crowns", 3); World.eyes(live); local n = 0 -- the crowns of the Grand Reopening stand on the other side of the name
-		for _, x in Ui.home:GetChildren() do if x.Name == "Crowns" then n += 1; t.equal(words(x), "3"); t.ok(x.StudsOffsetWorldSpace.X > x.Adornee.Size.X / 2 and x.SizeOffset.X == -0.5) end end
+		for _, x in Ui.home:GetChildren() do if x.Name == "Crowns" then n += 1; t.equal(words(x), "3"); local name, at = nameOf(x.Adornee); t.ok(at.X - x.Adornee.Size.X / 2 > name.Size.X / 2) end end
 		t.equal(n, 1); q:SetAttribute("Crowns", 0); World.eyes(live); t.equal(Ui.home:FindFirstChild("Crowns"), nil)
 		q:SetAttribute("Cards", nil); t.equal(signs(), {})
 		q:SetAttribute("Cards", was[1]); other:SetAttribute("Cards", was[2])

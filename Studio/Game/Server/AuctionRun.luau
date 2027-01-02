@@ -37,11 +37,11 @@
 	run:next(id)      -> small, big: every price from small to big that Rules.round gives is good for him now.   nil: he cannot bid
 	run:view()        -> lot, for everybody.  long = so many seconds the stage has, for the bar.  thief = { hits, need, done }: then nothing about a lot is in it.  winner, winnerId, price: only when it was sold.  fooled: how many said REAL to a fake, 0 when it was busted.  caught: how many said FAKE to it.
 	                     worth: what it is really worth.  said = { [id] = "real" or "fake" }: on its way to a device Roblox makes texts out of UserIds that are keys, there it is said[tostring(id)]
-	run:mine(id)      -> lotMe without key, or nil: he does not play in this lot.  won: he had the highest bid (he has it also when it was busted, then he pays nothing).
+	run:mine(id)      -> lotMe without key, or nil: he does not play in this lot.  won: he had the highest bid, and so he has bought it.
 	                     coins: his row, and + price for the seller, - price for the buyer. The bonus and the refund are not in it, only Auction knows them.  easy: only the seller, and only after
 	                     the stamp: before it that would tell him that his thing is a fake
 	run:results()     -> results without day. Only real players are in it
-	result = { n, item, special, seller,  truth = "real", "fake" or "odd",  busted,  price, winner (both nil: nobody pays),  right = { [id] = bool },  coins = { [id] = coins for his row },  fooled, caught,
+	result = { n, item, special, seller,  truth = "real", "fake" or "odd",  busted,  price, winner (both nil: nobody pays. A computer bidder never buys a busted fake, a player always does: his bid counts),  right = { [id] = bool },  coins = { [id] = coins for his row },  fooled, caught,
 	           ran = "seller" or "bidder": he has left the server before the stamp. Then there is no truth and nobody pays, wins or gets anything }
 	    right and coins hold only real players who are still on the server. Not in right: who has not called, and the seller. Not in coins: who gets nothing
 ]]
@@ -103,7 +103,7 @@ local function stamp(self) -- now the truth is out, and the result is fixed
 	local truth = item.fake and "fake" or item.odd and "odd" or "real"
 	local isFake = truth == "fake"
 	local busted = isFake and seenThrough(lot)
-	local sold = lot.top ~= nil and not busted
+	local sold = lot.top ~= nil and not (busted and find(self.all, lot.topId).bot) -- a computer bidder listens to the others and takes its bid back. A player who bids has bought it
 	local real, fake = count(lot, true)
 	local r = {
 		n = lot.n, item = item, special = lot.special, seller = lot.seller, truth = truth, busted = busted,

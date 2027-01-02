@@ -134,6 +134,12 @@ function Rules.familyGold(me, family) -- all medals of a family. A Mythic is ext
 	end
 	return true
 end
+function Rules.fakeCount(me) -- so many pages of his Fake Book are filled, and so many there are
+	local got, n = (me.fakes or {}).got or {}, 0
+	for _, id in Catalog.launch do if got[id] then n += 1 end end
+	return n, #Catalog.launch
+end
+function Rules.fakeFamily(me, family) return Rules.familyDone((me.fakes or {}).got or {}, family) end -- all fakes of a family. A Mythic is extra
 function Rules.familyBonus(me, family) return Rules.familyGold(me, family) and Config.MEDALS.family or Rules.familyDone(me.found or {}, family) and Config.FAMILY_BONUS or 0 end -- people find so much more fair for it
 function Rules.fame(shop, crowns) return math.min(shop + (crowns or 0) * Config.CROWNS.lift, #Config.SHOP) end -- as if his shop had this level: what his customers bring
 function Rules.back(shop, crowns) return Config.SHOP[(crowns or 0) > 0 and #Config.SHOP or shop].back end -- places in his back room. Who has a crown keeps the biggest one

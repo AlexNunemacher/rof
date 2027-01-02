@@ -1,6 +1,6 @@
 --[[
 	REAL OR FAKE - what somebody gets for staying with the game: coins, or a paint for his shop that nobody can buy.
-	Jobs, Medals and the Grand Reopening ask here. The lists with the prizes stand in Config (JOBS.prizes, MEDALS.prizes, CROWNS.paints).
+	Jobs, Medals, the Fake Book and the Grand Reopening ask here. The lists with the prizes stand in Config (JOBS.prizes, MEDALS.prizes, FAKES.prizes, CROWNS.paints).
 
 	Prizes.give(player, { coins = 1000, paint = "cherry" }, { title = "7 JOB DAYS!", icon = "check" })      gives it at once and tells him with a big moment
 	Prizes.due(list, n, given) -> number of the last prize that n has reached (given = so many he has already)

@@ -25,6 +25,7 @@ local ARGS = {
 local DO = {}
 function DO.open(name, args)
 	local q = ARGS[name] and ARGS[name]() or args ~= "" and args or nil
+	if name == "Book" and q then q = { fakes = true, id = q ~= "fakes" and q or nil } end -- open Book fakes, open Book boltbot = its page in the Fake Book
 	return get("Screens").open(name, q) and "open" or "not now"
 end
 function DO.throw(times) -- faster than the server allows is not possible

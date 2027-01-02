@@ -12,7 +12,10 @@
 	local root = Ui.layer("Hud", 5)                                    a new screen layer. "core" (default) stays below the Roblox buttons, "device" avoids only
 	                                                                   the camera hole, "top" is the free part of the bar with the Roblox buttons, "none" covers everything
 	Ui.layer("CounterScreen", 20, "device", true)                      small: the windows around an item. A bit smaller than everything else, on a phone not. Their screen is Ui.size / Ui.small big
-	local root, gui = Ui.board("Prompt", part, { box = { w, h }, lift = 2, far = 60 })      a small screen that floats over a thing in the world
+	local root, gui = Ui.board("Prompt", part, { box = { w, h }, lift = 2, far = 60 })      a small screen that floats over a thing in the world. Always as big on the screen
+	        studs = 5.4: about as wide as so many studs of the world, but only in a few steps (steps = { 1, 0.75, 0.55 }). So its words have a few sizes and not a new one with every step of the camera.
+	        grow = true: it stands on its place and grows upwards          press = false: nothing in it can be pressed
+	local talk = Ui.talk("Talk", head, { far = 48, lift = 2 })         a speech bubble -> { gui, box, text }      talk:say("Hello!")
 	Ui.text(p, { text, size = 21, color, ink = 3 or false, font = "ui" / "sign", align = "left" / "center" / "right", wrap = true })   -> TextLabel
 	        fit = true: shrinks until it fits.      raw = true: Roblox never translates it (a name whose letters are a clue, the name of a person, the number of a thing)
 	Ui.icon(p, "coin", { box = { 40, 40 } })                                                                                          -> ImageLabel
@@ -33,7 +36,8 @@
 	Ui.pad(p, { left, top, right, bottom } or n)
 
 	MOVES   Ui.tween(x, seconds, { Property = value }, "Back", "Out") -> Tween    Ui.pop(x)   Ui.shake(x)   Ui.count(label, from, to, fn)
-	        Ui.show(x, bool)   slides or pops in and out
+	        Ui.show(x, bool)   pops in and out. With fingers things with words in them hop and slide instead, and never change their size:
+	        Roblox keeps a picture of every letter in every size, and on a phone one window that grows has filled its memory. Then all words flickered (2027-01-02)
 	Ui.sound = fn(name)   Main sets it to Sounds.play. Buttons say "tap", "no"
 ]]
 local GuiService = game:GetService("GuiService")
@@ -64,6 +68,7 @@ Ui.small = 1 -- the windows around an item are drawn this much smaller than all 
 local reader = Players.LocalPlayer
 local function other(x) return x ~= nil and x.LocaleId ~= "" and string.lower(string.sub(x.LocaleId, 1, 2)) ~= "en" end -- not English
 Ui.foreign = other(reader) -- Roblox translates our words for him, and in most languages they get longer: for him every text may shrink
+Ui.popup = 1 -- and the small windows that come by themselves (screen.small = "popup"): on a phone they are smaller and a bit higher up, so more of the market can be seen
 Ui.sound = function(_) end
 
 local C = Ui.C
@@ -76,13 +81,29 @@ Ui.shade = shade
 local layers, scaled = {}, {} -- [UIScale of a layer] = is it a small one
 local THICK, MOST = "Thick", "Most" -- Roblox does not scale outlines and the limit of a text by itself. How big they should be is written on them
 	-- (attributes, no list: a weak table forgets an Instance as soon as no script holds it, also when it is still on the screen)
+local HIGHER = 0.93 -- of the height of a phone belongs to such a window, so its middle lies higher
+function Ui.part(small) -- a layer of this kind -> how much smaller than Ui.scale, how much of the height it has
+	if small == "popup" then return Ui.popup, Ui.popup < 1 and HIGHER or 1 end
+	return small and Ui.small or 1, 1
+end
 local function scale(x) -- of the layer in which x lies
-	if Ui.small < 1 then
-		while x and x:IsA("GuiObject") do if x:GetAttribute("Small") then return Ui.scale * Ui.small end; x = x.Parent end
+	if Ui.small < 1 or Ui.popup < 1 then
+		while x and x:IsA("GuiObject") do
+			local small = x:GetAttribute("Small")
+			if small then return Ui.scale * Ui.part(small) end
+			x = x.Parent
+		end
 	end
 	return Ui.scale
 end
 local function most(size, k) return math.max(math.round(size * k), 8) end
+local function rescale(s, k, line) -- line: outlines and the biggest letters
+	s.Scale = k
+	for _, x in s.Parent:GetDescendants() do
+		local thick, size = x:GetAttribute(THICK), x:GetAttribute(MOST)
+		if thick then x.Thickness = thick * line elseif size then x.MaxTextSize = most(size, line) end
+	end
+end
 local function measure(all) -- all = size of the screen in pixels. Only previews and tests say it, otherwise the camera knows
 	local cam = workspace.CurrentCamera
 	all = all or cam and cam.ViewportSize or Vector2.new(960, 540)
@@ -92,13 +113,10 @@ local function measure(all) -- all = size of the screen in pixels. Only previews
 	Ui.small = math.clamp(0.87 / Ui.scale, 0.85, 1)
 	Ui.size = all / Ui.scale
 	Ui.phone = all.Y < 520
+	Ui.popup = Ui.phone and 0.88 or 1
 	for s, small in layers do
-		local k = Ui.scale * (small and Ui.small or 1)
-		s.Scale = k
-		for _, x in s.Parent:GetDescendants() do
-			local thick, size = x:GetAttribute(THICK), x:GetAttribute(MOST)
-			if thick then x.Thickness = thick * k elseif size then x.MaxTextSize = most(size, k) end
-		end
+		local k = Ui.scale * Ui.part(small)
+		rescale(s, k, k)
 	end
 	for fn in scaled do task.spawn(fn) end
 end
@@ -121,19 +139,19 @@ do
 end
 
 Ui.home = nil -- where the layers go. Nothing = the player's PlayerGui
-function Ui.layer(name, order, edge, small) -- small = one of the windows around an item: its screen is Ui.size / Ui.small big
+function Ui.layer(name, order, edge, small) -- small = one of the windows around an item: its screen is Ui.size / Ui.small big. "popup" = see Ui.popup
 	local g = Instance.new("ScreenGui")
 	g.Name, g.DisplayOrder, g.ResetOnSpawn, g.ZIndexBehavior = name, order or 0, false, Enum.ZIndexBehavior.Sibling
 	g.ScreenInsets = Enum.ScreenInsets[edge == "none" and "None" or edge == "device" and "DeviceSafeInsets" or edge == "top" and "TopbarSafeInsets" or "CoreUISafeInsets"]
 	local root = Instance.new("Frame")
 	root.Name, root.BackgroundTransparency, root.Size = "Root", 1, UDim2.fromScale(1, 1)
 	local s = Instance.new("UIScale")
-	small = small == true
-	if small then root:SetAttribute("Small", true) end
-	s.Scale = Ui.scale * (small and Ui.small or 1)
+	small = small == true or small == "popup" and small
+	if small then root:SetAttribute("Small", small) end
+	s.Scale = Ui.scale * Ui.part(small)
 	s.Parent = root
 	-- the scale makes the frame smaller, so the frame itself has to be bigger by the same amount
-	local function fit() root.Size = UDim2.fromScale(1 / s.Scale, 1 / s.Scale) end
+	local function fit() local _, high = Ui.part(small); root.Size = UDim2.fromScale(1 / s.Scale, high / s.Scale) end
 	fit()
 	layers[s] = small
 	local stop = Ui.resized(fit)
@@ -143,23 +161,52 @@ function Ui.layer(name, order, edge, small) -- small = one of the windows around
 	return root, g
 end
 
+local STEPS = { 1, 0.75, 0.55 }
+local floats = {} -- [board with studs] = its function: which step is right from here?
+local function floating() -- ten times a second is enough
+	local last = 0
+	RunService.Heartbeat:Connect(function()
+		if os.clock() - last < 0.1 then return end
+		last = os.clock()
+		for _, look in floats do look() end
+	end)
+	floating = nil
+end
 function Ui.board(name, adornee, o)
 	local g = Instance.new("BillboardGui")
-	g.Name, g.Adornee, g.AlwaysOnTop, g.LightInfluence, g.ResetOnSpawn, g.Active = name, adornee, true, 0, false, true
+	g.Name, g.Adornee, g.AlwaysOnTop, g.LightInfluence, g.ResetOnSpawn, g.Active = name, adornee, true, 0, false, o.press ~= false
+	if o.grow then g.SizeOffset = Vector2.new(0, 0.5) end
 	g.MaxDistance, g.StudsOffsetWorldSpace, g.ZIndexBehavior, g.ClipsDescendants = o.far or 60, Vector3.new(0, o.lift or 0, 0), Enum.ZIndexBehavior.Sibling, false
 	local root = Instance.new("Frame")
 	root.Name, root.BackgroundTransparency = "Root", 1
 	local s = Instance.new("UIScale")
 	s.Scale = Ui.scale
 	s.Parent = root
+	local step = 1
 	local function fit()
-		g.Size = UDim2.fromOffset(o.box[1] * Ui.scale, o.box[2] * Ui.scale)
-		root.Size = UDim2.fromScale(1 / Ui.scale, 1 / Ui.scale)
+		local k = Ui.scale * step
+		g.Size = UDim2.fromOffset(o.box[1] * k, o.box[2] * k)
+		root.Size = UDim2.fromScale(1 / k, 1 / k)
+		if o.studs then rescale(s, k, k) end
 	end
 	fit()
-	layers[s] = false
+	if o.studs then
+		floats[g] = function()
+			local cam = workspace.CurrentCamera
+			local at = cam and g.Enabled and g.Adornee
+			if not at then return end
+			local far = math.max((cam.CFrame.Position - (at:IsA("Attachment") and at.WorldPosition or at.Position)).Magnitude, 1)
+			if far > g.MaxDistance then return end
+			local want = o.studs * cam.ViewportSize.Y / (2 * far * math.tan(math.rad(cam.FieldOfView / 2))) / (o.box[1] * Ui.scale)
+			local steps = o.steps or STEPS
+			local new = steps[#steps]
+			for _, q in steps do if want >= q * (q == step and 0.9 or 1) then new = q break end end -- 0.9: he stands just at the border, and it must not jump to and fro
+			if new ~= step then step = new; fit() end
+		end
+		if floating then floating() end
+	else layers[s] = false end
 	local stop = Ui.resized(fit)
-	g.Destroying:Once(function() layers[s] = nil; stop() end)
+	g.Destroying:Once(function() layers[s], floats[g] = nil, nil; stop() end)
 	root.Parent = g
 	g.Parent = Ui.home or Players.LocalPlayer:WaitForChild("PlayerGui")
 	return root, g
@@ -233,14 +280,20 @@ if reader then task.spawn(function() -- a language that he has chosen only for t
 	his:GetPropertyChangedSignal("LocaleId"):Connect(new)
 	new()
 end) end
+local SIZES = { 84, 68, 56, 46, 39, 33, 28, 24, 21 } -- with fingers all words share these sizes, see MOVES: 51, 54, 57 and 60 pixels beside each other were four pictures of the same letters
+local function size(o)
+	local n = o.size or 21
+	if Ui.touch() and n <= 90 then for _, q in SIZES do if n >= q then return q end end end
+	return n
+end
 function Ui.text(p, o)
 	local t = make("TextLabel", p, {
-		Name = "Text", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Text = o.text or "", TextSize = o.size or 21, FontFace = Ui.FONT[o.font or "ui"],
+		Name = "Text", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Text = o.text or "", TextSize = size(o), FontFace = Ui.FONT[o.font or "ui"],
 		TextColor3 = col(o.color or "white"), TextXAlignment = ALIGN[o.align or "center"], TextYAlignment = VALIGN[o.valign or "center"], TextWrapped = o.wrap or false,
 		RichText = o.rich or false, LineHeight = o.line or 1,
 	})
 	if o.raw then t.AutoLocalize = false end
-	if o.fit or Ui.foreign and not o.raw or Ui.large() then fits(t, o.size or 21, p) end
+	if o.fit or Ui.foreign and not o.raw or Ui.large() then fits(t, size(o), p) end
 	if o.ink ~= false and (o.ink or col(o.color or "white").R * 0.3 + col(o.color or "white").G * 0.6 > 0.45) then Ui.ink(t, o.ink or 3, o.inkcolor) end
 	return place(t, o)
 end
@@ -465,11 +518,10 @@ end
 function Ui.bar(p, o)
 	o = o or {}
 	local f = Ui.plate(p, { color = o.back or "navydark", round = o.round or 10, ink = 3, shine = false, at = o.at, box = o.box or { 200, 26 }, pin = o.pin, order = o.order, z = o.z, name = o.name or "Bar" })
-	local clip = make("CanvasGroup", f, { Name = "Fill", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) })
-	Ui.round(clip, o.round or 10)
-	local fill = make("Frame", clip, { BackgroundColor3 = col(o.color or "green"), Size = UDim2.fromScale(1, 1), BorderSizePixel = 0 })
+	local fill = make("Frame", f, { Name = "Fill", BackgroundColor3 = col(o.color or "green"), Size = UDim2.fromScale(1, 1), BorderSizePixel = 0 }) -- with round corners of its own. A CanvasGroup around it would cost a picture of its own for every bar
+	Ui.round(fill, o.round or 10)
 	make("UIGradient", fill, { Rotation = 90, Color = ColorSequence.new(rgb(255, 255, 255), rgb(200, 192, 220)) })
-	studs(fill, nil, 0.7, o.stud or 18)
+	studs(fill, o.round or 10, 0.7, o.stud or 18)
 	local me = { gui = f, value = 1 }
 	function me:set(v, color, seconds)
 		me.value = math.clamp(v, 0, 1)
@@ -575,6 +627,24 @@ function Ui.stamp(p, word, o)
 	return g
 end
 
+local LETTER, ROW, MOST_WIDE = 14.5, 25, 270 -- a speech bubble: how wide one letter is, how high one line, how wide the words may be
+function Ui.talk(name, adornee, o)
+	local root, g = Ui.board(name, adornee, { box = { MOST_WIDE + 44, 128 }, far = o.far, lift = o.lift, studs = o.studs or 11, steps = { 1, 0.8 }, grow = true, press = false })
+	g.Enabled = false
+	local box = Ui.plate(root, { name = "Bubble", color = "white", round = 18, ink = 3, shine = false, at = UDim2.new(0.5, 0, 1, -6), pin = { 0.5, 1 }, box = { 120, 50 } })
+	local text = Ui.text(box, { text = "", size = 24, color = "ink", ink = false, wrap = true, line = 0.95, at = { 12, 6 }, box = UDim2.new(1, -24, 1, -12), z = 2 })
+	local me = { gui = g, box = box, text = text }
+	function me:say(words)
+		local wide = #words * LETTER
+		local lines = math.clamp(math.ceil(wide * 1.12 / MOST_WIDE), 1, 4) -- a line never ends exactly at the edge
+		text.Text = words
+		box.Size = UDim2.fromOffset((lines > 1 and MOST_WIDE or math.max(wide, 60)) + 28, lines * ROW + 20)
+		g.Enabled = true
+		Ui.pop(box, 0.3)
+	end
+	return me
+end
+
 ---------------------------------------------------------------- lists
 function Ui.list(p, o)
 	o = o or {}
@@ -601,7 +671,28 @@ function Ui.tween(x, seconds, props, style, dir)
 	return t
 end
 local function scaler(x) return x:FindFirstChild("Move") or make("UIScale", x, { Name = "Move" }) end
+local homes = setmetatable({}, { __mode = "k" }) -- [x] = { its AnchorPoint, the move }: as long as it is on its way
+local function words(x) -- are there letters in it?
+	if x:IsA("TextLabel") then return x.Text ~= "" end
+	for _, t in x:GetDescendants() do if t:IsA("TextLabel") and t.Text ~= "" and t.Visible then return true end end
+	return false
+end
+local function steady(x) return Ui.touch() and words(x) end -- on a phone its size must not change, see MOVES
+local function slide(x, seconds, by, style, dir) -- from there to its place. by = part of its own height, more than 0 = from above. dir "In": away from its place
+	local had = homes[x]
+	local home = had and had[1] or x.AnchorPoint
+	if had then had[2]:Cancel() end
+	local off = home + Vector2.new(0, Ui.calm() and 0 or by)
+	x.AnchorPoint = dir == "In" and home or off
+	local t = TweenService:Create(x, TweenInfo.new(seconds, Enum.EasingStyle[style], Enum.EasingDirection[dir or "Out"]), { AnchorPoint = dir == "In" and off or home })
+	homes[x] = { home, t }
+	t.Completed:Once(function(state) if state == Enum.PlaybackState.Completed and homes[x] and homes[x][2] == t then x.AnchorPoint = home; homes[x] = nil end end)
+	t:Play()
+	return t
+end
+local function part(x, units) return math.clamp(units * Ui.scale / math.max(x.AbsoluteSize.Y, 1), 0.02, 0.5) end -- so many units, as a part of its height
 function Ui.pop(x, from) -- jumps a little
+	if steady(x) then return slide(x, 0.28, part(x, 9), "Back") end
 	local s = scaler(x)
 	s.Scale = Ui.calm() and 1 or from or 1.18
 	return Ui.tween(s, 0.28, { Scale = 1 }, "Back")
@@ -616,7 +707,25 @@ function Ui.shake(x)
 		for _, a in { 4, -4, 3, -2, 0 } do Ui.tween(x, 0.045, { Rotation = r + a }, "Sine"); task.wait(0.045) end
 	end)
 end
+function Ui.fall(x, seconds) -- something big comes down onto its place
+	if steady(x) then return slide(x, seconds, 1.1, "Quad") end
+	local s = scaler(x)
+	s.Scale = Ui.calm() and 1.2 or 2.6
+	return Ui.tween(s, seconds, { Scale = 1 }, "Quad", "In")
+end
 function Ui.show(x, is, seconds) -- pops in, shrinks away
+	if steady(x) then
+		if is then
+			if x.Visible then return slide(x, 0.05, 0, "Quad") end
+			x.Visible = true
+			return slide(x, seconds or 0.22, -part(x, 26), "Back")
+		elseif x.Visible then
+			local t = slide(x, seconds and math.max(seconds, 0.02) or 0.1, -part(x, 20), "Quad", "In")
+			t.Completed:Once(function(state) if state == Enum.PlaybackState.Completed then x.Visible = false end end)
+			return t
+		end
+		return nil
+	end
 	local s = scaler(x)
 	if is then
 		if not x.Visible then x.Visible = true; s.Scale = Ui.calm() and 1 or 0.6 end

@@ -209,7 +209,7 @@ local function result(show, r)
 	end
 
 	away(buyer, "You bought " .. called(item) .. " for " .. Rules.money(price or 0) .. (isFake and ". It is a FAKE!" or "!"), isFake and "bad" or "good")
-	away(seller, price and "Your " .. called(item) .. " was sold for " .. Rules.money(price + bonus) .. "!"
+	away(seller, price and (r.busted and "Busted! But your " or "Your ") .. called(item) .. " was sold for " .. Rules.money(price + bonus) .. "!"
 		or r.busted and "Busted! Your " .. called(item) .. " is a trophy now." or "Nobody bought your " .. called(item) .. ". It is in your back room.", price and "good" or "info", price and "coin" or nil)
 end
 

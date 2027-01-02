@@ -95,6 +95,8 @@ Lines.hints = { -- help in the moment (Client/Hints)
 	-- Config.HINTS. The words of the bell stand above
 	call = "REAL or FAKE? Secret until the stamp!", bid = "Want it? Tap BID!", send = "Send your fake! Fool them all!", offer = "Too expensive? Say your own price!", stall = "You are the customer now. Look twice!", tool = "You have a {name}! Tap it!",
 	easy = "First time! They go easy on you.",
+	-- the big arrow in the market: to a collector, and to a tool
+	collector = "A collector wants your {name}!", buytool = "You can buy the {name} now!",
 }
 Lines.names = {
 	"Captain Crumb", "Penny Pockets", "Dusty Dan", "Tilly Tape", "Old Gus", "Professor Peek", "Granny Glitz", "Max Magnet", "Zippy Zoe", "Sir Sniffalot", "Bella Bargain", "Pip Squint",

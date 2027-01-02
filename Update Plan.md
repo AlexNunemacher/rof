@@ -79,7 +79,7 @@ Week 1 is the first Saturday after the launch. The dates get written in when you
 | 3 | **Friends Week** | Watches (6) | SHOW A FRIEND in the winners' window, Roblox's own list "best eyes of your friends" | Visits with friends last about twice as long |
 | 4 | **The Master Forger** | Crowns (5) | Every Monday a case with five very good fakes, the same for the whole world. Who finds all five? A board shows it | Long goals through skill, not only through bigger numbers |
 | 5 | **Star Night** | Instruments (4) | On Saturdays a famous host leads the auction, with one mystery thing on every server | Everybody is there at the same time |
-| 6 | **Book of Fakes** | Coins (4) | A second book: one page for every kind of mistake you have caught | A second collection from things we already have |
+| 6 | ✅ **Book of Fakes**, built on 2027-01-02 as the *Fake Book*: one page for the fake of every collectible, with the mistakes you have seen on it | Coins (4) | A second book: one page for every kind of mistake you have caught | A second collection from things we already have |
 | 7 | **The Museum** | Trains (4) | Give doubles to a museum in the market. A full room has your name on it | Uses up coins and doubles, and everybody sees it |
 | 8 | **Looking back** | none | Read the numbers of all seven weeks. Repair the weakest place. New collectibles | Nobody can build every week for ever |
 | 10 | **Season 1** (6 weeks) | 10 new ones | A theme, a path with 10 prizes, a trophy for the shelf. Old prizes come back later | Only when the Saturdays have worked for 6 weeks |

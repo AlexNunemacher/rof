@@ -130,6 +130,8 @@ function Child:walk() -- the big arrow
 		self.did["SERVE!"] = (self.did["SERVE!"] or 0) + 1
 		return d.State.ask("serve")
 	end
+	local opens = ({ VendorSpot = "Tools", WantedSpot = "Wanted" })[x.Name]
+	if opens then self.visit = opens; d.Screens.open(opens, opens == "Tools" and "tools" or nil) return true end
 	local slot = string.match(x.Name, "^PickSlot_(%d+)$")
 	if slot then return d.State.ask("stall", { stall = string.gsub(x.Parent.Name, "^Stall ", ""), slot = tonumber(slot) }) end
 	return false
@@ -188,6 +190,8 @@ function Child:act()
 		end
 		self.lost = 0
 		if x then did = self:tap(x)
+		elseif self.visit and Screens.now == self.visit then -- an arrow has led him into this window. Is there nothing more to do? Then he closes it
+			if now - self.idle > 1.5 then did, self.visit = true, nil; self:tell("> X"); Screens.close() end
 		elseif self.chosen and self.chosen.gui.Parent and self.chosen.on and Ui.seen(self.chosen.gui) and not Screens.busy() then did = true; self:press(self.chosen) -- the main button of a window
 		elseif Screens.now == "Auction" and State.lot and State.lotMe and not practice then did = self:show()
 		elseif Screens.now == nil and self.place then did = self:walk()

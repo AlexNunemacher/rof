@@ -25,7 +25,7 @@ local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local Config, Rules = require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules"))
 local Ui, State, Screens, Sounds, Line = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens), require(script.Parent.Sounds), require(script.Parent.Line)
 local Offers = { name = "Offers", mode = false, parts = {}, wait = task.wait }
-local Card = { name = "Card", mode = false, parts = {}, since = 0 }
+local Card = { name = "Card", mode = false, small = "popup", parts = {}, since = 0 }
 Offers.card = Card
 local parts, SHOW = Offers.parts, Config.SHOW
 local ROBUX = utf8.char(0xE002) -- the sign of Robux, every font of Roblox has it
@@ -501,7 +501,7 @@ function Offers.watch()
 	local function stamp() -- the news for him and the news for everybody come one after the other: they count only when both are about the same thing
 		local v, mine = State.lot, State.lotMe
 		if not v or not mine or not v.truth or v.run ~= "big" or mine.run ~= v.run or mine.n ~= v.n then return end
-		hurt = hurt or mine.mine and v.busted == true or mine.won and v.price ~= nil and v.truth == "fake" -- no price: it was caught before he had to pay
+		hurt = hurt or mine.mine and v.busted == true or mine.won and v.price ~= nil and v.truth == "fake"
 		good = good or mine.right or v.price ~= nil and (mine.won or mine.mine)
 	end
 	State.on("lot", stamp)

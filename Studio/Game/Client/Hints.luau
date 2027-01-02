@@ -8,6 +8,9 @@
 	                 he has done it himself, or it was on the screen three times (Config.COACH).
 	                 bell, call and bid are now or never: they come at once and throw another hint away. All others are rare: a pause between them, only a few in a market day, none right at the start.
 	                 Each comes once for its occasion: this day, this talk, this thing at the auction.
+	THE WAY THERE    after his first evening, in the shop time: the big arrow leads him to the WANTED board when a collector looks for something that he has, and to the tools when he can pay the Serial Book or
+	                 the UV Lamp. In that window the hand shows the button. It is there until he has done it, he taps the sentence away, or it has led him for WAY seconds of this market day. Everything else goes first.
+
 	SETTINGS has a button TIPS AGAIN: then State.me.hints is empty, and everything begins anew.
 
 	Hints.start()
@@ -18,7 +21,8 @@ local Game = ReplicatedStorage:WaitForChild("Game")
 local Config, Rules, Lines = require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules")), require(Game:WaitForChild("Lines"))
 local Folder = script.Parent
 local Ui, State, Screens, Line, Coach, Hud = require(Folder.Ui), require(Folder.State), require(Folder.Screens), require(Folder.Line), require(Folder.Coach), require(Folder.Hud)
-local Counter, Auction, Folk = require(Folder.CounterScreen), require(Folder.AuctionScreen), require(Folder.Folk)
+local Counter, Auction, Folk, Wanted = require(Folder.CounterScreen), require(Folder.AuctionScreen), require(Folder.Folk), require(Folder.WantedScreen)
+local Catalog, Layout = require(Game:WaitForChild("Catalog")), require(ReplicatedStorage:WaitForChild("MarketLayout"))
 local Hints = {}
 local COACH, SAY, TELL = Config.COACH, Lines.hints, Lines.lesson
 local EVERY = 0.2 -- seconds between two looks
@@ -245,6 +249,59 @@ local function evening() -- -> what to show, and its place in the line. Without 
 	return not now and o("wait", SAY.wait, nil, nil, { world = guest and Coach.counter() or nil, up = 5 }) or nil
 end
 
+---------------------------------------------------------------- the way to a collector, and to a tool
+local WAY, CALM = 45, 3 -- seconds: so long the arrow leads him there on one market day, and so long nothing else has to be there before it comes
+local PAYS = { "book", "lamp" } -- the tools that are worth a walk: everybody gets to know the first one at the end of his lesson
+local spent = {} -- [where to] = { day, seconds } : math.huge = he has tapped it away
+local free = 0 -- since when nothing else was there
+local function board(...) -- a marker of the market, or its place in the plan: a weak phone has not loaded what is far away
+	local x = workspace:FindFirstChild("Map")
+	for _, name in { ... } do x = x and x:FindFirstChild(name) end
+	return x
+end
+local function plan(cf) return { CFrame = cf, Position = cf.Position } end
+local function toTools()
+	local x = board("Stalls", "Stall Tools")
+	x = x and x:FindFirstChild("VendorSpot", true)
+	if x then return x end
+	for _, s in Layout.STALLS do if s.id == "Tools" then return plan(s.cf * CFrame.new(2, 0.3, 0)) end end
+	return nil
+end
+local function toBoard() return board("Boards", "Wanted board", "WantedSpot") or Layout.WANTED and plan(Layout.WANTED * CFrame.new(0, 0.2, 6.5) * CFrame.Angles(0, math.pi, 0)) or nil end
+local function way() -- -> what to show, and where it leads to
+	if not (State.phase == "Shop" or State.phase == "Results") or early() or State.due or State.lotMe or Hud.waits() or State.deal and not State.deal.over then return nil end
+	local now = Screens.now
+	local function may(key) local q = spent[key]; return not q or q.day ~= State.day or q.seconds < WAY end
+	local purse = (State.me.coins or 0) + (State.me.build or 0) -- Builder Coins pay for tools too
+	for _, id in PAYS do
+		local key = "tool " .. id
+		for _, q in Config.TOOLS do
+			if q.id ~= id or not State.me.tools or State.me.tools[id] or purse < q.price or not may(key) then continue end
+			if not now then return o(key, Lines.fill(SAY.buytool, { name = q.name }), nil, nil, { world = toTools(), up = 7 }), key end
+			local b = now == "Tools" and Screens.get("Tools").parts[id]
+			if b and b.on and Ui.seen(b.gui) then return o(key .. " buy", nil, b.gui, "left"), key end
+		end
+	end
+	for i, q in State.wanted and State.wanted.list or {} do
+		local item, key = not q.done and Wanted.mine(q.id)[1], "wanted " .. q.id
+		if not item or item.sticker == "FAKE" or not may(key) then continue end -- he thinks himself that it is one
+		if not now then return o(key, Lines.fill(SAY.collector, { name = Catalog.items[q.id].name }), nil, nil, { world = toBoard(), up = 7 }), key end
+		local b = now == "Wanted" and Wanted.parts["give" .. i]
+		if b and b.on and Ui.seen(b.gui) then return o(key .. " give", nil, b.gui, "left"), key end
+	end
+	return nil
+end
+local function leads(dt) -- the same with its clock
+	local what, key = way()
+	if not what then return nil end
+	if Screens.now and Line.quiet() or not Screens.now and (os.clock() - free < CALM or not Line.stays("hint")) then return nil end
+	local q = spent[key]
+	if not q or q.day ~= State.day then q = { day = State.day, seconds = 0 }; spent[key] = q end
+	if what.world then q.seconds += dt end
+	what.off = function() q.seconds = math.huge end
+	return what
+end
+
 ---------------------------------------------------------------- which one, and how long
 local stands -- the one that is on the screen: { id, at = its occasion, since, seen = seconds that he could really see it }
 local tries, used, known, was = {}, {}, {}, {} -- so often he has seen it, its last occasion, he knows it, did he do it at the last look?
@@ -256,7 +313,7 @@ local function know(id)
 	known[id] = true
 	State.tell("hint", { id = id })
 end
-local function anew() tries, used, known, was, stands, shut, path = {}, {}, {}, {}, nil, nil, nil; table.clear(led) end
+local function anew() tries, used, known, was, stands, shut, path = {}, {}, {}, {}, nil, nil, nil; table.clear(led); table.clear(spent) end
 local function away() -- the hint goes
 	if not stands then return end
 	local q = stands
@@ -314,12 +371,14 @@ local function look(dt)
 	local long = told and os.clock() - since > COACH.life -- he knows this sentence by now. It may stay, but nobody waits for it any more
 	local own = State.me.hints and seven(what ~= nil) or nil
 	if not what then what, kind = own or tip, stands and SEVEN[stands.id].now and "now" or "hint" end
+	if what then free = os.clock() else what, kind = leads(dt), "here" end -- nothing else to say: the way to a collector or to a tool. It holds nobody up
 	if not what or shut and shut ~= what.key then shut = nil end
 	if not what or shut then Coach.clear("hint") return end
 	what.tab = "TIP"
 	function what.tap() -- he has read it
 		shut = what.key
 		if stands then used[stands.id] = stands.at; away() end
+		if what.off then what.off() end
 		Coach.clear("hint")
 	end
 	if kind and kind ~= "here" and not long then Line.took(kind, EVERY * 2.5) end

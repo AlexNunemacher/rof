@@ -944,12 +944,19 @@ return function(t)
 		lot = { truth = "real", busted = false, price = false, winner = false, fooled = 0 },
 		done = { "called Cat false lot", "called Dan true lot" },
 	})
-	outcome("busted: nobody pays, and it comes back as a trophy", {
-		sends = { fake = "Good" }, says = { Cat = "fake", Dan = "fake", [1] = "real", [2] = "real" }, bids = { { "Ben", 40 } },
+	outcome("busted: a computer bidder takes its bid back, nobody pays, and it comes back as a trophy", {
+		sends = { fake = "Good" }, says = { Cat = "fake", Dan = "fake", [1] = "real", [2] = "real" }, bids = { { 1, 40 } },
 		coins = { Ann = { row = 10 }, Cat = { row = 10 }, Dan = { row = 10 } },
 		at = "Ann", is = hers({ state = "fake", trophy = true, fooled = 0 }),
 		lot = { truth = "fake", tier = "Good", busted = true, price = false, winner = false, fooled = 0, caught = 2 },
-		done = { "called Ben false lot", "called Cat true lot", "called Dan true lot" },
+		done = { "called Cat true lot", "called Dan true lot" },
+	})
+	outcome("busted, but a player has bid on it: he has bought it", {
+		sends = { fake = "Good" }, says = { Cat = "fake", Dan = "fake", [1] = "real", [2] = "real" }, bids = { { "Ben", 40 } },
+		coins = { Ann = { auction = 40, row = 10 }, Cat = { row = 10 }, Dan = { row = 10 } }, refund = { Ben = 40 },
+		at = "Ben", is = { state = "fake", from = "auction", paid = 0, fooled = 0 },
+		lot = { truth = "fake", tier = "Good", busted = true, price = 40, winner = "Ben", fooled = 0, caught = 2 },
+		done = { "bought Ben 40 auction", "called Ben false lot", "called Cat true lot", "called Dan true lot", "sold Ann 40 auction" },
 	})
 	outcome("a fake that fooled them, a player buys it: no bonus for the seller, and the game pays the buyer back", {
 		sends = { fake = "Good", fooled = 3 }, says = { Cat = "real", Dan = "fake", [1] = "real", [2] = "fake" }, bids = { { "Ben", 40 } },
@@ -1016,10 +1023,10 @@ return function(t)
 		house = {}, says = { Ann = "real" }, coins = { Ann = { row = 10 } }, lot = { truth = "real", price = false }, done = { "called Ann true lot" },
 	})
 	outcome("a fake of the game, busted: here the computer bidders count too", {
-		house = { fake = "Good" }, says = { Ann = "real", Cat = "fake", [1] = "fake", [2] = "fake" }, bids = { { "Ben", 40 } },
-		coins = { Cat = { row = 10 } },
+		house = { fake = "Good" }, says = { Ann = "real", Cat = "fake", Dan = "fake", [1] = "fake" }, bids = { { 2, 40 } },
+		coins = { Cat = { row = 10 }, Dan = { row = 10 } },
 		lot = { truth = "fake", busted = true, price = false, fooled = 0, caught = 3 },
-		done = { "called Ann false lot", "called Ben false lot", "called Cat true lot" },
+		done = { "called Ann false lot", "called Cat true lot", "called Dan true lot" },
 	})
 	outcome("a fake of the game that fooled them: the buyer gets at most 300 back", {
 		house = { fake = "Good", id = "aibark" }, says = { Cat = "fake" }, bids = { { "Ben", 200 }, { 1, 260 }, { "Ben", 340 } },
@@ -1306,7 +1313,7 @@ return function(t)
 	for _, q in {
 		{ "sold", {}, { "Ben" }, "Your Boltbot was sold for $80!", "You bought Boltbot for $40!" },
 		{ "a fake is sold", { fake = "Good" }, { "Ben" }, "Your Boltbot was sold for $40!", "You bought Boltbot for $40. It is a FAKE!" },
-		{ "busted", { fake = "Good" }, { "Ben" }, "Busted! Your Boltbot is a trophy now.", nil, true },
+		{ "busted", { fake = "Good" }, { "Ben" }, "Busted! But your Boltbot was sold for $40!", "You bought Boltbot for $40. It is a FAKE!", true },
 		{ "no bid", {}, {}, "Nobody bought your Boltbot. It is in your back room.", nil },
 	} do
 		scene("who leaves the stage still sells and buys, and hears of it: " .. q[1], function()
@@ -2038,7 +2045,7 @@ return function(t)
 			end
 			local busted = fake and allAgainst > allReal
 			if seller and real ~= against then busted = fake and against > real end
-			local price = not busted and view.top or nil
+			local price = (not busted or top) and view.top or nil -- a player who has bid on it has bought it, also when it is busted
 			t.equal({ view.truth, view.busted, view.price, view.winnerId, view.fooled, view.caught },
 				{ fake and "fake" or item.odd and "odd" or "real", busted, price, price and view.topId or nil, fake and not busted and allReal or 0, fake and allAgainst or 0 }, "the result")
 			totals.lots += 1
