@@ -3,6 +3,7 @@
 	All of them lie in ReplicatedStorage.GameAssets.Show (GameCode.assets), every device copies what it needs from there.
 
 	ShowThings.all(parent)      tomato, egg, pie, splat_tomato, splat_egg, splat_pie (what is left of them), balloon (Client/Party paints the parts that are called Skin), OpenSign (lies on the edge of the cloth roof, marker OpenSpot),
+	                            Thief (the pigeon that steals the coins of the auction. Its parts WingL, WingR, Bag and Body are models with the joint as pivot, Client/Thief moves them),
 	                            GoldName1, GoldName2 (a golden frame round the name of a small and of a big shop, marker = the part OwnerName)
 	The pivot of a thrown thing is its middle, of the OPEN sign the middle of its back, of a frame the middle of the name. The front is +Z.
 ]]
@@ -57,6 +58,38 @@ function make.splat_tomato(b)
 	for i, q in { { 1.2, 0.3, 1 }, { -1, 0.7, 1.2 }, { 0.2, -1.2, 0.9 }, { -0.8, -0.9, 0.8 }, { 1.8, -0.9, 0.5 }, { -2, -0.1, 0.5 } } do b:cyl(q[1], i % 2 * 0.03, q[2], q[3], 0.16, i % 3 == 0 and C.fakeDark or C.red, "Smooth", DECO) end
 	for _, q in { { 0.3, 0.3 }, { -0.4, 0.1 }, { 0.1, -0.5 } } do b:box(q[1], 0.12, q[2], 0.2, 0.14, 0.2, C.yellow, "Smooth", DECO) end
 	b:part(CF(0.5, 0.3, -0.2) * ry(30), V(0.9, 0.15, 0.3), C.grassDark, "Smooth", DECO)
+end
+function make.Thief(b) -- as long as five studs: everybody has to see it from the bid stands
+	local col, wing, dark = Color3.fromRGB(150, 160, 196), Color3.fromRGB(112, 120, 158), Color3.fromRGB(84, 90, 126)
+	local body = b:sub("Body", CF())
+	body:box(0, -1, 0, 2.2, 2, 3.4, col, "Smooth", DECO)
+	body:box(0, -0.1, -2.1, 1.7, 0.56, 1.6, wing, "Smooth", DECO) -- tail in two steps
+	body:box(0, -0.4, -2.9, 1.3, 0.5, 1.6, dark, "Smooth", DECO)
+	body:box(0, 0.5, 1.5, 1.5, 1, 1.5, C.teal, "Smooth", DECO)
+	body:box(0, 1.3, 1.6, 1.7, 1.5, 1.7, col, "Smooth", DECO)
+	body:box(0, 1.65, 1.68, 1.9, 0.7, 1.74, C.ink, "Smooth", DECO) -- the mask of a thief
+	for _, x in { -1, 1 } do
+		body:box(x * 0.5, 1.75, 2.5, 0.5, 0.5, 0.2, C.white, "Smooth", DECO)
+		body:box(x * 0.44, 1.82, 2.6, 0.24, 0.28, 0.16, C.ink, "Smooth", DECO)
+		body:box(x * 0.5, -1.7, 0.1, 0.3, 0.8, 0.3, C.orange, "Smooth", DECO)
+		body:box(x * 0.5, -1.9, 0.3, 0.6, 0.25, 0.8, C.orange, "Smooth", DECO)
+	end
+	body:box(0, 1.35, 2.7, 0.6, 0.5, 0.9, C.orange, "Smooth", DECO)
+	body:box(0, 2.8, 1.5, 1.9, 0.4, 1.9, C.navy, "Smooth", DECO) -- a cap
+	body:box(0, 3.15, 1.4, 1.4, 0.45, 1.4, C.navy, "Smooth", DECO)
+	body:box(0, 2.75, 2.7, 1.5, 0.25, 0.9, C.navy, "Smooth", DECO)
+	for _, s in { -1, 1 } do
+		local w = b:sub(s < 0 and "WingL" or "WingR", CF(s * 1.1, 0.6, 0))
+		w:box(s * 1.1, -0.2, 0, 2.2, 0.4, 2.6, wing, "Smooth", DECO)
+		w:box(s * 2.7, -0.15, -0.3, 1.2, 0.34, 2, dark, "Smooth", DECO)
+		w.model.WorldPivot = w.origin
+	end
+	local bag = b:sub("Bag", CF(0, -2, 0.3)) -- hangs from its feet
+	bag:box(0, -0.7, 0, 0.8, 0.7, 0.8, C.goldDark, "Smooth", DECO)
+	bag:ball(0, -2, 0, 3, C.gold, "Smooth", DECO)
+	bag:box(0, -0.95, 0, 1.2, 0.3, 1.2, C.red, "Smooth", DECO)
+	bag:letters("$", CF(0, -2, 1.5), 0.24, 0.2, C.white, "Smooth", { back = C.ink, edge = 0.16, shadow = false })
+	for _, q in { body, bag } do q.model.WorldPivot = q.origin end
 end
 function make.OpenSign(b)
 	b:box(0, -1.25, 0.25, 6, 2.5, 0.5, C.gold, "Smooth", SOFT)

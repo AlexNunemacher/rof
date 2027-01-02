@@ -4,14 +4,17 @@
 	Auction is built on top of it, Bots are the computer bidders. The rules in words: HOW THE GAME CODE WORKS.md, section 8.
 
 	local run = AuctionRun.new({ id = "big" or "practice", of = 5, people = { person, ... }, rng = rng, now = now, finish = Bots.finish,
-		next = function(n) return { item = item, seller = id, sellerName = "Ann", special = true, line = "...", bots = "real", easy = true, fx = "stars" } end, on = function(what, data) end })
+		next = function(n) return { item = item, seller = id, sellerName = "Ann", special = true, line = "...", bots = "real", easy = true, fx = "stars", round = "double", slow = true } end, on = function(what, data) end, thief = true })
 	    of        so many lots
 	    finish    makes all calls and bids that the computer bidders still want to make. Called before "inspect" ends and before "bid" ends early
 	    next      asked right before lot n begins.  seller = id of the person who has sent it in, nil = a thing of the game.  sellerName is only needed for somebody who is not here.
 	              line = what the host says about a thing of the game.  bots = "real" or "fake": what all computer bidders call, nil = everybody what he thinks
 	              easy = the seller hears after the stamp that they went easy on him: his first own fake (Auction)
 	              fx = the effect that everybody sees when the stamp has come down
+	              round = a surprise (Config.ROUND): double and speed pay more for a right call, speed is over sooner, tests gives more tests, and rich is a matter of the Bots
+	    thief     true: once in the evening the pigeon comes (Config.THIEF), and only when a player is there
 	    on        "lot" a lot begins   "change" something in view or mine is different   "stamp" the result is there (data = result, see below)   "over" all lots are done, or nobody came.
+	              "thief" the pigeon is hit or away (data = { hits, need, who = { [id] = hits }, done = "hit" or "away" })
 	              Always exactly one of them, and view and mine are new after each. new itself tells nothing, the first lot begins with the first step
 	person = { id = UserId or "bot1", name = "Ann", bot = true, look = "bear_2", spot = 1..8, purse = 450, tests = 2, gold = true }
 	    bot, look  only computer bidders      spot  his bid stand, may be changed at any time (nil = none)      tests  so many in every lot      gold  his signs are golden
@@ -21,17 +24,18 @@
 	    his first bid leaves LOT.BID seconds, his sentence for his own thing SAID seconds. His own thing sells itself: the bids are over LOT.QUIET seconds after the last one
 
 	run:step(now)
-	run.stage         "wait" (nobody is here yet, at most Config.DAY.WAIT seconds), "inspect", "bid", "reveal", "over"        run.ends    when it ends        run.began    when it began
+	run.stage         "wait" (nobody is here yet, at most Config.DAY.WAIT seconds), "inspect", "bid", "reveal", "thief" (the pigeon, between two lots), "over"        run.ends    when it ends        run.began    when it began
 	run.n             number of the lot, 0 before the first one        run.people    who takes part right now, in the order they came. Who comes in "bid" or "reveal" plays from the next lot on
-	run.lot           nil in "wait" and "over". Only for Bots and the server, never send it: item, seller, special, bots, easy, top (highest bid), topId, bids (how many), late (seconds that late bids have added), result
+	run.lot           nil in "wait" and "over". Only for Bots and the server, never send it: item, seller, special, bots, easy, top (highest bid), topId, bids (how many), round, result
 	run:join(person)  run:leave(id)  run:gone(id)      gone = he has left the server. Who only leaves the stage: his bid and his call still count, also for his row
 	                  Who comes back is the same person as before: purse, tests, call and row stay, only name, look and spot are taken from the new table
 	run:call(id, fake) -> true, "real" or "fake"       run:bid(id, price) -> true, price       run:line(id, n) -> true, the sentence
+	run:hit(id) -> true                                he has hit the pigeon
 	run:skip(id, n, stage, lead) -> true               he wants to go on. n, stage, lead = what he saw when he pressed: when it is not so any more he meant something else
 	run:test(id, "scale") -> true, what the tool shows. The same tool again costs nothing
 	                  false, reason:   "late" (not possible any more, or the price is not good any more), "unknown", "again", or a sentence for the player
 	run:next(id)      -> small, big: every price from small to big that Rules.round gives is good for him now.   nil: he cannot bid
-	run:view()        -> lot, for everybody.  winner, winnerId, price: only when it was sold.  fooled: how many said REAL to a fake, 0 when it was busted.  caught: how many said FAKE to it.
+	run:view()        -> lot, for everybody.  long = so many seconds the stage has, for the bar.  thief = { hits, need, done }: then nothing about a lot is in it.  winner, winnerId, price: only when it was sold.  fooled: how many said REAL to a fake, 0 when it was busted.  caught: how many said FAKE to it.
 	                     worth: what it is really worth.  said = { [id] = "real" or "fake" }: on its way to a device Roblox makes texts out of UserIds that are keys, there it is said[tostring(id)]
 	run:mine(id)      -> lotMe without key, or nil: he does not play in this lot.  won: he had the highest bid (he has it also when it was busted, then he pays nothing).
 	                     coins: his row, and + price for the seller, - price for the buyer. The bonus and the refund are not in it, only Auction knows them.  easy: only the seller, and only after
@@ -48,9 +52,9 @@ local AuctionRun = {}
 local Run = {}
 Run.__index = Run
 
-local LOT, AUCTION, ROW = Config.LOT, Config.AUCTION, Config.AUCTION.row
+local LOT, AUCTION, ROW, ROUND, THIEF = Config.LOT, Config.AUCTION, Config.AUCTION.row, Config.ROUND, Config.THIEF
 local SEE = 2 -- seconds: so long everybody can see the result, also when all of them want to go on
-local ANSWER = 5 -- seconds: so long somebody can answer when the computer has outbid him at the very end
+local ANSWER = LOT.HAMMER -- seconds: so long somebody can answer when the computer has outbid him at the very end
 local SAID = 2 -- seconds: in the small auction the looking ends so long after the player has chosen his sentence
 local OWN, TOP = "This is your own item!", "You are the highest bidder!"
 
@@ -61,7 +65,7 @@ local function find(list, id)
 end
 -- what somebody has done in the lot that runs now, nil = he does not play in it
 local function part(self, id) return self.lot and find(self.people, id) and self.lot.who[id] or nil end
-local function enter(lot, p) lot.who[p.id] = lot.who[p.id] or { bot = p.bot, tests = {}, left = p.tests } end
+local function enter(lot, p) lot.who[p.id] = lot.who[p.id] or { bot = p.bot, tests = {}, left = p.tests + (lot.round == "tests" and ROUND.tests or 0) } end
 
 local function add(self, person)
 	local p = find(self.all, person.id)
@@ -114,13 +118,14 @@ local function stamp(self) -- now the truth is out, and the result is fixed
 	end
 	local share = eyes > 0 and AUCTION.catch > 0 and Rules.round(math.min(Rules.price(item.id) * AUCTION.catch / eyes, AUCTION.catchMost)) or 0
 	table.insert(self.done, lot)
+	local times = (lot.round == "double" or lot.round == "speed") and ROUND.pays or 1
 	for _, p in self.all do
 		local me, own = lot.who[p.id] or {}, p.id == lot.seller
 		if me.call then me.right = (me.call == "fake") == isFake end
 		p.row = (own or me.right) and p.row + 1 or 0 -- a wrong or a missing call starts again, also for somebody who was not here
 		if me.right then p.rights += 1 end
-		local gain = p.row > 0 and ROW[math.min(p.row, #ROW)] or 0
-		me.catch = isFake and me.right and not p.bot and share > 0 and share or nil
+		local gain = p.row > 0 and ROW[math.min(p.row, #ROW)] * times or 0
+		me.catch = isFake and me.right and not p.bot and share > 0 and share * times or nil
 		gain += me.catch or 0
 		local pays = p.id == r.winner and r.price or 0
 		p.purse -= pays
@@ -137,7 +142,7 @@ end
 
 ---------------------------------------------------------------- one stage after the other
 local function go(self, stage, seconds) -- everybody has to press skip again
-	self.stage, self.began, self.ends = stage, self.now, self.now + seconds
+	self.stage, self.began, self.ends, self.long = stage, self.now, self.now + seconds, seconds
 	for _, me in self.lot.who do me.skip = nil end
 end
 local function stop(self, ran) -- the seller or the highest bidder has left the server: this lot ends without a stamp
@@ -156,10 +161,10 @@ local function begin(self) -- the next lot
 	self.n += 1
 	self.lot = {
 		n = self.n, item = q.item, seller = q.seller, sellerName = q.sellerName or seller and seller.name, special = q.special or nil, bots = q.bots, easy = q.easy or nil,
-		line = q.line, lines = lines, fx = q.fx, bids = 0, late = 0, who = {},
+		line = q.line, lines = lines, fx = q.fx, round = q.round, bids = 0, who = {},
 	}
 	for _, p in self.people do enter(self.lot, p) end
-	go(self, "inspect", self.practice and LOT.PRACTICE or LOT.INSPECT)
+	go(self, "inspect", self.practice and LOT.PRACTICE or q.round == "speed" and ROUND.quick or LOT.INSPECT + (q.slow and LOT.SLOW or 0))
 	self.on("lot")
 end
 local function close(self)
@@ -180,6 +185,24 @@ local function agreed(self) -- does everybody who plays in this lot want to go o
 	end
 	return pressed
 end
+local function called(self) -- has everybody said REAL or FAKE? From the one whose thing it is all of them only wait for his sentence. Without a player nobody is in a hurry
+	local lot, some = self.lot, false
+	for _, p in self.people do
+		local me = lot.who[p.id]
+		if not me or p.bot then continue end
+		if p.id == lot.seller and not lot.line or p.id ~= lot.seller and not me.call then return false end
+		some = true
+	end
+	return some
+end
+local function thief(self) -- between two lots
+	local players = 0
+	for _, p in self.people do if not p.bot then players += 1 end end
+	if players == 0 then begin(self) return end
+	self.pigeon = { hits = 0, need = THIEF.hits + THIEF.more * (players - 1), who = {} }
+	go(self, "thief", THIEF.time)
+	self.on("change")
+end
 
 local steps = {}
 function steps.wait(self, now)
@@ -187,6 +210,10 @@ function steps.wait(self, now)
 	if now >= self.ends then close(self) end
 end
 function steps.inspect(self, now)
+	if not self.practice and self.ends - now > LOT.CALLED and called(self) then
+		self.ends = now + LOT.CALLED
+		self.on("change")
+	end
 	if now < self.ends and not agreed(self) then return end
 	self.finish(self, self.rng, now)
 	go(self, "bid", not self.practice and LOT.BID or self.lot.seller and LOT.QUIET or LOT.PRACTICE)
@@ -209,7 +236,17 @@ function steps.reveal(self, now)
 	if not self.lot.result then
 		if now >= self.began + LOT.STAMP then stamp(self) end
 	elseif now >= self.lot.stamped + SEE and (now >= self.ends or agreed(self)) then
-		if self.n < self.of then begin(self) else close(self) end
+		if self.n >= self.of then close(self) elseif self.thief and self.n == THIEF.after then thief(self) else begin(self) end
+	end
+end
+function steps.thief(self, now)
+	local q = self.pigeon
+	if q.done then
+		if now >= self.ends then begin(self) end
+	elseif q.hits >= q.need or now >= self.ends then
+		q.done = q.hits >= q.need and "hit" or "away"
+		self.ends = now + THIEF.rest
+		self.on("thief", q)
 	end
 end
 function steps.over() end
@@ -217,7 +254,7 @@ function steps.over() end
 ---------------------------------------------------------------- for everybody
 function AuctionRun.new(o)
 	local self = setmetatable({
-		id = o.id, practice = o.id == "practice", of = o.of, rng = o.rng, now = o.now, finish = o.finish, bring = o.next, on = o.on,
+		id = o.id, practice = o.id == "practice", of = o.of, rng = o.rng, now = o.now, finish = o.finish, bring = o.next, on = o.on, thief = o.thief,
 		n = 0, stage = "wait", began = o.now, ends = o.now + Config.DAY.WAIT,
 		people = {}, -- who takes part right now
 		all = {}, -- everybody who has been here tonight
@@ -257,7 +294,7 @@ function Run:call(id, fake)
 end
 function Run:test(id, tool)
 	local me, what = part(self, id), Config.FINDS[tool]
-	if not me or self.stage == "reveal" then return false, "late" end
+	if not me or self.stage ~= "inspect" and self.stage ~= "bid" then return false, "late" end
 	if not what then return false, "unknown" end
 	if self.lot.seller == id then return false, OWN end
 	if not me.tests[what] then
@@ -278,6 +315,14 @@ function Run:line(id, n)
 	if self.practice then self.ends = math.min(self.ends, self.now + SAID) end
 	self.on("change")
 	return true, lot.line
+end
+function Run:hit(id)
+	local q = self.pigeon
+	if self.stage ~= "thief" or q.done or not find(self.people, id) then return false, "late" end
+	q.hits += 1
+	q.who[id] = (q.who[id] or 0) + 1
+	self.on("change")
+	return true
 end
 function Run:skip(id, n, stage, lead)
 	local me = part(self, id)
@@ -307,11 +352,7 @@ function Run:bid(id, price)
 	if self.practice then
 		if lot.seller then self.ends = self.now + LOT.QUIET
 		elseif not p.bot then self.ends = math.min(self.ends, self.now + LOT.BID) end
-	elseif self.ends - self.now <= LOT.LATE then
-		local more = math.min(LOT.LATE, LOT.LATE_MOST - lot.late)
-		lot.late += more
-		self.ends += more
-	end
+	else self.ends, self.long = math.min(self.now + LOT.HAMMER, math.max(self.began + LOT.BID_MOST, self.ends)), LOT.HAMMER end -- the hammer begins anew. (Somebody may have got a little more time to answer the computer, see steps.bid)
 	local before = lot.topId and lot.who[lot.topId]
 	if before then before.skip = nil end -- he wanted to go on because he was the highest. Now he may answer
 	lot.top, lot.topId = price, id
@@ -324,7 +365,7 @@ end
 ---------------------------------------------------------------- what people may know
 function Run:view()
 	local lot = self.lot
-	local out = { run = self.id, n = self.n, of = self.of, stage = self.stage, ends = self.ends, people = {}, calls = 0, callers = 0 }
+	local out = { run = self.id, n = self.n, of = self.of, stage = self.stage, ends = self.ends, long = self.long, people = {}, calls = 0, callers = 0 }
 	for _, p in self.all do
 		local here, me = find(self.people, p.id), lot and lot.who[p.id]
 		if here and (me or not lot) or me and me.call then -- who has gone away after his call still counts, but nobody stands at his place
@@ -334,8 +375,13 @@ function Run:view()
 		end
 	end
 	if not lot then return out end
+	if self.stage == "thief" then
+		local q = self.pigeon
+		out.thief = { hits = math.min(q.hits, q.need), need = q.need, done = q.done }
+		return out
+	end
 	local item, r = lot.item, lot.result
-	out.id, out.level, out.special = item.id, Catalog.items[item.id].level, lot.special
+	out.id, out.level, out.special, out.round = item.id, Catalog.items[item.id].level, lot.special, lot.round
 	out.seller, out.sellerId, out.line = lot.sellerName, lot.seller, lot.line
 	out.top, out.topId, out.bids = lot.top, lot.topId, lot.bids
 	out.topName = lot.topId and find(self.all, lot.topId).name
@@ -353,6 +399,7 @@ function Run:mine(id)
 	local me, lot, p = part(self, id), self.lot, find(self.people, id)
 	if not me then return nil end
 	local own = lot.seller == id
+	if self.stage == "thief" then return { run = self.id, n = lot.n, left = 0, tests = {}, purse = p.purse, row = p.row, hits = self.pigeon.who[id] or 0 } end
 	return {
 		run = self.id, n = lot.n, call = me.call, tests = Forge.tests(lot.item, me.tests), left = me.left, purse = p.purse,
 		lead = lot.topId == id or nil, skip = me.skip, row = p.row, next = ROW[math.min(p.row + 1, #ROW)], mine = own or nil, lines = own and lot.lines or nil,

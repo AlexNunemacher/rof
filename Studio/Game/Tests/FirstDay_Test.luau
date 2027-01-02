@@ -65,7 +65,8 @@ return function(t)
 		t.log("coins before and after", coins, data().coins)
 	end)
 	t.test("from the lesson to the end of his first evening somebody has told him what comes next", function()
-		c:live(120, function() return c:words() == "" and c:pointing() == nil end); mark("home")
+		-- between the last thing and the winners there is a moment without any window and without a sentence
+		c:live(120, function() return string.find(c:diary(), "Now the shop is yours!", 1, true) and c:words() == "" and c:pointing() == nil end); mark("home")
 		-- not in this list: "wait" and "stay". The clock runs faster here than the messages, and while one of them stands there these two wait. Hints_Test looks at both
 		reads({ "worn", "cheaper", "fake", "keep", "send", "bell", "call", "over" }, H)
 		t.ok(not string.find(c:diary(), "Send it away. You get $400", 1, true), "he may keep it, so nobody tells him to send it away")

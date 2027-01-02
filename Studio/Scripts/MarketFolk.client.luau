@@ -4,7 +4,8 @@
 	Shopkeepers (tag "Folk")   look at you (or at another player who is closer than you can be), turn to the open side of the stall,
 	                           wave, say a short line - only to you, every player sees his own words.
 	                           The rooster crows when the bell rings and swings the gavel during the auction. When a player hosts
-	                           (Workspace attribute Host) he takes a break.
+	                           (Workspace attribute Host) he takes a break. Client/Stage and Client/Throws tell him what happens (Workspace attribute
+	                           HostSays, only on this device): the hammer, SOLD, a tomato on his head, the pigeon.
 	                           The chameleon of the paint shop slowly changes colour.
 	Visitors (tag "Visitor")   stroll along the ways in MarketLayout.WALK, stop at stalls and shops. When the bell rings four of them run
 	                           to the auction and watch from behind the benches (more would fill the yard), the others keep strolling.
@@ -71,6 +72,10 @@ local LINES = {
 	chameleon = { "The paint is still wet. Come back soon!", "I was red a minute ago.", "Soon I paint your shop!", "Green today. Purple tomorrow." },
 }
 local CROW = "DOODLE-DOO! AUCTION TIME!"
+local SHOW = { -- HostSays -> what he says. true = the gavel comes down
+	ONCE = { true, "Going once!" }, TWICE = { true, "Going twice!" }, SOLD = { true, "SOLD!", "Sold! Next one, please!", "SOLD to the lucky one!" },
+	OUCH = { false, "Hey! My feathers!", "Who threw that?!", "Not at ME!", "Is that an egg?! Rude!", "I am the HOST!", "Mmh, tomato." }, THIEF = { true, "STOP THAT PIGEON!" },
+}
 local function bubble(f)
 	local head = f.limbs.Head
 	if not head then return nil end
@@ -410,6 +415,24 @@ local function onLook()
 	end
 end
 workspace:GetAttributeChangedSignal("Look"):Connect(onLook)
+local sore = 0 -- until then he does not complain again
+workspace:GetAttributeChangedSignal("HostSays"):Connect(function()
+	local word = workspace:GetAttribute("HostSays")
+	local q = SHOW[word]
+	if word then workspace:SetAttribute("HostSays", nil) end -- so the same word can come again
+	if not q then return end
+	local t = os.clock()
+	for _, f in keepers do
+		if f.kind ~= "rooster" or f.resting then continue end
+		if word == "OUCH" then
+			f.hopAt, f.hop, f.sideFrom = t, 0, f.side
+			if t < sore then continue end
+			sore = t + 3
+		end
+		if q[1] then f.hit, f.nextHit = t, t + 6 end
+		say(f, q[rnd:NextInteger(2, #q)], word == "OUCH" and 2 or 1.3)
+	end
+end)
 Players.LocalPlayer:GetAttributeChangedSignal("Learning"):Connect(onLook)
 
 ---------------------------------------------------------------- one loop for everything

@@ -6,7 +6,9 @@ local Server = game:GetService("ServerScriptService").Game
 local Game = game:GetService("ReplicatedStorage").Game
 local Device, Walls = require(script.Parent.Device), require(script.Parent.Walls)
 
-return function(t)
+return function(t, only) -- only = "fit": nothing but the sizes of the devices. That is AuctionFit_Test, so both can be finished in about a minute
+	local all = t
+	t = setmetatable({ test = function(name, fn) if (string.sub(name, 1, 13) == "nothing lies ") == (only == "fit") then all.test(name, fn) end end }, { __index = all })
 	require(script.Parent.Numbers)(require(game:GetService("ReplicatedStorage").Game.Config))
 	local Config, Lines, Net, Profiles = require(Game.Config), require(Game.Lines), require(Game.Net), require(Server.Profiles)
 	local SHOW = Config.SHOW
@@ -309,7 +311,7 @@ return function(t)
 	t.test("a bidder of the computer is called BOT, a player never", function()
 		local GRANNY = { top = 1000, topId = "bot3", topName = "Granny Glitz" }
 		local function says(text, is) t.equal({ reads(text), sees("Middle", "Low", "Who") }, { true, is }, text) end
-		new("bid", false, GRANNY); says("TOP BID:\nBOT\nGranny Glitz", true); item("bid", false, { top = 1100, topId = 77, topName = "Ben" }); says("TOP BID: Ben", false)
+		new("bid", false, GRANNY); t.ok(reads("TOP BID:\nBOT\nGranny Glitz") or reads("BOT\nGranny Glitz"), "a narrow plate has only room for the name"); item("bid", false, { top = 1100, topId = 77, topName = "Ben" }); says("TOP BID: Ben", false)
 		item("bid", false, GRANNY); says("Granny Glitz", true); item("bid", false, { top = 1200, topId = me.UserId, topName = "Ann" }, { call = "real", lead = true }); says("YOU LEAD!", false)
 		item("bid", false, GRANNY); says("Granny Glitz", true); new("inspect", false); says("SECRET CALLS", false); item("bid", false); says("FIRST BID", false)
 	end)
@@ -455,12 +457,46 @@ return function(t)
 		shows("it is real", { truth = "real" }, {}); shows("Factory Error", { truth = "odd", flaws = { count = "Only 5 big rivets" } }, {}); shows("nobody has said it", { truth = "fake", tier = "Good" }, {})
 		new("inspect", false); t.no(sees("Why"), "the next item"); t.no(d.secret)
 	end)
-	t.test("nothing is thrown at a real item, and as much as he wants at a fake", function()
-		quiet(); new("inspect", false); stamp({ truth = "real" }); soon(function() return reads("IT IS REAL!") end); t.equal(buttons(), {})
-		new("inspect", false); stamp({ truth = "fake", tier = "Lazy", busted = true, flaws = { count = "Only 5 big rivets" } }); t.equal(buttons(), {}, "the big stamp falls first")
-		soon(function() return #buttons() > 0 end); t.equal(buttons(), { "tomato", "egg", "pie" }); t.ok(reads("THROW ALL YOU WANT!")); quiet()
+	t.test("he can always throw: a small button while he looks and bids, three big ones when the stage is in the picture", function()
+		local one = Throws.parts.one
+		new("inspect", false); soon(function() return #buttons() == 0 end); t.ok(Ui.seen(one.gui)); quiet()
+		for _ = 1, 4 do press(one); task.wait(0.2) end; t.equal(wishes("throw"), { { what = "tomato" }, { what = "egg" }, { what = "pie" }, { what = "tomato" } }, "one after the other")
+		item("bid", false); t.ok(Ui.seen(one.gui)); item("bid", true); t.ok(Ui.seen(one.gui), "the seller too"); quiet()
+		item("reveal", false); t.no(Ui.seen(one.gui)); t.equal(buttons(), { "tomato", "egg", "pie" }, "the drums"); t.ok(reads("THROW ALL YOU WANT!")); t.no(reads("IT'S FAKE! THROW ALL YOU WANT!"))
 		for i = 1, 9 do press(Throws.parts[SHOW.throws[i % 3 + 1]]); task.wait(0.2) end; t.equal(#wishes("throw"), 9); t.equal(wishes("throw")[1], { what = "egg" })
-		new("inspect", false); soon(function() return #buttons() == 0 end, "the next item comes"); stamp({ truth = "fake", tier = "Good", busted = false }); soon(function() return #buttons() == 3 end, "also when it has fooled the room")
+		stamp({ truth = "fake", tier = "Lazy", busted = true, flaws = { count = "Only 5 big rivets" } }); t.no(reads("IT'S FAKE! THROW ALL YOU WANT!"), "the big stamp falls first")
+		soon(function() return reads("IT'S FAKE! THROW ALL YOU WANT!") end); t.equal(buttons(), { "tomato", "egg", "pie" })
+		new("inspect", false); soon(function() return #buttons() == 0 end, "the next item comes"); t.ok(Ui.seen(one.gui))
+		stamp({ truth = "real" }); soon(function() return reads("IT IS REAL!") end); t.equal(buttons(), { "tomato", "egg", "pie" }, "also at a real one"); t.no(reads("IT'S FAKE! THROW ALL YOU WANT!"))
+		new("inspect", false, { run = "practice" }); t.no(Ui.seen(one.gui), "nobody throws in the lesson"); soon(function() return #buttons() == 0 end)
+	end)
+	t.test("the host counts the hammer down at the top, and only when somebody has bid", function()
+		local function title() return part("Middle", "Head").Title.Text end
+		new("bid", false, { ends = State.now() + 2 }); task.wait(0.3); t.equal(title(), "ITEM " .. n .. " OF 999", "no bid: nothing to count")
+		item("bid", false, { ends = State.now() + 3.2, long = 4, top = 40, topId = "bot1", topName = "Rita", bids = 1 }); t.equal(title(), "ITEM " .. n .. " OF 999")
+		soon(function() return title() == "GOING ONCE!" end); soon(function() return title() == "GOING TWICE!" end)
+		item("bid", false, { ends = State.now() + 4, long = 4, top = 60, topId = me.UserId, topName = "Ann", bids = 2 }); t.equal(title(), "ITEM " .. n .. " OF 999", "a new bid begins it anew")
+		item("reveal", false, { top = 60, topId = me.UserId, topName = "Ann", bids = 2 }); t.ok(reads("SOLD FOR $60!")); new("reveal", false); t.ok(reads("NO BIDS!"))
+	end)
+	t.test("a surprise round jumps over the thing and goes away by itself. Not for somebody in his first auction", function()
+		for word, want in { double = "DOUBLE COINS!", speed = "SPEED ROUND!", tests = "FREE TESTS!", rich = "RICH GUESTS!" } do
+			new("inspect", false, { round = word }); t.ok(sees("Banner")); t.equal(part("Banner").Title.Text, want); t.equal(part("Middle", "Head").Title.Text, want); item("bid", false, { round = word }); t.no(sees("Banner"), "the next stage")
+		end
+		new("inspect", false, { round = "double" }); soon(function() return not sees("Banner") end, "by itself", 3)
+		has("nights", 0); new("inspect", false, { round = "double" }); t.no(sees("Banner")); t.equal(part("Middle", "Head").Title.Text, "ITEM " .. n .. " OF 999"); has("nights", 1)
+	end)
+	t.test("bidding war: four bids, the last three of them fast. Once for every thing", function()
+		new("bid", false); for i = 1, 3 do item("bid", false, { top = 20 * i, topId = i % 2 == 0 and "bot1" or 77, topName = "Rita", bids = i }) end; t.no(sees("Banner"))
+		item("bid", false, { top = 80, topId = "bot1", topName = "Rita", bids = 4 }); t.ok(sees("Banner")); t.equal(part("Banner").Title.Text, "BIDDING WAR!"); soon(function() return not sees("Banner") end, "", 3)
+		item("bid", false, { top = 90, topId = 77, topName = "Ben", bids = 5 }); t.no(sees("Banner"))
+	end)
+	t.test("the pigeon: a bar with the hits, big buttons, and what he gets. Nothing of the last thing is left", function()
+		local function pigeon(q, hits, done) item("thief", false, { thief = { hits = q, need = 12, done = done }, long = 8, id = false, level = false, seller = false, sellerId = false, small = false, big = false, bids = false }, { hits = hits, left = 0 }) end
+		new("inspect", false); stamp({ truth = "fake", tier = "Good", busted = true }); soon(function() return reads("IT'S FAKE! THROW ALL YOU WANT!") end); quiet()
+		pigeon(0, 0); t.ok(sees("Thief")); t.ok(reads("A PIGEON STOLE THE COINS!")); t.ok(reads("THROW TO HIT IT!")); t.ok(reads("HIT THE PIGEON!")); t.equal(buttons(), { "tomato", "egg", "pie" }); t.no(sees("Word")); t.no(sees("Why")); t.no(sees("Middle", "Head"))
+		press(Throws.parts.tomato); t.equal(wishes("throw"), { { what = "tomato" } }); pigeon(7, 2); t.ok(reads("7 / 12"))
+		pigeon(12, 2, "hit"); t.ok(reads("GOT IT! +" .. require(Game.Rules).money(Config.THIEF.pay[State.me.shop or 1]) .. " FOR YOU!")); pigeon(12, 0, "hit"); t.ok(reads("GOT IT!")); pigeon(3, 1, "away"); t.ok(reads("IT GOT AWAY!"))
+		new("inspect", false); t.no(sees("Thief")); t.ok(sees("Middle", "Head")); soon(function() return #buttons() == 0 end)
 	end)
 	t.test("everybody sees what somebody throws, but only when he is near", function()
 		local cam = workspace.CurrentCamera.CFrame
@@ -474,6 +510,7 @@ return function(t)
 		function Throws.pattern() return { Clone = function() m = Instance.new("Model"); m.Name = "Thing"; Instance.new("Part", m).Anchored = true; return m end } end
 		fly("tomato", Vector3.new(0, 9, -80)); local first = m; t.ok(first.Parent); task.wait(0.1); t.ok(first.Parent, "it flies")
 		new("inspect", false); soon(function() return first.Parent == nil end)
+		stamp({ truth = "fake", tier = "Good" }) -- before the stamp one of them may hit the host, and nothing stays there
 		fly("tomato", Vector3.new(0, 9, -80)); local flown = m; task.wait(1); local second = m; t.ok(second ~= flown and flown.Parent == nil and second.Parent ~= nil, "what is left of it lies on the stage"); new("inspect", false); soon(function() return second.Parent == nil end)
 		Throws.pattern = pattern
 	end)
@@ -482,6 +519,7 @@ return function(t)
 		soon(function() return Screens.now == nil end); t.equal(State.lot, nil); t.equal(State.lotMe, nil); t.equal(buttons(), {})
 		State.phase = "Auction"; t.no(State.stage()); State.phase = "Bell"; t.ok(State.stage(), "there is no show, but the bell rings")
 	end)
+	task.wait(0.3)
 	function Ui.show(x, is) x.Visible = is end -- from here on without the little jump: only the finished window can be measured
 	for name, size in Walls.sizes do
 		t.test("nothing lies on something else on " .. name, function()
@@ -492,7 +530,7 @@ return function(t)
 				walls.tidy("Auction", note, bad, { letter = 16, finger = 42 })
 				root = Ui.home.AuctionScreen.Root
 				local seen = {}
-				for _, x in root:GetDescendants() do if (x:IsA("TextButton") and x.Name ~= "Glass" or x.Name == "Word" or x.Name == "Flaw" or x.Name == "Result" or x.Name == "Head" or x.Name == "Bubble" or x.Name == "Low") and Ui.seen(x) then table.insert(seen, x) end end
+				for _, x in root:GetDescendants() do if (x:IsA("TextButton") and x.Name ~= "Glass" or x.Name == "Word" or x.Name == "Flaw" or x.Name == "Result" or x.Name == "Head" or x.Name == "Bubble" or x.Name == "Low" or x.Name == "Throws" or x.Name == "Thief" or x.Name == "Count") and Ui.seen(x) then table.insert(seen, x) end end
 				for i, a in seen do
 					if not walls.inside(walls.area(a), walls.area(root), 0) then table.insert(bad, note .. ": " .. a.Name .. " is outside of the screen") end
 					for j = i + 1, #seen do
@@ -520,6 +558,10 @@ return function(t)
 			soon(function() return Ui.seen(parts.next.gui) end, "NEXT", 5); task.wait(0.4); look("practice, the end"); t.ok(part("Result").ZIndex > part("Stamp").ZIndex, "the stamp must not cover the words"); has("nights", 1)
 			new("inspect", false)
 			stamp({ truth = "fake", tier = "Good", busted = true, flaws = { seams = "Pink shadow beside the monster", serial = "The number starts with VV instead of W" } }); soon(function() return #buttons() == 3 end); task.wait(1.6); look("throwing")
+			item("reveal", false, { top = 40000, topId = "bot1", topName = "Rita" }, { call = "real" }); task.wait(0.1); look("the drums")
+			new("inspect", false, { round = "rich", special = false }); look("a surprise round"); item("bid", false, { top = 40000, topId = 77, topName = "Ben", bids = 2, ends = State.now() + 1, long = 4 }); look("going twice")
+			item("thief", false, { thief = { hits = 4, need = 12 }, long = 8, id = false, level = false, seller = false, sellerId = false, small = false, big = false }, { hits = 2, left = 0 }); look("the pigeon"); item("thief", false, { thief = { hits = 12, need = 12, done = "hit" }, long = 8, id = false, level = false, seller = false, sellerId = false, small = false, big = false }, { hits = 2, left = 0 }); look("the pigeon is caught")
+			stamp({ truth = "fake", tier = "Good", busted = true, flaws = { seams = "Pink shadow beside the monster", serial = "The number starts with VV instead of W" } }); soon(function() return sees("Why") end)
 			local n = 0; for _, x in part("Why"):GetChildren() do if x.Name == "Flaw" then n += 1 end end; t.equal(n, 2, "both mistakes")
 			Net.send(me, "lot", false); Net.send(me, "lotMe", false)
 			t.equal(bad, {})

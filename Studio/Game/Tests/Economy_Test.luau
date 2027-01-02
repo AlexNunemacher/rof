@@ -384,15 +384,16 @@ return function(t)
 					if not real then says += 1 end
 					limits[b] = V * Rules.between(rng, real and Config.BOTS.believes or Config.BOTS.doubts)
 				end
-				local top, who, now, ends, added = nil, nil, Rules.between(rng, Config.BOTS.every), Config.LOT.BID, 0
+				local top, who, now, ends, L = nil, nil, Rules.between(rng, Config.BOTS.every), Config.LOT.BID, Config.LOT
 				while now <= ends do
 					local small, big = Rules.nextBids(id, top)
 					if not small then break end
 					local can = {}
 					for b, l in limits do if b ~= who and l >= small then table.insert(can, b) end end
-					if #can > 0 then
+					local left = math.min(L.HAMMER, math.max(L.BID_MOST, ends) - now) -- so long everybody could answer this bid (Server/Bots, fair)
+					if #can > 0 and left >= L.LATE then
 						who = Rules.one(rng, can); top = limits[who] >= big and big or small
-						if ends - now < Config.LOT.LATE and added < Config.LOT.LATE_MOST then local x = math.min(Config.LOT.LATE - (ends - now), Config.LOT.LATE_MOST - added); ends += x; added += x end
+						ends = now + left
 					end
 					now += Rules.between(rng, Config.BOTS.every)
 				end

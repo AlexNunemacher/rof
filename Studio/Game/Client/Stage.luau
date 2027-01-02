@@ -15,7 +15,7 @@ local Tools = require(ReplicatedStorage:WaitForChild("MarketTools"))
 local Ui, State, Inspector, View, Fx, Vfx = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Inspector), require(script.Parent.View), require(script.Parent.Fx), require(script.Parent.Vfx)
 local Stage = {}
 
-local FALL, CROWD = Config.LOT.FALL, Config.LOT.CROWD
+local FALL, CROWD, LOT = Config.LOT.FALL, Config.LOT.CROWD, Config.LOT
 local SWISH, EARLY = 0.42, 0.04 -- seconds before the hit: the air in front of the stamp, it is silent again when he hits. The hit itself: a loudspeaker is always a little late, and too late is worse than too early
 local TABLE, FLOOR = Vector3.new(0, 9, -112), 5.8 -- where the item stands, and the round floor under it
 local SHINES = { Legendary = true, Mythic = true }
@@ -57,7 +57,12 @@ function Stage.words(lot, hit, left)
 	local item, top = lot.special and "SPECIAL!" or "ITEM " .. lot.n .. "/" .. lot.of, lot.top and Rules.money(lot.top) or "$ ?"
 	if lot.stage == "wait" then return left, "TAKE PART!", "$ ?", "WHO IS IN?" -- it begins with the first player who comes. When the time is over and nobody is there it is cancelled
 	elseif lot.stage == "inspect" then return left, item, lot.calls .. "/" .. lot.callers, "CALLS"
-	elseif lot.stage == "bid" then return left, item, top, lot.topName and (type(lot.topId) == "string" and "BOT " or "") .. string.upper(short(lot.topName)) or "FIRST BID" -- a computer has a text as id
+	elseif lot.stage == "thief" then
+		local q = lot.thief or {}
+		return q.done == "hit" and "GOT IT!" or q.done and "OH NO!" or "HIT IT!", "PIGEON!", (q.hits or 0) .. "/" .. (q.need or 0), "HITS"
+	elseif lot.stage == "bid" then
+		local n = lot.top and tonumber(left) or 99 -- the hammer
+		return left, n <= math.ceil(LOT.TWICE) and "TWICE!" or n <= math.ceil(LOT.ONCE) and "GOING ONCE!" or item, top, lot.topName and (type(lot.topId) == "string" and "BOT " or "") .. string.upper(short(lot.topName)) or "FIRST BID" -- a computer has a text as id
 	elseif lot.ran then return "NO SALE", item, "BYE!", lot.ran == "bidder" and "BIDDER LEFT" or "SELLER LEFT"
 	elseif not hit then return "REAL?", "OR FAKE?", top, "TOP BID" end
 	local truth = lot.truth == "fake" and "FAKE!" or "REAL!"
@@ -119,7 +124,7 @@ end
 
 local shines -- { key, stop }: light round the rarest things as long as they stand there. Everybody knows their level already, it says nothing about real or fake
 local function shine()
-	local key = lot and near() and SHINES[lot.level] and lot.stage ~= "wait" and lot.stage ~= "reveal" and lot.n .. lot.level or nil
+	local key = lot and near() and SHINES[lot.level] and lot.level and lot.stage ~= "wait" and lot.stage ~= "reveal" and lot.n .. lot.level or nil
 	if shines and shines.key ~= key then shines.stop(); shines = nil end
 	if key and not shines then shines = { key = key, stop = Vfx.loop("aura", TABLE + Vector3.new(0, 3, 0), { size = 1.7, color = lot.level }) } end
 end
@@ -262,6 +267,13 @@ end
 
 ---------------------------------------------------------------- news of the auction
 local key, before
+local function host(word) workspace:SetAttribute("HostSays", word) end -- only on this device. Scripts/MarketFolk makes words out of it, and the rooster swings his gavel
+local said -- the last thing he has said: once, twice
+local function hammer() -- at the end of the bids
+	local left = lot and lot.stage == "bid" and lot.top and lot.ends - State.now() or 99
+	local word = left <= LOT.TWICE and "TWICE" or left <= LOT.ONCE and "ONCE" or nil
+	if word ~= said then said = word; if word then host(word) end end
+end
 local function news(v)
 	local old = lot
 	lot = v and v.run == "big" and v.stage ~= "over" and v or nil
@@ -274,7 +286,7 @@ local function news(v)
 		key = now
 	end
 	if lot and (lot.truth or lot.ran) then wobble = nil end
-	if lot and lot.truth and not hitAt then
+	if lot and lot.stage == "reveal" and lot.truth and not hitAt then
 		-- somebody who joins afterwards sees the result, but no old show
 		local late = State.now() - (lot.ends - Config.LOT.REVEAL + Config.LOT.STAMP)
 		if late > 2 then hitAt, felt, boom = t - 60, true, true
@@ -286,6 +298,7 @@ local function news(v)
 	end
 	if lot and old and lot.topId ~= before and lot.topId and folk[lot.topId] then folk[lot.topId].up = t end
 	before = lot and lot.topId
+	if lot and old and lot.stage ~= old.stage and lot.stage == "reveal" and lot.top then host("SOLD") end
 	screens(); cover(); crowd(); calls(); shine()
 end
 
@@ -305,7 +318,7 @@ function Stage.start()
 			if t > slow then slow = t + 1; screens(); cover() end
 			return
 		end
-		if t > slow then slow = t + 0.25; screens(); cover(); crowd(); calls(); shine() end
+		if t > slow then slow = t + 0.25; screens(); cover(); crowd(); calls(); shine(); hammer() end
 		if t - last < 1 / 40 then return end
 		last = t
 		if near() then stampStep(t); folkStep(t) elseif not home then hitAt, wobble = nil, nil; stampStep(t) end

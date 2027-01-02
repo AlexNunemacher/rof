@@ -15,19 +15,39 @@ Config.SAVE = {
 }
 
 ---------------------------------------------------------------- the market day
-Config.DAY = { SHOP = 150, BELL = 15, RESULTS = 15, LENGTH = 375, WAIT = 30, SOON = 45, GUESTS = 150 } -- the auction lies between BELL and RESULTS, it takes as long as its lots take. WAIT = so long the stage waits for the first player
+Config.DAY = { SHOP = 150, BELL = 15, RESULTS = 15, LENGTH = 305, WAIT = 30, SOON = 45, GUESTS = 150, EARLY = 3 } -- the auction lies between BELL and RESULTS, it takes as long as its lots take. WAIT = so long the stage waits for the first player
 -- as long as everybody here is a beginner the shop time stands still, also for his two arranged guests, but for them at most GUESTS seconds. Then at most SOON seconds of it are left: his first auction is near
+-- EARLY: everybody who may come stands at the stage already. Then nobody waits for the end of the bell, the show begins in so many seconds
 Config.LOT = {
 	COUNT = 5, -- four from players, the last one is the special item of the game
-	INSPECT = 16, BID = 12, REVEAL = 11, -- the paper with the result comes 5 seconds after the start of the reveal: the rest is time to read it. NEXT ends it
+	-- one thing takes about 25 seconds, the whole show about two minutes. In the tests with people on 2027-01-01 it had 40 to 45 seconds for each, and that was too slow
+	INSPECT = 10, BID = 7, REVEAL = 8, -- the paper with the result comes 4 seconds after the start of the reveal: the rest is time to read it. NEXT ends it
+	SLOW = 5, -- as long as everybody here sees his first auction they have so much longer to look
+	CALLED = 3, -- all players have called: so many seconds later the bids begin, nobody waits for the end of the looking time. They may still change their mind, and the tools work during the bids too
+	HAMMER = 4, -- after every bid everybody has so long to go higher: GOING ONCE! GOING TWICE! SOLD!
+	BID_MOST = 14, -- ... but the bids for one thing never take longer than this
+	ONCE = 2.6, TWICE = 1.3, -- so many seconds before the end the host says it
 	PRACTICE = 60, -- so long every stage of the small auction in the lesson waits for him. He ends it himself: READY, his first bid, I'M OUT, NEXT
 	QUIET = 3.2, -- ... only his own fake sells by itself: it is over so long after the last bid of the computers
-	STAMP = 3, -- so long after the start of the reveal the stamp comes down. Only then the truth leaves the server
+	STAMP = 2, -- so long after the start of the reveal the stamp comes down. Only then the truth leaves the server
 	FALL = 0.55, -- so long the big stamp on the stage needs to come down. Nobody writes or lights up the truth before that
 	CROWD = 0.22, TELL = 0.75, -- when it has hit: so much later the people cheer or laugh, and so much later comes the sound that says how it went for me. All at once would only be noise
 	REST = 2.4, -- and so long no message and no new rank comes: the stamp has the stage for itself
-	LATE = 3, -- a bid in the last 3 seconds gives everybody 3 more seconds ...
-	LATE_MOST = 6, -- ... but never more than 6 seconds in one lot
+	LATE = 3, -- a computer bids only when everybody has at least so long to answer
+}
+Config.ROUND = { -- surprises: now and then a thing at the auction has a round of its own. The server draws it, everybody sees it from the start. Free for everybody, and nothing in it says if the thing is real
+	chance = 0.5, -- of the second, third and fourth thing. Never the same one twice in an evening, and none as long as everybody here sees his first auction
+	kinds = { "double", "speed", "tests", "rich" },
+	pays = 2, -- double and speed: a right call brings so many times the coins
+	quick = 6, -- speed: so many seconds to look
+	tests = 3, -- tests: so many more tests with the tools
+	rich = 1.35, -- rich: the computer bidders who believe in it pay so many times more. Only for the thing of a player, he shall have something from it
+}
+Config.THIEF = { -- once in an evening a pigeon steals the coins of the auction. Everybody throws at it
+	after = 3, -- it comes after the third thing
+	time = 8, rest = 2.2, -- seconds to hit it, and seconds to see how it ended
+	hits = 12, more = 9, -- so many hits it needs with one player, and for every further one
+	pay = { 100, 150, 200, 300, 450, 600, 800, 1000, 1300, 1600 }, -- coins for everybody who has hit it, by the level of his shop. When it gets away nobody loses anything
 }
 
 ---------------------------------------------------------------- items
@@ -162,7 +182,8 @@ Config.AUCTION = {
 Config.BOTS = { -- computer bidders: how often they are right, and what they pay (part of V)
 	right = { real = 0.72, Lazy = 0.92, Decent = 0.80, Good = 0.62, Perfect = 0.48 },
 	believes = { 0.5, 0.95 }, doubts = { 0.05, 0.3 },
-	every = { 2, 3.5 }, -- seconds between two bids of the computer, so a child has time to tap. They take the big step while it is below their limit
+	think = { 1.5, 7 }, -- seconds: so long they look at a thing before they call
+	every = { 1.2, 2.4 }, -- seconds between two bids of the computer. After each one there are LOT.HAMMER seconds to answer, so a child has time to tap. They take the big step while it is below their limit
 	quick = { 1.2, 2 }, -- the same for his own fake in the lesson: there he can only watch
 }
 
@@ -298,7 +319,8 @@ Config.VFX = { -- the effects (Client/Vfx, VfxList)
 	calms = 1.35, -- so fast the shaking of the camera stops, per second. 1 = the giant stamp
 }
 Config.SHOW = { -- the fun around the auction
-	throws = { "tomato", "egg", "pie" }, -- only at a fake when the stamp has come down, never at a player. For everybody, for free, as many as he wants
+	throws = { "tomato", "egg", "pie" }, -- during the whole auction, at the stage and never at a player. For everybody, for free, as many as he wants. It changes nothing and says nothing about the thing, only the pigeon (Config.THIEF) feels it
+	bots = 0.7, -- so many of the computer bidders throw something at a fake too
 	free = 0.12, -- seconds between two throws
 	party = 40, -- seconds: so long a Market Party goes on
 	least = 4, -- so many players have to be here before somebody can buy a show to host

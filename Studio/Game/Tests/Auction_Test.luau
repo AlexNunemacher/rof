@@ -17,6 +17,7 @@ return function(t)
 	local Fake, Offers = require(script.Parent.Fake), require(Server.Offers)
 	local LOT, DAY, AUCTION, ROW = Config.LOT, Config.DAY, Config.AUCTION, Config.AUCTION.row
 	function Offers.policy(player) if player.Name == "Kim" then error("no answer") end return { IsPaidItemTradingAllowed = player.Name ~= "Jon" } end -- what Roblox says about him
+	Auction.fun = false -- most scenes count coins and seconds. The ones about the surprises switch it on
 	Offers.wait = function() coroutine.yield() end -- and whoever got no answer never asks again
 	local filter = { asked = {} } -- the text filter of Roblox. slow: it needs a moment, no: it does not like it, broken: no answer at all
 	function Auction.passes(player, text)
@@ -85,8 +86,8 @@ return function(t)
 	local runs = {} -- [UserId] = his practice auction
 	local TRUTH = { lot = words("truth tier flaws busted caught fooled price winner winnerId worth said fx"), lotMe = words("right eye coins refund saves won easy") } -- only after the stamp
 	local OPENLY = {
-		lot = words("run n of stage ends id level special seller sellerId line top topName topId bids small big calls callers people ran"),
-		lotMe = words("run n call tests left purse lead skip row next mine key lines"),
+		lot = words("run n of stage ends long round thief id level special seller sellerId line top topName topId bids small big calls callers people ran"),
+		lotMe = words("run n hits call tests left purse lead skip row next mine key lines"),
 	}
 	local function device(all) return { me = all.me or {}, lot = all.lot, lotMe = all.lotMe, news = all.news, toasts = {}, later = {}, count = {} } end
 	function Net.send(player, name, data)
@@ -367,6 +368,7 @@ return function(t)
 
 	local function fresh(special) -- everybody goes home, and a new day begins
 		Store.trouble, quiet, tonight, stamped, flow = nil, true, special, nil, nil
+		Auction.fun = false
 		for player in table.clone(Profiles.all()) do task.spawn(quit, player) end
 		for _, q in { asleep, runs, box, houses, trips, drawer, wrong } do table.clear(q) end
 		for _, model in stageModels() do model:Destroy() end
@@ -616,7 +618,7 @@ return function(t)
 		local ann, ben = come("Ann", nil, { extra = { nights = 0 } }), come("Ben")
 		phase("Bell"); yes(ann, "stand"); yes(ben, "stand")
 		local function no() local ok, why = Net.call("leave", ann, {}); t.no(ok); t.ok(string.find(why, "first auction")) end
-		no(); phase("Auction"); stage("inspect", 1); no(); yes(ben, "leave")
+		no(); phase("Auction"); step(); t.equal(Auction.run.stage, "inspect"); no(); yes(ben, "leave")
 		Auction.out(ann); Profiles.get(ann).extra.nights = 1; yes(ann, "stand"); yes(ann, "leave")
 	end)
 	scene("leave and stand again: the same purse, tests, call and row", function()
@@ -723,28 +725,76 @@ return function(t)
 		quit(ann); step(); ann = back(ann); yes(ann, "stand")
 		t.equal({ trips[#trips], spotOf(Auction.run, ann), Profiles.get(ann).extra.hosts }, { { ann, desk() }, 9, 0 })
 	end)
-	scene("throws: when the stamp has come down, as many as he wants and for free, but only at a fake", function()
+	scene("throws: during the whole show, as many as he wants and for free, for everybody who takes part", function()
 		local ann, ben, cat = come("Ann", nil, { extra = { nights = 1 } }), come("Ben"), come("Cat", nil, { extra = { nights = 1 } })
 		houses = { thing({ fake = "Good" }), thing(), thing({ fake = "Good" }) }
 		local pause = Config.SHOW.free; Config.SHOW.free = 0
+		refuse(ann, "throw", { what = "egg" }, "late") -- there is no show yet
 		evening(ann, ben)
-		say(ann, "fake"); say(ben, "fake")
-		refuse(ann, "throw", { what = "egg" }, "late")
-		t.ok(stamp().busted)
-		refuse(ann, "throw", { what = "egg" }, "late") -- the stamp is still falling
-		go(LOT.FALL + 0.2)
+		yes(ann, "throw", { what = "egg" }); say(ann, "fake"); say(ben, "fake"); stage("bid"); yes(ben, "throw", { what = "pie" })
+		stage("reveal"); yes(ann, "throw", { what = "egg" }) -- the drums
+		t.ok(stamp().busted); yes(ann, "throw", { what = "egg" })
 		refuse(ann, "throw", { what = "rose" }, "unknown"); refuse(ann, "throw", {}, "bad data")
 		yes(ann, "throw", { what = "tomato" }, nil)
 		t.equal({ box[ben].throw, box[cat].throw }, { { by = ann.UserId, what = "tomato", n = 1 }, { by = ann.UserId, what = "tomato", n = 1 } })
 		refuse(cat, "throw", { what = "tomato" }, "late") -- Cat does not take part
 		for _ = 1, 20 do yes(ann, "throw", { what = "egg" }); yes(ben, "throw", { what = "pie" }) end
 		Config.SHOW.free = 60; refuse(ann, "throw", { what = "tomato" }, "late"); refuse(ben, "throw", { what = "pie" }, "late"); Config.SHOW.free = 0 -- faster than any finger
-		stage("inspect", 2); refuse(ann, "throw", { what = "egg" }, "late")
-		stamp(); go(LOT.FALL + 0.2)
-		refuse(ann, "throw", { what = "tomato" }, "Only at a fake!")
-		stage("inspect", 3); say(ann, "real"); t.no(stamp().busted); go(LOT.FALL + 0.2)
-		yes(ann, "throw", { what = "tomato" }); yes(ben, "throw", { what = "tomato" }) -- it has fooled the room, and they may throw all the same
+		stage("inspect", 2); yes(ann, "throw", { what = "egg" }); t.equal(box[ben].throw, { by = ann.UserId, what = "egg", n = 2 })
+		stamp(); yes(ann, "throw", { what = "tomato" }) -- also at a real one
 		phase("Shop"); refuse(ann, "throw", { what = "egg" }, "late"); Config.SHOW.free = pause
+	end)
+	scene("the computer bidders throw too: at a fake when the stamp has come down, and never before", function()
+		Auction.fun = true
+		local ann = come("Ann"); houses = { thing({ fake = "Good" }) }
+		evening(ann); local has = box[ann].count; has.throw = 0
+		stage("reveal"); t.equal(has.throw, 0); stamp(); go(LOT.FALL); t.equal(has.throw, 0, "the stamp still falls")
+		while Auction.run.n == 1 do step() end t.ok(has.throw >= 2, has.throw); t.equal({ string.sub(box[ann].throw.by, 1, 3), box[ann].throw.n }, { "bot", 1 })
+	end)
+	scene("the pigeon: whoever has hit it gets coins for the level of his shop, and all of them see the same", function()
+		Auction.fun = true
+		local pause = Config.SHOW.free; Config.SHOW.free = 0
+		local ann, ben, cat = come("Ann", nil, { shop = 4 }), come("Ben"), come("Cat")
+		quiet = true; evening(ann, ben, cat)
+		while Auction.run.stage ~= "thief" do onward() end
+		local q = box[ann].lot.thief
+		t.equal({ Auction.run.n, q.hits, q.need, box[ann].lot.id, box[ann].lotMe.hits }, { Config.THIEF.after, 0, Config.THIEF.hits + 2 * Config.THIEF.more, nil, 0 })
+		refuse(ann, "call", { fake = true }, "late"); mark()
+		for i = 1, q.need do yes(i % 2 == 0 and ann or ben, "throw", { what = "tomato" }) end
+		step(); t.equal({ box[cat].lot.thief.done, box[ann].lotMe.hits > 0, box[cat].lotMe.hits }, { "hit", true, 0 })
+		t.equal({ gains[ann], gains[ben], gains[cat] }, { { pigeon = Config.THIEF.pay[4] }, { pigeon = Config.THIEF.pay[1] } }, "Cat has thrown nothing")
+		yes(ann, "throw", { what = "tomato" }); go(Config.THIEF.rest + 0.4); t.equal({ Auction.run.n, Auction.run.stage }, { Config.THIEF.after + 1, "inspect" }); t.equal(gains[ann].pigeon, Config.THIEF.pay[4], "only once")
+		Config.SHOW.free = pause
+	end)
+	scene("the pigeon gets away, and nobody loses anything", function()
+		Auction.fun = true
+		local ann = come("Ann"); evening(ann); while Auction.run.stage ~= "thief" do onward() end
+		mark(); yes(ann, "throw", { what = "egg" }); go(Config.THIEF.time + 0.4); t.equal({ box[ann].lot.thief.done, gains[ann] }, { "away", nil }); stage("inspect", Config.THIEF.after + 1)
+	end)
+	scene("surprise rounds: only for the second to the fourth thing, each kind once, and never in an evening of beginners", function()
+		local seen, lots = {}, 0
+		for night = 1, 14 do
+			fresh(); Auction.fun = true
+			local ann = come("Ann", nil, { extra = { nights = night > 10 and 0 or 1 } }); evening(ann)
+			local tonight = {}
+			for n = 1, LOT.COUNT do
+				stage("inspect", n)
+				local word = box[ann].lot.round
+				if word then
+					t.ok(night <= 10 and n > 1 and n < LOT.COUNT, "not now"); t.no(tonight[word], "twice"); t.ok(word ~= "rich", "nobody has sent this thing in")
+					tonight[word] = true; seen[word] = (seen[word] or 0) + 1; lots += 1
+				end
+				if night > 10 then t.near(Auction.run.ends - Auction.run.began, LOT.INSPECT + LOT.SLOW, 0.01, "they have more time") end
+			end
+			t.breathe()
+		end
+		t.ok(lots >= 7 and lots <= 25, lots); for _, word in { "double", "speed", "tests" } do t.ok(seen[word], word .. " never comes") end
+	end)
+	scene("the bell ends early when everybody stands at the stage", function()
+		local ann, ben, cat = come("Ann"), come("Ben"), come("Cat"); cat:SetAttribute("Learning", true)
+		phase("Bell"); yes(ann, "stand"); step(1); t.ok(Clock.ends - now > DAY.BELL - 4, "Ben is still on his way")
+		yes(ben, "stand"); step(); t.ok(Clock.ends - now <= DAY.EARLY, "Cat still learns, nobody waits for her")
+		go(DAY.EARLY + 0.2); t.equal(Clock.phase, "Auction")
 	end)
 	scene("the seller has twelve sentences, her own effect and golden signs. Nobody sees the effect before the stamp", function()
 		local ann, ben = come("Ann"), come("Ben")
@@ -1816,6 +1866,7 @@ return function(t)
 	end)
 
 	---------------------------------------------------------------- many evenings by chance
+	local fun = false
 	local hooks = {} -- what the evening that runs now wants to hear
 	local trail = {} -- the last wishes, for the message when something is wrong
 	for _, name in { "ready", "leaving", "phase", "claimed" } do Bus.on(name, function(...) if hooks[name] then hooks[name](...) end end) end -- "leaving": before all modules, the others after them
@@ -1836,10 +1887,10 @@ return function(t)
 			row = { [run] = n }, small = his practice auction, sees = how often he is right }
 	]]
 	local NAMES = { "Ann", "Ben", "Cat", "Dan", "Eve", "Fay", "Gus", "Hal", "Ida", "Jon", "Kim", "Leo" }
-	local totals = { evenings = 0, lots = 0, ran = 0, unsafe = 0, back = 0, learned = 0, sales = 0, off = 0, left = 0, wishes = 0, yes = 0, checks = 0, ghosts = 0, paid = {} }
+	local totals = { evenings = 0, lots = 0, ran = 0, unsafe = 0, back = 0, learned = 0, sales = 0, rounds = 0, pigeons = 0, off = 0, left = 0, wishes = 0, yes = 0, checks = 0, ghosts = 0, paid = {} }
 	-- weather of the store: "fine", "slow" or "rough".  The same seed plays nearly the same evening again, not exactly: tables with players as keys have no fixed order
 	local function market(seed, days, weather)
-		fresh()
+		fresh(); Auction.fun = fun
 		table.clear(hooks)
 		table.clear(trail)
 		quiet = false
@@ -1999,7 +2050,8 @@ return function(t)
 				local n = (id == view.sellerId or right) and (me.row[run] or 0) + 1 or 0
 				me.row[run] = n
 				if not (me.small == run or me.stands) then continue end
-				local coins = n > 0 and ROW[math.min(n, #ROW)] or 0
+				local coins = (n > 0 and ROW[math.min(n, #ROW)] or 0) * ((view.round == "double" or view.round == "speed") and Config.ROUND.pays or 1)
+				if view.round then totals.rounds += 1 end
 				me.coins += coins
 				brings[me] = coins
 				totals.paid.row = (totals.paid.row or 0) + coins
@@ -2042,6 +2094,7 @@ return function(t)
 		end
 		flow = function(player, by, why) -- the other coins: gifts, tools, what an expert takes
 			local me = folk[player.UserId]
+			if why == "pigeon" then totals.pigeons += 1 end
 			if me and me.here == player and why ~= "row" and why ~= "auction" then me.coins += by end
 		end
 
@@ -2076,7 +2129,7 @@ return function(t)
 				local got = me.shown
 				if got then
 					local mine = box[me.here].lotMe
-					if mine and mine.n == got.n and got.run == (me.small or Auction.run) and (mine.coins ~= got.coins or mine.refund ~= got.refund) then no(me.name, "reads", mine.coins, mine.refund, "and it was", got.coins, got.refund) end
+					if mine and mine.n == got.n and got.run == (me.small or Auction.run) and got.run.stage ~= "thief" and (mine.coins ~= got.coins or mine.refund ~= got.refund) then no(me.name, "reads", mine.coins, mine.refund, "and it was", got.coins, got.refund) end
 				end
 			end
 			totals.checks += 1
@@ -2258,6 +2311,7 @@ return function(t)
 					local item = Stock.add(me.here, anything())
 					me.things[item.uid] = true
 				end
+				if me.here and run and run.stage == "thief" and me.stands and chance(0.97) then for _ = 1, 3 do ask(me.here, "throw", { what = "egg" }) end end
 				if me.here and chance(busy[me] and 0.05 or 0.0015) then depart(me) end
 			end
 			local count = loading
@@ -2317,6 +2371,7 @@ return function(t)
 	end
 	for _, q in { { "fine", 3, 2 }, { "slow", 5, 2 }, { "rough", 8, 2 } } do
 		t.test("many evenings by chance, the store is " .. q[1], function()
+			fun, Config.SHOW.free = true, 0
 			for seed = 1, q[2] do
 				local ok, why = xpcall(market, function(e) return tostring(e) .. "\n" .. debug.traceback(nil, 2) end, seed, q[3], q[1])
 				if not ok then error("seed " .. seed .. ": " .. tostring(why) .. "\nthe last wishes:\n" .. table.concat(trail, "\n"), 0) end
@@ -2324,7 +2379,7 @@ return function(t)
 		end)
 	end
 	t.test("the evenings by chance were not boring", function() -- so often it has really happened: normally three times as much
-		for what, least in { lots = 70, sales = 15, off = 3, ran = 10, back = 30, ghosts = 12, unsafe = 40, learned = 12, yes = 4000 } do
+		for what, least in { lots = 70, sales = 15, off = 3, ran = 10, back = 30, ghosts = 12, unsafe = 40, learned = 12, yes = 4000, rounds = 15, pigeons = 5 } do
 			t.ok(totals[what] >= least, what .. " only " .. totals[what])
 		end
 	end)

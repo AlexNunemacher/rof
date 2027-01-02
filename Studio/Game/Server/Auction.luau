@@ -9,7 +9,11 @@
 	    a small auction only for him, wherever he stands (Tutorial). mine = his own thing, it comes from outside and ends in his back room, or it is sold.
 	    bots = what all computer bidders call. over(player) when it has ended by itself. stop() ends it at once, as if he had left
 	    stamped(player, 1): the first of these things has had its stamp, and in the same moment coins and things have changed hands. Whoever stops it before that has changed nothing
+	Auction.fun                 false = no surprise rounds and no pigeon: for tests that count coins and seconds
 	Wishes    send, stand, leave, call, lotTest, bid, line, skip, throw
+
+	THE FUN (all of it free, and nothing of it says if a thing is real): surprise rounds (Config.ROUND), the pigeon that steals the coins once in an evening (Config.THIEF), and what flies through the air:
+	everybody may throw all the time, the computer bidders do it too. A beginner's very first auction has no surprise rounds, and more time to look.
 
 	THE FIRST OWN FAKE of a player on the big stage (data.first.believed): all computer bidders believe it, when it is Common or Rare and nobody else of flesh and blood takes part.
 	He shall see once how it feels. The screen says so after the stamp (lotMe.easy), and the Bus gets no "fooled".
@@ -21,9 +25,9 @@ local S = script.Parent
 local Bus, Live, Forge, AuctionRun, Bots, Clock = require(S.Bus), require(S.Live), require(S.Forge), require(S.AuctionRun), require(S.Bots), require(S.Clock)
 local Profiles, Stock, Sales, Models, Shops, Desk, Extras = require(S.Profiles), require(S.Stock), require(S.Sales), require(S.Models), require(S.Shops), require(S.Desk), require(S.Extras)
 local Offers = require(S.Offers)
-local Auction = { rng = Random.new() }
+local Auction = { rng = Random.new(), fun = true }
 
-local AUCTION, LOT = Config.AUCTION, Config.LOT
+local AUCTION, LOT, ROUND, THIEF, SHOW = Config.AUCTION, Config.LOT, Config.ROUND, Config.THIEF, Config.SHOW
 local DESK = 9 -- the spot of the host: 1 to 8 are the bid stands, this is the big desk on the stage
 local BIDS = "auction" -- the coins of the highest bid are held under this word
 local clock = 0
@@ -40,7 +44,7 @@ local small = {} -- [player] = his practice auction
 		view, count = what the screens know and how often it has changed          told = { [player] = count }          mine = { [player] = his last lotMe }
 		news = something is new          over = all lots are done          close = what happens then          key = of the model in his drawer (practice)
 		model = on the stage          fall = when the stamp hits the table (big)          stop = ends it at once, stamped = whom to tell after a stamp (practice)
-		host = UserId of the player who has bought this evening          threw = { [UserId] = when he threw something at a fake } (big) }
+		host = UserId of the player who has bought this evening          threw = { [UserId] = when he threw something last }, soon = { { at =, id =, what = } }: what the computer bidders are about to throw, rounds = { [kind] = true }: surprises of this evening (big) }
 ]]
 
 local function called(item) return Catalog.items[item.id].name end
@@ -216,16 +220,46 @@ local function person(player) -- how AuctionRun knows him. Everybody has the sta
 		tests = AUCTION.tests + (Extras.has(player, "popcorn") and 1 or 0), gold = Offers.has(player, "gold") or nil,
 	}
 end
+---------------------------------------------------------------- what flies through the air
+local function fling(id, what) Net.all("throw", { by = id, what = what, n = big.run.n }) end
+local function bots(chance, from, to, times) -- some of the computer bidders throw something in the next seconds
+	if not Auction.fun then return end
+	for _, p in big.run.people do
+		if not p.bot then continue end
+		for _ = 1, times do
+			if Auction.rng:NextNumber() < chance then table.insert(big.soon, { at = clock + Rules.between(Auction.rng, { from, to }), id = p.id, what = Rules.one(Auction.rng, SHOW.throws) }) end
+		end
+	end
+end
+local function flying() -- whose time has come
+	for i = #big.soon, 1, -1 do
+		local q = big.soon[i]
+		if clock >= q.at then table.remove(big.soon, i); fling(q.id, q.what) end
+	end
+end
+local function caught(q) -- the pigeon has dropped the coins, or it got away
+	for id in q.who do
+		local player = q.done == "hit" and big.here[id]
+		if player and Profiles.get(player) then Stock.earn(player, THIEF.pay[math.min(Profiles.get(player).shop, #THIEF.pay)], "pigeon") end
+	end
+end
+
 local function open(id, of, people, bring, close)
-	local show = { here = {}, more = {}, told = {}, mine = {}, threw = {}, count = 0, news = true, close = close }
-	show.run = AuctionRun.new({ id = id, of = of, people = people, rng = Auction.rng, now = clock, finish = Bots.finish, next = bring, on = function(what, r)
+	local show = { here = {}, more = {}, told = {}, mine = {}, threw = {}, soon = {}, rounds = {}, count = 0, news = true, close = close }
+	show.run = AuctionRun.new({ id = id, of = of, people = people, rng = Auction.rng, now = clock, finish = Bots.finish, next = bring, thief = id == "big" and Auction.fun, on = function(what, r)
 		show.news = true
 		if what == "lot" then
 			show.more = {}
+			table.clear(show.soon) -- nobody throws at the next thing what was meant for the last one
 			for id, player in show.here do if show.run:mine(id) then Desk.close(player) end end -- he may have gone home while he was waiting for his first item. Now the auction window comes in front of the counter, and his customer waits
 		elseif what == "stamp" then
 			result(show, r)
 			if show.stamped and not r.ran then show.stamped(show.only, r.n) end
+			if show == big and r.truth == "fake" then bots(SHOW.bots, LOT.FALL + 0.5, LOT.REVEAL - LOT.STAMP - 1, 2) end
+		elseif what == "thief" then table.clear(show.soon); caught(r)
+		elseif what == "change" and show == big and show.run.stage == "thief" and not show.chase then
+			show.chase = true
+			bots(0.8, 0.8, THIEF.time, 4)
 		elseif what == "over" then show.over = true end
 		hold(show)
 	end })
@@ -293,6 +327,22 @@ local function gentle(item, seller) -- his first own fake here, and he is alone 
 	for _, p in big.run.people do if not p.bot and p.id ~= seller.UserId then return nil end end
 	return true
 end
+local function beginners() -- does everybody here see his first auction?
+	local some = false
+	for _, p in big.run.people do
+		local data = not p.bot and Profiles.get(big.here[p.id])
+		if data then some = true; if data.extra.nights > 0 then return false end end
+	end
+	return some
+end
+local function surprise(n, seller) -- nil = this thing is like every other one
+	if not Auction.fun or n == 1 or n == LOT.COUNT or Auction.rng:NextNumber() >= ROUND.chance or beginners() then return nil end
+	local free = {}
+	for _, kind in ROUND.kinds do if not big.rounds[kind] and (kind ~= "rich" or seller) then table.insert(free, kind) end end
+	local kind = #free > 0 and Rules.one(Auction.rng, free) or nil
+	if kind then big.rounds[kind] = true end
+	return kind
+end
 local function bring(n)
 	crew()
 	local last, item, seller = n == LOT.COUNT, nil, nil
@@ -304,7 +354,7 @@ local function bring(n)
 	local easy = seller and gentle(item, seller) or nil
 	return {
 		item = item, special = last, seller = seller and seller.UserId, line = not seller and Lines.say(Auction.rng, last and "special" or "house") or nil, bots = easy and "real", easy = easy,
-		fx = seller and Offers.look(seller, "fx") or nil,
+		fx = seller and Offers.look(seller, "fx") or nil, round = surprise(n, seller), slow = Auction.fun and beginners() or nil,
 	}
 end
 local function finish() -- the evening is over: what had no turn goes back
@@ -368,8 +418,14 @@ end
 function Auction.busy() return big ~= nil and big.run.stage ~= "over" end
 function Auction.step(now)
 	clock = now
+	if Clock.phase == "Bell" and next(crowd) then -- everybody who may come is here: nobody has to wait any more
+		local all = true
+		for player in Profiles.all() do if not crowd[player] and not player:GetAttribute("Learning") then all = false end end
+		if all then Clock.early(now) end
+	end
 	if Auction.busy() then
 		step(big, now)
+		flying()
 		if big.fall and now >= big.fall then
 			big.fall = nil
 			workspace:SetAttribute("Reveal", big.run.lot.item.fake and "FAKE" or "REAL")
@@ -536,16 +592,15 @@ function Auction.start(now)
 		return run:line(id, data.n)
 	end))
 	Net.handle("skip", { n = "int?", stage = "word?", lead = "bool?" }, playing(function(run, player, data) return run:skip(player.UserId, data.n, data.stage, data.lead) end))
-	Net.handle("throw", { what = "word" }, function(player, data) -- tomatoes, eggs and pies at a fake, when the stamp has come down. As many as he wants, for free. Only not faster than a finger
-		local run, id = big and big.run, player.UserId
-		local r = run and run.stage == "reveal" and run.lot.result
-		if not r or r.ran or big.fall or big.here[id] ~= player or not run:mine(id) then return false, "late" end
-		if not table.find(Config.SHOW.throws, data.what) then return false, "unknown" end
-		if r.truth ~= "fake" then return false, "Only at a fake!" end
+	Net.handle("throw", { what = "word" }, function(player, data) -- tomatoes, eggs and pies at the stage, during the whole show. As many as he wants, for free. Only not faster than a finger
+		local id = player.UserId
+		if not Auction.busy() or big.here[id] ~= player or not big.run:mine(id) then return false, "late" end
+		if not table.find(SHOW.throws, data.what) then return false, "unknown" end
 		local now = os.clock()
-		if now - (big.threw[id] or 0) < Config.SHOW.free then return false, "late" end
+		if now - (big.threw[id] or 0) < SHOW.free then return false, "late" end
 		big.threw[id] = now
-		Net.all("throw", { by = id, what = data.what, n = run.n })
+		big.run:hit(id) -- only when the pigeon is here
+		fling(id, data.what)
 		return true
 	end)
 	Net.handle("bid", { price = "int" }, playing(function(run, player, data)

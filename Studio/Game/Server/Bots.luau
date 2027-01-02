@@ -18,7 +18,6 @@ local Live = require(script.Parent.Live)
 local Bots = {}
 
 local BOTS, LOT = Config.BOTS, Config.LOT
-local THINK = { 3, 12 } -- seconds: so long they look at a thing before they call
 local count = 0 -- every computer bidder of this server has his own number
 local minds = setmetatable({}, { __mode = "k" }) -- [lot] = what they think about it: { who = { [id] = { word, most, at, called } }, bids = bids they know about, at = time of their next bid }
 
@@ -46,9 +45,9 @@ local function think(run, rng, now)
 			local fake = lot.item.fake
 			local right = rng:NextNumber() < BOTS.right[fake and fake.tier or "real"]
 			local word = lot.bots or right == (fake == nil) and "real" or "fake"
-			local most = Rules.looks(lot.item) * Rules.between(rng, word == "real" and BOTS.believes or BOTS.doubts) -- scratched things are worth less
+			local most = Rules.looks(lot.item) * Rules.between(rng, word == "real" and BOTS.believes or BOTS.doubts) * (lot.round == "rich" and word == "real" and Config.ROUND.rich or 1) -- scratched things are worth less
 			if lot.bots == "fake" then most = 0 end -- a bid would turn his call into REAL
-			mind.who[p.id] = { word = word, most = most, at = math.min(now + Rules.between(rng, THINK), run.ends - 1) }
+			mind.who[p.id] = { word = word, most = most, at = math.min(now + Rules.between(rng, BOTS.think), run.ends - 1) }
 		end
 	end
 	return mind
@@ -75,10 +74,8 @@ local function bid(run, rng, mind) -- one of those who still want it goes higher
 	local q = Rules.one(rng, want)
 	return run:bid(q[1], q[2])
 end
-local function fair(run, now) -- after their bid a child must have time to answer. A late bid makes the time longer, but not every time, and never in the small auction
-	local left = run.ends - now
-	if left <= LOT.LATE and not run.practice then left += math.min(LOT.LATE, LOT.LATE_MOST - run.lot.late) end
-	return left >= LOT.LATE
+local function fair(run, now) -- after their bid a child must have time to answer. Every bid makes the time longer, but not for ever, and never in the small auction
+	return (run.practice and run.ends - now or math.min(LOT.HAMMER, math.max(run.began + LOT.BID_MOST, run.ends) - now)) >= LOT.LATE
 end
 
 function Bots.step(run, rng, now)

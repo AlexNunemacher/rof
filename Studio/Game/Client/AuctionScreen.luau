@@ -2,6 +2,7 @@
 	REAL OR FAKE - the auction, seen from your bid stand. Left the Guidebook, in the middle the item, right your tools, your secret call and the bids.
 	Shows State.lot (for everybody) and State.lotMe (only yours). It opens by itself as soon as you take part and closes when you go or when it is over.
 	The practice auction of the tutorial runs in the same screen, there the stamp comes down here. In the big one it comes down on the stage (Stage).
+	THE SHOW   THROW is always there. The host counts the hammer down (GOING ONCE!), a surprise round and a bidding war jump over the thing for a moment, and once in an evening a pigeon steals the coins (Thief).
 	A computer bidder always has a small plate BOT before its name. After the stamp there are only numbers and no names: nobody shall be laughed at.
 
 	AuctionScreen.start()
@@ -18,13 +19,19 @@ local RunService = game:GetService("RunService")
 local Game = game:GetService("ReplicatedStorage"):WaitForChild("Game")
 local Config, Rules, Lines = require(Game:WaitForChild("Config")), require(Game:WaitForChild("Rules")), require(Game:WaitForChild("Lines"))
 local Ui, State, Screens, Bench, Inspector = require(script.Parent.Ui), require(script.Parent.State), require(script.Parent.Screens), require(script.Parent.Bench), require(script.Parent.Inspector)
-local Throws = require(script.Parent.Throws)
+local Throws, Vfx = require(script.Parent.Throws), require(script.Parent.Vfx)
 local Auction = { name = "Auction", mode = true, parts = {} }
 local parts = Auction.parts
 local LEFT, RIGHT = Bench.LEFT, Bench.RIGHT
 local gui = { first = 0 } -- first: so many of my sentences are on the pages before
 local bench, lot, mine, shown = nil, nil, nil, {}
-local LONG = { inspect = Config.LOT.INSPECT, bid = Config.LOT.BID, reveal = Config.LOT.REVEAL }
+local LONG = { inspect = Config.LOT.INSPECT, bid = Config.LOT.BID, reveal = Config.LOT.REVEAL, thief = Config.THIEF.time } -- when the server does not say it (lot.long)
+local ROUNDS = { -- the surprises: what stands at the top, what it means, color, icon
+	double = { "DOUBLE COINS!", "A right call pays twice!", "orange", "coin" }, speed = { "SPEED ROUND!", "Be quick! A right call pays twice!", "red", "clock" },
+	tests = { "FREE TESTS!", Config.ROUND.tests .. " more tests for everybody!", "blue", "glass" }, rich = { "RICH GUESTS!", "They pay more for this one!", "pink", "crown" },
+}
+local WAR, HEAT = 4, 6 -- so many bids make a bidding war, when the last three of them came within so many seconds
+local BANNER = 1.7 -- seconds
 local SMALL = 2 -- so many things the small auction has. Who comes back after the first one gets only the second
 local CALM = 0.6 -- seconds: so long a new stage does not listen. Where READY was lies I'M OUT, and where REAL was lies BID: a late tap must not become one
 local OUT = 1.5 -- seconds: I'M OUT listens even later. Who is alone with computer bidders ends the bids with it at once, so one late tap on READY would take them away from him
@@ -128,18 +135,19 @@ function Auction.build(root)
 		parts.exit:set({ text = "LEAVE?", icon = false, color = "red" })
 		task.delay(3, function() if gui.sure and os.clock() >= gui.sure then cross() end end)
 	end })
-	gui.title = Ui.text(head, { text = "", size = 27, font = "sign", color = "cream", at = { 14, 3 }, box = UDim2.new(1, -28, 0, 36), fit = true })
+	gui.title = Ui.text(head, { name = "Title", text = "", size = 27, font = "sign", color = "cream", at = { 14, 3 }, box = UDim2.new(1, -28, 0, 36), fit = true })
 	gui.time = Ui.bar(head, { at = UDim2.new(0, 16, 1, -10), pin = { 0, 1 }, box = UDim2.new(1, -32, 0, 16), color = "yellow", stud = 14 })
 	-- what the seller says
 	gui.bubble = Ui.plate(mid, { color = "cream", studs = 0.1, round = 16, at = { 14, 80 }, box = UDim2.new(1, -28, 0, 50), name = "Bubble", ink = 3 })
 	Bench.corner(head, parts.exit.gui, gui.bubble)
 	gui.say = Ui.text(gui.bubble, { text = "", size = 21, color = "ink", ink = false, wrap = true, at = { 12, 3 }, box = UDim2.new(1, -24, 1, -6), line = 0.88, fit = true })
 	-- the highest bid, or how many have called
-	gui.low = Ui.plate(mid, { color = "navy", clear = 0.08, round = 16, studs = 0.12, at = UDim2.new(0.5, 0, 1, -12), pin = { 0.5, 1 }, box = { 374, 82 }, name = "Low", hide = not low })
+	gui.low = Ui.plate(mid, { color = "navy", clear = 0.08, round = 16, studs = 0.12, at = UDim2.new(0.5, 51, 1, -12), pin = { 0.5, 1 }, box = UDim2.new(1, -130, 0, 82), name = "Low", hide = not low }) -- left of it: THROW
+	Ui.make("UISizeConstraint", gui.low, { MaxSize = Vector2.new(420, 200) })
 	gui.lowtitle = Ui.text(gui.low, { text = "", size = 21, color = "cream", at = { 12, 4 }, box = UDim2.new(1, -24, 0, 24), fit = true })
 	gui.who = Ui.box(gui.low, { name = "Who", at = { 12, 2 }, box = UDim2.new(1, -24, 0, 28), hide = true }) -- the same line when a computer bidder is the highest
 	Ui.list(gui.who, { side = "x", gap = 6 })
-	Ui.text(gui.who, { text = "TOP BID:", size = 21, color = "cream", box = { 98, 28 }, fit = true, order = 1 })
+	gui.whotop = Ui.text(gui.who, { text = "TOP BID:", size = 21, color = "cream", box = { 98, 28 }, fit = true, order = 1 })
 	Ui.text(Ui.plate(gui.who, { name = "Bot", color = "teal", round = 8, ink = 2.5, studs = 0.3, stud = 14, box = { 58, 28 }, order = 2 }), { text = "BOT", size = 21, z = 2, fit = true })
 	gui.whoname = Ui.text(gui.who, { text = "", size = 21, color = "cream", align = "left", fit = true, order = 3 })
 	gui.lowtext = Ui.text(gui.low, { text = "", size = 34, color = "yellow", at = { 12, 27 }, box = UDim2.new(1, -24, 1, -31), fit = true })
@@ -225,7 +233,68 @@ function Auction.build(root)
 	gui.wordtext = Ui.text(gui.word, { text = "", size = 42, font = "sign", at = { 14, 4 }, box = UDim2.new(1, -28, 1, -8), fit = true })
 	gui.why = Ui.box(root, { name = "Why", at = UDim2.new(0.5, 0, 0, 100), pin = { 0.5, 0 }, box = { 470, 90 }, hide = true, z = 6 }) -- and below it what was wrong with the fake: everybody learns from it, also who has only watched
 	Ui.list(gui.why, { gap = 6 })
-	Throws.build(root)
+	-- something happens: it jumps over the thing for a moment, and no finger is stopped by it
+	gui.banner = Ui.plate(root, { name = "Banner", color = "orange", round = 20, studs = 0.3, at = UDim2.new(0.5, (LEFT - RIGHT) / 2, 0.45, 0), pin = { 0.5, 0.5 }, box = { 366, 112 }, hide = true, z = 8 })
+	gui.bannericon = Ui.icon(gui.banner, "coin", { at = UDim2.new(0, 8, 0.5, 0), pin = { 0, 0.5 }, box = { 74, 74 }, z = 3 })
+	gui.bannertitle = Ui.text(gui.banner, { name = "Title", text = "", size = 34, font = "sign", at = { 88, 10 }, box = UDim2.new(1, -100, 0, 48), fit = true, z = 3 })
+	gui.bannertext = Ui.text(gui.banner, { text = "", size = 22, color = "cream", at = { 88, 58 }, box = UDim2.new(1, -100, 0, 44), fit = true, wrap = true, line = 0.9, z = 3 })
+	-- the pigeon is here
+	gui.thief = Ui.plate(root, { name = "Thief", color = "navy", clear = 0.05, studs = 0.14, round = 20, at = UDim2.new(0.5, 0, 0, 14), pin = { 0.5, 0 }, box = { 560, 118 }, hide = true, z = 6 })
+	gui.thieftitle = Ui.text(gui.thief, { text = "", size = 32, font = "sign", color = "yellow", at = { 16, 6 }, box = UDim2.new(1, -32, 0, 44), fit = true })
+	gui.hits = Ui.bar(gui.thief, { at = { 20, 52 }, box = UDim2.new(1, -40, 0, 30), color = "red", name = "Hits" })
+	gui.hitstext = Ui.text(gui.hits.gui, { text = "", size = 21, box = UDim2.fromScale(1, 1), z = 4, fit = true })
+	gui.thieftime = Ui.bar(gui.thief, { at = { 20, 92 }, box = UDim2.new(1, -40, 0, 14), color = "yellow", stud = 14, name = "Time" })
+	Throws.build(root, mid)
+end
+
+---------------------------------------------------------------- the show
+local flash = 0 -- the how manieth banner it is
+local function banner(title, text, color, icon)
+	flash += 1
+	local n = flash
+	gui.banner.BackgroundColor3 = Ui.color(color)
+	gui.bannertitle.Text, gui.bannertext.Text, gui.bannericon.Image = title, text, Ui.ICONS[icon]
+	Vfx.screen(gui.root, "burst", gui.banner.Position, { z = 7, size = 2.2 })
+	Ui.show(gui.banner, true)
+	task.delay(BANNER, function() if flash == n then Ui.show(gui.banner, false) end end)
+end
+local function quiet() flash += 1; gui.banner.Visible = false end -- the next stage has begun
+local function hammer() -- what the host says at the end of the bids. nil = nothing yet
+	local left = lot and lot.stage == "bid" and lot.top and not practice() and lot.ends and lot.ends - State.now()
+	return left and (left <= Config.LOT.TWICE and "GOING TWICE!" or left <= Config.LOT.ONCE and "GOING ONCE!") or nil
+end
+local function title()
+	local round = lot.round and not Auction.simple() and ROUNDS[lot.round]
+	local says = hammer()
+	gui.title.Text = practice() and "PRACTICE " .. SMALL - lot.of + lot.n .. " OF " .. SMALL or says or lot.special and "SPECIAL: " .. string.upper(lot.level) .. "!" or round and round[1] or "ITEM " .. lot.n .. " OF " .. lot.of
+	gui.head.BackgroundColor3 = Ui.color(says and "red" or lot.special and "gold" or round and round[3] or "royal")
+	if says and shown.hammer ~= says then Ui.pop(gui.title, 1.14); Ui.sound("gavel", { volume = 0.55 }) end
+	shown.hammer = says
+end
+local function war() -- a new bid is there: is it getting hot?
+	local now = os.clock()
+	shown.heat = shown.heat or {}
+	table.insert(shown.heat, now)
+	local n = #shown.heat
+	if shown.war or practice() or (lot.bids or 0) < WAR or n < 3 or now - shown.heat[n - 2] > HEAT then return end
+	shown.war = true
+	banner("BIDDING WAR!", lot.bids .. " bids already!", "red", "hammer")
+	Ui.sound("coins")
+end
+local function thief() -- the pigeon has the coins of the auction
+	local q = lot.thief
+	local pay = Config.THIEF.pay[math.min(State.me.shop or 1, #Config.THIEF.pay)]
+	local mineToo = (mine.hits or 0) > 0
+	gui.thieftitle.Text = q.done == "hit" and (mineToo and "GOT IT! +" .. Rules.money(pay) .. " FOR YOU!" or "GOT IT!") or q.done and "IT GOT AWAY!" or "A PIGEON STOLE THE COINS!"
+	gui.hits:set(q.hits / q.need, nil, 0.1)
+	gui.hitstext.Text = q.hits == 0 and not q.done and "THROW TO HIT IT!" or q.hits .. " / " .. q.need
+	gui.thieftime.gui.Visible = not q.done
+	if not gui.thief.Visible then Ui.show(gui.thief, true); Ui.sound("hurry") end
+	if q.done and shown.done ~= q.done then
+		shown.done = q.done
+		local got = q.done == "hit"
+		if got and mineToo then Vfx.screen(gui.root, "reward", UDim2.fromScale(0.5, 0.4), { z = 5, color = "gold" }); Ui.sound("win") else Ui.sound(got and "good" or "sly") end
+	end
 end
 
 ---------------------------------------------------------------- the item
@@ -371,7 +440,6 @@ local function result()
 	gui.wordtext.Text = lot.ran and "NO SALE!" or lot.truth == "odd" and "FACTORY ERROR!" or real and "IT IS REAL!" or lot.busted and "FAKE! BUSTED!" or "FAKE! " .. (lot.fooled or 0) .. " FOOLED!"
 	Ui.show(gui.word, true)
 	if not practice() then why() end -- in the small auction the page of the Guidebook still lies there
-	if not practice() and not lot.ran then Throws.offer(lot) end
 	task.delay(practice() and 0.5 or 1.4, function()
 		if not lot or not (lot.truth or lot.ran) or Screens.now ~= "Auction" then return end
 		calm = os.clock() + CALM -- the key for BID is the same as for NEXT
@@ -411,8 +479,8 @@ function Auction.render()
 		local new, said = shown.key ~= key, mine.call or shown.wish -- said = he has called, also when his call is still on its way
 		shown = { key = key, stage = stage, top = not new and shown.top or nil, line = not new and shown.line or nil }
 		calm = os.clock() + CALM
-		gui.word.Visible, gui.over.Visible, gui.why.Visible = false, false, false
-		Throws.hide()
+		gui.word.Visible, gui.over.Visible, gui.why.Visible, gui.thief.Visible = false, false, false, false
+		quiet()
 		if new then gui.first = 0 end -- the first three of my sentences
 		if gui.stamp then gui.stamp:Destroy(); gui.stamp = nil end
 		before = stage == "bid" and not new and not mine.mine and { till = calm, spots = {}, chosen = Ui.chosen(), said = said } or nil
@@ -425,6 +493,12 @@ function Auction.render()
 		layout(stage)
 		choose()
 		if stage == "reveal" then if not lot.ran and not lot.truth then Ui.sound("drums") end elseif new then Ui.sound(lot.special and "magic" or "lot") elseif stage == "bid" then Ui.sound("gavel") end
+		local round = new and stage == "inspect" and lot.round and not simple and ROUNDS[lot.round]
+		if round then banner(round[1], round[2], round[3], round[4]); Ui.sound("magic") end
+		if stage == "reveal" and not practice() and not lot.truth and not lot.ran then -- until the stamp falls: what it has cost
+			gui.word.BackgroundColor3, gui.wordtext.Text = Ui.color("navy"), lot.top and "SOLD FOR " .. Rules.money(lot.top) .. "!" or "NO BIDS!"
+			Ui.show(gui.word, true)
+		end
 		if stage == "bid" and not new and bench.look and bench:idle() > 2 then bench.look:home() end -- for the bids he sees the whole thing again, unless he is just looking at it
 	end
 	local looking = stage == "inspect" or stage == "bid"
@@ -439,10 +513,18 @@ function Auction.render()
 	-- head, sentence, bids
 	gui.mid.Visible = looking or practice() and not lot.truth
 	parts.exit.gui.Visible = not Auction.simple() -- nobody leaves the lesson or his first real auction in the middle. After that he may go whenever he wants
-	gui.title.Text = practice() and "PRACTICE " .. SMALL - lot.of + lot.n .. " OF " .. SMALL or lot.special and "SPECIAL: " .. string.upper(lot.level) .. "!" or "ITEM " .. lot.n .. " OF " .. lot.of
+	title()
 	gui.title.Size = UDim2.new(1, -28, 0, practice() and 60 or 36)
 	gui.time.gui.Visible = not practice() -- there everything waits for him
-	gui.head.BackgroundColor3 = Ui.color(lot.special and "gold" or "royal")
+	-- THROW: small while he looks and bids, with three big ones when the stage is in the picture
+	if practice() then Throws.show(nil)
+	elseif looking then Throws.show(low and "small" or nil) -- a sentence of the lesson needs the whole line at the bottom
+	elseif stage == "thief" then Throws.show("big", "HIT THE PIGEON!", true)
+	else
+		local fake = shown.fallen and lot.truth == "fake"
+		Throws.show("big", fake and "IT'S FAKE! THROW ALL YOU WANT!" or "THROW ALL YOU WANT!", fake)
+	end
+	if stage == "thief" and lot.thief then thief() end
 	local speaks = lot.line ~= nil and looking and (lot.seller ~= nil or not simple) -- the seller, or the host about a thing of the game
 	local whose = looking and lot.seller ~= nil and not mine.mine -- everybody sees from the start whose thing it is, also when he says nothing about it
 	gui.bubble.Visible = speaks or whose
@@ -454,13 +536,17 @@ function Auction.render()
 	end
 	local computer = stage == "bid" and lot.top ~= nil and not mine.lead and bot(lot.topId)
 	gui.lowtitle.Visible, gui.who.Visible = not computer, computer
-	if computer then gui.whoname.Text, gui.whoname.Size = lot.topName, UDim2.fromOffset(#lot.topName * 13, 28) end
+	if computer then -- a narrow plate has only room for his name
+		local room = gui.low.AbsoluteSize.X / (Ui.scale * Ui.small) - 24 - 64
+		gui.whotop.Visible = room >= 104 + #lot.topName * 13
+		gui.whoname.Text, gui.whoname.Size = lot.topName, UDim2.fromOffset(math.min(#lot.topName * 13, math.max(room, 100)), 28)
+	end
 	if stage == "bid" then
 		gui.lowtitle.Text = lot.top and (mine.lead and "YOU LEAD!" or "TOP BID: " .. (lot.topName or "")) or "FIRST BID"
 		gui.lowtext.Text = lot.top and Rules.money(lot.top) or "Who starts?"
 		if shown.top ~= lot.top then
 			shown.top, shown.priced = lot.top, os.clock()
-			if lot.top then Ui.pop(gui.low, 1.14); Ui.sound(mine.lead and "bid" or (shown.lead or shown.passed) and "outbid" or "tick") end -- my bid, somebody goes higher than I, or two others
+			if lot.top then Ui.pop(gui.low, 1.04); Ui.pop(gui.lowtext, 1.15); war(); Ui.sound(mine.lead and "bid" or (shown.lead or shown.passed) and "outbid" or "tick") end -- my bid, somebody goes higher than I, or two others
 			shown.passed = nil
 		end
 		gui.low.BackgroundColor3 = Ui.color(mine.lead and "real" or "navy")
@@ -508,7 +594,9 @@ function Auction.render()
 		local function fallen() -- the words come together with the stamp, not before it
 			if not here() then return end
 			if practice() then task.delay(Config.LOT.CROWD, Ui.sound, Rules.crowd(lot, mine)) end
+			shown.fallen = true
 			result()
+			Auction.render() -- now it may say IT'S FAKE! above the tomatoes
 		end
 		if lot.ran then result()
 		elseif practice() then -- the small one hits after the same breath as the big one on the stage
@@ -537,7 +625,9 @@ function Auction.wait(list)
 end
 function Auction.low(on)
 	low = on
-	if gui.low then gui.low.Visible = on end
+	if not gui.low then return end
+	gui.low.Visible = on
+	if Screens.now == "Auction" and lot and mine then Auction.render() end -- THROW stands in the same line
 end
 
 ---------------------------------------------------------------- open and close
@@ -550,7 +640,9 @@ function Auction.open()
 		gui.clock = RunService.Heartbeat:Connect(function()
 			if not lot or not lot.ends or not LONG[lot.stage] or practice() then return end
 			local left = math.max(lot.ends - State.now(), 0)
-			gui.time:set(math.min(left / LONG[lot.stage], 1), left < 3.5 and "red" or "yellow")
+			local part = math.min(left / (lot.long or LONG[lot.stage]), 1)
+			if lot.stage == "thief" then gui.thieftime:set(part) else gui.time:set(part, left < 3.5 and "red" or "yellow") end
+			if lot.stage == "bid" and hammer() ~= shown.hammer then title() end
 			local s = math.ceil(left) -- the last three seconds tick, but only for somebody who can still do something
 			if s == shown.second then return end
 			shown.second = s
@@ -563,8 +655,9 @@ function Auction.close()
 	aside()
 	if bench then bench:close() end
 	if gui.stamp then gui.stamp:Destroy(); gui.stamp = nil end
-	gui.over.Visible, gui.word.Visible = false, false
-	Throws.hide()
+	gui.over.Visible, gui.word.Visible, gui.thief.Visible = false, false, false
+	quiet()
+	Throws.show(nil)
 	gui.waits = nil
 	cross()
 	shown = {}

@@ -209,6 +209,7 @@ function Child:live(seconds, till)
 		local lot, me = d.State.lot, d.State.me
 		local speed = lot and lot.run ~= "practice" and d.State.lotMe and 2 or self.fast -- the real auction waits for nobody
 		if me.first and not me.first.open and (me.tut or 0) >= self.Config.LEARNED then speed = 1 end -- the window at the end of the lesson waits for a second of OUR clock. No customer may overtake it
+		if d.State.phase == "Results" then speed = 1 end -- the messages of the evening and the winners take as long as they take on OUR clock
 		d.run(dt * speed)
 		if d.now > stop then t.ok(false, "he is stuck. " .. self:where()) return false end
 		self:act()

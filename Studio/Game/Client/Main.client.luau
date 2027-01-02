@@ -27,7 +27,7 @@ for _, name in { "CounterScreen", "AuctionScreen", "LookScreen", "StockScreen", 
 	if x then Screens.add(x) end
 	if x and x.card then Screens.add(x.card) end
 end
-for _, name in { "Sounds", "Hud", "Corners", "Line", "Toasts", "Folk", "Prompts", "World", "Stage", "Throws", "Party", "View", "Themes" } do start(get(name), name) end
+for _, name in { "Sounds", "Hud", "Corners", "Line", "Toasts", "Folk", "Prompts", "World", "Stage", "Throws", "Thief", "Party", "View", "Themes" } do start(get(name), name) end
 for _, name in { "CounterScreen", "AuctionScreen", "ResultsScreen", "DailyScreen", "OffersScreen", "OpenScreen", "BackScreen", "WantedScreen" } do start(get(name), name) end
 for _, name in { "Coach", "Tutorial", "Hints", "Vfx" } do start(get(name), name) end
 local all = State.start()

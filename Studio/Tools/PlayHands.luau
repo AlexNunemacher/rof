@@ -3,6 +3,8 @@
 	Ready.play puts it into StarterPlayerScripts, Ready.save takes it out. Nobody calls it directly: PlayLab writes a wish into the attribute Hands of the player, the answer stands in HandsDone.
 
 	open Stock            opens a window, for some with an example as args (see ARGS)      open Tools snacks      close
+	throw 12              throws so many things at the stage of the auction                  auction    writes down by itself how the auction goes. auction again gives it back
+	until thief 30        waits up to so many seconds until the auction has this stage (inspect, bid, hammer, reveal, stamp, thief, caught, over)
 	say Some words        the small message at the top                                   plate Some words       the plate of the Coach
 ]]
 local me = game:GetService("Players").LocalPlayer
@@ -24,6 +26,39 @@ local DO = {}
 function DO.open(name, args)
 	local q = ARGS[name] and ARGS[name]() or args ~= "" and args or nil
 	return get("Screens").open(name, q) and "open" or "not now"
+end
+function DO.throw(times) -- faster than the server allows is not possible
+	local Throws, flown = get("Throws"), 0
+	for i = 1, tonumber(times) or 3 do if Throws.throw(({ "tomato", "egg", "pie" })[i % 3 + 1]) then flown += 1 end; task.wait(0.26) end
+	return flown .. " thrown"
+end
+local notes, heard
+function DO.auction()
+	local State = get("State")
+	if heard then return table.concat(notes, "\n") end
+	notes = {}
+	local last
+	heard = State.on("lot", function(lot)
+		if not lot then table.insert(notes, string.format("%.1f  no auction", os.clock())) return end
+		local q = lot.thief
+		local k = string.format("%d of %d %s %s %s", lot.n, lot.of, lot.stage, lot.round or "", lot.top and "$" .. lot.top or "") .. (lot.truth and " " .. lot.truth or "") .. (q and string.format(" %d/%d %s", q.hits, q.need, q.done or "") or "")
+		if k ~= last then last = k; table.insert(notes, string.format("%.1f  %s, %.1f left", os.clock(), k, lot.ends - State.now())) end
+	end) or true
+	return "I write"
+end
+DO["until"] = function(what, seconds)
+	local State, t0 = get("State"), os.clock()
+	local function is()
+		local lot = State.lot
+		if what == "over" then return lot == nil or lot == false or lot.stage == "over" end
+		if not lot then return false end
+		if what == "hammer" then return lot.stage == "bid" and lot.top ~= nil and lot.ends - State.now() < 1.2 end
+		if what == "stamp" then return lot.truth ~= nil end
+		if what == "caught" then return lot.thief ~= nil and lot.thief.done ~= nil end
+		return lot.stage == what
+	end
+	while not is() and os.clock() - t0 < (tonumber(seconds) or 30) do task.wait() end
+	return is() and "now" or "it did not come"
 end
 function DO.close() get("Screens").close() return "closed" end
 function DO.say(a, b) get("Toasts").show({ text = a .. (b ~= "" and " " .. b or ""), kind = "good", long = true }) return "said" end

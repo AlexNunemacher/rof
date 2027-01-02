@@ -55,7 +55,7 @@ local function place()
 	elseif Screens.busy() then
 		local small = Ui.small -- those screens are drawn smaller
 		wide = math.min(Ui.size.X - (Bench.LEFT + Bench.RIGHT) * small, WIDE)
-		local told = Screens.now == "Auction" and State.lot and State.lot.stage == "reveal"
+		local told = Screens.now == "Auction" and State.lot and (State.lot.stage == "reveal" or State.lot.stage == "thief")
 		x = Bench.LEFT * small + (Ui.size.X - (Bench.LEFT + Bench.RIGHT) * small) / 2
 		if told then x = math.min(x, Ui.size.X - SHEET * small - wide / 2) end
 		local bar = math.max(Ui.size.Y - root.AbsoluteSize.Y / Ui.scale, 0) -- this layer begins below the bar of Roblox, those screens do not

@@ -34,6 +34,7 @@ Game/Client/Stage.luau
 Game/Client/State.luau
 Game/Client/StockScreen.luau
 Game/Client/Themes.luau
+Game/Client/Thief.luau
 Game/Client/Throws.luau
 Game/Client/Toasts.luau
 Game/Client/TonightScreen.luau

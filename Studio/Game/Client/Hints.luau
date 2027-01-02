@@ -177,7 +177,7 @@ local told, since = nil, 0 -- the key of it that stood there at the last look, a
 local function early() return path ~= nil or State.me.first ~= nil and State.me.extra ~= nil and nights() == 0 and days() <= FEW end
 local function stage(lot, mine) -- every step of his first real auction
 	local p, bench, n = Auction.parts, Auction.bench, lot.n
-	if Screens.now ~= "Auction" or not p.skip then return nil end
+	if Screens.now ~= "Auction" or not p.skip or lot.stage == "thief" then return nil end -- the pigeon: the big words say it all
 	local function hand(key, text, ui, more) return o(key .. n, text, ui, ui and "left", more) end
 	if lot.stage == "reveal" then return Ui.seen(p.next.gui) and not mine.skip and hand("sheet", nil, p.next.gui, { wait = Coach.reads(p.next.gui.Parent) }) or nil end
 	if mine.mine then return lot.stage == "inspect" and not lot.line and Ui.seen(p.line1.gui) and hand("own", SAY.mine, p.line1.gui) or hand("shh", SAY.shh) end

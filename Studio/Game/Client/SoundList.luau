@@ -105,7 +105,7 @@ return {
 		{ id = 15674975792, volume = 0.52, speed = 1.15, from = 0.06, long = 0.5 }, -- Roblox_UI_Whoosh_03, Roblox
 		{ id = 9114559794, volume = 1.05, speed = 1.35, after = 0.3 }, -- Gavel Hit Wood, ProSoundEffects
 	} },
-	drums = { id = 1842251033, volume = 0.67, speed = 1, from = 0.39 }, -- Snare Drum Roll, APMOfficial. Its last beat comes after 3.07 seconds: then the truth is here and the stamp falls through silence (STAMP + FALL in Config.LOT)
+	drums = { id = 1842251033, volume = 0.67, speed = 1, from = 1.46 }, -- Snare Drum Roll, APMOfficial. Only its end: the last beat comes after 2 seconds (3.46 of the recording): then the truth is here and the stamp falls through silence (STAMP + FALL in Config.LOT)
 	fall = { near = STAGE, id = 9119691083, volume = 1.3, speed = 1.2, from = 0.05 }, -- Swish Big Fat Short, ProSoundEffects. It ends after 0.37 seconds
 	slam = { dip = 1.4, buzz = "hard", near = STAGE, parts = { -- the giant stamp: a heavy boom, the same one higher so that phones can play it too, and the paper
 		{ id = 9113225979, volume = 0.9, speed = 0.8, from = 0.012 }, -- Axe Impact Giant Thuddy on Wood Floor 4, ProSoundEffects

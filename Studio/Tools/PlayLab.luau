@@ -181,7 +181,7 @@ function P.hands(text)
 	local was = me:GetAttribute("HandsDone")
 	me:SetAttribute("Hands", text)
 	local t0 = os.clock()
-	while me:GetAttribute("HandsDone") == was and os.clock() - t0 < 3 do task.wait() end
+	while me:GetAttribute("HandsDone") == was and os.clock() - t0 < 60 do task.wait() end
 	return tostring(me:GetAttribute("HandsDone"))
 end
 P.WINDOWS = { "Stock", "Item", "Tonight", "Upgrade", "Book", "Tools tools", "Tools snacks", "Travel", "Jobs", "Daily", "Results", "Settings", "Need", "Paint", "Paint wheel", "Wanted", "Offers deals", "Offers coins", "Offers looks", "Offers show", "Card", "Open", "Back" }
