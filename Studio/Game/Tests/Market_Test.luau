@@ -131,7 +131,7 @@ return function(t)
 		local left = 60; function Hud.left() return left end; function State.left() return 9 end
 		local function reads(...) local want = { ... }; d.soon(function() return Ui.seen(b.gui) and string.find(says(b.gui), want[1], 1, true) ~= nil and string.find(says(b.gui), want[2], 1, true) ~= nil end, table.concat(want, " / ") .. ", there is: " .. says(b.gui), 3) end
 		local function gone(note) d.soon(function() return not b.gui.Visible end, note, 3); t.equal(Hud.low(), 0) end
-		gone("too early"); left = 44; reads("AUCTION SOON! 0:44", "tap to send an item"); t.ok(Hud.low() > 66); t.ok(b.gui.AbsoluteSize.Y >= 66 * Ui.scale - 1, "big enough for a finger")
+		gone("too early"); left = 44; reads("AUCTION SOON! 0:44", "tap to send an item"); t.ok(Hud.low() > 66); d.soon(function() return b.gui.AbsoluteSize.Y >= 66 * Ui.scale - 1 end, "big enough for a finger, when it has jumped in", 2)
 		d.press(b); t.equal(Screens.now, "Tonight"); gone("not in a window"); Screens.close()
 		send("me", { send = "x" }); reads("AUCTION SOON!", "your item is in"); send("me", { send = was[3] or false })
 		Toasts.show({ text = "News!", kind = "info" }); task.wait(0.1); local toast = toasts()[1]; t.ok(toast.AbsolutePosition.Y >= b.gui.AbsolutePosition.Y + b.gui.AbsoluteSize.Y, "a message begins below it"); d.quiet()

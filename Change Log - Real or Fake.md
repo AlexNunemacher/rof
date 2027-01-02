@@ -8,7 +8,41 @@ Back to [[Game Plan]] · [[Map]] · [[Style Guide]] · [[Monetization Plan]]
 
 _Newest first. One entry per session. "Left to do" at the bottom is always the current list._
 
-> **Where it stands (2027-01-02):** the auction is a third shorter, tomatoes fly all the time, and more happens there: a pigeon thief, surprise rounds, a real hammer. Before that the screen learned to clear itself, a beginner is led from his first customer until he is home after his first auction, and two big updates were finished. First the Paint Shop with Color Wheel and Themes, the Wanted board and a shop for Robux with 21 offers. Then saving between tests, daily jobs, a special guest, medals, crowns and goals for months. All 1,354 checks passed. They are saved on this PC, on GitHub and in the private game at Roblox. **Your phone gets everything too: version 87 is published, only for you.** Nobody else can see the game. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]], for the time after it: [[Update Plan]]. **Next: your phone.** You said that all tests are done except that one → [[Test Day]], *Your own test*
+> **Where it stands (2027-01-02, later):** the cause of the flickering words on phones is repaired (only your phone can prove it), fakes have a book of their own with rewards, arrows lead to collectors and tools, and the auction announces itself. Before that the auction became a third shorter, tomatoes fly all the time, and more happens there: a pigeon thief, surprise rounds, a real hammer. The screen learned to clear itself, a beginner is led from his first customer until he is home after his first auction, and two big updates were finished. First the Paint Shop with Color Wheel and Themes, the Wanted board and a shop for Robux with 21 offers. Then saving between tests, daily jobs, a special guest, medals, crowns and goals for months. All 1,367 checks passed. They are saved on this PC, on GitHub and in the private game at Roblox. **Your phone gets everything too: version @VERSION@ is published, only for you.** Nobody else can see the game. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]], for the time after it: [[Update Plan]]. **Next: your phone.** You said that all tests are done except that one → [[Test Day]], *Your own test*
+
+## 2027-01-02, later: no more flickering words, a book for fakes, arrows, and a sign for the auction
+You said: on the phone the words flicker and vanish, the first auction should come 20 seconds sooner, a fake you win must really be yours, collecting fakes needs rewards, arrows to collectors and tools, smaller popups on phones, and a popup for the auction.
+
+**The flickering words on phones**
+- [x] **Found and repaired.** Roblox draws every letter in every size once into one shared picture. On a phone this picture is small. Our signs, speech bubbles and buttons used so many different sizes that it was full, and then words vanish everywhere, most of all when the camera turns. Now all of them share a few sizes, and nothing with words grows or shrinks while it moves
+- [x] **Measured on a simulated iPhone 17 Pro, before and after at the same place:** while you stand still the letters need a fifth of the room they needed before, and while the camera turns a sixth
+- [ ] **Only a real phone can prove it.** Studio never showed the flicker. So please look at it first when you play
+
+**The auction**
+- [x] **The first auction comes 20 seconds sooner:** 25 seconds after the two arranged customers, it was 45
+- [x] **A fake you win is yours.** You pay, it lies in your back room, and the screen says so: YOU BOUGHT A FAKE! Before, most of these sales were called off, and the first three were paid back, so it looked as if nothing had happened. The seller gets the coins. Only a computer bidder still takes his bid back when everybody has seen through it
+- [x] **AUCTION SOON!** A purple button at the top shows the last 45 seconds before the auction, then the bell, then AUCTION IS ON! with the item that is on the stage. A tap brings you there. When you are looking into a window, a message says it
+
+**The Fake Book**
+- [x] **The Guidebook has a second half:** a page for the fake of every collectible. Keep one at the counter, win one at the auction, or find one in your back room. The page shows the mistakes you have seen on it, the others are question marks
+- [x] **Every new page pays:** $50 for a Common, $200 Rare, $750 Epic, $3,000 Legendary, $10,000 Mythic. All fakes of a family: $1,500
+- [x] **Six prizes** at 5, 12, 22, 35, 48 and 58 fakes: coins up to $60,000, and two paints that nobody can buy, Magic Trick and Fake Factory
+- [x] The button KEEP at the counter says what a fake that is not in the book yet brings
+- [x] Did you buy a fake without knowing it? Then the book says nothing. It must not tell you
+
+**Arrows**
+- [x] **To a collector:** do you have something that hangs on the WANTED board? A big arrow leads you there, and in the window the hand shows HAND IN
+- [x] **To the tools:** as soon as you can pay the Serial Book ($400) or the UV Lamp ($1,200). In the window the hand shows the button
+- [x] They come after the first evening, one at a time, for 45 seconds of a market day. A tap on the sentence puts them away
+
+**Popups on phones**
+- [x] **Smaller and higher:** messages begin right at the top and need a third less room, the big moments are 20% smaller, the cards with offers 12%
+
+**Tried and saved**
+- [x] **Found on the way, on small phones:** coins, stars, clock and shop level lay on each other, because Roblox's own buttons at the top left are wider now. They move together there: one star with a number instead of five. And on a small tablet HOME no longer reaches into the jump button
+- [x] **Played on a simulated iPhone:** a whole auction with a fake won for $1,950, the Fake Book, both arrows, the purple button. Everything looked at on all 26 screen sizes, nothing lies on a button
+- [x] **All 1,367 checks passed,** in 72 test files
+- [x] **Version @VERSION@ is published, still only for you.** All scripts there are the same as on this PC
 
 ## 2027-01-02: a faster auction, throwing all the time, and more that happens there
 You said: all tests are done except the one on phones, and the only problem is that the auction is slow. Speed it up, let people throw tomatoes at any time, and make more things happen.
@@ -638,7 +672,7 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 - [x] **Tests in Studio are saved.** The switch *Enable Studio Access to API Services* is on since 2026-12-30, you allowed it. Tried with Roblox's real store: play, stop, play again, and coins, shop level and lesson were still there. NEW GAME in the settings begins from the start. **Always open the game from Roblox** (Studio, File, Open from Roblox): the file on this PC never saves
 - [x] **Ask 7 people aged 16+ if they want to test,** so that 5 come. Done: on 2027-01-02 you said that all tests are finished except the one on phones. This is the most important step of all. At least 4 of them should be online at the same time for Test 2. They need the Roblox app and a finished age check
 - [x] **Three settings:** server size 8, avatars on R15 only, the new chat. Done 2026-12-28
-- [ ] **Look at the game on your phone,** version 87 of 2027-01-02 is published, with the faster auction, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], *Your own test*
+- [ ] **Look at the game on your phone again,** version @VERSION@ of 2027-01-02 is published, with the repaired words, only for you. Look at the words first: do they still flicker when you turn the camera? To play: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], *Your own test*
 - [ ] **Listen to the game for 15 minutes,** with and without headphones. I can measure loudness, but only you can hear if it sounds good
 - [x] **Let the testers in** and do both tests. Done, and the result was: the auction is too slow. Repaired on 2027-01-02
 
@@ -664,6 +698,7 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 | Eye Rank, Fake of the Day, leaderboards | 10 | works, tested, played |
 | First visit: lesson, two arranged customers, seven tips | 9 | new since 2026-12-26: works, tested, played |
 | Reasons to come back: welcome window, stamp card, real numbers | 10 | new since 2026-12-26: works, tested, played |
+| Fake Book with rewards, arrows to collectors and tools, auction sign | 10 | new since 2027-01-02: works, tested, played on a simulated phone |
 | Jobs of the day and the week, special guest | 10 | new since 2026-12-30: works, tested, played |
 | Goals for months: 183 medals, golden families, Grand Reopening with five crowns, ten Eye Ranks | 10 | new since 2026-12-30: works, tested, played. How long it lasts is calculated, not measured with people |
 | Ten shop levels in four buildings per player | 4b, 10 | works, tested, played |
@@ -704,7 +739,8 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 - [ ] **Month 2:** gifts, private markets
 - [ ] **Weekly drops:** 33 items in seven drops are built and waiting → [[Item List]]
 - [ ] **Even more collectibles** need a second page for the list of shapes first. The first one is nearly full (197,759 of 200,000 letters)
-- [ ] **Later:** Book of Fakes, a museum, restoring items, seasons. They stand in the [[Update Plan]], and all of them wait for the two tests
+- [x] **Book of Fakes.** Built on 2027-01-02 as the *Fake Book*
+- [ ] **Later:** a museum, restoring items, seasons. They stand in the [[Update Plan]], and all of them wait for the two tests
 
 ## The map, later
 - [ ] Try SLIM: weak phones then see far buildings in a simple version
