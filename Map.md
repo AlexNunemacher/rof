@@ -225,7 +225,7 @@ Draw calls and triangles in one picture, shadows included. **Our limits are 500 
 | `Phase` | `Shop`, `Bell`, `Auction` or `Results` |
 | `NextAuction` | server time when the next auction starts: `workspace:GetServerTimeNow()` plus the seconds until then |
 | `Waits` | true while only beginners are here: the clock stands still for them, and every sign says SOON! instead of a time |
-| `DayLength` | planned length of one market day in seconds, 375 now. The big clock turns once in this time. The auction takes as long as its items take, so a real day can be a little longer or shorter |
+| `DayLength` | planned length of one market day in seconds, 305 now. The big clock turns once in this time. The auction takes as long as its items take, so a real day can be a little longer or shorter |
 | `Day` | number of the market day: 1, 2, 3 and so on |
 | `Host` | name of the player who hosts, or empty (then the rooster hosts) |
 | `HostLights` | the light colors this host has picked (a name from `Config.SHOW.lights`), or empty |

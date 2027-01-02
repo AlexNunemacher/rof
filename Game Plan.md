@@ -14,7 +14,7 @@ Back to [[Inbox]] · Why this game → [[2026-12-23 Market Research - New Game]]
 
 - **Players:** 8 per server, each with a shop around one market square.
 - **First audience:** 16+, because Roblox opens every new game to 16+ first. Keep it Minimal or Mild so younger players can join later.
-- **Session:** a market "day" lasts a bit more than 6 minutes. Two or three days is a good session.
+- **Session:** a market "day" lasts about 5 minutes (since 2027-01-02, before that a bit more than 6). Two or three days is a good session.
 
 ### Why the auction is in the plan
 About ten Roblox pawn-shop games already do "inspect, spot fakes, haggle". Nearly all have 0-100 players (Own a Pawn Shop 77, Pawn Shop Empire 105, six others at 0). The shop alone is not enough.

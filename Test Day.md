@@ -2,12 +2,14 @@
 tags: [test, plan]
 game: "Real or Fake"
 date: 2026-12-26
-status: ready, waiting for people
+status: done with people, the phone is next
 ---
 # Real or Fake: Test Day
 Back to [[Game Plan]] · [[Change Log - Real or Fake]]
 
 _Two tests with real people decide if this game is fun. No numbers and no computer player can answer that. You need 5 friends aged 16+. Test 1 takes 25 minutes with each of them, on any day. Test 2 is one evening of 45 minutes, with at least 4 of them together._
+
+**Since 2027-01-02:** you said that all tests are done except the one on phones. What came out of them: the auction was too slow, and that is repaired. So only *Your own test* below is left.
 
 **The auction is allowed:** Roblox told you so (2026-12-28). Step 1 and 2 below are done since then, so begin with step 3.
 
@@ -17,7 +19,7 @@ The game stays private the whole time, as long as you never press **Continue** i
    - **Server size 8.** To change it later: [create.roblox.com](https://create.roblox.com), the game, Configure, Places. Studio does not have it any more. A Studio window that was open before still shows 60 and writes a warning, that goes away when you open the place again
    - **Avatars on R15 only** (File, Avatar Settings, the three dots)
    - **Roblox's new chat** (*TextChatService*, *ChatVersion*)
-2. ✅ **File, Publish, done 2027-01-01** (version 86, with the clean screen and the guided first evening). Do it again after every repair: friends and phones always play the last *published* version, not the last saved one
+2. ✅ **File, Publish, done 2027-01-02** (version 87, with the faster auction). Do it again after every repair: friends and phones always play the last *published* version, not the last saved one
    - 🛑 A window offers **Invite** and **Continue**. Press **Done**, at the bottom right. Never press Continue: it asks about age-restricted content, and the button Publish after that question opens the game for everybody aged 16+
    - Did I repair something between the tests? After every new Publish **everybody leaves the game once**. A server that is still running keeps the old version
 3. **Play it on your own phone,** until your first auction is over (10 minutes)
@@ -50,11 +52,12 @@ You start as a real beginner: your tests in Studio have their own saves. The but
 | 4 | Is every button easy to hit with your thumb? Does anything lie on top of something else? | |
 | 5 | Does it run smoothly in your shop, in the market and in the auction? Which phone is it? | |
 | 6 | Did the badge *My Own Shop* appear, at about minute 5? | |
-| 7 | Your first auction: did you understand it? Was it fun? | |
-| 8 | Remember your coins and things, leave, come back after a minute. **Is everything still there?** | |
-| 9 | JOBS, SHOP and the settings: open each once. Does everything look right? | |
-| 10 | The sounds, with and without headphones: the nine questions under *Listen* below | |
-| 11 | **Did you want to go on when the 30 minutes were over?** Be honest, this is the most important one | |
+| 7 | Your first auction: did you understand it? Was it fun? **Is it quick enough now?** | |
+| 8 | In the auction: can you hit THROW at the bottom left while you look and bid, without touching something else? And did you catch the pigeon after the third thing? | |
+| 9 | Remember your coins and things, leave, come back after a minute. **Is everything still there?** | |
+| 10 | JOBS, SHOP and the settings: open each once. Does everything look right? | |
+| 11 | The sounds, with and without headphones: the nine questions under *Listen* below | |
+| 12 | **Did you want to go on when the 30 minutes were over?** Be honest, this is the most important one | |
 
 - Something looks wrong? Take a screenshot on the phone and send it to me
 - Don't buy anything with Robux just for the test. If you want to try one purchase, take the cheapest offer

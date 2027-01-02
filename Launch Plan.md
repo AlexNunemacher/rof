@@ -114,7 +114,7 @@ What to update when: [[Update Plan]]
 
 **Free things for quiet days**
 - **Standout Games:** a row on Home that people at Roblox fill by hand with unusual games. Apply with the free form as soon as the film is approved
-- **A second line under the name** (*promotional text*, 25 letters): only a test of Roblox so far. `Auction every 6 minutes`
+- **A second line under the name** (*promotional text*, 25 letters): only a test of Roblox so far. `Auction every 5 minutes`
 
 ## Sources
 All read on 2026-12-26.

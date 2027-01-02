@@ -8,7 +8,32 @@ Back to [[Game Plan]] · [[Map]] · [[Style Guide]] · [[Monetization Plan]]
 
 _Newest first. One entry per session. "Left to do" at the bottom is always the current list._
 
-> **Where it stands (2027-01-01):** the screen clears itself after every thing, a beginner is led from his first customer until he is home after his first auction, and every window was measured on all device sizes. Before that, two big updates were finished. First the Paint Shop with Color Wheel and Themes, the Wanted board and a shop for Robux with 21 offers. Then saving between tests, daily jobs, a special guest, medals, crowns and goals for months. All 1,320 checks passed. They are saved on this PC, on GitHub and in the private game at Roblox. **Your phone gets everything too: version 86 is published, only for you.** Nobody else can see the game. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]], for the time after it: [[Update Plan]]. **Next: people.** The two tests with real players decide what comes after that → [[Test Day]]
+> **Where it stands (2027-01-02):** the auction is a third shorter, tomatoes fly all the time, and more happens there: a pigeon thief, surprise rounds, a real hammer. Before that the screen learned to clear itself, a beginner is led from his first customer until he is home after his first auction, and two big updates were finished. First the Paint Shop with Color Wheel and Themes, the Wanted board and a shop for Robux with 21 offers. Then saving between tests, daily jobs, a special guest, medals, crowns and goals for months. All 1,354 checks passed. They are saved on this PC, on GitHub and in the private game at Roblox. **Your phone gets everything too: version 87 is published, only for you.** Nobody else can see the game. Only the GitHub page is public: everybody can read the plans and scripts there, also how the fakes are made. The plan for the launch: [[Launch Plan]], for the time after it: [[Update Plan]]. **Next: your phone.** You said that all tests are done except that one → [[Test Day]], *Your own test*
+
+## 2027-01-02: a faster auction, throwing all the time, and more that happens there
+You said: all tests are done except the one on phones, and the only problem is that the auction is slow. Speed it up, let people throw tomatoes at any time, and make more things happen.
+
+**Faster: about 2.5 minutes for the whole evening instead of 3.5 to 4**
+- [x] **One thing takes 24 to 32 seconds instead of 40 to 45,** measured in two whole evenings on the simulated phone. The quicker people decide, the shorter it is. 10 seconds to look (it was 16), 7 for the first bid (12), 8 for the result (11). The drum roll is one second shorter
+- [x] **Nobody waits for nothing any more.** When all players have said REAL or FAKE, the bids begin 3 seconds later. When everybody stands at the stage, the bell stops and the show begins
+- [x] **A real hammer.** After every bid there are 4 seconds to go higher: GOING ONCE! GOING TWICE! SOLD FOR $500! The rooster calls it out and swings his hammer. The bids for one thing never take longer than 14 seconds
+- [x] **The computer bids faster too,** but never in the last moment: a player always has at least 3 seconds to answer
+- [x] **Beginners get 5 seconds more to look** as long as everybody there sees his first auction. The small auction of the lesson still waits for the player
+- [x] The whole market day is 70 seconds shorter now (305 seconds), so the next auction comes sooner. The big clock on the square shows it right. The money was calculated again: the biggest shop still takes 17 to 29 days
+
+**Throwing, always**
+- [x] **Tomatoes, eggs and pies fly during the whole auction,** free and as many as you want. While you look and bid there is a small button THROW at the bottom left (key T), and when the stage is in the picture the three big ones
+- [x] **Before the stamp they land beside the thing,** so nobody's view is blocked. Some hit the rooster, and he complains: "Hey! My feathers!" After the stamp they hit the thing. The computer bidders throw too
+
+**More happens**
+- [x] **The pigeon thief.** After the third thing a big pigeon with a mask flies away with the coins of the auction. Everybody throws at it for 8 seconds. Hit it often enough together and everybody who has hit it gets coins, $100 to $1,600 by the level of his shop. If it gets away nobody loses anything
+- [x] **Surprise rounds,** about every second time for the things in the middle: DOUBLE COINS!, SPEED ROUND! (6 seconds to look, double coins), FREE TESTS! (3 more), RICH GUESTS! (the computer pays more for the thing of a player). Each at most once an evening. Free for everybody, so nothing changes in the questionnaire of Roblox
+- [x] **BIDDING WAR!** jumps onto the screen when the bids come fast
+
+**Tried and saved**
+- [x] **Two whole auctions played on a simulated iPhone,** with real clicks on THROW, REAL, READY and BID, and every stage looked at. Nothing lies on a button
+- [x] **All 1,354 checks passed,** in 71 test files
+- [x] **Version 87 is published, still only for you.** All 176 scripts there are the same as on this PC. The page text says now that the bell rings every 5 minutes
 
 ## 2027-01-01: a clean screen, and somebody who tells a beginner what comes next
 You said: clear the screen when one thing is finished, prompt the player through the whole tutorial up to the auction, and check every button on every device for overlap.
@@ -611,11 +636,11 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 **For the first test, in this order.** Every step with its buttons: [[Test Day]]
 - [x] **Is the auction allowed?** Yes, Roblox told you so (2026-12-28). Save the answer in this folder, and look what it says about the *gambling* question of the questionnaire → [[Roblox Page]]
 - [x] **Tests in Studio are saved.** The switch *Enable Studio Access to API Services* is on since 2026-12-30, you allowed it. Tried with Roblox's real store: play, stop, play again, and coins, shop level and lesson were still there. NEW GAME in the settings begins from the start. **Always open the game from Roblox** (Studio, File, Open from Roblox): the file on this PC never saves
-- [ ] **Ask 7 people aged 16+ if they want to test,** so that 5 come. This is the most important step of all. At least 4 of them should be online at the same time for Test 2. They need the Roblox app and a finished age check
+- [x] **Ask 7 people aged 16+ if they want to test,** so that 5 come. Done: on 2027-01-02 you said that all tests are finished except the one on phones. This is the most important step of all. At least 4 of them should be online at the same time for Test 2. They need the Roblox app and a finished age check
 - [x] **Three settings:** server size 8, avatars on R15 only, the new chat. Done 2026-12-28
-- [ ] **Look at the game on your phone,** version 86 of 2027-01-01 is published, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], *Your own test*
+- [ ] **Look at the game on your phone,** version 87 of 2027-01-02 is published, with the faster auction, only for you: open the link of the game on the phone, signed in with your own account. What to look for: [[Test Day]], *Your own test*
 - [ ] **Listen to the game for 15 minutes,** with and without headphones. I can measure loudness, but only you can hear if it sounds good
-- [ ] **Let the testers in** and do both tests. Then give me the two tables
+- [x] **Let the testers in** and do both tests. Done, and the result was: the auction is too slow. Repaired on 2027-01-02
 
 **Before the launch.** The whole list, with days and buttons: [[Launch Plan]]
 - [x] **The name: Real or Fake? Auction Night.** Your decision of 2026-12-30, it is on the page
@@ -686,4 +711,4 @@ Rewritten 2026-12-26, up to date since 2026-12-29. "Step" is the number in the [
 - [ ] What is behind the boards in the cave (first event)
 - [ ] A Christmas version, if you want one
 - [ ] A sound for the waterfall. It is still silent
-- [ ] The purple part of the big market clock is painted a hair too small (195 degrees, 201.6 would be right). Only worth it when the map is built again anyway
+- [x] The gold and purple parts of the big market clock are right again. Done 2027-01-02, with the new length of the day

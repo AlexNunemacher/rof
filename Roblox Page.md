@@ -2,7 +2,7 @@
 tags: [marketing, launch]
 game: "Real or Fake"
 date: 2026-12-25
-status: name, text, genre, badges and shop pictures are at Roblox. Icon, thumbnails and film are not uploaded yet
+status: name, text, genre, badges, shop pictures, icon and six thumbnails are at Roblox. Since 2027-01-02 five of them (all but "Everybody wants it") take turns in Roblox's own test. The film comes when the game is public
 ---
 # Real or Fake: Roblox Page
 Back to [[Game Plan]] · [[Monetization Plan]] · The days around the launch: [[Launch Plan]] · Rules for pictures → [[Marketing - Thumbnail and Icon]]
@@ -28,7 +28,7 @@ Can you spot the fake?
 🔍 A customer puts a collectible on your counter. Look closely, check the Guidebook and use your tools. Real? Buy it. Fake? Stamp it!
 🏪 Run your own shop in a studded market town. Buy low, sell high, build it bigger.
 🤖 Find 61 collectibles: robots, cards, sneakers, cars, phones, consoles, fossils, treasures and more. Can you find all six Mythics?
-🔨 Every 6 minutes the bell rings. Everybody meets at the stage, calls REAL or FAKE in secret and bids. Then the big stamp comes down!
+🔨 Every 5 minutes the bell rings. Everybody meets at the stage, calls REAL or FAKE in secret and bids. Then the big stamp comes down!
 🤫 Got a good fake? Send it in and try to fool the whole market.
 📅 New every day: three jobs, a special guest and the Fake of the Day. Miss a day? You lose nothing!
 👑 Earn 183 medals, reopen your shop and collect crowns for your sign.
@@ -67,7 +67,7 @@ New since 2026-12-30, in the style of the big games on Roblox Home (your screens
 8. **Nothing important at the bottom,** the player count covers it
 
 **How to test them.** No picture can promise clicks, only real players can tell:
-- **"Caught" is the main picture** and the only one on Home, your choice of 2026-12-30. Roblox can also show several and pick the best one for every visitor (*Personalize your thumbnails*). That is off. It only makes sense with visitors, so decide after the launch. Then **2, 3, 4, 5 and 6** would be five different ideas
+- **"Caught" is the main picture** your choice of 2026-12-30. Since 2027-01-02 Roblox tries five on Home and picks the best one for every visitor (*Personalize your thumbnails*): all but *Everybody wants it*, as you wanted. Roblox needs visitors for that, best more than 1,000 a day, and about a week for each test. So the numbers stay empty until the game is public
 - Look after **7 days** at *qualified play-through rate* (Creator Hub, **Thumbnails**, the numbers below each picture). With fewer than about 1,000 visitors a day the differences are mostly luck, so don't change anything too early
 - Then keep the best one and make two new pictures **of the same idea**. Different ideas first, small changes later
 - New ones in 15 minutes: `bash Studio/Tools/thumbs.sh caught draft` for a quick look, `final` for the real size, `words` when only the words change. The scenes are in `Studio/Tools/thumb_scenes.py`, the words in `thumb_text.ps1`. A different collectible is one word: `item="Lucky Kitty"`. It needs a file in `Art/Blender Models`. The first 47 items were drawn in Studio, only the Charon has such a file. For another one: `Studio/Tools/ItemToBlend.luau`, then `item_to_blend.py`, about 2 minutes
